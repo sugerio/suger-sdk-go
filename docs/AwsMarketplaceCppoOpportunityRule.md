@@ -4,13 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AvailabilityEndDate** | Pointer to **string** |  | [optional] 
+**AvailabilityEndDate** | Pointer to **time.Time** |  | [optional] 
 **Id** | Pointer to **string** | Output only. | [optional] 
 **NegativeTargeting** | Pointer to [**AwsMarketplaceCppoOpportunityNegativeTargeting**](AwsMarketplaceCppoOpportunityNegativeTargeting.md) | Negative targeting defines the criteria which any customer&#39;s profile should fulfill to be restricted to access the offer. | [optional] 
 **OffersMaxQuantity** | Pointer to **int32** |  | [optional] 
 **PositiveTargeting** | Pointer to [**AwsMarketplaceCppoOpportunityPositiveTargeting**](AwsMarketplaceCppoOpportunityPositiveTargeting.md) | Positive targeting defines the criteria which any buyer&#39;s profile should fulfill in order to be allowed to access the offer. | [optional] 
 **ResellerAccountId** | Pointer to **string** |  | [optional] 
 **ResellerLegalName** | Pointer to **string** |  | [optional] 
+**ResellerRole** | Pointer to [**AwsMarketplaceResellerRole**](AwsMarketplaceResellerRole.md) |  | [optional] 
 **Type** | Pointer to [**AwsMarketplaceCppoOpportunityRuleType**](AwsMarketplaceCppoOpportunityRuleType.md) |  | [optional] 
 **Usage** | Pointer to **string** |  | [optional] 
 
@@ -35,20 +36,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetAvailabilityEndDate
 
-`func (o *AwsMarketplaceCppoOpportunityRule) GetAvailabilityEndDate() string`
+`func (o *AwsMarketplaceCppoOpportunityRule) GetAvailabilityEndDate() time.Time`
 
 GetAvailabilityEndDate returns the AvailabilityEndDate field if non-nil, zero value otherwise.
 
 ### GetAvailabilityEndDateOk
 
-`func (o *AwsMarketplaceCppoOpportunityRule) GetAvailabilityEndDateOk() (*string, bool)`
+`func (o *AwsMarketplaceCppoOpportunityRule) GetAvailabilityEndDateOk() (*time.Time, bool)`
 
 GetAvailabilityEndDateOk returns a tuple with the AvailabilityEndDate field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAvailabilityEndDate
 
-`func (o *AwsMarketplaceCppoOpportunityRule) SetAvailabilityEndDate(v string)`
+`func (o *AwsMarketplaceCppoOpportunityRule) SetAvailabilityEndDate(v time.Time)`
 
 SetAvailabilityEndDate sets AvailabilityEndDate field to given value.
 
@@ -207,6 +208,31 @@ SetResellerLegalName sets ResellerLegalName field to given value.
 `func (o *AwsMarketplaceCppoOpportunityRule) HasResellerLegalName() bool`
 
 HasResellerLegalName returns a boolean if a field has been set.
+
+### GetResellerRole
+
+`func (o *AwsMarketplaceCppoOpportunityRule) GetResellerRole() AwsMarketplaceResellerRole`
+
+GetResellerRole returns the ResellerRole field if non-nil, zero value otherwise.
+
+### GetResellerRoleOk
+
+`func (o *AwsMarketplaceCppoOpportunityRule) GetResellerRoleOk() (*AwsMarketplaceResellerRole, bool)`
+
+GetResellerRoleOk returns a tuple with the ResellerRole field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetResellerRole
+
+`func (o *AwsMarketplaceCppoOpportunityRule) SetResellerRole(v AwsMarketplaceResellerRole)`
+
+SetResellerRole sets ResellerRole field to given value.
+
+### HasResellerRole
+
+`func (o *AwsMarketplaceCppoOpportunityRule) HasResellerRole() bool`
+
+HasResellerRole returns a boolean if a field has been set.
 
 ### GetType
 

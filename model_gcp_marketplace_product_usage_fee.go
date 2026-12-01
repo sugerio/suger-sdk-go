@@ -25,6 +25,8 @@ type GcpMarketplaceProductUsageFee struct {
 	// such as \"Starter_storage\"
 	MetricId *string `json:"metricId,omitempty"`
 	PriceTiers []GcpPriceTier `json:"priceTiers,omitempty"`
+	// SkuID is the short id of the usage SKU this fee was priced from (\"6433-8887-7596\"). Written only by the Commerce Producer API sync; absent on gcp-chrome-scraped plans.
+	SkuId *string `json:"skuId,omitempty"`
 }
 
 // NewGcpMarketplaceProductUsageFee instantiates a new GcpMarketplaceProductUsageFee object
@@ -140,6 +142,38 @@ func (o *GcpMarketplaceProductUsageFee) SetPriceTiers(v []GcpPriceTier) {
 	o.PriceTiers = v
 }
 
+// GetSkuId returns the SkuId field value if set, zero value otherwise.
+func (o *GcpMarketplaceProductUsageFee) GetSkuId() string {
+	if o == nil || IsNil(o.SkuId) {
+		var ret string
+		return ret
+	}
+	return *o.SkuId
+}
+
+// GetSkuIdOk returns a tuple with the SkuId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GcpMarketplaceProductUsageFee) GetSkuIdOk() (*string, bool) {
+	if o == nil || IsNil(o.SkuId) {
+		return nil, false
+	}
+	return o.SkuId, true
+}
+
+// HasSkuId returns a boolean if a field has been set.
+func (o *GcpMarketplaceProductUsageFee) HasSkuId() bool {
+	if o != nil && !IsNil(o.SkuId) {
+		return true
+	}
+
+	return false
+}
+
+// SetSkuId gets a reference to the given string and assigns it to the SkuId field.
+func (o *GcpMarketplaceProductUsageFee) SetSkuId(v string) {
+	o.SkuId = &v
+}
+
 func (o GcpMarketplaceProductUsageFee) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -158,6 +192,9 @@ func (o GcpMarketplaceProductUsageFee) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.PriceTiers) {
 		toSerialize["priceTiers"] = o.PriceTiers
+	}
+	if !IsNil(o.SkuId) {
+		toSerialize["skuId"] = o.SkuId
 	}
 	return toSerialize, nil
 }

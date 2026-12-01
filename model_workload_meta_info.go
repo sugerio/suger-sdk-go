@@ -23,62 +23,130 @@ var _ MappedNullable = &WorkloadMetaInfo{}
 type WorkloadMetaInfo struct {
 	// The linked ACE ApnCrmUniqueIdentifier of the private offer if available.
 	AceApnCrmUniqueIdentifier *string `json:"aceApnCrmUniqueIdentifier,omitempty"`
+	// The approval information for the offer, tracking submission, approval/decline status and decision dates.
+	ApprovalInfo *ApprovalInfo `json:"approvalInfo,omitempty"`
+	// The acknowledgments the seller gave for an AWS CPPO_OUT, one per country whose program asks for them; each item is that country's variant. An AWS Brazil 2P Distributor authorization is created only with the BR entry and both of its acknowledgments true; a draft saves without them, e.g. [{\"country\": \"BR\", \"sellerTermsAccepted\": true, \"withholdingTaxAcknowledged\": true}].
+	AwsCppoAcknowledgments []map[string]interface{} `json:"awsCppoAcknowledgments,omitempty"`
+	// Applicable for AWS Marketplace pre-authorized renewals (PAR). Records the seller's finalized in-range uplift for the next renewal, set when an adjust-uplift succeeds. Stored on MetaInfo (not Info) so it survives every sync — sync rebuilds Info from the agreement/offer but leaves MetaInfo intact. AdjustedBy records who applied it (audit); the UI surfaces only the percentage.
+	AwsRenewalAdjustedUplift *AwsRenewalAdjustedUplift `json:"awsRenewalAdjustedUplift,omitempty"`
 	// The AWS SaaS product dimensions. Applicable for AWS SaaS products only. This is used to save price info when creating AWS SaaS product.
 	AwsSaasProductDimensions []AwsProductDimension `json:"awsSaasProductDimensions,omitempty"`
+	// The Azure billing account ID of the buyer for this entitlement. It is populated when syncing Azure private offers or subscriptions.
+	AzureBillingAccountID *string `json:"azureBillingAccountID,omitempty"`
+	// Original offer ID for Azure Upgrade
+	AzureOriginalOfferIDForUpgrade *string `json:"azureOriginalOfferIDForUpgrade,omitempty"`
+	// BackfillLinks holds the links the Salesforce offer sync has yet to write, already resolved: keyed by the lookup field on Suger__Offer__c, valued by the 18-character record ID that belongs in it, e.g. {\"Suger__Invoice__c\": \"a0Y...\"}. The sync writes each field the value beside it and resolves no setting of its own, so a later settings change cannot re-target an offer that is already linked. Once Salesforce accepts the record the sync removes the entry: the field is Salesforce's from then on, so an edit made there is not reverted.  Server-owned: the offer bulk link adds entries and the offer sync removes them. The three lookups that already have a slot above (Suger__Opportunity__c, Suger__QuoteLookup__c, Suger__Account__c) are never mirrored here, so every destination field has exactly one source. Offers created from Salesforce never need an entry: the Salesforce app writes their lookup directly.
+	BackfillLinks *map[string]string `json:"backfillLinks,omitempty"`
 	// Applicable for AWS Marketplace only, when the IsAgreementBasedOffer is true.
 	BaseAgreementId *string `json:"baseAgreementId,omitempty"`
+	// The externalId of the entitlement this offer amends (the ID the marketplace assigns, not the Suger entitlement ID): an AWS agreement based offer, an Azure upgrade offer or a GCP replacement offer. A private offer field mapping can set it so the Salesforce app skips the entitlement picker.
+	BaseEntitlementExternalId *string `json:"baseEntitlementExternalId,omitempty"`
+	// BulkLinkSyncedAt is transient and never stored. The bulk-link sync sets it only on the copy of MetaInfo it writes into Suger__Offer__c.Suger__Offer_Meta_Info__c. Setting the Opportunity there makes the Salesforce app send that copy back through the metaInfo PATCH; the marker lets Suger recognise the echo, apply only the opportunity from it, and skip the notification and re-sync a user's edit would get. Every Suger writer drops it.
+	BulkLinkSyncedAt *time.Time `json:"bulkLinkSyncedAt,omitempty"`
+	// Buyer-supplied per-commit quantities used when accepting a ConfigurableUpfront AWS offer. Keyed by commit dimension key. Only set on offers where at least one commit allows buyer quantity configuration. Consumed by the chromedp accept flow to fill AWS's Unit configuration inputs before clicking Accept. Offer-scoped: it stays on the offer as the accept-time record and is stripped from entitlement transfer by CleanForTransfer.
+	BuyerCommitQuantities *map[string]int32 `json:"buyerCommitQuantities,omitempty"`
 	// The Suger buyer IDs of the private offer if available.
 	BuyerIds []string `json:"buyerIds,omitempty"`
+	// The Chargebee subscription ID of the private offer if available.
+	ChargebeeSubscriptionID *string `json:"chargebeeSubscriptionID,omitempty"`
 	// The contacts of the offer to notify if any updates.
 	Contacts []Contact `json:"contacts,omitempty"`
+	// The ID of the Suger co-sell referral this offer is linked to, set when the offer is linked to a co-sell (channel deal registration).
+	CosellReferralId *string `json:"cosellReferralId,omitempty"`
 	// The Suger CPPO_IN offer ID.
 	CppoInOfferId *string `json:"cppoInOfferId,omitempty"`
 	// The Suger CPPO offer ID. Reseller to end buyer
 	CppoOfferId *string `json:"cppoOfferId,omitempty"`
 	// The Suger CPPO_OUT offer ID. ISV to reseller
 	CppoOutOfferId *string `json:"cppoOutOfferId,omitempty"`
+	// CreateRetryAttempts counts the out-of-process create retries scheduled for this offer after the partner worker's own in-process retries were exhausted with a retryable failure. Server-owned and bounded; see partner/gcp/marketplace_offer_retry_temporal.go for the delay ladder and PE-11626 for the background. Currently written only by the GCP create path.
+	CreateRetryAttempts *int32 `json:"createRetryAttempts,omitempty"`
+	// The email address of the user who created the offer. This field is immutable after creation. Especially useful for offers created from Salesforce/HubSpot integrations where the creator may not have a Suger account yet.
+	CreatedByEmail *string `json:"createdByEmail,omitempty"`
+	// The source system that created the offer (CONSOLE, SALESFORCE, HUBSPOT, API). This field is immutable after creation, auto-detected from the authentication context.
+	CreatedBySource *CreatedBySource `json:"createdBySource,omitempty"`
 	// The custom meta info of the offer can be updated by seller via API or console.
 	CustomMetaInfo *map[string]string `json:"customMetaInfo,omitempty"`
+	// Discount is the private offer's uniform discount percentage relative to the product's public/list price, in 0-100 (e.g. 20 means the negotiated per-dimension rate is 20% off list), matching the Azure / GCP / DiscountGroup convention. AWS-only: unlike Azure percentage / GCP offers, AWS stores only absolute rates, so Suger persists this percentage so a later product list-price change can be re-applied to the private offer as listRate*(1-Discount/100). Set by the caller in the create-offer or updateMetaInfo request (or a backfill script); nil when unset (offer is skipped by discount propagation). A future per-dimension discount map can be added alongside this field, falling back to it.
+	Discount NullableFloat32 `json:"discount,omitempty"`
+	// Microsoft Dynamics 365 opportunity GUID (lowercased, no braces) linked to this offer. Persisted into workload_offer.meta_info JSONB; filtered by the dynamics365OpportunityId query parameter on the offer/entitlement list endpoints. Additive to SalesforceOpportunityId / HubspotDealId — an offer may carry any combination of the three.
+	Dynamics365OpportunityId *string `json:"dynamics365OpportunityId,omitempty"`
 	// If enabled, Suger will test metering the usage for this entitlement hourly.
 	EnableTestUsageMetering *bool `json:"enableTestUsageMetering,omitempty"`
 	// The cancellation schedule for the entitlement. It is nill if no cancellation schedule.
 	EntitlementCancellationSchedule *CancellationSchedule `json:"entitlementCancellationSchedule,omitempty"`
 	// The error messages when the offer is invalid or offer related tasks failed. This is the raw error messages from the offer related tasks.
 	ErrorMessages []string `json:"errorMessages,omitempty"`
+	// The GCP billing account ID of the buyer for this entitlement. It is populated when syncing GCP Marketplace entitlements.
+	GcpBillingAccountID *string `json:"gcpBillingAccountID,omitempty"`
 	// Hubsport deal ID of the private offer if available.
 	HubspotDealId *string `json:"hubspotDealId,omitempty"`
-	// The Internal note of the private offer. It is only visible to the seller/ISV, not visible to the buyer. Up to 1000 characters.
+	// The Internal note of the private offer. It is only visible to the seller/ISV, not visible to the buyer. Up to MaxInternalNoteLength characters.
 	InternalNote *string `json:"internalNote,omitempty"`
 	// Applicable for AWS Marketplace only, If this offer is agreement based offer.
 	IsAgreementBasedOffer *bool `json:"isAgreementBasedOffer,omitempty"`
+	// If this offer is an Azure upgrade offer.
+	IsAzureUpgradeOffer *bool `json:"isAzureUpgradeOffer,omitempty"`
 	// Whether the gross revenue is fully synced for the entitlement.
 	IsGrossRevenueFullSync *bool `json:"isGrossRevenueFullSync,omitempty"`
-	// Applicable for AWS Marketplace only. If this offer is renewal offer of existing agreement. The existing agreement can be within or outside AWS Marketplace. AWS may audit and verify your offer is a renewal. If AWS is unable to verify your offer, then AWS may revoke the offer and entitlements from your customer.
+	// Applicable for AWS Marketplace only. If this offer is renewal offer of existing agreement. The existing agreement can be within or outside AWS Marketplace. AWS may audit and verify your offer is a renewal. If AWS is unable to verify your offer, then AWS may revoke the offer and entitlements from your customer. Ignored for an agreement-based offer (isAgreementBasedOffer with a baseAgreementId): it never sends a renewal declaration to AWS, because the offer already names the agreement it replaces.
 	IsRenewalOffer *bool `json:"isRenewalOffer,omitempty"`
 	// If this offer is a GCP replacement offer. Applicable for GCP Marketplace replacement offer only.
 	IsReplacementOffer *bool `json:"isReplacementOffer,omitempty"`
 	// The user who last modified the product/offer/buyer/contact.
 	LastModifiedBy *LastModifiedBy `json:"lastModifiedBy,omitempty"`
+	// NextCreateRetryAt is when the requeue Temporal workflow will resubmit the SQS create message. It is set only while the offer is PENDING_CREATE with a retry in flight, and is what distinguishes \"still retrying\" from a fresh submit; it is cleared once the offer is created, gives up, or the retry is abandoned. Best-effort: a terminated or timed-out requeue workflow can leave it stale, so treat Temporal as the source of truth.
+	NextCreateRetryAt *time.Time `json:"nextCreateRetryAt,omitempty"`
 	// The notifications of the offer if any updates. In most cases, it is to notify contacts/buyers when the offer is pending acceptance.
 	Notifications []NotificationEvent `json:"notifications,omitempty"`
 	// The date when the offer is accepted by the buyer. Only available when the private offer has been accepted.
 	OfferAcceptDate *time.Time `json:"offerAcceptDate,omitempty"`
+	// The datetime when the offer was successfully created on the partner's marketplace (AWS, Azure, GCP, etc).
+	OfferCreationSuccessDate *time.Time `json:"offerCreationSuccessDate,omitempty"`
+	// Map of Orb credit ledger entry ID -> applied dollar amount, used to dedup usage-driven credit decrements already mirrored into the entitlement term credit (Orb credit netting). Written via targeted jsonb_set on the orbAppliedCreditLedgerEntries.{entryId} sub-key only — never full meta_info replace (cross-service JSONB rule). UpdateEntitlementMetaInfo retains it from the current row for the same reason: losing a key re-applies that decrement and double-credits the buyer, silently under-reporting usage to the cloud marketplace.
+	OrbAppliedCreditLedgerEntries *map[string]float32 `json:"orbAppliedCreditLedgerEntries,omitempty"`
+	// Original EULA info of the offer. It is used to store the original EULA info of the offer. used for clone offer.
+	OriginalEulaInfo *OriginalEulaInfo `json:"originalEulaInfo,omitempty"`
+	// OverrideDuplicateActiveOfferSameProduct signals that the seller has been warned about an existing active offer on the same (billing account, product) pair and wants to proceed with a second concurrent offer anyway. Suger's pre-flight guardrail (checkExistingActiveOffers in partner/gcp) rejects a second same-product offer by default because GCP's default Procurement API path rejects it with PRIVATE_OFFER_MUST_AMEND_EXISTING_OFFER at publish time. GCP's April 2025 \"multiple concurrent orders\" announcement made the second offer legitimate for some SaaS products (business-unit-specific subscriptions), so the seller must be able to override the guardrail after confirming the intent. Applicable for GCP Marketplace private offer only.
+	OverrideDuplicateActiveOfferSameProduct *bool `json:"overrideDuplicateActiveOfferSameProduct,omitempty"`
 	// The prettified ErrorMessages. Using AI to make it more readable and understandable. The prettified error messages will be used for the offer related UI display.
 	PrettifiedErrorMessages []string `json:"prettifiedErrorMessages,omitempty"`
-	// Applicable for AWS Marketplace only, required when the IsRenewalOffer is true.
+	// Applicable for AWS Marketplace only, required when the IsRenewalOffer is true. Ignored for an agreement-based offer, like IsRenewalOffer.
 	RenewalOfferType *AwsRenewalOfferType `json:"renewalOfferType,omitempty"`
 	// The end time of the replaced offer. Applicable for GCP Marketplace replacement offer only.
 	ReplacedOfferEndTime *time.Time `json:"replacedOfferEndTime,omitempty"`
+	// The payment recurrence of the replaced (base) offer, captured when the replacement draft is saved. The draft edit page rebuilds the allowed payment-recurrence options from it, since that page navigates without an entitlement and cannot re-derive the base cadence. Applicable for GCP Marketplace replacement offer only.
+	ReplacedOfferPaymentRecurrence *string `json:"replacedOfferPaymentRecurrence,omitempty"`
 	// The resource name of the GCP Marketplace offer that this offer is replacing. In format of \"projects/{gcpProjectNumber}/services/{productServiceName}/privateOffers/{privateOfferId}\" Applicable for GCP Marketplace replacement offer only.
 	ReplacedOfferResourceName *string `json:"replacedOfferResourceName,omitempty"`
+	// The resource name of the GCP marketplace reseller private offer plan that this offer is replacing. In format of \"resellerPrivateOfferPlans/{resellerOfferPrivatePlanId}\"
+	ReplacedResellerPrivateOfferPlan *string `json:"replacedResellerPrivateOfferPlan,omitempty"`
+	// The reseller IDs (in the identity.buyer table) associated with this offer. Only applicable for CPPO_OUT & CPPO offers.
+	ResellerIds []string `json:"resellerIds,omitempty"`
+	// The Salesforce account ID directly linked to the private offer if available. Lets a user associate an offer with a Salesforce Account without going through an opportunity. Surfaced alongside opportunity-linked offers in the Salesforce app's account insights panel (AccountController.getActiveAndAcceptedOffersForAccount).
+	SalesforceAccountId *string `json:"salesforceAccountId,omitempty"`
 	// The Salesforce entitlement URL
 	SalesforceEntitlementURL *string `json:"salesforceEntitlementURL,omitempty"`
 	// The Salesforce opportunity ID of the private offer if available.
 	SalesforceOpportunityId *string `json:"salesforceOpportunityId,omitempty"`
+	// The Salesforce Quote ID of the private offer if available.
+	SalesforceQuoteId *string `json:"salesforceQuoteId,omitempty"`
+	// SourceOfferCancelAfterPublishAt is the time the source-offer cancellation was last attempted.
+	SourceOfferCancelAfterPublishAt *time.Time `json:"sourceOfferCancelAfterPublishAt,omitempty"`
+	// SourceOfferCancelAfterPublishError is the error/skip reason recorded when the source-offer cancellation did not succeed. Internal audit field.
+	SourceOfferCancelAfterPublishError *string `json:"sourceOfferCancelAfterPublishError,omitempty"`
+	// SourceOfferCancelAfterPublishStatus tracks the outcome of the source-offer cancellation triggered after this offer reached PENDING_ACCEPTANCE: \"\" (not attempted), \"PENDING\", \"SENT\", \"SKIPPED\" or \"FAILED\". Internal audit field; not shown to buyers.
+	SourceOfferCancelAfterPublishStatus *string `json:"sourceOfferCancelAfterPublishStatus,omitempty"`
+	// SourceOfferIdToCancelAfterPublish is the Suger offer ID of the source GCP private offer that should be cancelled once this (cloned) offer reaches PENDING_ACCEPTANCE. Set by the console clone flow; consumed by the GCP create-response sync. Applicable for GCP Marketplace clone-and-cancel offers only.
+	SourceOfferIdToCancelAfterPublish *string `json:"sourceOfferIdToCancelAfterPublish,omitempty"`
+	// The ACCEPTED Azure offers whose upgradedFrom points at this offer, newest first: the amendments that replaced it. Azure's upgradedFrom is held only by the amendment, so the Azure offer sync copies it here and an offer page can show \"Superseded By\" without searching every offer. Server-owned: only the sync writes it, through a write scoped to this key, and the metaInfo PATCH keeps the stored value.
+	SupersededByOffers []OfferReference `json:"supersededByOffers,omitempty"`
 	// The test usage metering end time. It is used for test usage metering only. Required if EnableTestUsageMetering is true.
 	TestUsageMeteringEndTime *time.Time `json:"testUsageMeteringEndTime,omitempty"`
 	// The message to notify when the offer is updated.
 	UpdateMessage *string `json:"updateMessage,omitempty"`
+	// Warning messages for non-blocking issues that were auto-fixed. For example, deal type auto-fix when Native Renewal eligibility criteria are not met.
+	WarningMessages []string `json:"warningMessages,omitempty"`
 }
 
 // NewWorkloadMetaInfo instantiates a new WorkloadMetaInfo object
@@ -130,6 +198,102 @@ func (o *WorkloadMetaInfo) SetAceApnCrmUniqueIdentifier(v string) {
 	o.AceApnCrmUniqueIdentifier = &v
 }
 
+// GetApprovalInfo returns the ApprovalInfo field value if set, zero value otherwise.
+func (o *WorkloadMetaInfo) GetApprovalInfo() ApprovalInfo {
+	if o == nil || IsNil(o.ApprovalInfo) {
+		var ret ApprovalInfo
+		return ret
+	}
+	return *o.ApprovalInfo
+}
+
+// GetApprovalInfoOk returns a tuple with the ApprovalInfo field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkloadMetaInfo) GetApprovalInfoOk() (*ApprovalInfo, bool) {
+	if o == nil || IsNil(o.ApprovalInfo) {
+		return nil, false
+	}
+	return o.ApprovalInfo, true
+}
+
+// HasApprovalInfo returns a boolean if a field has been set.
+func (o *WorkloadMetaInfo) HasApprovalInfo() bool {
+	if o != nil && !IsNil(o.ApprovalInfo) {
+		return true
+	}
+
+	return false
+}
+
+// SetApprovalInfo gets a reference to the given ApprovalInfo and assigns it to the ApprovalInfo field.
+func (o *WorkloadMetaInfo) SetApprovalInfo(v ApprovalInfo) {
+	o.ApprovalInfo = &v
+}
+
+// GetAwsCppoAcknowledgments returns the AwsCppoAcknowledgments field value if set, zero value otherwise.
+func (o *WorkloadMetaInfo) GetAwsCppoAcknowledgments() []map[string]interface{} {
+	if o == nil || IsNil(o.AwsCppoAcknowledgments) {
+		var ret []map[string]interface{}
+		return ret
+	}
+	return o.AwsCppoAcknowledgments
+}
+
+// GetAwsCppoAcknowledgmentsOk returns a tuple with the AwsCppoAcknowledgments field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkloadMetaInfo) GetAwsCppoAcknowledgmentsOk() ([]map[string]interface{}, bool) {
+	if o == nil || IsNil(o.AwsCppoAcknowledgments) {
+		return nil, false
+	}
+	return o.AwsCppoAcknowledgments, true
+}
+
+// HasAwsCppoAcknowledgments returns a boolean if a field has been set.
+func (o *WorkloadMetaInfo) HasAwsCppoAcknowledgments() bool {
+	if o != nil && !IsNil(o.AwsCppoAcknowledgments) {
+		return true
+	}
+
+	return false
+}
+
+// SetAwsCppoAcknowledgments gets a reference to the given []map[string]interface{} and assigns it to the AwsCppoAcknowledgments field.
+func (o *WorkloadMetaInfo) SetAwsCppoAcknowledgments(v []map[string]interface{}) {
+	o.AwsCppoAcknowledgments = v
+}
+
+// GetAwsRenewalAdjustedUplift returns the AwsRenewalAdjustedUplift field value if set, zero value otherwise.
+func (o *WorkloadMetaInfo) GetAwsRenewalAdjustedUplift() AwsRenewalAdjustedUplift {
+	if o == nil || IsNil(o.AwsRenewalAdjustedUplift) {
+		var ret AwsRenewalAdjustedUplift
+		return ret
+	}
+	return *o.AwsRenewalAdjustedUplift
+}
+
+// GetAwsRenewalAdjustedUpliftOk returns a tuple with the AwsRenewalAdjustedUplift field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkloadMetaInfo) GetAwsRenewalAdjustedUpliftOk() (*AwsRenewalAdjustedUplift, bool) {
+	if o == nil || IsNil(o.AwsRenewalAdjustedUplift) {
+		return nil, false
+	}
+	return o.AwsRenewalAdjustedUplift, true
+}
+
+// HasAwsRenewalAdjustedUplift returns a boolean if a field has been set.
+func (o *WorkloadMetaInfo) HasAwsRenewalAdjustedUplift() bool {
+	if o != nil && !IsNil(o.AwsRenewalAdjustedUplift) {
+		return true
+	}
+
+	return false
+}
+
+// SetAwsRenewalAdjustedUplift gets a reference to the given AwsRenewalAdjustedUplift and assigns it to the AwsRenewalAdjustedUplift field.
+func (o *WorkloadMetaInfo) SetAwsRenewalAdjustedUplift(v AwsRenewalAdjustedUplift) {
+	o.AwsRenewalAdjustedUplift = &v
+}
+
 // GetAwsSaasProductDimensions returns the AwsSaasProductDimensions field value if set, zero value otherwise.
 func (o *WorkloadMetaInfo) GetAwsSaasProductDimensions() []AwsProductDimension {
 	if o == nil || IsNil(o.AwsSaasProductDimensions) {
@@ -160,6 +324,102 @@ func (o *WorkloadMetaInfo) HasAwsSaasProductDimensions() bool {
 // SetAwsSaasProductDimensions gets a reference to the given []AwsProductDimension and assigns it to the AwsSaasProductDimensions field.
 func (o *WorkloadMetaInfo) SetAwsSaasProductDimensions(v []AwsProductDimension) {
 	o.AwsSaasProductDimensions = v
+}
+
+// GetAzureBillingAccountID returns the AzureBillingAccountID field value if set, zero value otherwise.
+func (o *WorkloadMetaInfo) GetAzureBillingAccountID() string {
+	if o == nil || IsNil(o.AzureBillingAccountID) {
+		var ret string
+		return ret
+	}
+	return *o.AzureBillingAccountID
+}
+
+// GetAzureBillingAccountIDOk returns a tuple with the AzureBillingAccountID field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkloadMetaInfo) GetAzureBillingAccountIDOk() (*string, bool) {
+	if o == nil || IsNil(o.AzureBillingAccountID) {
+		return nil, false
+	}
+	return o.AzureBillingAccountID, true
+}
+
+// HasAzureBillingAccountID returns a boolean if a field has been set.
+func (o *WorkloadMetaInfo) HasAzureBillingAccountID() bool {
+	if o != nil && !IsNil(o.AzureBillingAccountID) {
+		return true
+	}
+
+	return false
+}
+
+// SetAzureBillingAccountID gets a reference to the given string and assigns it to the AzureBillingAccountID field.
+func (o *WorkloadMetaInfo) SetAzureBillingAccountID(v string) {
+	o.AzureBillingAccountID = &v
+}
+
+// GetAzureOriginalOfferIDForUpgrade returns the AzureOriginalOfferIDForUpgrade field value if set, zero value otherwise.
+func (o *WorkloadMetaInfo) GetAzureOriginalOfferIDForUpgrade() string {
+	if o == nil || IsNil(o.AzureOriginalOfferIDForUpgrade) {
+		var ret string
+		return ret
+	}
+	return *o.AzureOriginalOfferIDForUpgrade
+}
+
+// GetAzureOriginalOfferIDForUpgradeOk returns a tuple with the AzureOriginalOfferIDForUpgrade field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkloadMetaInfo) GetAzureOriginalOfferIDForUpgradeOk() (*string, bool) {
+	if o == nil || IsNil(o.AzureOriginalOfferIDForUpgrade) {
+		return nil, false
+	}
+	return o.AzureOriginalOfferIDForUpgrade, true
+}
+
+// HasAzureOriginalOfferIDForUpgrade returns a boolean if a field has been set.
+func (o *WorkloadMetaInfo) HasAzureOriginalOfferIDForUpgrade() bool {
+	if o != nil && !IsNil(o.AzureOriginalOfferIDForUpgrade) {
+		return true
+	}
+
+	return false
+}
+
+// SetAzureOriginalOfferIDForUpgrade gets a reference to the given string and assigns it to the AzureOriginalOfferIDForUpgrade field.
+func (o *WorkloadMetaInfo) SetAzureOriginalOfferIDForUpgrade(v string) {
+	o.AzureOriginalOfferIDForUpgrade = &v
+}
+
+// GetBackfillLinks returns the BackfillLinks field value if set, zero value otherwise.
+func (o *WorkloadMetaInfo) GetBackfillLinks() map[string]string {
+	if o == nil || IsNil(o.BackfillLinks) {
+		var ret map[string]string
+		return ret
+	}
+	return *o.BackfillLinks
+}
+
+// GetBackfillLinksOk returns a tuple with the BackfillLinks field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkloadMetaInfo) GetBackfillLinksOk() (*map[string]string, bool) {
+	if o == nil || IsNil(o.BackfillLinks) {
+		return nil, false
+	}
+	return o.BackfillLinks, true
+}
+
+// HasBackfillLinks returns a boolean if a field has been set.
+func (o *WorkloadMetaInfo) HasBackfillLinks() bool {
+	if o != nil && !IsNil(o.BackfillLinks) {
+		return true
+	}
+
+	return false
+}
+
+// SetBackfillLinks gets a reference to the given map[string]string and assigns it to the BackfillLinks field.
+func (o *WorkloadMetaInfo) SetBackfillLinks(v map[string]string) {
+	o.BackfillLinks = &v
 }
 
 // GetBaseAgreementId returns the BaseAgreementId field value if set, zero value otherwise.
@@ -194,6 +454,102 @@ func (o *WorkloadMetaInfo) SetBaseAgreementId(v string) {
 	o.BaseAgreementId = &v
 }
 
+// GetBaseEntitlementExternalId returns the BaseEntitlementExternalId field value if set, zero value otherwise.
+func (o *WorkloadMetaInfo) GetBaseEntitlementExternalId() string {
+	if o == nil || IsNil(o.BaseEntitlementExternalId) {
+		var ret string
+		return ret
+	}
+	return *o.BaseEntitlementExternalId
+}
+
+// GetBaseEntitlementExternalIdOk returns a tuple with the BaseEntitlementExternalId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkloadMetaInfo) GetBaseEntitlementExternalIdOk() (*string, bool) {
+	if o == nil || IsNil(o.BaseEntitlementExternalId) {
+		return nil, false
+	}
+	return o.BaseEntitlementExternalId, true
+}
+
+// HasBaseEntitlementExternalId returns a boolean if a field has been set.
+func (o *WorkloadMetaInfo) HasBaseEntitlementExternalId() bool {
+	if o != nil && !IsNil(o.BaseEntitlementExternalId) {
+		return true
+	}
+
+	return false
+}
+
+// SetBaseEntitlementExternalId gets a reference to the given string and assigns it to the BaseEntitlementExternalId field.
+func (o *WorkloadMetaInfo) SetBaseEntitlementExternalId(v string) {
+	o.BaseEntitlementExternalId = &v
+}
+
+// GetBulkLinkSyncedAt returns the BulkLinkSyncedAt field value if set, zero value otherwise.
+func (o *WorkloadMetaInfo) GetBulkLinkSyncedAt() time.Time {
+	if o == nil || IsNil(o.BulkLinkSyncedAt) {
+		var ret time.Time
+		return ret
+	}
+	return *o.BulkLinkSyncedAt
+}
+
+// GetBulkLinkSyncedAtOk returns a tuple with the BulkLinkSyncedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkloadMetaInfo) GetBulkLinkSyncedAtOk() (*time.Time, bool) {
+	if o == nil || IsNil(o.BulkLinkSyncedAt) {
+		return nil, false
+	}
+	return o.BulkLinkSyncedAt, true
+}
+
+// HasBulkLinkSyncedAt returns a boolean if a field has been set.
+func (o *WorkloadMetaInfo) HasBulkLinkSyncedAt() bool {
+	if o != nil && !IsNil(o.BulkLinkSyncedAt) {
+		return true
+	}
+
+	return false
+}
+
+// SetBulkLinkSyncedAt gets a reference to the given time.Time and assigns it to the BulkLinkSyncedAt field.
+func (o *WorkloadMetaInfo) SetBulkLinkSyncedAt(v time.Time) {
+	o.BulkLinkSyncedAt = &v
+}
+
+// GetBuyerCommitQuantities returns the BuyerCommitQuantities field value if set, zero value otherwise.
+func (o *WorkloadMetaInfo) GetBuyerCommitQuantities() map[string]int32 {
+	if o == nil || IsNil(o.BuyerCommitQuantities) {
+		var ret map[string]int32
+		return ret
+	}
+	return *o.BuyerCommitQuantities
+}
+
+// GetBuyerCommitQuantitiesOk returns a tuple with the BuyerCommitQuantities field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkloadMetaInfo) GetBuyerCommitQuantitiesOk() (*map[string]int32, bool) {
+	if o == nil || IsNil(o.BuyerCommitQuantities) {
+		return nil, false
+	}
+	return o.BuyerCommitQuantities, true
+}
+
+// HasBuyerCommitQuantities returns a boolean if a field has been set.
+func (o *WorkloadMetaInfo) HasBuyerCommitQuantities() bool {
+	if o != nil && !IsNil(o.BuyerCommitQuantities) {
+		return true
+	}
+
+	return false
+}
+
+// SetBuyerCommitQuantities gets a reference to the given map[string]int32 and assigns it to the BuyerCommitQuantities field.
+func (o *WorkloadMetaInfo) SetBuyerCommitQuantities(v map[string]int32) {
+	o.BuyerCommitQuantities = &v
+}
+
 // GetBuyerIds returns the BuyerIds field value if set, zero value otherwise.
 func (o *WorkloadMetaInfo) GetBuyerIds() []string {
 	if o == nil || IsNil(o.BuyerIds) {
@@ -226,6 +582,38 @@ func (o *WorkloadMetaInfo) SetBuyerIds(v []string) {
 	o.BuyerIds = v
 }
 
+// GetChargebeeSubscriptionID returns the ChargebeeSubscriptionID field value if set, zero value otherwise.
+func (o *WorkloadMetaInfo) GetChargebeeSubscriptionID() string {
+	if o == nil || IsNil(o.ChargebeeSubscriptionID) {
+		var ret string
+		return ret
+	}
+	return *o.ChargebeeSubscriptionID
+}
+
+// GetChargebeeSubscriptionIDOk returns a tuple with the ChargebeeSubscriptionID field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkloadMetaInfo) GetChargebeeSubscriptionIDOk() (*string, bool) {
+	if o == nil || IsNil(o.ChargebeeSubscriptionID) {
+		return nil, false
+	}
+	return o.ChargebeeSubscriptionID, true
+}
+
+// HasChargebeeSubscriptionID returns a boolean if a field has been set.
+func (o *WorkloadMetaInfo) HasChargebeeSubscriptionID() bool {
+	if o != nil && !IsNil(o.ChargebeeSubscriptionID) {
+		return true
+	}
+
+	return false
+}
+
+// SetChargebeeSubscriptionID gets a reference to the given string and assigns it to the ChargebeeSubscriptionID field.
+func (o *WorkloadMetaInfo) SetChargebeeSubscriptionID(v string) {
+	o.ChargebeeSubscriptionID = &v
+}
+
 // GetContacts returns the Contacts field value if set, zero value otherwise.
 func (o *WorkloadMetaInfo) GetContacts() []Contact {
 	if o == nil || IsNil(o.Contacts) {
@@ -256,6 +644,38 @@ func (o *WorkloadMetaInfo) HasContacts() bool {
 // SetContacts gets a reference to the given []Contact and assigns it to the Contacts field.
 func (o *WorkloadMetaInfo) SetContacts(v []Contact) {
 	o.Contacts = v
+}
+
+// GetCosellReferralId returns the CosellReferralId field value if set, zero value otherwise.
+func (o *WorkloadMetaInfo) GetCosellReferralId() string {
+	if o == nil || IsNil(o.CosellReferralId) {
+		var ret string
+		return ret
+	}
+	return *o.CosellReferralId
+}
+
+// GetCosellReferralIdOk returns a tuple with the CosellReferralId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkloadMetaInfo) GetCosellReferralIdOk() (*string, bool) {
+	if o == nil || IsNil(o.CosellReferralId) {
+		return nil, false
+	}
+	return o.CosellReferralId, true
+}
+
+// HasCosellReferralId returns a boolean if a field has been set.
+func (o *WorkloadMetaInfo) HasCosellReferralId() bool {
+	if o != nil && !IsNil(o.CosellReferralId) {
+		return true
+	}
+
+	return false
+}
+
+// SetCosellReferralId gets a reference to the given string and assigns it to the CosellReferralId field.
+func (o *WorkloadMetaInfo) SetCosellReferralId(v string) {
+	o.CosellReferralId = &v
 }
 
 // GetCppoInOfferId returns the CppoInOfferId field value if set, zero value otherwise.
@@ -354,6 +774,102 @@ func (o *WorkloadMetaInfo) SetCppoOutOfferId(v string) {
 	o.CppoOutOfferId = &v
 }
 
+// GetCreateRetryAttempts returns the CreateRetryAttempts field value if set, zero value otherwise.
+func (o *WorkloadMetaInfo) GetCreateRetryAttempts() int32 {
+	if o == nil || IsNil(o.CreateRetryAttempts) {
+		var ret int32
+		return ret
+	}
+	return *o.CreateRetryAttempts
+}
+
+// GetCreateRetryAttemptsOk returns a tuple with the CreateRetryAttempts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkloadMetaInfo) GetCreateRetryAttemptsOk() (*int32, bool) {
+	if o == nil || IsNil(o.CreateRetryAttempts) {
+		return nil, false
+	}
+	return o.CreateRetryAttempts, true
+}
+
+// HasCreateRetryAttempts returns a boolean if a field has been set.
+func (o *WorkloadMetaInfo) HasCreateRetryAttempts() bool {
+	if o != nil && !IsNil(o.CreateRetryAttempts) {
+		return true
+	}
+
+	return false
+}
+
+// SetCreateRetryAttempts gets a reference to the given int32 and assigns it to the CreateRetryAttempts field.
+func (o *WorkloadMetaInfo) SetCreateRetryAttempts(v int32) {
+	o.CreateRetryAttempts = &v
+}
+
+// GetCreatedByEmail returns the CreatedByEmail field value if set, zero value otherwise.
+func (o *WorkloadMetaInfo) GetCreatedByEmail() string {
+	if o == nil || IsNil(o.CreatedByEmail) {
+		var ret string
+		return ret
+	}
+	return *o.CreatedByEmail
+}
+
+// GetCreatedByEmailOk returns a tuple with the CreatedByEmail field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkloadMetaInfo) GetCreatedByEmailOk() (*string, bool) {
+	if o == nil || IsNil(o.CreatedByEmail) {
+		return nil, false
+	}
+	return o.CreatedByEmail, true
+}
+
+// HasCreatedByEmail returns a boolean if a field has been set.
+func (o *WorkloadMetaInfo) HasCreatedByEmail() bool {
+	if o != nil && !IsNil(o.CreatedByEmail) {
+		return true
+	}
+
+	return false
+}
+
+// SetCreatedByEmail gets a reference to the given string and assigns it to the CreatedByEmail field.
+func (o *WorkloadMetaInfo) SetCreatedByEmail(v string) {
+	o.CreatedByEmail = &v
+}
+
+// GetCreatedBySource returns the CreatedBySource field value if set, zero value otherwise.
+func (o *WorkloadMetaInfo) GetCreatedBySource() CreatedBySource {
+	if o == nil || IsNil(o.CreatedBySource) {
+		var ret CreatedBySource
+		return ret
+	}
+	return *o.CreatedBySource
+}
+
+// GetCreatedBySourceOk returns a tuple with the CreatedBySource field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkloadMetaInfo) GetCreatedBySourceOk() (*CreatedBySource, bool) {
+	if o == nil || IsNil(o.CreatedBySource) {
+		return nil, false
+	}
+	return o.CreatedBySource, true
+}
+
+// HasCreatedBySource returns a boolean if a field has been set.
+func (o *WorkloadMetaInfo) HasCreatedBySource() bool {
+	if o != nil && !IsNil(o.CreatedBySource) {
+		return true
+	}
+
+	return false
+}
+
+// SetCreatedBySource gets a reference to the given CreatedBySource and assigns it to the CreatedBySource field.
+func (o *WorkloadMetaInfo) SetCreatedBySource(v CreatedBySource) {
+	o.CreatedBySource = &v
+}
+
 // GetCustomMetaInfo returns the CustomMetaInfo field value if set, zero value otherwise.
 func (o *WorkloadMetaInfo) GetCustomMetaInfo() map[string]string {
 	if o == nil || IsNil(o.CustomMetaInfo) {
@@ -384,6 +900,80 @@ func (o *WorkloadMetaInfo) HasCustomMetaInfo() bool {
 // SetCustomMetaInfo gets a reference to the given map[string]string and assigns it to the CustomMetaInfo field.
 func (o *WorkloadMetaInfo) SetCustomMetaInfo(v map[string]string) {
 	o.CustomMetaInfo = &v
+}
+
+// GetDiscount returns the Discount field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorkloadMetaInfo) GetDiscount() float32 {
+	if o == nil || IsNil(o.Discount.Get()) {
+		var ret float32
+		return ret
+	}
+	return *o.Discount.Get()
+}
+
+// GetDiscountOk returns a tuple with the Discount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorkloadMetaInfo) GetDiscountOk() (*float32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Discount.Get(), o.Discount.IsSet()
+}
+
+// HasDiscount returns a boolean if a field has been set.
+func (o *WorkloadMetaInfo) HasDiscount() bool {
+	if o != nil && o.Discount.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDiscount gets a reference to the given NullableFloat32 and assigns it to the Discount field.
+func (o *WorkloadMetaInfo) SetDiscount(v float32) {
+	o.Discount.Set(&v)
+}
+// SetDiscountNil sets the value for Discount to be an explicit nil
+func (o *WorkloadMetaInfo) SetDiscountNil() {
+	o.Discount.Set(nil)
+}
+
+// UnsetDiscount ensures that no value is present for Discount, not even an explicit nil
+func (o *WorkloadMetaInfo) UnsetDiscount() {
+	o.Discount.Unset()
+}
+
+// GetDynamics365OpportunityId returns the Dynamics365OpportunityId field value if set, zero value otherwise.
+func (o *WorkloadMetaInfo) GetDynamics365OpportunityId() string {
+	if o == nil || IsNil(o.Dynamics365OpportunityId) {
+		var ret string
+		return ret
+	}
+	return *o.Dynamics365OpportunityId
+}
+
+// GetDynamics365OpportunityIdOk returns a tuple with the Dynamics365OpportunityId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkloadMetaInfo) GetDynamics365OpportunityIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Dynamics365OpportunityId) {
+		return nil, false
+	}
+	return o.Dynamics365OpportunityId, true
+}
+
+// HasDynamics365OpportunityId returns a boolean if a field has been set.
+func (o *WorkloadMetaInfo) HasDynamics365OpportunityId() bool {
+	if o != nil && !IsNil(o.Dynamics365OpportunityId) {
+		return true
+	}
+
+	return false
+}
+
+// SetDynamics365OpportunityId gets a reference to the given string and assigns it to the Dynamics365OpportunityId field.
+func (o *WorkloadMetaInfo) SetDynamics365OpportunityId(v string) {
+	o.Dynamics365OpportunityId = &v
 }
 
 // GetEnableTestUsageMetering returns the EnableTestUsageMetering field value if set, zero value otherwise.
@@ -482,6 +1072,38 @@ func (o *WorkloadMetaInfo) SetErrorMessages(v []string) {
 	o.ErrorMessages = v
 }
 
+// GetGcpBillingAccountID returns the GcpBillingAccountID field value if set, zero value otherwise.
+func (o *WorkloadMetaInfo) GetGcpBillingAccountID() string {
+	if o == nil || IsNil(o.GcpBillingAccountID) {
+		var ret string
+		return ret
+	}
+	return *o.GcpBillingAccountID
+}
+
+// GetGcpBillingAccountIDOk returns a tuple with the GcpBillingAccountID field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkloadMetaInfo) GetGcpBillingAccountIDOk() (*string, bool) {
+	if o == nil || IsNil(o.GcpBillingAccountID) {
+		return nil, false
+	}
+	return o.GcpBillingAccountID, true
+}
+
+// HasGcpBillingAccountID returns a boolean if a field has been set.
+func (o *WorkloadMetaInfo) HasGcpBillingAccountID() bool {
+	if o != nil && !IsNil(o.GcpBillingAccountID) {
+		return true
+	}
+
+	return false
+}
+
+// SetGcpBillingAccountID gets a reference to the given string and assigns it to the GcpBillingAccountID field.
+func (o *WorkloadMetaInfo) SetGcpBillingAccountID(v string) {
+	o.GcpBillingAccountID = &v
+}
+
 // GetHubspotDealId returns the HubspotDealId field value if set, zero value otherwise.
 func (o *WorkloadMetaInfo) GetHubspotDealId() string {
 	if o == nil || IsNil(o.HubspotDealId) {
@@ -576,6 +1198,38 @@ func (o *WorkloadMetaInfo) HasIsAgreementBasedOffer() bool {
 // SetIsAgreementBasedOffer gets a reference to the given bool and assigns it to the IsAgreementBasedOffer field.
 func (o *WorkloadMetaInfo) SetIsAgreementBasedOffer(v bool) {
 	o.IsAgreementBasedOffer = &v
+}
+
+// GetIsAzureUpgradeOffer returns the IsAzureUpgradeOffer field value if set, zero value otherwise.
+func (o *WorkloadMetaInfo) GetIsAzureUpgradeOffer() bool {
+	if o == nil || IsNil(o.IsAzureUpgradeOffer) {
+		var ret bool
+		return ret
+	}
+	return *o.IsAzureUpgradeOffer
+}
+
+// GetIsAzureUpgradeOfferOk returns a tuple with the IsAzureUpgradeOffer field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkloadMetaInfo) GetIsAzureUpgradeOfferOk() (*bool, bool) {
+	if o == nil || IsNil(o.IsAzureUpgradeOffer) {
+		return nil, false
+	}
+	return o.IsAzureUpgradeOffer, true
+}
+
+// HasIsAzureUpgradeOffer returns a boolean if a field has been set.
+func (o *WorkloadMetaInfo) HasIsAzureUpgradeOffer() bool {
+	if o != nil && !IsNil(o.IsAzureUpgradeOffer) {
+		return true
+	}
+
+	return false
+}
+
+// SetIsAzureUpgradeOffer gets a reference to the given bool and assigns it to the IsAzureUpgradeOffer field.
+func (o *WorkloadMetaInfo) SetIsAzureUpgradeOffer(v bool) {
+	o.IsAzureUpgradeOffer = &v
 }
 
 // GetIsGrossRevenueFullSync returns the IsGrossRevenueFullSync field value if set, zero value otherwise.
@@ -706,6 +1360,38 @@ func (o *WorkloadMetaInfo) SetLastModifiedBy(v LastModifiedBy) {
 	o.LastModifiedBy = &v
 }
 
+// GetNextCreateRetryAt returns the NextCreateRetryAt field value if set, zero value otherwise.
+func (o *WorkloadMetaInfo) GetNextCreateRetryAt() time.Time {
+	if o == nil || IsNil(o.NextCreateRetryAt) {
+		var ret time.Time
+		return ret
+	}
+	return *o.NextCreateRetryAt
+}
+
+// GetNextCreateRetryAtOk returns a tuple with the NextCreateRetryAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkloadMetaInfo) GetNextCreateRetryAtOk() (*time.Time, bool) {
+	if o == nil || IsNil(o.NextCreateRetryAt) {
+		return nil, false
+	}
+	return o.NextCreateRetryAt, true
+}
+
+// HasNextCreateRetryAt returns a boolean if a field has been set.
+func (o *WorkloadMetaInfo) HasNextCreateRetryAt() bool {
+	if o != nil && !IsNil(o.NextCreateRetryAt) {
+		return true
+	}
+
+	return false
+}
+
+// SetNextCreateRetryAt gets a reference to the given time.Time and assigns it to the NextCreateRetryAt field.
+func (o *WorkloadMetaInfo) SetNextCreateRetryAt(v time.Time) {
+	o.NextCreateRetryAt = &v
+}
+
 // GetNotifications returns the Notifications field value if set, zero value otherwise.
 func (o *WorkloadMetaInfo) GetNotifications() []NotificationEvent {
 	if o == nil || IsNil(o.Notifications) {
@@ -768,6 +1454,134 @@ func (o *WorkloadMetaInfo) HasOfferAcceptDate() bool {
 // SetOfferAcceptDate gets a reference to the given time.Time and assigns it to the OfferAcceptDate field.
 func (o *WorkloadMetaInfo) SetOfferAcceptDate(v time.Time) {
 	o.OfferAcceptDate = &v
+}
+
+// GetOfferCreationSuccessDate returns the OfferCreationSuccessDate field value if set, zero value otherwise.
+func (o *WorkloadMetaInfo) GetOfferCreationSuccessDate() time.Time {
+	if o == nil || IsNil(o.OfferCreationSuccessDate) {
+		var ret time.Time
+		return ret
+	}
+	return *o.OfferCreationSuccessDate
+}
+
+// GetOfferCreationSuccessDateOk returns a tuple with the OfferCreationSuccessDate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkloadMetaInfo) GetOfferCreationSuccessDateOk() (*time.Time, bool) {
+	if o == nil || IsNil(o.OfferCreationSuccessDate) {
+		return nil, false
+	}
+	return o.OfferCreationSuccessDate, true
+}
+
+// HasOfferCreationSuccessDate returns a boolean if a field has been set.
+func (o *WorkloadMetaInfo) HasOfferCreationSuccessDate() bool {
+	if o != nil && !IsNil(o.OfferCreationSuccessDate) {
+		return true
+	}
+
+	return false
+}
+
+// SetOfferCreationSuccessDate gets a reference to the given time.Time and assigns it to the OfferCreationSuccessDate field.
+func (o *WorkloadMetaInfo) SetOfferCreationSuccessDate(v time.Time) {
+	o.OfferCreationSuccessDate = &v
+}
+
+// GetOrbAppliedCreditLedgerEntries returns the OrbAppliedCreditLedgerEntries field value if set, zero value otherwise.
+func (o *WorkloadMetaInfo) GetOrbAppliedCreditLedgerEntries() map[string]float32 {
+	if o == nil || IsNil(o.OrbAppliedCreditLedgerEntries) {
+		var ret map[string]float32
+		return ret
+	}
+	return *o.OrbAppliedCreditLedgerEntries
+}
+
+// GetOrbAppliedCreditLedgerEntriesOk returns a tuple with the OrbAppliedCreditLedgerEntries field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkloadMetaInfo) GetOrbAppliedCreditLedgerEntriesOk() (*map[string]float32, bool) {
+	if o == nil || IsNil(o.OrbAppliedCreditLedgerEntries) {
+		return nil, false
+	}
+	return o.OrbAppliedCreditLedgerEntries, true
+}
+
+// HasOrbAppliedCreditLedgerEntries returns a boolean if a field has been set.
+func (o *WorkloadMetaInfo) HasOrbAppliedCreditLedgerEntries() bool {
+	if o != nil && !IsNil(o.OrbAppliedCreditLedgerEntries) {
+		return true
+	}
+
+	return false
+}
+
+// SetOrbAppliedCreditLedgerEntries gets a reference to the given map[string]float32 and assigns it to the OrbAppliedCreditLedgerEntries field.
+func (o *WorkloadMetaInfo) SetOrbAppliedCreditLedgerEntries(v map[string]float32) {
+	o.OrbAppliedCreditLedgerEntries = &v
+}
+
+// GetOriginalEulaInfo returns the OriginalEulaInfo field value if set, zero value otherwise.
+func (o *WorkloadMetaInfo) GetOriginalEulaInfo() OriginalEulaInfo {
+	if o == nil || IsNil(o.OriginalEulaInfo) {
+		var ret OriginalEulaInfo
+		return ret
+	}
+	return *o.OriginalEulaInfo
+}
+
+// GetOriginalEulaInfoOk returns a tuple with the OriginalEulaInfo field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkloadMetaInfo) GetOriginalEulaInfoOk() (*OriginalEulaInfo, bool) {
+	if o == nil || IsNil(o.OriginalEulaInfo) {
+		return nil, false
+	}
+	return o.OriginalEulaInfo, true
+}
+
+// HasOriginalEulaInfo returns a boolean if a field has been set.
+func (o *WorkloadMetaInfo) HasOriginalEulaInfo() bool {
+	if o != nil && !IsNil(o.OriginalEulaInfo) {
+		return true
+	}
+
+	return false
+}
+
+// SetOriginalEulaInfo gets a reference to the given OriginalEulaInfo and assigns it to the OriginalEulaInfo field.
+func (o *WorkloadMetaInfo) SetOriginalEulaInfo(v OriginalEulaInfo) {
+	o.OriginalEulaInfo = &v
+}
+
+// GetOverrideDuplicateActiveOfferSameProduct returns the OverrideDuplicateActiveOfferSameProduct field value if set, zero value otherwise.
+func (o *WorkloadMetaInfo) GetOverrideDuplicateActiveOfferSameProduct() bool {
+	if o == nil || IsNil(o.OverrideDuplicateActiveOfferSameProduct) {
+		var ret bool
+		return ret
+	}
+	return *o.OverrideDuplicateActiveOfferSameProduct
+}
+
+// GetOverrideDuplicateActiveOfferSameProductOk returns a tuple with the OverrideDuplicateActiveOfferSameProduct field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkloadMetaInfo) GetOverrideDuplicateActiveOfferSameProductOk() (*bool, bool) {
+	if o == nil || IsNil(o.OverrideDuplicateActiveOfferSameProduct) {
+		return nil, false
+	}
+	return o.OverrideDuplicateActiveOfferSameProduct, true
+}
+
+// HasOverrideDuplicateActiveOfferSameProduct returns a boolean if a field has been set.
+func (o *WorkloadMetaInfo) HasOverrideDuplicateActiveOfferSameProduct() bool {
+	if o != nil && !IsNil(o.OverrideDuplicateActiveOfferSameProduct) {
+		return true
+	}
+
+	return false
+}
+
+// SetOverrideDuplicateActiveOfferSameProduct gets a reference to the given bool and assigns it to the OverrideDuplicateActiveOfferSameProduct field.
+func (o *WorkloadMetaInfo) SetOverrideDuplicateActiveOfferSameProduct(v bool) {
+	o.OverrideDuplicateActiveOfferSameProduct = &v
 }
 
 // GetPrettifiedErrorMessages returns the PrettifiedErrorMessages field value if set, zero value otherwise.
@@ -866,6 +1680,38 @@ func (o *WorkloadMetaInfo) SetReplacedOfferEndTime(v time.Time) {
 	o.ReplacedOfferEndTime = &v
 }
 
+// GetReplacedOfferPaymentRecurrence returns the ReplacedOfferPaymentRecurrence field value if set, zero value otherwise.
+func (o *WorkloadMetaInfo) GetReplacedOfferPaymentRecurrence() string {
+	if o == nil || IsNil(o.ReplacedOfferPaymentRecurrence) {
+		var ret string
+		return ret
+	}
+	return *o.ReplacedOfferPaymentRecurrence
+}
+
+// GetReplacedOfferPaymentRecurrenceOk returns a tuple with the ReplacedOfferPaymentRecurrence field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkloadMetaInfo) GetReplacedOfferPaymentRecurrenceOk() (*string, bool) {
+	if o == nil || IsNil(o.ReplacedOfferPaymentRecurrence) {
+		return nil, false
+	}
+	return o.ReplacedOfferPaymentRecurrence, true
+}
+
+// HasReplacedOfferPaymentRecurrence returns a boolean if a field has been set.
+func (o *WorkloadMetaInfo) HasReplacedOfferPaymentRecurrence() bool {
+	if o != nil && !IsNil(o.ReplacedOfferPaymentRecurrence) {
+		return true
+	}
+
+	return false
+}
+
+// SetReplacedOfferPaymentRecurrence gets a reference to the given string and assigns it to the ReplacedOfferPaymentRecurrence field.
+func (o *WorkloadMetaInfo) SetReplacedOfferPaymentRecurrence(v string) {
+	o.ReplacedOfferPaymentRecurrence = &v
+}
+
 // GetReplacedOfferResourceName returns the ReplacedOfferResourceName field value if set, zero value otherwise.
 func (o *WorkloadMetaInfo) GetReplacedOfferResourceName() string {
 	if o == nil || IsNil(o.ReplacedOfferResourceName) {
@@ -896,6 +1742,102 @@ func (o *WorkloadMetaInfo) HasReplacedOfferResourceName() bool {
 // SetReplacedOfferResourceName gets a reference to the given string and assigns it to the ReplacedOfferResourceName field.
 func (o *WorkloadMetaInfo) SetReplacedOfferResourceName(v string) {
 	o.ReplacedOfferResourceName = &v
+}
+
+// GetReplacedResellerPrivateOfferPlan returns the ReplacedResellerPrivateOfferPlan field value if set, zero value otherwise.
+func (o *WorkloadMetaInfo) GetReplacedResellerPrivateOfferPlan() string {
+	if o == nil || IsNil(o.ReplacedResellerPrivateOfferPlan) {
+		var ret string
+		return ret
+	}
+	return *o.ReplacedResellerPrivateOfferPlan
+}
+
+// GetReplacedResellerPrivateOfferPlanOk returns a tuple with the ReplacedResellerPrivateOfferPlan field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkloadMetaInfo) GetReplacedResellerPrivateOfferPlanOk() (*string, bool) {
+	if o == nil || IsNil(o.ReplacedResellerPrivateOfferPlan) {
+		return nil, false
+	}
+	return o.ReplacedResellerPrivateOfferPlan, true
+}
+
+// HasReplacedResellerPrivateOfferPlan returns a boolean if a field has been set.
+func (o *WorkloadMetaInfo) HasReplacedResellerPrivateOfferPlan() bool {
+	if o != nil && !IsNil(o.ReplacedResellerPrivateOfferPlan) {
+		return true
+	}
+
+	return false
+}
+
+// SetReplacedResellerPrivateOfferPlan gets a reference to the given string and assigns it to the ReplacedResellerPrivateOfferPlan field.
+func (o *WorkloadMetaInfo) SetReplacedResellerPrivateOfferPlan(v string) {
+	o.ReplacedResellerPrivateOfferPlan = &v
+}
+
+// GetResellerIds returns the ResellerIds field value if set, zero value otherwise.
+func (o *WorkloadMetaInfo) GetResellerIds() []string {
+	if o == nil || IsNil(o.ResellerIds) {
+		var ret []string
+		return ret
+	}
+	return o.ResellerIds
+}
+
+// GetResellerIdsOk returns a tuple with the ResellerIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkloadMetaInfo) GetResellerIdsOk() ([]string, bool) {
+	if o == nil || IsNil(o.ResellerIds) {
+		return nil, false
+	}
+	return o.ResellerIds, true
+}
+
+// HasResellerIds returns a boolean if a field has been set.
+func (o *WorkloadMetaInfo) HasResellerIds() bool {
+	if o != nil && !IsNil(o.ResellerIds) {
+		return true
+	}
+
+	return false
+}
+
+// SetResellerIds gets a reference to the given []string and assigns it to the ResellerIds field.
+func (o *WorkloadMetaInfo) SetResellerIds(v []string) {
+	o.ResellerIds = v
+}
+
+// GetSalesforceAccountId returns the SalesforceAccountId field value if set, zero value otherwise.
+func (o *WorkloadMetaInfo) GetSalesforceAccountId() string {
+	if o == nil || IsNil(o.SalesforceAccountId) {
+		var ret string
+		return ret
+	}
+	return *o.SalesforceAccountId
+}
+
+// GetSalesforceAccountIdOk returns a tuple with the SalesforceAccountId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkloadMetaInfo) GetSalesforceAccountIdOk() (*string, bool) {
+	if o == nil || IsNil(o.SalesforceAccountId) {
+		return nil, false
+	}
+	return o.SalesforceAccountId, true
+}
+
+// HasSalesforceAccountId returns a boolean if a field has been set.
+func (o *WorkloadMetaInfo) HasSalesforceAccountId() bool {
+	if o != nil && !IsNil(o.SalesforceAccountId) {
+		return true
+	}
+
+	return false
+}
+
+// SetSalesforceAccountId gets a reference to the given string and assigns it to the SalesforceAccountId field.
+func (o *WorkloadMetaInfo) SetSalesforceAccountId(v string) {
+	o.SalesforceAccountId = &v
 }
 
 // GetSalesforceEntitlementURL returns the SalesforceEntitlementURL field value if set, zero value otherwise.
@@ -962,6 +1904,198 @@ func (o *WorkloadMetaInfo) SetSalesforceOpportunityId(v string) {
 	o.SalesforceOpportunityId = &v
 }
 
+// GetSalesforceQuoteId returns the SalesforceQuoteId field value if set, zero value otherwise.
+func (o *WorkloadMetaInfo) GetSalesforceQuoteId() string {
+	if o == nil || IsNil(o.SalesforceQuoteId) {
+		var ret string
+		return ret
+	}
+	return *o.SalesforceQuoteId
+}
+
+// GetSalesforceQuoteIdOk returns a tuple with the SalesforceQuoteId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkloadMetaInfo) GetSalesforceQuoteIdOk() (*string, bool) {
+	if o == nil || IsNil(o.SalesforceQuoteId) {
+		return nil, false
+	}
+	return o.SalesforceQuoteId, true
+}
+
+// HasSalesforceQuoteId returns a boolean if a field has been set.
+func (o *WorkloadMetaInfo) HasSalesforceQuoteId() bool {
+	if o != nil && !IsNil(o.SalesforceQuoteId) {
+		return true
+	}
+
+	return false
+}
+
+// SetSalesforceQuoteId gets a reference to the given string and assigns it to the SalesforceQuoteId field.
+func (o *WorkloadMetaInfo) SetSalesforceQuoteId(v string) {
+	o.SalesforceQuoteId = &v
+}
+
+// GetSourceOfferCancelAfterPublishAt returns the SourceOfferCancelAfterPublishAt field value if set, zero value otherwise.
+func (o *WorkloadMetaInfo) GetSourceOfferCancelAfterPublishAt() time.Time {
+	if o == nil || IsNil(o.SourceOfferCancelAfterPublishAt) {
+		var ret time.Time
+		return ret
+	}
+	return *o.SourceOfferCancelAfterPublishAt
+}
+
+// GetSourceOfferCancelAfterPublishAtOk returns a tuple with the SourceOfferCancelAfterPublishAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkloadMetaInfo) GetSourceOfferCancelAfterPublishAtOk() (*time.Time, bool) {
+	if o == nil || IsNil(o.SourceOfferCancelAfterPublishAt) {
+		return nil, false
+	}
+	return o.SourceOfferCancelAfterPublishAt, true
+}
+
+// HasSourceOfferCancelAfterPublishAt returns a boolean if a field has been set.
+func (o *WorkloadMetaInfo) HasSourceOfferCancelAfterPublishAt() bool {
+	if o != nil && !IsNil(o.SourceOfferCancelAfterPublishAt) {
+		return true
+	}
+
+	return false
+}
+
+// SetSourceOfferCancelAfterPublishAt gets a reference to the given time.Time and assigns it to the SourceOfferCancelAfterPublishAt field.
+func (o *WorkloadMetaInfo) SetSourceOfferCancelAfterPublishAt(v time.Time) {
+	o.SourceOfferCancelAfterPublishAt = &v
+}
+
+// GetSourceOfferCancelAfterPublishError returns the SourceOfferCancelAfterPublishError field value if set, zero value otherwise.
+func (o *WorkloadMetaInfo) GetSourceOfferCancelAfterPublishError() string {
+	if o == nil || IsNil(o.SourceOfferCancelAfterPublishError) {
+		var ret string
+		return ret
+	}
+	return *o.SourceOfferCancelAfterPublishError
+}
+
+// GetSourceOfferCancelAfterPublishErrorOk returns a tuple with the SourceOfferCancelAfterPublishError field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkloadMetaInfo) GetSourceOfferCancelAfterPublishErrorOk() (*string, bool) {
+	if o == nil || IsNil(o.SourceOfferCancelAfterPublishError) {
+		return nil, false
+	}
+	return o.SourceOfferCancelAfterPublishError, true
+}
+
+// HasSourceOfferCancelAfterPublishError returns a boolean if a field has been set.
+func (o *WorkloadMetaInfo) HasSourceOfferCancelAfterPublishError() bool {
+	if o != nil && !IsNil(o.SourceOfferCancelAfterPublishError) {
+		return true
+	}
+
+	return false
+}
+
+// SetSourceOfferCancelAfterPublishError gets a reference to the given string and assigns it to the SourceOfferCancelAfterPublishError field.
+func (o *WorkloadMetaInfo) SetSourceOfferCancelAfterPublishError(v string) {
+	o.SourceOfferCancelAfterPublishError = &v
+}
+
+// GetSourceOfferCancelAfterPublishStatus returns the SourceOfferCancelAfterPublishStatus field value if set, zero value otherwise.
+func (o *WorkloadMetaInfo) GetSourceOfferCancelAfterPublishStatus() string {
+	if o == nil || IsNil(o.SourceOfferCancelAfterPublishStatus) {
+		var ret string
+		return ret
+	}
+	return *o.SourceOfferCancelAfterPublishStatus
+}
+
+// GetSourceOfferCancelAfterPublishStatusOk returns a tuple with the SourceOfferCancelAfterPublishStatus field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkloadMetaInfo) GetSourceOfferCancelAfterPublishStatusOk() (*string, bool) {
+	if o == nil || IsNil(o.SourceOfferCancelAfterPublishStatus) {
+		return nil, false
+	}
+	return o.SourceOfferCancelAfterPublishStatus, true
+}
+
+// HasSourceOfferCancelAfterPublishStatus returns a boolean if a field has been set.
+func (o *WorkloadMetaInfo) HasSourceOfferCancelAfterPublishStatus() bool {
+	if o != nil && !IsNil(o.SourceOfferCancelAfterPublishStatus) {
+		return true
+	}
+
+	return false
+}
+
+// SetSourceOfferCancelAfterPublishStatus gets a reference to the given string and assigns it to the SourceOfferCancelAfterPublishStatus field.
+func (o *WorkloadMetaInfo) SetSourceOfferCancelAfterPublishStatus(v string) {
+	o.SourceOfferCancelAfterPublishStatus = &v
+}
+
+// GetSourceOfferIdToCancelAfterPublish returns the SourceOfferIdToCancelAfterPublish field value if set, zero value otherwise.
+func (o *WorkloadMetaInfo) GetSourceOfferIdToCancelAfterPublish() string {
+	if o == nil || IsNil(o.SourceOfferIdToCancelAfterPublish) {
+		var ret string
+		return ret
+	}
+	return *o.SourceOfferIdToCancelAfterPublish
+}
+
+// GetSourceOfferIdToCancelAfterPublishOk returns a tuple with the SourceOfferIdToCancelAfterPublish field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkloadMetaInfo) GetSourceOfferIdToCancelAfterPublishOk() (*string, bool) {
+	if o == nil || IsNil(o.SourceOfferIdToCancelAfterPublish) {
+		return nil, false
+	}
+	return o.SourceOfferIdToCancelAfterPublish, true
+}
+
+// HasSourceOfferIdToCancelAfterPublish returns a boolean if a field has been set.
+func (o *WorkloadMetaInfo) HasSourceOfferIdToCancelAfterPublish() bool {
+	if o != nil && !IsNil(o.SourceOfferIdToCancelAfterPublish) {
+		return true
+	}
+
+	return false
+}
+
+// SetSourceOfferIdToCancelAfterPublish gets a reference to the given string and assigns it to the SourceOfferIdToCancelAfterPublish field.
+func (o *WorkloadMetaInfo) SetSourceOfferIdToCancelAfterPublish(v string) {
+	o.SourceOfferIdToCancelAfterPublish = &v
+}
+
+// GetSupersededByOffers returns the SupersededByOffers field value if set, zero value otherwise.
+func (o *WorkloadMetaInfo) GetSupersededByOffers() []OfferReference {
+	if o == nil || IsNil(o.SupersededByOffers) {
+		var ret []OfferReference
+		return ret
+	}
+	return o.SupersededByOffers
+}
+
+// GetSupersededByOffersOk returns a tuple with the SupersededByOffers field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkloadMetaInfo) GetSupersededByOffersOk() ([]OfferReference, bool) {
+	if o == nil || IsNil(o.SupersededByOffers) {
+		return nil, false
+	}
+	return o.SupersededByOffers, true
+}
+
+// HasSupersededByOffers returns a boolean if a field has been set.
+func (o *WorkloadMetaInfo) HasSupersededByOffers() bool {
+	if o != nil && !IsNil(o.SupersededByOffers) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupersededByOffers gets a reference to the given []OfferReference and assigns it to the SupersededByOffers field.
+func (o *WorkloadMetaInfo) SetSupersededByOffers(v []OfferReference) {
+	o.SupersededByOffers = v
+}
+
 // GetTestUsageMeteringEndTime returns the TestUsageMeteringEndTime field value if set, zero value otherwise.
 func (o *WorkloadMetaInfo) GetTestUsageMeteringEndTime() time.Time {
 	if o == nil || IsNil(o.TestUsageMeteringEndTime) {
@@ -1026,6 +2160,38 @@ func (o *WorkloadMetaInfo) SetUpdateMessage(v string) {
 	o.UpdateMessage = &v
 }
 
+// GetWarningMessages returns the WarningMessages field value if set, zero value otherwise.
+func (o *WorkloadMetaInfo) GetWarningMessages() []string {
+	if o == nil || IsNil(o.WarningMessages) {
+		var ret []string
+		return ret
+	}
+	return o.WarningMessages
+}
+
+// GetWarningMessagesOk returns a tuple with the WarningMessages field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkloadMetaInfo) GetWarningMessagesOk() ([]string, bool) {
+	if o == nil || IsNil(o.WarningMessages) {
+		return nil, false
+	}
+	return o.WarningMessages, true
+}
+
+// HasWarningMessages returns a boolean if a field has been set.
+func (o *WorkloadMetaInfo) HasWarningMessages() bool {
+	if o != nil && !IsNil(o.WarningMessages) {
+		return true
+	}
+
+	return false
+}
+
+// SetWarningMessages gets a reference to the given []string and assigns it to the WarningMessages field.
+func (o *WorkloadMetaInfo) SetWarningMessages(v []string) {
+	o.WarningMessages = v
+}
+
 func (o WorkloadMetaInfo) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -1039,17 +2205,50 @@ func (o WorkloadMetaInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.AceApnCrmUniqueIdentifier) {
 		toSerialize["aceApnCrmUniqueIdentifier"] = o.AceApnCrmUniqueIdentifier
 	}
+	if !IsNil(o.ApprovalInfo) {
+		toSerialize["approvalInfo"] = o.ApprovalInfo
+	}
+	if !IsNil(o.AwsCppoAcknowledgments) {
+		toSerialize["awsCppoAcknowledgments"] = o.AwsCppoAcknowledgments
+	}
+	if !IsNil(o.AwsRenewalAdjustedUplift) {
+		toSerialize["awsRenewalAdjustedUplift"] = o.AwsRenewalAdjustedUplift
+	}
 	if !IsNil(o.AwsSaasProductDimensions) {
 		toSerialize["awsSaasProductDimensions"] = o.AwsSaasProductDimensions
+	}
+	if !IsNil(o.AzureBillingAccountID) {
+		toSerialize["azureBillingAccountID"] = o.AzureBillingAccountID
+	}
+	if !IsNil(o.AzureOriginalOfferIDForUpgrade) {
+		toSerialize["azureOriginalOfferIDForUpgrade"] = o.AzureOriginalOfferIDForUpgrade
+	}
+	if !IsNil(o.BackfillLinks) {
+		toSerialize["backfillLinks"] = o.BackfillLinks
 	}
 	if !IsNil(o.BaseAgreementId) {
 		toSerialize["baseAgreementId"] = o.BaseAgreementId
 	}
+	if !IsNil(o.BaseEntitlementExternalId) {
+		toSerialize["baseEntitlementExternalId"] = o.BaseEntitlementExternalId
+	}
+	if !IsNil(o.BulkLinkSyncedAt) {
+		toSerialize["bulkLinkSyncedAt"] = o.BulkLinkSyncedAt
+	}
+	if !IsNil(o.BuyerCommitQuantities) {
+		toSerialize["buyerCommitQuantities"] = o.BuyerCommitQuantities
+	}
 	if !IsNil(o.BuyerIds) {
 		toSerialize["buyerIds"] = o.BuyerIds
 	}
+	if !IsNil(o.ChargebeeSubscriptionID) {
+		toSerialize["chargebeeSubscriptionID"] = o.ChargebeeSubscriptionID
+	}
 	if !IsNil(o.Contacts) {
 		toSerialize["contacts"] = o.Contacts
+	}
+	if !IsNil(o.CosellReferralId) {
+		toSerialize["cosellReferralId"] = o.CosellReferralId
 	}
 	if !IsNil(o.CppoInOfferId) {
 		toSerialize["cppoInOfferId"] = o.CppoInOfferId
@@ -1060,8 +2259,23 @@ func (o WorkloadMetaInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.CppoOutOfferId) {
 		toSerialize["cppoOutOfferId"] = o.CppoOutOfferId
 	}
+	if !IsNil(o.CreateRetryAttempts) {
+		toSerialize["createRetryAttempts"] = o.CreateRetryAttempts
+	}
+	if !IsNil(o.CreatedByEmail) {
+		toSerialize["createdByEmail"] = o.CreatedByEmail
+	}
+	if !IsNil(o.CreatedBySource) {
+		toSerialize["createdBySource"] = o.CreatedBySource
+	}
 	if !IsNil(o.CustomMetaInfo) {
 		toSerialize["customMetaInfo"] = o.CustomMetaInfo
+	}
+	if o.Discount.IsSet() {
+		toSerialize["discount"] = o.Discount.Get()
+	}
+	if !IsNil(o.Dynamics365OpportunityId) {
+		toSerialize["dynamics365OpportunityId"] = o.Dynamics365OpportunityId
 	}
 	if !IsNil(o.EnableTestUsageMetering) {
 		toSerialize["enableTestUsageMetering"] = o.EnableTestUsageMetering
@@ -1072,6 +2286,9 @@ func (o WorkloadMetaInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ErrorMessages) {
 		toSerialize["errorMessages"] = o.ErrorMessages
 	}
+	if !IsNil(o.GcpBillingAccountID) {
+		toSerialize["gcpBillingAccountID"] = o.GcpBillingAccountID
+	}
 	if !IsNil(o.HubspotDealId) {
 		toSerialize["hubspotDealId"] = o.HubspotDealId
 	}
@@ -1080,6 +2297,9 @@ func (o WorkloadMetaInfo) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.IsAgreementBasedOffer) {
 		toSerialize["isAgreementBasedOffer"] = o.IsAgreementBasedOffer
+	}
+	if !IsNil(o.IsAzureUpgradeOffer) {
+		toSerialize["isAzureUpgradeOffer"] = o.IsAzureUpgradeOffer
 	}
 	if !IsNil(o.IsGrossRevenueFullSync) {
 		toSerialize["isGrossRevenueFullSync"] = o.IsGrossRevenueFullSync
@@ -1093,11 +2313,26 @@ func (o WorkloadMetaInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.LastModifiedBy) {
 		toSerialize["lastModifiedBy"] = o.LastModifiedBy
 	}
+	if !IsNil(o.NextCreateRetryAt) {
+		toSerialize["nextCreateRetryAt"] = o.NextCreateRetryAt
+	}
 	if !IsNil(o.Notifications) {
 		toSerialize["notifications"] = o.Notifications
 	}
 	if !IsNil(o.OfferAcceptDate) {
 		toSerialize["offerAcceptDate"] = o.OfferAcceptDate
+	}
+	if !IsNil(o.OfferCreationSuccessDate) {
+		toSerialize["offerCreationSuccessDate"] = o.OfferCreationSuccessDate
+	}
+	if !IsNil(o.OrbAppliedCreditLedgerEntries) {
+		toSerialize["orbAppliedCreditLedgerEntries"] = o.OrbAppliedCreditLedgerEntries
+	}
+	if !IsNil(o.OriginalEulaInfo) {
+		toSerialize["originalEulaInfo"] = o.OriginalEulaInfo
+	}
+	if !IsNil(o.OverrideDuplicateActiveOfferSameProduct) {
+		toSerialize["overrideDuplicateActiveOfferSameProduct"] = o.OverrideDuplicateActiveOfferSameProduct
 	}
 	if !IsNil(o.PrettifiedErrorMessages) {
 		toSerialize["prettifiedErrorMessages"] = o.PrettifiedErrorMessages
@@ -1108,8 +2343,20 @@ func (o WorkloadMetaInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ReplacedOfferEndTime) {
 		toSerialize["replacedOfferEndTime"] = o.ReplacedOfferEndTime
 	}
+	if !IsNil(o.ReplacedOfferPaymentRecurrence) {
+		toSerialize["replacedOfferPaymentRecurrence"] = o.ReplacedOfferPaymentRecurrence
+	}
 	if !IsNil(o.ReplacedOfferResourceName) {
 		toSerialize["replacedOfferResourceName"] = o.ReplacedOfferResourceName
+	}
+	if !IsNil(o.ReplacedResellerPrivateOfferPlan) {
+		toSerialize["replacedResellerPrivateOfferPlan"] = o.ReplacedResellerPrivateOfferPlan
+	}
+	if !IsNil(o.ResellerIds) {
+		toSerialize["resellerIds"] = o.ResellerIds
+	}
+	if !IsNil(o.SalesforceAccountId) {
+		toSerialize["salesforceAccountId"] = o.SalesforceAccountId
 	}
 	if !IsNil(o.SalesforceEntitlementURL) {
 		toSerialize["salesforceEntitlementURL"] = o.SalesforceEntitlementURL
@@ -1117,11 +2364,32 @@ func (o WorkloadMetaInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.SalesforceOpportunityId) {
 		toSerialize["salesforceOpportunityId"] = o.SalesforceOpportunityId
 	}
+	if !IsNil(o.SalesforceQuoteId) {
+		toSerialize["salesforceQuoteId"] = o.SalesforceQuoteId
+	}
+	if !IsNil(o.SourceOfferCancelAfterPublishAt) {
+		toSerialize["sourceOfferCancelAfterPublishAt"] = o.SourceOfferCancelAfterPublishAt
+	}
+	if !IsNil(o.SourceOfferCancelAfterPublishError) {
+		toSerialize["sourceOfferCancelAfterPublishError"] = o.SourceOfferCancelAfterPublishError
+	}
+	if !IsNil(o.SourceOfferCancelAfterPublishStatus) {
+		toSerialize["sourceOfferCancelAfterPublishStatus"] = o.SourceOfferCancelAfterPublishStatus
+	}
+	if !IsNil(o.SourceOfferIdToCancelAfterPublish) {
+		toSerialize["sourceOfferIdToCancelAfterPublish"] = o.SourceOfferIdToCancelAfterPublish
+	}
+	if !IsNil(o.SupersededByOffers) {
+		toSerialize["supersededByOffers"] = o.SupersededByOffers
+	}
 	if !IsNil(o.TestUsageMeteringEndTime) {
 		toSerialize["testUsageMeteringEndTime"] = o.TestUsageMeteringEndTime
 	}
 	if !IsNil(o.UpdateMessage) {
 		toSerialize["updateMessage"] = o.UpdateMessage
+	}
+	if !IsNil(o.WarningMessages) {
+		toSerialize["warningMessages"] = o.WarningMessages
 	}
 	return toSerialize, nil
 }

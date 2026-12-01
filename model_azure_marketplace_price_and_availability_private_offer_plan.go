@@ -21,6 +21,12 @@ var _ MappedNullable = &AzureMarketplacePriceAndAvailabilityPrivateOfferPlan{}
 // AzureMarketplacePriceAndAvailabilityPrivateOfferPlan struct for AzureMarketplacePriceAndAvailabilityPrivateOfferPlan
 type AzureMarketplacePriceAndAvailabilityPrivateOfferPlan struct {
 	Schema *string `json:"$schema,omitempty"`
+	// Requests that Azure activate the SaaS subscription automatically when the customer purchases the private offer. Defined on the 2026-07-01(-preview1)+ pricing schema, which every outbound plan resource is created on. omitempty keeps the field out of payloads that must not carry it: VM software reservations and container system-meter plans, which price no SaaS subscription for Azure to activate.
+	AutoActivation *bool `json:"autoActivation,omitempty"`
+	// When the subscription activates and billing starts, for a single-click purchase offer (private-offer plan schema 2026-09-01+). Absent: at purchase (\"Immediate start\"). Set: on activationDate, which Partner Center requires to be after the offer's expiry date and at most one year ahead (\"Future start date\"). Only sent on a plan that requests auto-activation under single-click purchase; dropped elsewhere.
+	AutoActivationConfiguration *AzureMarketplacePrivateOfferPlanAutoActivationConfiguration `json:"autoActivationConfiguration,omitempty"`
+	// The azure plan external ID (e.g., the plan slug visible in the marketplace URL).
+	ExternalId *string `json:"externalId,omitempty"`
 	Id *string `json:"id,omitempty"`
 	LifecycleState *AzureMarketplaceResourceLifecycleState `json:"lifecycleState,omitempty"`
 	// default \"editExistingOfferPricingOnly\"
@@ -32,6 +38,8 @@ type AzureMarketplacePriceAndAvailabilityPrivateOfferPlan struct {
 	Product *string `json:"product,omitempty"`
 	ResourceName *string `json:"resourceName,omitempty"`
 	SoftwareReservation *AzureMarketplacePriceAndAvailabilityPrivateOfferPlanSoftwareReservation `json:"softwareReservation,omitempty"`
+	// The plan subType for AzureApplication-type products (e.g., \"solution-template\", \"managed-application\"). Preserved from the AzureProductVariant.SubType during product sync.
+	SubType *string `json:"subType,omitempty"`
 	Validations []AzureMarketplaceValidation `json:"validations,omitempty"`
 	// default \"visible\"
 	Visibility *string `json:"visibility,omitempty"`
@@ -84,6 +92,102 @@ func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPlan) HasSchema() bool 
 // SetSchema gets a reference to the given string and assigns it to the Schema field.
 func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPlan) SetSchema(v string) {
 	o.Schema = &v
+}
+
+// GetAutoActivation returns the AutoActivation field value if set, zero value otherwise.
+func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPlan) GetAutoActivation() bool {
+	if o == nil || IsNil(o.AutoActivation) {
+		var ret bool
+		return ret
+	}
+	return *o.AutoActivation
+}
+
+// GetAutoActivationOk returns a tuple with the AutoActivation field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPlan) GetAutoActivationOk() (*bool, bool) {
+	if o == nil || IsNil(o.AutoActivation) {
+		return nil, false
+	}
+	return o.AutoActivation, true
+}
+
+// HasAutoActivation returns a boolean if a field has been set.
+func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPlan) HasAutoActivation() bool {
+	if o != nil && !IsNil(o.AutoActivation) {
+		return true
+	}
+
+	return false
+}
+
+// SetAutoActivation gets a reference to the given bool and assigns it to the AutoActivation field.
+func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPlan) SetAutoActivation(v bool) {
+	o.AutoActivation = &v
+}
+
+// GetAutoActivationConfiguration returns the AutoActivationConfiguration field value if set, zero value otherwise.
+func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPlan) GetAutoActivationConfiguration() AzureMarketplacePrivateOfferPlanAutoActivationConfiguration {
+	if o == nil || IsNil(o.AutoActivationConfiguration) {
+		var ret AzureMarketplacePrivateOfferPlanAutoActivationConfiguration
+		return ret
+	}
+	return *o.AutoActivationConfiguration
+}
+
+// GetAutoActivationConfigurationOk returns a tuple with the AutoActivationConfiguration field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPlan) GetAutoActivationConfigurationOk() (*AzureMarketplacePrivateOfferPlanAutoActivationConfiguration, bool) {
+	if o == nil || IsNil(o.AutoActivationConfiguration) {
+		return nil, false
+	}
+	return o.AutoActivationConfiguration, true
+}
+
+// HasAutoActivationConfiguration returns a boolean if a field has been set.
+func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPlan) HasAutoActivationConfiguration() bool {
+	if o != nil && !IsNil(o.AutoActivationConfiguration) {
+		return true
+	}
+
+	return false
+}
+
+// SetAutoActivationConfiguration gets a reference to the given AzureMarketplacePrivateOfferPlanAutoActivationConfiguration and assigns it to the AutoActivationConfiguration field.
+func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPlan) SetAutoActivationConfiguration(v AzureMarketplacePrivateOfferPlanAutoActivationConfiguration) {
+	o.AutoActivationConfiguration = &v
+}
+
+// GetExternalId returns the ExternalId field value if set, zero value otherwise.
+func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPlan) GetExternalId() string {
+	if o == nil || IsNil(o.ExternalId) {
+		var ret string
+		return ret
+	}
+	return *o.ExternalId
+}
+
+// GetExternalIdOk returns a tuple with the ExternalId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPlan) GetExternalIdOk() (*string, bool) {
+	if o == nil || IsNil(o.ExternalId) {
+		return nil, false
+	}
+	return o.ExternalId, true
+}
+
+// HasExternalId returns a boolean if a field has been set.
+func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPlan) HasExternalId() bool {
+	if o != nil && !IsNil(o.ExternalId) {
+		return true
+	}
+
+	return false
+}
+
+// SetExternalId gets a reference to the given string and assigns it to the ExternalId field.
+func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPlan) SetExternalId(v string) {
+	o.ExternalId = &v
 }
 
 // GetId returns the Id field value if set, zero value otherwise.
@@ -374,6 +478,38 @@ func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPlan) SetSoftwareReserv
 	o.SoftwareReservation = &v
 }
 
+// GetSubType returns the SubType field value if set, zero value otherwise.
+func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPlan) GetSubType() string {
+	if o == nil || IsNil(o.SubType) {
+		var ret string
+		return ret
+	}
+	return *o.SubType
+}
+
+// GetSubTypeOk returns a tuple with the SubType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPlan) GetSubTypeOk() (*string, bool) {
+	if o == nil || IsNil(o.SubType) {
+		return nil, false
+	}
+	return o.SubType, true
+}
+
+// HasSubType returns a boolean if a field has been set.
+func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPlan) HasSubType() bool {
+	if o != nil && !IsNil(o.SubType) {
+		return true
+	}
+
+	return false
+}
+
+// SetSubType gets a reference to the given string and assigns it to the SubType field.
+func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPlan) SetSubType(v string) {
+	o.SubType = &v
+}
+
 // GetValidations returns the Validations field value if set, zero value otherwise.
 func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPlan) GetValidations() []AzureMarketplaceValidation {
 	if o == nil || IsNil(o.Validations) {
@@ -451,6 +587,15 @@ func (o AzureMarketplacePriceAndAvailabilityPrivateOfferPlan) ToMap() (map[strin
 	if !IsNil(o.Schema) {
 		toSerialize["$schema"] = o.Schema
 	}
+	if !IsNil(o.AutoActivation) {
+		toSerialize["autoActivation"] = o.AutoActivation
+	}
+	if !IsNil(o.AutoActivationConfiguration) {
+		toSerialize["autoActivationConfiguration"] = o.AutoActivationConfiguration
+	}
+	if !IsNil(o.ExternalId) {
+		toSerialize["externalId"] = o.ExternalId
+	}
 	if !IsNil(o.Id) {
 		toSerialize["id"] = o.Id
 	}
@@ -477,6 +622,9 @@ func (o AzureMarketplacePriceAndAvailabilityPrivateOfferPlan) ToMap() (map[strin
 	}
 	if !IsNil(o.SoftwareReservation) {
 		toSerialize["softwareReservation"] = o.SoftwareReservation
+	}
+	if !IsNil(o.SubType) {
+		toSerialize["subType"] = o.SubType
 	}
 	if !IsNil(o.Validations) {
 		toSerialize["validations"] = o.Validations

@@ -10,16 +10,20 @@ Name | Type | Description | Notes
 **AwsContainerProduct** | Pointer to [**AwsProduct**](AwsProduct.md) |  | [optional] 
 **AwsMachineLearningProduct** | Pointer to [**AwsProduct**](AwsProduct.md) |  | [optional] 
 **AwsProfessionalServicesProduct** | Pointer to [**AwsProduct**](AwsProduct.md) |  | [optional] 
+**AwsPurchaseConstraints** | Pointer to [**AwsMarketplacePurchaseConstraints**](AwsMarketplacePurchaseConstraints.md) |  | [optional] 
 **AwsSaasProduct** | Pointer to [**AwsProduct**](AwsProduct.md) |  | [optional] 
 **AwsSnsSubscriptions** | Pointer to [**[]AwsSnsSubscription**](AwsSnsSubscription.md) |  | [optional] 
 **AzureProduct** | Pointer to [**AzureProduct**](AzureProduct.md) |  | [optional] 
 **AzureProductResource** | Pointer to [**AzureMarketplaceProductResource**](AzureMarketplaceProductResource.md) |  | [optional] 
 **Commits** | Pointer to [**[]CommitDimension**](CommitDimension.md) |  | [optional] 
+**CompanyID** | Pointer to **string** |  | [optional] 
 **Currency** | Pointer to **string** |  | [optional] 
 **Dimensions** | Pointer to [**[]MeteringDimension**](MeteringDimension.md) |  | [optional] 
 **EulaType** | Pointer to [**EulaType**](EulaType.md) | The public offer&#39;s EULA type. | [optional] 
 **EulaUrl** | Pointer to **string** | The public offer&#39;s EULA URL. | [optional] 
 **GcpProduct** | Pointer to [**GcpMarketplaceProduct**](GcpMarketplaceProduct.md) |  | [optional] 
+**OracleProduct** | Pointer to [**OracleMarketplaceProduct**](OracleMarketplaceProduct.md) |  | [optional] 
+**PendingSubmission** | Pointer to [**PendingSubmission**](PendingSubmission.md) | PendingSubmission reflects whether the product currently has an in-review or staged-but-not-live pricing/listing update. Azure sync persists this; full AWS SaaS GetProduct reads enrich it from open publish change sets without persisting it. Nil when no pending update is found or the optional lookup fails; omission does not establish publication or completion. | [optional] 
 **RefundCancellationPolicy** | Pointer to **string** |  | [optional] 
 **SellerNotes** | Pointer to **string** |  | [optional] 
 **SnowflakeProduct** | Pointer to [**SnowflakeMarketplaceProduct**](SnowflakeMarketplaceProduct.md) |  | [optional] 
@@ -194,6 +198,31 @@ SetAwsProfessionalServicesProduct sets AwsProfessionalServicesProduct field to g
 
 HasAwsProfessionalServicesProduct returns a boolean if a field has been set.
 
+### GetAwsPurchaseConstraints
+
+`func (o *ProductInfo) GetAwsPurchaseConstraints() AwsMarketplacePurchaseConstraints`
+
+GetAwsPurchaseConstraints returns the AwsPurchaseConstraints field if non-nil, zero value otherwise.
+
+### GetAwsPurchaseConstraintsOk
+
+`func (o *ProductInfo) GetAwsPurchaseConstraintsOk() (*AwsMarketplacePurchaseConstraints, bool)`
+
+GetAwsPurchaseConstraintsOk returns a tuple with the AwsPurchaseConstraints field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAwsPurchaseConstraints
+
+`func (o *ProductInfo) SetAwsPurchaseConstraints(v AwsMarketplacePurchaseConstraints)`
+
+SetAwsPurchaseConstraints sets AwsPurchaseConstraints field to given value.
+
+### HasAwsPurchaseConstraints
+
+`func (o *ProductInfo) HasAwsPurchaseConstraints() bool`
+
+HasAwsPurchaseConstraints returns a boolean if a field has been set.
+
 ### GetAwsSaasProduct
 
 `func (o *ProductInfo) GetAwsSaasProduct() AwsProduct`
@@ -319,6 +348,31 @@ SetCommits sets Commits field to given value.
 
 HasCommits returns a boolean if a field has been set.
 
+### GetCompanyID
+
+`func (o *ProductInfo) GetCompanyID() string`
+
+GetCompanyID returns the CompanyID field if non-nil, zero value otherwise.
+
+### GetCompanyIDOk
+
+`func (o *ProductInfo) GetCompanyIDOk() (*string, bool)`
+
+GetCompanyIDOk returns a tuple with the CompanyID field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCompanyID
+
+`func (o *ProductInfo) SetCompanyID(v string)`
+
+SetCompanyID sets CompanyID field to given value.
+
+### HasCompanyID
+
+`func (o *ProductInfo) HasCompanyID() bool`
+
+HasCompanyID returns a boolean if a field has been set.
+
 ### GetCurrency
 
 `func (o *ProductInfo) GetCurrency() string`
@@ -443,6 +497,56 @@ SetGcpProduct sets GcpProduct field to given value.
 `func (o *ProductInfo) HasGcpProduct() bool`
 
 HasGcpProduct returns a boolean if a field has been set.
+
+### GetOracleProduct
+
+`func (o *ProductInfo) GetOracleProduct() OracleMarketplaceProduct`
+
+GetOracleProduct returns the OracleProduct field if non-nil, zero value otherwise.
+
+### GetOracleProductOk
+
+`func (o *ProductInfo) GetOracleProductOk() (*OracleMarketplaceProduct, bool)`
+
+GetOracleProductOk returns a tuple with the OracleProduct field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOracleProduct
+
+`func (o *ProductInfo) SetOracleProduct(v OracleMarketplaceProduct)`
+
+SetOracleProduct sets OracleProduct field to given value.
+
+### HasOracleProduct
+
+`func (o *ProductInfo) HasOracleProduct() bool`
+
+HasOracleProduct returns a boolean if a field has been set.
+
+### GetPendingSubmission
+
+`func (o *ProductInfo) GetPendingSubmission() PendingSubmission`
+
+GetPendingSubmission returns the PendingSubmission field if non-nil, zero value otherwise.
+
+### GetPendingSubmissionOk
+
+`func (o *ProductInfo) GetPendingSubmissionOk() (*PendingSubmission, bool)`
+
+GetPendingSubmissionOk returns a tuple with the PendingSubmission field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPendingSubmission
+
+`func (o *ProductInfo) SetPendingSubmission(v PendingSubmission)`
+
+SetPendingSubmission sets PendingSubmission field to given value.
+
+### HasPendingSubmission
+
+`func (o *ProductInfo) HasPendingSubmission() bool`
+
+HasPendingSubmission returns a boolean if a field has been set.
 
 ### GetRefundCancellationPolicy
 

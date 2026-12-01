@@ -13,6 +13,7 @@ package suger
 
 import (
 	"encoding/json"
+	"time"
 )
 
 // checks if the AzureMarketplaceMeteringUsageEvent type satisfies the MappedNullable interface at compile time
@@ -23,7 +24,7 @@ type AzureMarketplaceMeteringUsageEvent struct {
 	// Dimension identifier
 	Dimension *string `json:"dimension,omitempty"`
 	// Time in UTC when the usage event occurred
-	EffectiveStartTime *string `json:"effectiveStartTime,omitempty"`
+	EffectiveStartTime *time.Time `json:"effectiveStartTime,omitempty"`
 	// Plan associated with the purchased offer
 	PlanId *string `json:"planId,omitempty"`
 	// Number of units consumed
@@ -84,9 +85,9 @@ func (o *AzureMarketplaceMeteringUsageEvent) SetDimension(v string) {
 }
 
 // GetEffectiveStartTime returns the EffectiveStartTime field value if set, zero value otherwise.
-func (o *AzureMarketplaceMeteringUsageEvent) GetEffectiveStartTime() string {
+func (o *AzureMarketplaceMeteringUsageEvent) GetEffectiveStartTime() time.Time {
 	if o == nil || IsNil(o.EffectiveStartTime) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.EffectiveStartTime
@@ -94,7 +95,7 @@ func (o *AzureMarketplaceMeteringUsageEvent) GetEffectiveStartTime() string {
 
 // GetEffectiveStartTimeOk returns a tuple with the EffectiveStartTime field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *AzureMarketplaceMeteringUsageEvent) GetEffectiveStartTimeOk() (*string, bool) {
+func (o *AzureMarketplaceMeteringUsageEvent) GetEffectiveStartTimeOk() (*time.Time, bool) {
 	if o == nil || IsNil(o.EffectiveStartTime) {
 		return nil, false
 	}
@@ -110,8 +111,8 @@ func (o *AzureMarketplaceMeteringUsageEvent) HasEffectiveStartTime() bool {
 	return false
 }
 
-// SetEffectiveStartTime gets a reference to the given string and assigns it to the EffectiveStartTime field.
-func (o *AzureMarketplaceMeteringUsageEvent) SetEffectiveStartTime(v string) {
+// SetEffectiveStartTime gets a reference to the given time.Time and assigns it to the EffectiveStartTime field.
+func (o *AzureMarketplaceMeteringUsageEvent) SetEffectiveStartTime(v time.Time) {
 	o.EffectiveStartTime = &v
 }
 

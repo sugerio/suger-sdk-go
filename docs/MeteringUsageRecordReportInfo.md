@@ -5,12 +5,15 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AggregatedBillableRecords** | Pointer to [**[]AggregatedMeteringUsageRecord**](AggregatedMeteringUsageRecord.md) | The aggregated billable records from the usage metering API v2. | [optional] 
-**AlibabaMeteringRequest** | Pointer to [**ClientPushMeteringDataRequest**](ClientPushMeteringDataRequest.md) | The raw request to call Alibaba metering service. | [optional] 
-**AlibabaMeteringResponse** | Pointer to [**ClientPushMeteringDataResponseBody**](ClientPushMeteringDataResponseBody.md) | The raw response from Alibaba metering service. | [optional] 
+**AggregatedUsageAllocations** | Pointer to [**map[string][]UsageAllocation**](array.md) | The aggregated usage allocations | [optional] 
+**AlibabaInternationalMeteringRequest** | Pointer to [**GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest**](GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest.md) | The raw request to call Alibaba International metering service. | [optional] 
+**AlibabaInternationalMeteringResponse** | Pointer to [**GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataResponseBody**](GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataResponseBody.md) | The raw response from Alibaba International metering service. | [optional] 
+**AlibabaMeteringRequest** | Pointer to [**GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest**](GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest.md) | The raw request to call Alibaba metering service. | [optional] 
+**AlibabaMeteringResponse** | Pointer to [**GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody**](GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody.md) | The raw response from Alibaba metering service. | [optional] 
 **AwsMeteringRequest** | Pointer to [**AwsMarketplaceMeteringBatchMeterUsageInput**](AwsMarketplaceMeteringBatchMeterUsageInput.md) | The raw request to call AWS metering service. | [optional] 
 **AwsMeteringResponse** | Pointer to [**MarketplacemeteringBatchMeterUsageOutput**](MarketplacemeteringBatchMeterUsageOutput.md) | The raw response from AWS metering service. | [optional] 
 **AzureMeteringRequest** | Pointer to [**AzureMarketplaceMeteringBatchUsageEvent**](AzureMarketplaceMeteringBatchUsageEvent.md) | The raw request to call Azure metering service. | [optional] 
-**AzureMeteringResponse** | Pointer to [**GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1BatchUsageEventOkResponse**](GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1BatchUsageEventOkResponse.md) | The raw response from Azure metering service. | [optional] 
+**AzureMeteringResponse** | Pointer to [**Marketplacemeteringv1BatchUsageEventOkResponse**](Marketplacemeteringv1BatchUsageEventOkResponse.md) | The raw response from Azure metering service. | [optional] 
 **CommitAmount** | Pointer to **float32** | The amount of the commit if applicable. | [optional] 
 **CreditAmount** | Pointer to **float32** | The amount of the credit if applicable. | [optional] 
 **CreditRecords** | Pointer to **map[string]float32** | The credit usage records in the map of &lt;DimensionKey, Count&gt; for usage metering API v1. | [optional] 
@@ -24,9 +27,15 @@ Name | Type | Description | Notes
 **IncludedRecords** | Pointer to **map[string]float32** | The included usage records in the map of &lt;DimensionKey, Count&gt; for usage metering API v1. | [optional] 
 **Message** | Pointer to **string** |  | [optional] 
 **NewDecimalParts** | Pointer to **map[string]float32** | The decimal parts of the usage dimension quantity in the map of &lt;DimensionKey, DecimalPart&gt;, after this usage record report. | [optional] 
+**OracleMeteringRequest** | Pointer to [**OracleMeteringRequest**](OracleMeteringRequest.md) | Oracle: the raw submitUsageRecords request/response for this report (audit parity with the other partners). Oracle has a synchronous batch API, so one submit per report. | [optional] 
+**OracleMeteringResponse** | Pointer to [**OracleMeteringResponse**](OracleMeteringResponse.md) |  | [optional] 
+**OracleTimeUsageEnded** | Pointer to **string** |  | [optional] 
+**OracleTimeUsageStarted** | Pointer to **string** | OracleTimeUsageStarted / OracleTimeUsageEnded are the span of the usage this report bills, taken from the contributing groups&#39; usage timestamps, and are what OCI is sent as TimeUsageStarted / TimeUsageEnded. OCI SELF only requires started &lt; ended, so the span needs no hour alignment — that is an AWS/GCP bucket-API requirement, not Oracle&#39;s.  Kept separate from StartTime/EndTime for the same reason as SnowflakeEventTimestamp above: those two are the CreationTime-based usage-record-group status window, and narrowing them to the usage span makes BatchUpdateUsageRecordGroupStatus (and the shared post-metering update) miss the very groups the report claims — a silent zero-row write that leaves them CREATED for the next run to bill again. | [optional] 
 **Partner** | Pointer to **string** | The partner where this usage record report is sent to. Such as AWS, AZURE or GCP. | [optional] 
 **RecordsToReportBeforeAdjustmentAtListPrice** | Pointer to **map[string]float32** | The usage records to report before the adjustment by the commit with additional usage at list price, in the map of &lt;DimensionKey, Count&gt;. | [optional] 
 **ReportedRecords** | Pointer to **map[string]float32** | The reported usage records in the map of &lt;DimensionKey, Count&gt; for usage metering API v1. | [optional] 
+**SnowflakeEventTimestamp** | Pointer to **string** | SnowflakeEventTimestamp is the report-generation time (now) captured when the report is aggregated; the reporter grounds it to the hour to derive a stable, recent event_timestamp for SYSTEM$CREATE_MARKETPLACE_CHARGE — never a customer-supplied usage time, which could exceed Snowflake&#39;s 6h backfill window. Kept separate from EndTime so the CreationTime-based usage-record-group status window stays correct. | [optional] 
+**SnowflakeMeteringCharges** | Pointer to [**[]SnowflakeMeteringCharge**](SnowflakeMeteringCharge.md) | Per-event SYSTEM$CREATE_MARKETPLACE_CHARGE calls emitted for this report. Snowflake has no batch metering API, so one entry is recorded per dimension. | [optional] 
 **StartTime** | Pointer to **time.Time** | time in UTC when the UsageRecordReport starts | [optional] 
 **Status** | Pointer to [**UsageRecordReportStatus**](UsageRecordReportStatus.md) |  | [optional] 
 **UsageRecordGroupIds** | Pointer to **[]string** | The IDs of UsageRecordGroups aggregated in this UsageRecordReport. | [optional] 
@@ -79,22 +88,97 @@ SetAggregatedBillableRecords sets AggregatedBillableRecords field to given value
 
 HasAggregatedBillableRecords returns a boolean if a field has been set.
 
+### GetAggregatedUsageAllocations
+
+`func (o *MeteringUsageRecordReportInfo) GetAggregatedUsageAllocations() map[string][]UsageAllocation`
+
+GetAggregatedUsageAllocations returns the AggregatedUsageAllocations field if non-nil, zero value otherwise.
+
+### GetAggregatedUsageAllocationsOk
+
+`func (o *MeteringUsageRecordReportInfo) GetAggregatedUsageAllocationsOk() (*map[string][]UsageAllocation, bool)`
+
+GetAggregatedUsageAllocationsOk returns a tuple with the AggregatedUsageAllocations field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAggregatedUsageAllocations
+
+`func (o *MeteringUsageRecordReportInfo) SetAggregatedUsageAllocations(v map[string][]UsageAllocation)`
+
+SetAggregatedUsageAllocations sets AggregatedUsageAllocations field to given value.
+
+### HasAggregatedUsageAllocations
+
+`func (o *MeteringUsageRecordReportInfo) HasAggregatedUsageAllocations() bool`
+
+HasAggregatedUsageAllocations returns a boolean if a field has been set.
+
+### GetAlibabaInternationalMeteringRequest
+
+`func (o *MeteringUsageRecordReportInfo) GetAlibabaInternationalMeteringRequest() GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest`
+
+GetAlibabaInternationalMeteringRequest returns the AlibabaInternationalMeteringRequest field if non-nil, zero value otherwise.
+
+### GetAlibabaInternationalMeteringRequestOk
+
+`func (o *MeteringUsageRecordReportInfo) GetAlibabaInternationalMeteringRequestOk() (*GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest, bool)`
+
+GetAlibabaInternationalMeteringRequestOk returns a tuple with the AlibabaInternationalMeteringRequest field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAlibabaInternationalMeteringRequest
+
+`func (o *MeteringUsageRecordReportInfo) SetAlibabaInternationalMeteringRequest(v GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest)`
+
+SetAlibabaInternationalMeteringRequest sets AlibabaInternationalMeteringRequest field to given value.
+
+### HasAlibabaInternationalMeteringRequest
+
+`func (o *MeteringUsageRecordReportInfo) HasAlibabaInternationalMeteringRequest() bool`
+
+HasAlibabaInternationalMeteringRequest returns a boolean if a field has been set.
+
+### GetAlibabaInternationalMeteringResponse
+
+`func (o *MeteringUsageRecordReportInfo) GetAlibabaInternationalMeteringResponse() GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataResponseBody`
+
+GetAlibabaInternationalMeteringResponse returns the AlibabaInternationalMeteringResponse field if non-nil, zero value otherwise.
+
+### GetAlibabaInternationalMeteringResponseOk
+
+`func (o *MeteringUsageRecordReportInfo) GetAlibabaInternationalMeteringResponseOk() (*GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataResponseBody, bool)`
+
+GetAlibabaInternationalMeteringResponseOk returns a tuple with the AlibabaInternationalMeteringResponse field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAlibabaInternationalMeteringResponse
+
+`func (o *MeteringUsageRecordReportInfo) SetAlibabaInternationalMeteringResponse(v GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataResponseBody)`
+
+SetAlibabaInternationalMeteringResponse sets AlibabaInternationalMeteringResponse field to given value.
+
+### HasAlibabaInternationalMeteringResponse
+
+`func (o *MeteringUsageRecordReportInfo) HasAlibabaInternationalMeteringResponse() bool`
+
+HasAlibabaInternationalMeteringResponse returns a boolean if a field has been set.
+
 ### GetAlibabaMeteringRequest
 
-`func (o *MeteringUsageRecordReportInfo) GetAlibabaMeteringRequest() ClientPushMeteringDataRequest`
+`func (o *MeteringUsageRecordReportInfo) GetAlibabaMeteringRequest() GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest`
 
 GetAlibabaMeteringRequest returns the AlibabaMeteringRequest field if non-nil, zero value otherwise.
 
 ### GetAlibabaMeteringRequestOk
 
-`func (o *MeteringUsageRecordReportInfo) GetAlibabaMeteringRequestOk() (*ClientPushMeteringDataRequest, bool)`
+`func (o *MeteringUsageRecordReportInfo) GetAlibabaMeteringRequestOk() (*GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest, bool)`
 
 GetAlibabaMeteringRequestOk returns a tuple with the AlibabaMeteringRequest field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAlibabaMeteringRequest
 
-`func (o *MeteringUsageRecordReportInfo) SetAlibabaMeteringRequest(v ClientPushMeteringDataRequest)`
+`func (o *MeteringUsageRecordReportInfo) SetAlibabaMeteringRequest(v GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest)`
 
 SetAlibabaMeteringRequest sets AlibabaMeteringRequest field to given value.
 
@@ -106,20 +190,20 @@ HasAlibabaMeteringRequest returns a boolean if a field has been set.
 
 ### GetAlibabaMeteringResponse
 
-`func (o *MeteringUsageRecordReportInfo) GetAlibabaMeteringResponse() ClientPushMeteringDataResponseBody`
+`func (o *MeteringUsageRecordReportInfo) GetAlibabaMeteringResponse() GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody`
 
 GetAlibabaMeteringResponse returns the AlibabaMeteringResponse field if non-nil, zero value otherwise.
 
 ### GetAlibabaMeteringResponseOk
 
-`func (o *MeteringUsageRecordReportInfo) GetAlibabaMeteringResponseOk() (*ClientPushMeteringDataResponseBody, bool)`
+`func (o *MeteringUsageRecordReportInfo) GetAlibabaMeteringResponseOk() (*GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody, bool)`
 
 GetAlibabaMeteringResponseOk returns a tuple with the AlibabaMeteringResponse field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAlibabaMeteringResponse
 
-`func (o *MeteringUsageRecordReportInfo) SetAlibabaMeteringResponse(v ClientPushMeteringDataResponseBody)`
+`func (o *MeteringUsageRecordReportInfo) SetAlibabaMeteringResponse(v GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody)`
 
 SetAlibabaMeteringResponse sets AlibabaMeteringResponse field to given value.
 
@@ -206,20 +290,20 @@ HasAzureMeteringRequest returns a boolean if a field has been set.
 
 ### GetAzureMeteringResponse
 
-`func (o *MeteringUsageRecordReportInfo) GetAzureMeteringResponse() GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1BatchUsageEventOkResponse`
+`func (o *MeteringUsageRecordReportInfo) GetAzureMeteringResponse() Marketplacemeteringv1BatchUsageEventOkResponse`
 
 GetAzureMeteringResponse returns the AzureMeteringResponse field if non-nil, zero value otherwise.
 
 ### GetAzureMeteringResponseOk
 
-`func (o *MeteringUsageRecordReportInfo) GetAzureMeteringResponseOk() (*GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1BatchUsageEventOkResponse, bool)`
+`func (o *MeteringUsageRecordReportInfo) GetAzureMeteringResponseOk() (*Marketplacemeteringv1BatchUsageEventOkResponse, bool)`
 
 GetAzureMeteringResponseOk returns a tuple with the AzureMeteringResponse field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAzureMeteringResponse
 
-`func (o *MeteringUsageRecordReportInfo) SetAzureMeteringResponse(v GithubComSugerioMarketplaceServiceThirdPartyAzureSdkMarketplacemeteringv1BatchUsageEventOkResponse)`
+`func (o *MeteringUsageRecordReportInfo) SetAzureMeteringResponse(v Marketplacemeteringv1BatchUsageEventOkResponse)`
 
 SetAzureMeteringResponse sets AzureMeteringResponse field to given value.
 
@@ -554,6 +638,106 @@ SetNewDecimalParts sets NewDecimalParts field to given value.
 
 HasNewDecimalParts returns a boolean if a field has been set.
 
+### GetOracleMeteringRequest
+
+`func (o *MeteringUsageRecordReportInfo) GetOracleMeteringRequest() OracleMeteringRequest`
+
+GetOracleMeteringRequest returns the OracleMeteringRequest field if non-nil, zero value otherwise.
+
+### GetOracleMeteringRequestOk
+
+`func (o *MeteringUsageRecordReportInfo) GetOracleMeteringRequestOk() (*OracleMeteringRequest, bool)`
+
+GetOracleMeteringRequestOk returns a tuple with the OracleMeteringRequest field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOracleMeteringRequest
+
+`func (o *MeteringUsageRecordReportInfo) SetOracleMeteringRequest(v OracleMeteringRequest)`
+
+SetOracleMeteringRequest sets OracleMeteringRequest field to given value.
+
+### HasOracleMeteringRequest
+
+`func (o *MeteringUsageRecordReportInfo) HasOracleMeteringRequest() bool`
+
+HasOracleMeteringRequest returns a boolean if a field has been set.
+
+### GetOracleMeteringResponse
+
+`func (o *MeteringUsageRecordReportInfo) GetOracleMeteringResponse() OracleMeteringResponse`
+
+GetOracleMeteringResponse returns the OracleMeteringResponse field if non-nil, zero value otherwise.
+
+### GetOracleMeteringResponseOk
+
+`func (o *MeteringUsageRecordReportInfo) GetOracleMeteringResponseOk() (*OracleMeteringResponse, bool)`
+
+GetOracleMeteringResponseOk returns a tuple with the OracleMeteringResponse field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOracleMeteringResponse
+
+`func (o *MeteringUsageRecordReportInfo) SetOracleMeteringResponse(v OracleMeteringResponse)`
+
+SetOracleMeteringResponse sets OracleMeteringResponse field to given value.
+
+### HasOracleMeteringResponse
+
+`func (o *MeteringUsageRecordReportInfo) HasOracleMeteringResponse() bool`
+
+HasOracleMeteringResponse returns a boolean if a field has been set.
+
+### GetOracleTimeUsageEnded
+
+`func (o *MeteringUsageRecordReportInfo) GetOracleTimeUsageEnded() string`
+
+GetOracleTimeUsageEnded returns the OracleTimeUsageEnded field if non-nil, zero value otherwise.
+
+### GetOracleTimeUsageEndedOk
+
+`func (o *MeteringUsageRecordReportInfo) GetOracleTimeUsageEndedOk() (*string, bool)`
+
+GetOracleTimeUsageEndedOk returns a tuple with the OracleTimeUsageEnded field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOracleTimeUsageEnded
+
+`func (o *MeteringUsageRecordReportInfo) SetOracleTimeUsageEnded(v string)`
+
+SetOracleTimeUsageEnded sets OracleTimeUsageEnded field to given value.
+
+### HasOracleTimeUsageEnded
+
+`func (o *MeteringUsageRecordReportInfo) HasOracleTimeUsageEnded() bool`
+
+HasOracleTimeUsageEnded returns a boolean if a field has been set.
+
+### GetOracleTimeUsageStarted
+
+`func (o *MeteringUsageRecordReportInfo) GetOracleTimeUsageStarted() string`
+
+GetOracleTimeUsageStarted returns the OracleTimeUsageStarted field if non-nil, zero value otherwise.
+
+### GetOracleTimeUsageStartedOk
+
+`func (o *MeteringUsageRecordReportInfo) GetOracleTimeUsageStartedOk() (*string, bool)`
+
+GetOracleTimeUsageStartedOk returns a tuple with the OracleTimeUsageStarted field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOracleTimeUsageStarted
+
+`func (o *MeteringUsageRecordReportInfo) SetOracleTimeUsageStarted(v string)`
+
+SetOracleTimeUsageStarted sets OracleTimeUsageStarted field to given value.
+
+### HasOracleTimeUsageStarted
+
+`func (o *MeteringUsageRecordReportInfo) HasOracleTimeUsageStarted() bool`
+
+HasOracleTimeUsageStarted returns a boolean if a field has been set.
+
 ### GetPartner
 
 `func (o *MeteringUsageRecordReportInfo) GetPartner() string`
@@ -628,6 +812,56 @@ SetReportedRecords sets ReportedRecords field to given value.
 `func (o *MeteringUsageRecordReportInfo) HasReportedRecords() bool`
 
 HasReportedRecords returns a boolean if a field has been set.
+
+### GetSnowflakeEventTimestamp
+
+`func (o *MeteringUsageRecordReportInfo) GetSnowflakeEventTimestamp() string`
+
+GetSnowflakeEventTimestamp returns the SnowflakeEventTimestamp field if non-nil, zero value otherwise.
+
+### GetSnowflakeEventTimestampOk
+
+`func (o *MeteringUsageRecordReportInfo) GetSnowflakeEventTimestampOk() (*string, bool)`
+
+GetSnowflakeEventTimestampOk returns a tuple with the SnowflakeEventTimestamp field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSnowflakeEventTimestamp
+
+`func (o *MeteringUsageRecordReportInfo) SetSnowflakeEventTimestamp(v string)`
+
+SetSnowflakeEventTimestamp sets SnowflakeEventTimestamp field to given value.
+
+### HasSnowflakeEventTimestamp
+
+`func (o *MeteringUsageRecordReportInfo) HasSnowflakeEventTimestamp() bool`
+
+HasSnowflakeEventTimestamp returns a boolean if a field has been set.
+
+### GetSnowflakeMeteringCharges
+
+`func (o *MeteringUsageRecordReportInfo) GetSnowflakeMeteringCharges() []SnowflakeMeteringCharge`
+
+GetSnowflakeMeteringCharges returns the SnowflakeMeteringCharges field if non-nil, zero value otherwise.
+
+### GetSnowflakeMeteringChargesOk
+
+`func (o *MeteringUsageRecordReportInfo) GetSnowflakeMeteringChargesOk() (*[]SnowflakeMeteringCharge, bool)`
+
+GetSnowflakeMeteringChargesOk returns a tuple with the SnowflakeMeteringCharges field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSnowflakeMeteringCharges
+
+`func (o *MeteringUsageRecordReportInfo) SetSnowflakeMeteringCharges(v []SnowflakeMeteringCharge)`
+
+SetSnowflakeMeteringCharges sets SnowflakeMeteringCharges field to given value.
+
+### HasSnowflakeMeteringCharges
+
+`func (o *MeteringUsageRecordReportInfo) HasSnowflakeMeteringCharges() bool`
+
+HasSnowflakeMeteringCharges returns a boolean if a field has been set.
 
 ### GetStartTime
 

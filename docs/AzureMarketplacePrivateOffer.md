@@ -5,12 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Schema** | Pointer to **string** |  | [optional] 
-**AcceptBy** | Pointer to **time.Time** | in format YYYY-MM-DD | [optional] 
+**AcceptBy** | Pointer to **string** | in format YYYY-MM-DD | [optional] 
 **AcceptanceLinks** | Pointer to [**[]AzureMarketplacePrivateOfferAcceptanceLink**](AzureMarketplacePrivateOfferAcceptanceLink.md) |  | [optional] 
 **Beneficiaries** | Pointer to [**[]AzureMarketplacePrivateOfferBeneficiary**](AzureMarketplacePrivateOfferBeneficiary.md) |  | [optional] 
 **CustomerContractRenewal** | Pointer to **bool** | If true, it is a renewal offer for an existing customer. | [optional] 
+**CustomerNotificationContacts** | Pointer to **[]string** | Up to 5 customer email addresses Microsoft notifies about the private offer (private-offer schema 2026-09-01+). Read back from Azure; Suger does not set it. | [optional] 
 **ETag** | Pointer to **string** |  | [optional] 
-**End** | Pointer to **time.Time** | in format YYYY-MM-DD | [optional] 
+**End** | Pointer to **string** | in format YYYY-MM-DD | [optional] 
 **Id** | Pointer to **string** | in format of \&quot;private-offer/private-offer-durable-id\&quot; | [optional] 
 **LastModified** | Pointer to **time.Time** | in format YYYY-MM-DD | [optional] 
 **Name** | Pointer to **string** |  | [optional] 
@@ -21,7 +22,8 @@ Name | Type | Description | Notes
 **Pricing** | Pointer to [**[]AzureMarketplacePrivateOfferPricing**](AzureMarketplacePrivateOfferPricing.md) | Up to 10 pricing entries are allowed. | [optional] 
 **PrivateOfferType** | Pointer to [**AzureMarketplacePrivateOfferType**](AzureMarketplacePrivateOfferType.md) |  | [optional] 
 **ResourceName** | Pointer to **string** |  | [optional] 
-**Start** | Pointer to **time.Time** | in format YYYY-MM-DD, if VariableStartDate &#x3D; true, this field should be empty. | [optional] 
+**SingleClickPurchaseEnabled** | Pointer to **bool** | Microsoft&#39;s single-click purchase (private-offer schema 2026-09-01+): the customer accepts and buys in one step in the Azure Portal, and the subscription auto-activates and starts billing at purchase or on the plan&#39;s activationDate. Under it the offer has a variable start and no start or end date, and its acceptBy is the purchase deadline. Always sent, explicitly false when off: Partner Center defaults it on for new private offers and the API&#39;s default when the field is omitted is not documented. | [optional] 
+**Start** | Pointer to **string** | NOTE: Azure private offer dates are date-only (YYYY-MM-DD), NOT date-time. Azure requires Start to be the first day of a month and End to be the last day of a month. Do NOT add format:\&quot;date-time\&quot; tag — it causes the TS SDK (orval useDates:true) to generate Date type, which then gets serialized as \&quot;2027-04-30T00:00:00.000Z\&quot; and breaks Go backend validation that parses with time.Parse(\&quot;2006-01-02\&quot;, ...). | [optional] 
 **State** | Pointer to [**AzureMarketplacePrivateOfferState**](AzureMarketplacePrivateOfferState.md) |  | [optional] 
 **SubState** | Pointer to [**AzureMarketplacePrivateOfferSubState**](AzureMarketplacePrivateOfferSubState.md) |  | [optional] 
 **TermsAndConditionsDocSasUrl** | Pointer to **string** | Only applicable to private offers with privateOfferType &#x3D; customerPromotion || cspPromotion | [optional] 
@@ -76,20 +78,20 @@ HasSchema returns a boolean if a field has been set.
 
 ### GetAcceptBy
 
-`func (o *AzureMarketplacePrivateOffer) GetAcceptBy() time.Time`
+`func (o *AzureMarketplacePrivateOffer) GetAcceptBy() string`
 
 GetAcceptBy returns the AcceptBy field if non-nil, zero value otherwise.
 
 ### GetAcceptByOk
 
-`func (o *AzureMarketplacePrivateOffer) GetAcceptByOk() (*time.Time, bool)`
+`func (o *AzureMarketplacePrivateOffer) GetAcceptByOk() (*string, bool)`
 
 GetAcceptByOk returns a tuple with the AcceptBy field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAcceptBy
 
-`func (o *AzureMarketplacePrivateOffer) SetAcceptBy(v time.Time)`
+`func (o *AzureMarketplacePrivateOffer) SetAcceptBy(v string)`
 
 SetAcceptBy sets AcceptBy field to given value.
 
@@ -174,6 +176,31 @@ SetCustomerContractRenewal sets CustomerContractRenewal field to given value.
 
 HasCustomerContractRenewal returns a boolean if a field has been set.
 
+### GetCustomerNotificationContacts
+
+`func (o *AzureMarketplacePrivateOffer) GetCustomerNotificationContacts() []string`
+
+GetCustomerNotificationContacts returns the CustomerNotificationContacts field if non-nil, zero value otherwise.
+
+### GetCustomerNotificationContactsOk
+
+`func (o *AzureMarketplacePrivateOffer) GetCustomerNotificationContactsOk() (*[]string, bool)`
+
+GetCustomerNotificationContactsOk returns a tuple with the CustomerNotificationContacts field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCustomerNotificationContacts
+
+`func (o *AzureMarketplacePrivateOffer) SetCustomerNotificationContacts(v []string)`
+
+SetCustomerNotificationContacts sets CustomerNotificationContacts field to given value.
+
+### HasCustomerNotificationContacts
+
+`func (o *AzureMarketplacePrivateOffer) HasCustomerNotificationContacts() bool`
+
+HasCustomerNotificationContacts returns a boolean if a field has been set.
+
 ### GetETag
 
 `func (o *AzureMarketplacePrivateOffer) GetETag() string`
@@ -201,20 +228,20 @@ HasETag returns a boolean if a field has been set.
 
 ### GetEnd
 
-`func (o *AzureMarketplacePrivateOffer) GetEnd() time.Time`
+`func (o *AzureMarketplacePrivateOffer) GetEnd() string`
 
 GetEnd returns the End field if non-nil, zero value otherwise.
 
 ### GetEndOk
 
-`func (o *AzureMarketplacePrivateOffer) GetEndOk() (*time.Time, bool)`
+`func (o *AzureMarketplacePrivateOffer) GetEndOk() (*string, bool)`
 
 GetEndOk returns a tuple with the End field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetEnd
 
-`func (o *AzureMarketplacePrivateOffer) SetEnd(v time.Time)`
+`func (o *AzureMarketplacePrivateOffer) SetEnd(v string)`
 
 SetEnd sets End field to given value.
 
@@ -474,22 +501,47 @@ SetResourceName sets ResourceName field to given value.
 
 HasResourceName returns a boolean if a field has been set.
 
+### GetSingleClickPurchaseEnabled
+
+`func (o *AzureMarketplacePrivateOffer) GetSingleClickPurchaseEnabled() bool`
+
+GetSingleClickPurchaseEnabled returns the SingleClickPurchaseEnabled field if non-nil, zero value otherwise.
+
+### GetSingleClickPurchaseEnabledOk
+
+`func (o *AzureMarketplacePrivateOffer) GetSingleClickPurchaseEnabledOk() (*bool, bool)`
+
+GetSingleClickPurchaseEnabledOk returns a tuple with the SingleClickPurchaseEnabled field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSingleClickPurchaseEnabled
+
+`func (o *AzureMarketplacePrivateOffer) SetSingleClickPurchaseEnabled(v bool)`
+
+SetSingleClickPurchaseEnabled sets SingleClickPurchaseEnabled field to given value.
+
+### HasSingleClickPurchaseEnabled
+
+`func (o *AzureMarketplacePrivateOffer) HasSingleClickPurchaseEnabled() bool`
+
+HasSingleClickPurchaseEnabled returns a boolean if a field has been set.
+
 ### GetStart
 
-`func (o *AzureMarketplacePrivateOffer) GetStart() time.Time`
+`func (o *AzureMarketplacePrivateOffer) GetStart() string`
 
 GetStart returns the Start field if non-nil, zero value otherwise.
 
 ### GetStartOk
 
-`func (o *AzureMarketplacePrivateOffer) GetStartOk() (*time.Time, bool)`
+`func (o *AzureMarketplacePrivateOffer) GetStartOk() (*string, bool)`
 
 GetStartOk returns a tuple with the Start field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStart
 
-`func (o *AzureMarketplacePrivateOffer) SetStart(v time.Time)`
+`func (o *AzureMarketplacePrivateOffer) SetStart(v string)`
 
 SetStart sets Start field to given value.
 

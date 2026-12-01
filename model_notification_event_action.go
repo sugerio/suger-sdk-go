@@ -30,8 +30,43 @@ const (
 	NotificationEventAction_CLOSE NotificationEventAction = "CLOSE"
 	NotificationEventAction_CREATE NotificationEventAction = "CREATE"
 	NotificationEventAction_DELETE NotificationEventAction = "DELETE"
+	NotificationEventAction_ADD_TAG NotificationEventAction = "ADD_TAG"
+	NotificationEventAction_DELETE_TAG NotificationEventAction = "DELETE_TAG"
 	NotificationEventAction_ARCHIVE NotificationEventAction = "ARCHIVE"
+	NotificationEventAction_PENDING_CREATE NotificationEventAction = "PENDING_CREATE"
+	NotificationEventAction_CREATE_FAILED NotificationEventAction = "CREATE_FAILED"
+	NotificationEventAction_ACTIVE NotificationEventAction = "ACTIVE"
+	NotificationEventAction_VOID NotificationEventAction = "VOID"
 	NotificationEventAction_DISBURSE NotificationEventAction = "DISBURSE"
+	NotificationEventAction_INVITE NotificationEventAction = "INVITE"
+	NotificationEventAction_SUBMIT NotificationEventAction = "SUBMIT"
+	NotificationEventAction_SUBMIT_PENDING_COLLABORATION NotificationEventAction = "SUBMIT_PENDING_COLLABORATION"
+	NotificationEventAction_SUBMIT_DEAL_REGISTRATION NotificationEventAction = "SUBMIT_DEAL_REGISTRATION"
+	NotificationEventAction_ACCEPT_COLLABORATION NotificationEventAction = "ACCEPT_COLLABORATION"
+	NotificationEventAction_DECLINE_COLLABORATION NotificationEventAction = "DECLINE_COLLABORATION"
+	NotificationEventAction_UPDATE_RELATIONSHIP_TYPE NotificationEventAction = "UPDATE_RELATIONSHIP_TYPE"
+	NotificationEventAction_SHARE NotificationEventAction = "SHARE"
+	NotificationEventAction_WON NotificationEventAction = "WON"
+	NotificationEventAction_CLOSE_WON_REMINDER NotificationEventAction = "CLOSE_WON_REMINDER"
+	NotificationEventAction_EMAIL_RECEIVED NotificationEventAction = "EMAIL_RECEIVED"
+	NotificationEventAction_CLOSE_LOST NotificationEventAction = "CLOSE_LOST"
+	NotificationEventAction_PAST_CLOSE_DATE NotificationEventAction = "PAST_CLOSE_DATE"
+	NotificationEventAction_PENDING NotificationEventAction = "PENDING"
+	NotificationEventAction_PAYMENT_SENT NotificationEventAction = "PAYMENT_SENT"
+	NotificationEventAction_PAYMENT_CONFIRMED NotificationEventAction = "PAYMENT_CONFIRMED"
+	NotificationEventAction_PAYMENT_REJECTED NotificationEventAction = "PAYMENT_REJECTED"
+	NotificationEventAction_AUTO_CONFIRMED NotificationEventAction = "AUTO_CONFIRMED"
+	NotificationEventAction_CLAWBACK NotificationEventAction = "CLAWBACK"
+	NotificationEventAction_UPDATE_PROPOSED NotificationEventAction = "UPDATE_PROPOSED"
+	NotificationEventAction_UPDATE_APPROVED NotificationEventAction = "UPDATE_APPROVED"
+	NotificationEventAction_UPDATE_REJECTED NotificationEventAction = "UPDATE_REJECTED"
+	NotificationEventAction_COMMISSION_TERMS_UPDATED NotificationEventAction = "COMMISSION_TERMS_UPDATED"
+	NotificationEventAction_DEAL_UPDATED NotificationEventAction = "DEAL_UPDATED"
+	NotificationEventAction_HISTORY NotificationEventAction = "HISTORY"
+	NotificationEventAction_PARTNER_REMOVED NotificationEventAction = "PARTNER_REMOVED"
+	NotificationEventAction_ASSIGN NotificationEventAction = "ASSIGN"
+	NotificationEventAction_NEW_AWS_TEAM_MEMBER NotificationEventAction = "NEW_AWS_TEAM_MEMBER"
+	NotificationEventAction_DEAL_OWNER_ASSIGNED NotificationEventAction = "DEAL_OWNER_ASSIGNED"
 	NotificationEventAction_END_SOON NotificationEventAction = "END_SOON"
 	NotificationEventAction_EXPIRE NotificationEventAction = "EXPIRE"
 	NotificationEventAction_EXPIRE_SOON NotificationEventAction = "EXPIRE_SOON"
@@ -45,25 +80,38 @@ const (
 	NotificationEventAction_PENDING_ACCEPTANCE NotificationEventAction = "PENDING_ACCEPTANCE"
 	NotificationEventAction_REINSTATE NotificationEventAction = "REINSTATE"
 	NotificationEventAction_REJECT NotificationEventAction = "REJECT"
+	NotificationEventAction_RENEW NotificationEventAction = "RENEW"
+	NotificationEventAction_AUTO_RENEW_OFF NotificationEventAction = "AUTO_RENEW_OFF"
+	NotificationEventAction_RENEW_SOON NotificationEventAction = "RENEW_SOON"
+	NotificationEventAction_RENEW_UPLIFT_PENDING NotificationEventAction = "RENEW_UPLIFT_PENDING"
+	NotificationEventAction_EARN NotificationEventAction = "EARN"
 	NotificationEventAction_REOPEN NotificationEventAction = "REOPEN"
 	NotificationEventAction_CHARGE NotificationEventAction = "CHARGE"
 	NotificationEventAction_REFUND NotificationEventAction = "REFUND"
 	NotificationEventAction_ISSUE NotificationEventAction = "ISSUE"
 	NotificationEventAction_SIGN NotificationEventAction = "SIGN"
+	NotificationEventAction_PENDING_PARTNER_ACTION NotificationEventAction = "PENDING_PARTNER_ACTION"
+	NotificationEventAction_TERMINATE NotificationEventAction = "TERMINATE"
 	NotificationEventAction_ROTATE_SECRET NotificationEventAction = "ROTATE_SECRET"
 	NotificationEventAction_SUSPEND NotificationEventAction = "SUSPEND"
 	NotificationEventAction_TEST NotificationEventAction = "TEST"
 	NotificationEventAction_UPDATE NotificationEventAction = "UPDATE"
-	NotificationEventAction_ACE_ENGAGEMENT_SCORE_UPDATE NotificationEventAction = "ACE_ENGAGEMENT_SCORE_UPDATE"
-	NotificationEventAction_ACE_SALES_REP_UPDATE NotificationEventAction = "ACE_SALES_REP_UPDATE"
-	NotificationEventAction_ACE_CUSTOMER_EMAIL_UPDATE NotificationEventAction = "ACE_CUSTOMER_EMAIL_UPDATE"
-	NotificationEventAction_AZURE_STATUS_UPDATE NotificationEventAction = "AZURE_STATUS_UPDATE"
 	NotificationEventAction_SUBMIT_APPROVAL_REQUEST NotificationEventAction = "SUBMIT_APPROVAL_REQUEST"
 	NotificationEventAction_REVIEW_APPROVAL_REQUEST NotificationEventAction = "REVIEW_APPROVAL_REQUEST"
+	NotificationEventAction_APPROVE_APPROVAL_REQUEST NotificationEventAction = "APPROVE_APPROVAL_REQUEST"
+	NotificationEventAction_DECLINE_APPROVAL_REQUEST NotificationEventAction = "DECLINE_APPROVAL_REQUEST"
 	NotificationEventAction_COMPLETE NotificationEventAction = "COMPLETE"
 	NotificationEventAction_FAIL NotificationEventAction = "FAIL"
+	NotificationEventAction_COMPLETE_STEP NotificationEventAction = "COMPLETE_STEP"
+	NotificationEventAction_STALLED NotificationEventAction = "STALLED"
+	NotificationEventAction_PROMOTE NotificationEventAction = "PROMOTE"
+	NotificationEventAction_CONNECTION_FAILED NotificationEventAction = "CONNECTION_FAILED"
 	NotificationEventAction_WEBHOOK NotificationEventAction = "WEBHOOK"
-	NotificationEventAction_MARKETPLACE_CONTACT_EMAIL_UPDATE NotificationEventAction = "MARKETPLACE_CONTACT_EMAIL_UPDATE"
+	NotificationEventAction_INBOUND NotificationEventAction = "INBOUND"
+	NotificationEventAction_DECLINE NotificationEventAction = "DECLINE"
+	NotificationEventAction_REGISTER_ON_BEHALF NotificationEventAction = "REGISTER_ON_BEHALF"
+	NotificationEventAction_ACCESS_REQUESTED NotificationEventAction = "ACCESS_REQUESTED"
+	NotificationEventAction_ACCESS_UPDATED NotificationEventAction = "ACCESS_UPDATED"
 )
 
 // All allowed values of NotificationEventAction enum
@@ -77,8 +125,43 @@ var AllowedNotificationEventActionEnumValues = []NotificationEventAction{
 	"CLOSE",
 	"CREATE",
 	"DELETE",
+	"ADD_TAG",
+	"DELETE_TAG",
 	"ARCHIVE",
+	"PENDING_CREATE",
+	"CREATE_FAILED",
+	"ACTIVE",
+	"VOID",
 	"DISBURSE",
+	"INVITE",
+	"SUBMIT",
+	"SUBMIT_PENDING_COLLABORATION",
+	"SUBMIT_DEAL_REGISTRATION",
+	"ACCEPT_COLLABORATION",
+	"DECLINE_COLLABORATION",
+	"UPDATE_RELATIONSHIP_TYPE",
+	"SHARE",
+	"WON",
+	"CLOSE_WON_REMINDER",
+	"EMAIL_RECEIVED",
+	"CLOSE_LOST",
+	"PAST_CLOSE_DATE",
+	"PENDING",
+	"PAYMENT_SENT",
+	"PAYMENT_CONFIRMED",
+	"PAYMENT_REJECTED",
+	"AUTO_CONFIRMED",
+	"CLAWBACK",
+	"UPDATE_PROPOSED",
+	"UPDATE_APPROVED",
+	"UPDATE_REJECTED",
+	"COMMISSION_TERMS_UPDATED",
+	"DEAL_UPDATED",
+	"HISTORY",
+	"PARTNER_REMOVED",
+	"ASSIGN",
+	"NEW_AWS_TEAM_MEMBER",
+	"DEAL_OWNER_ASSIGNED",
 	"END_SOON",
 	"EXPIRE",
 	"EXPIRE_SOON",
@@ -92,25 +175,38 @@ var AllowedNotificationEventActionEnumValues = []NotificationEventAction{
 	"PENDING_ACCEPTANCE",
 	"REINSTATE",
 	"REJECT",
+	"RENEW",
+	"AUTO_RENEW_OFF",
+	"RENEW_SOON",
+	"RENEW_UPLIFT_PENDING",
+	"EARN",
 	"REOPEN",
 	"CHARGE",
 	"REFUND",
 	"ISSUE",
 	"SIGN",
+	"PENDING_PARTNER_ACTION",
+	"TERMINATE",
 	"ROTATE_SECRET",
 	"SUSPEND",
 	"TEST",
 	"UPDATE",
-	"ACE_ENGAGEMENT_SCORE_UPDATE",
-	"ACE_SALES_REP_UPDATE",
-	"ACE_CUSTOMER_EMAIL_UPDATE",
-	"AZURE_STATUS_UPDATE",
 	"SUBMIT_APPROVAL_REQUEST",
 	"REVIEW_APPROVAL_REQUEST",
+	"APPROVE_APPROVAL_REQUEST",
+	"DECLINE_APPROVAL_REQUEST",
 	"COMPLETE",
 	"FAIL",
+	"COMPLETE_STEP",
+	"STALLED",
+	"PROMOTE",
+	"CONNECTION_FAILED",
 	"WEBHOOK",
-	"MARKETPLACE_CONTACT_EMAIL_UPDATE",
+	"INBOUND",
+	"DECLINE",
+	"REGISTER_ON_BEHALF",
+	"ACCESS_REQUESTED",
+	"ACCESS_UPDATED",
 }
 
 func (v *NotificationEventAction) UnmarshalJSON(src []byte) error {

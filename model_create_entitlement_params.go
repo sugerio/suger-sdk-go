@@ -13,6 +13,7 @@ package suger
 
 import (
 	"encoding/json"
+	"time"
 )
 
 // checks if the CreateEntitlementParams type satisfies the MappedNullable interface at compile time
@@ -22,11 +23,11 @@ var _ MappedNullable = &CreateEntitlementParams{}
 type CreateEntitlementParams struct {
 	BuyerId *string `json:"buyerId,omitempty"`
 	// The end date of the entitlement. If it is null, the entitlement will ends based on the offer. If it is in the past, the entitlement will be created as CANCELLED status.
-	EndDate *string `json:"endDate,omitempty"`
+	EndDate *time.Time `json:"endDate,omitempty"`
 	OfferId *string `json:"offerId,omitempty"`
 	OrganizationId *string `json:"organizationId,omitempty"`
 	// The start date of the entitlement. If it is null, the entitlement starts immediately. It can be in the future or in the past.
-	StartDate *string `json:"startDate,omitempty"`
+	StartDate *time.Time `json:"startDate,omitempty"`
 }
 
 // NewCreateEntitlementParams instantiates a new CreateEntitlementParams object
@@ -79,9 +80,9 @@ func (o *CreateEntitlementParams) SetBuyerId(v string) {
 }
 
 // GetEndDate returns the EndDate field value if set, zero value otherwise.
-func (o *CreateEntitlementParams) GetEndDate() string {
+func (o *CreateEntitlementParams) GetEndDate() time.Time {
 	if o == nil || IsNil(o.EndDate) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.EndDate
@@ -89,7 +90,7 @@ func (o *CreateEntitlementParams) GetEndDate() string {
 
 // GetEndDateOk returns a tuple with the EndDate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CreateEntitlementParams) GetEndDateOk() (*string, bool) {
+func (o *CreateEntitlementParams) GetEndDateOk() (*time.Time, bool) {
 	if o == nil || IsNil(o.EndDate) {
 		return nil, false
 	}
@@ -105,8 +106,8 @@ func (o *CreateEntitlementParams) HasEndDate() bool {
 	return false
 }
 
-// SetEndDate gets a reference to the given string and assigns it to the EndDate field.
-func (o *CreateEntitlementParams) SetEndDate(v string) {
+// SetEndDate gets a reference to the given time.Time and assigns it to the EndDate field.
+func (o *CreateEntitlementParams) SetEndDate(v time.Time) {
 	o.EndDate = &v
 }
 
@@ -175,9 +176,9 @@ func (o *CreateEntitlementParams) SetOrganizationId(v string) {
 }
 
 // GetStartDate returns the StartDate field value if set, zero value otherwise.
-func (o *CreateEntitlementParams) GetStartDate() string {
+func (o *CreateEntitlementParams) GetStartDate() time.Time {
 	if o == nil || IsNil(o.StartDate) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.StartDate
@@ -185,7 +186,7 @@ func (o *CreateEntitlementParams) GetStartDate() string {
 
 // GetStartDateOk returns a tuple with the StartDate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CreateEntitlementParams) GetStartDateOk() (*string, bool) {
+func (o *CreateEntitlementParams) GetStartDateOk() (*time.Time, bool) {
 	if o == nil || IsNil(o.StartDate) {
 		return nil, false
 	}
@@ -201,8 +202,8 @@ func (o *CreateEntitlementParams) HasStartDate() bool {
 	return false
 }
 
-// SetStartDate gets a reference to the given string and assigns it to the StartDate field.
-func (o *CreateEntitlementParams) SetStartDate(v string) {
+// SetStartDate gets a reference to the given time.Time and assigns it to the StartDate field.
+func (o *CreateEntitlementParams) SetStartDate(v time.Time) {
 	o.StartDate = &v
 }
 

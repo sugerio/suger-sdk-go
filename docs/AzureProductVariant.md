@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **ReferenceVariantID** | Pointer to **string** |  | [optional] 
 **ResourceType** | Pointer to **string** |  | [optional] 
 **State** | Pointer to **string** |  | [optional] 
+**SubType** | Pointer to [**AzureProductVariantSubType**](AzureProductVariantSubType.md) |  | [optional] 
 
 ## Methods
 
@@ -335,6 +336,31 @@ SetState sets State field to given value.
 `func (o *AzureProductVariant) HasState() bool`
 
 HasState returns a boolean if a field has been set.
+
+### GetSubType
+
+`func (o *AzureProductVariant) GetSubType() AzureProductVariantSubType`
+
+GetSubType returns the SubType field if non-nil, zero value otherwise.
+
+### GetSubTypeOk
+
+`func (o *AzureProductVariant) GetSubTypeOk() (*AzureProductVariantSubType, bool)`
+
+GetSubTypeOk returns a tuple with the SubType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSubType
+
+`func (o *AzureProductVariant) SetSubType(v AzureProductVariantSubType)`
+
+SetSubType sets SubType field to given value.
+
+### HasSubType
+
+`func (o *AzureProductVariant) HasSubType() bool`
+
+HasSubType returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -13,8 +13,8 @@ import (
 	"context"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	openapiclient "github.com/sugerio/suger-sdk-go"
 	"testing"
+	openapiclient "github.com/sugerio/suger-sdk-go"
 )
 
 func Test_suger_OfferAPIService(t *testing.T) {
@@ -24,7 +24,7 @@ func Test_suger_OfferAPIService(t *testing.T) {
 
 	t.Run("Test OfferAPIService CancelOffer", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var offerId string
@@ -39,7 +39,7 @@ func Test_suger_OfferAPIService(t *testing.T) {
 
 	t.Run("Test OfferAPIService CreateOffer", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 
@@ -53,7 +53,7 @@ func Test_suger_OfferAPIService(t *testing.T) {
 
 	t.Run("Test OfferAPIService CreateOrUpdateDraftOffer", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 
@@ -67,7 +67,7 @@ func Test_suger_OfferAPIService(t *testing.T) {
 
 	t.Run("Test OfferAPIService DeleteOffer", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var offerId string
@@ -82,7 +82,7 @@ func Test_suger_OfferAPIService(t *testing.T) {
 
 	t.Run("Test OfferAPIService ExtendPrivateOfferExpiryDate", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var offerId string
@@ -97,7 +97,7 @@ func Test_suger_OfferAPIService(t *testing.T) {
 
 	t.Run("Test OfferAPIService GetOffer", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var offerId string
@@ -112,7 +112,7 @@ func Test_suger_OfferAPIService(t *testing.T) {
 
 	t.Run("Test OfferAPIService GetOfferByExternalId", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var offerExternalId string
@@ -127,7 +127,7 @@ func Test_suger_OfferAPIService(t *testing.T) {
 
 	t.Run("Test OfferAPIService GetOfferEula", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var offerId string
@@ -140,9 +140,24 @@ func Test_suger_OfferAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test OfferAPIService GetOfferPdf", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+		var offerId string
+
+		resp, httpRes, err := apiClient.OfferAPI.GetOfferPdf(context.Background(), orgId, offerId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test OfferAPIService GetOfferResellerEula", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var offerId string
@@ -157,7 +172,7 @@ func Test_suger_OfferAPIService(t *testing.T) {
 
 	t.Run("Test OfferAPIService ListOffers", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 
@@ -169,9 +184,23 @@ func Test_suger_OfferAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test OfferAPIService QueryOffers", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+
+		resp, httpRes, err := apiClient.OfferAPI.QueryOffers(context.Background(), orgId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test OfferAPIService SendOfferNotifications", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var offerId string
@@ -184,14 +213,44 @@ func Test_suger_OfferAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test OfferAPIService SyncOffer", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+		var offerId string
+
+		resp, httpRes, err := apiClient.OfferAPI.SyncOffer(context.Background(), orgId, offerId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test OfferAPIService UpdateOfferMetaInfo", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var offerId string
 
 		resp, httpRes, err := apiClient.OfferAPI.UpdateOfferMetaInfo(context.Background(), orgId, offerId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test OfferAPIService UpdateOfferPrice", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+		var offerId string
+
+		resp, httpRes, err := apiClient.OfferAPI.UpdateOfferPrice(context.Background(), orgId, offerId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

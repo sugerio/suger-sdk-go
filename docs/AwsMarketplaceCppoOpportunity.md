@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CreatedDate** | Pointer to **string** |  | [optional] 
+**CreatedDate** | Pointer to **time.Time** |  | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
 **Dimensions** | Pointer to [**[]AwsProductDimension**](AwsProductDimension.md) |  | [optional] 
 **ManufacturerAccountId** | Pointer to **string** |  | [optional] 
@@ -18,9 +18,11 @@ Name | Type | Description | Notes
 **Status** | Pointer to **string** |  | [optional] 
 **Terms** | Pointer to [**[]AwsMarketplaceCppoOpportunityTerm**](AwsMarketplaceCppoOpportunityTerm.md) |  | [optional] 
 **DiscountType** | Pointer to [**AwsMarketplaceCppoDiscountType**](AwsMarketplaceCppoDiscountType.md) | The following fields are not from aws catalog API, only used for cppo_out offer create. They shouldn&#39;t be read in other places because they will absent when fetch opportunity from aws catalog API. | [optional] 
+**MaximumAgreementStartDate** | Pointer to **time.Time** | Use this field to modify and control the product agreement duration. | [optional] 
 **OpportunityDurationType** | Pointer to [**AwsMarketplaceCppoDurationType**](AwsMarketplaceCppoDurationType.md) |  | [optional] 
 **OpportunityId** | Pointer to **string** |  | [optional] 
 **PartnerId** | Pointer to **string** |  | [optional] 
+**ResellerRole** | Pointer to **string** | The role of the reseller that receives the authorization: ChannelPartner or Distributor. Defaults to ChannelPartner when omitted. ChannelPartner: the channel partner uses the authorization to create CPPOs for buyers. Distributor: for AWS Brazil 2P only. partnerId must be AWS Brazil (664418980131), which creates the offer for the buyer. AWS Brazil accepts no other role. A Distributor authorization requires a SaaS product, opportunityDurationType ONE_TIME, one buyerAwsAccountIds entry, currency USD, eulaType CUSTOM, and the BR entry of metaInfo.awsCppoAcknowledgments with both acknowledgments true. Unsupported fields, such as info.awsNetPaymentTerm, are removed on create. | [optional] 
 
 ## Methods
 
@@ -43,20 +45,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetCreatedDate
 
-`func (o *AwsMarketplaceCppoOpportunity) GetCreatedDate() string`
+`func (o *AwsMarketplaceCppoOpportunity) GetCreatedDate() time.Time`
 
 GetCreatedDate returns the CreatedDate field if non-nil, zero value otherwise.
 
 ### GetCreatedDateOk
 
-`func (o *AwsMarketplaceCppoOpportunity) GetCreatedDateOk() (*string, bool)`
+`func (o *AwsMarketplaceCppoOpportunity) GetCreatedDateOk() (*time.Time, bool)`
 
 GetCreatedDateOk returns a tuple with the CreatedDate field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCreatedDate
 
-`func (o *AwsMarketplaceCppoOpportunity) SetCreatedDate(v string)`
+`func (o *AwsMarketplaceCppoOpportunity) SetCreatedDate(v time.Time)`
 
 SetCreatedDate sets CreatedDate field to given value.
 
@@ -391,6 +393,31 @@ SetDiscountType sets DiscountType field to given value.
 
 HasDiscountType returns a boolean if a field has been set.
 
+### GetMaximumAgreementStartDate
+
+`func (o *AwsMarketplaceCppoOpportunity) GetMaximumAgreementStartDate() time.Time`
+
+GetMaximumAgreementStartDate returns the MaximumAgreementStartDate field if non-nil, zero value otherwise.
+
+### GetMaximumAgreementStartDateOk
+
+`func (o *AwsMarketplaceCppoOpportunity) GetMaximumAgreementStartDateOk() (*time.Time, bool)`
+
+GetMaximumAgreementStartDateOk returns a tuple with the MaximumAgreementStartDate field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMaximumAgreementStartDate
+
+`func (o *AwsMarketplaceCppoOpportunity) SetMaximumAgreementStartDate(v time.Time)`
+
+SetMaximumAgreementStartDate sets MaximumAgreementStartDate field to given value.
+
+### HasMaximumAgreementStartDate
+
+`func (o *AwsMarketplaceCppoOpportunity) HasMaximumAgreementStartDate() bool`
+
+HasMaximumAgreementStartDate returns a boolean if a field has been set.
+
 ### GetOpportunityDurationType
 
 `func (o *AwsMarketplaceCppoOpportunity) GetOpportunityDurationType() AwsMarketplaceCppoDurationType`
@@ -465,6 +492,31 @@ SetPartnerId sets PartnerId field to given value.
 `func (o *AwsMarketplaceCppoOpportunity) HasPartnerId() bool`
 
 HasPartnerId returns a boolean if a field has been set.
+
+### GetResellerRole
+
+`func (o *AwsMarketplaceCppoOpportunity) GetResellerRole() string`
+
+GetResellerRole returns the ResellerRole field if non-nil, zero value otherwise.
+
+### GetResellerRoleOk
+
+`func (o *AwsMarketplaceCppoOpportunity) GetResellerRoleOk() (*string, bool)`
+
+GetResellerRoleOk returns a tuple with the ResellerRole field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetResellerRole
+
+`func (o *AwsMarketplaceCppoOpportunity) SetResellerRole(v string)`
+
+SetResellerRole sets ResellerRole field to given value.
+
+### HasResellerRole
+
+`func (o *AwsMarketplaceCppoOpportunity) HasResellerRole() bool`
+
+HasResellerRole returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

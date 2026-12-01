@@ -20,9 +20,11 @@ var _ MappedNullable = &AzureMarketplacePlanResource{}
 
 // AzureMarketplacePlanResource struct for AzureMarketplacePlanResource
 type AzureMarketplacePlanResource struct {
+	ContainerTechnicalConfiguration *AzureMarketplaceContainerPlanTechnicalConfiguration `json:"containerTechnicalConfiguration,omitempty"`
 	Plan *AzureMarketplacePlan `json:"plan,omitempty"`
 	PlanListing *AzureMarketplacePlanListing `json:"planListing,omitempty"`
 	PriceAndAvailabilityPlan *AzureMarketplacePriceAndAvailabilityPlan `json:"priceAndAvailabilityPlan,omitempty"`
+	VmTechnicalConfiguration *AzureMarketplaceVMPlanTechnicalConfiguration `json:"vmTechnicalConfiguration,omitempty"`
 }
 
 // NewAzureMarketplacePlanResource instantiates a new AzureMarketplacePlanResource object
@@ -40,6 +42,38 @@ func NewAzureMarketplacePlanResource() *AzureMarketplacePlanResource {
 func NewAzureMarketplacePlanResourceWithDefaults() *AzureMarketplacePlanResource {
 	this := AzureMarketplacePlanResource{}
 	return &this
+}
+
+// GetContainerTechnicalConfiguration returns the ContainerTechnicalConfiguration field value if set, zero value otherwise.
+func (o *AzureMarketplacePlanResource) GetContainerTechnicalConfiguration() AzureMarketplaceContainerPlanTechnicalConfiguration {
+	if o == nil || IsNil(o.ContainerTechnicalConfiguration) {
+		var ret AzureMarketplaceContainerPlanTechnicalConfiguration
+		return ret
+	}
+	return *o.ContainerTechnicalConfiguration
+}
+
+// GetContainerTechnicalConfigurationOk returns a tuple with the ContainerTechnicalConfiguration field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AzureMarketplacePlanResource) GetContainerTechnicalConfigurationOk() (*AzureMarketplaceContainerPlanTechnicalConfiguration, bool) {
+	if o == nil || IsNil(o.ContainerTechnicalConfiguration) {
+		return nil, false
+	}
+	return o.ContainerTechnicalConfiguration, true
+}
+
+// HasContainerTechnicalConfiguration returns a boolean if a field has been set.
+func (o *AzureMarketplacePlanResource) HasContainerTechnicalConfiguration() bool {
+	if o != nil && !IsNil(o.ContainerTechnicalConfiguration) {
+		return true
+	}
+
+	return false
+}
+
+// SetContainerTechnicalConfiguration gets a reference to the given AzureMarketplaceContainerPlanTechnicalConfiguration and assigns it to the ContainerTechnicalConfiguration field.
+func (o *AzureMarketplacePlanResource) SetContainerTechnicalConfiguration(v AzureMarketplaceContainerPlanTechnicalConfiguration) {
+	o.ContainerTechnicalConfiguration = &v
 }
 
 // GetPlan returns the Plan field value if set, zero value otherwise.
@@ -138,6 +172,38 @@ func (o *AzureMarketplacePlanResource) SetPriceAndAvailabilityPlan(v AzureMarket
 	o.PriceAndAvailabilityPlan = &v
 }
 
+// GetVmTechnicalConfiguration returns the VmTechnicalConfiguration field value if set, zero value otherwise.
+func (o *AzureMarketplacePlanResource) GetVmTechnicalConfiguration() AzureMarketplaceVMPlanTechnicalConfiguration {
+	if o == nil || IsNil(o.VmTechnicalConfiguration) {
+		var ret AzureMarketplaceVMPlanTechnicalConfiguration
+		return ret
+	}
+	return *o.VmTechnicalConfiguration
+}
+
+// GetVmTechnicalConfigurationOk returns a tuple with the VmTechnicalConfiguration field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AzureMarketplacePlanResource) GetVmTechnicalConfigurationOk() (*AzureMarketplaceVMPlanTechnicalConfiguration, bool) {
+	if o == nil || IsNil(o.VmTechnicalConfiguration) {
+		return nil, false
+	}
+	return o.VmTechnicalConfiguration, true
+}
+
+// HasVmTechnicalConfiguration returns a boolean if a field has been set.
+func (o *AzureMarketplacePlanResource) HasVmTechnicalConfiguration() bool {
+	if o != nil && !IsNil(o.VmTechnicalConfiguration) {
+		return true
+	}
+
+	return false
+}
+
+// SetVmTechnicalConfiguration gets a reference to the given AzureMarketplaceVMPlanTechnicalConfiguration and assigns it to the VmTechnicalConfiguration field.
+func (o *AzureMarketplacePlanResource) SetVmTechnicalConfiguration(v AzureMarketplaceVMPlanTechnicalConfiguration) {
+	o.VmTechnicalConfiguration = &v
+}
+
 func (o AzureMarketplacePlanResource) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -148,6 +214,9 @@ func (o AzureMarketplacePlanResource) MarshalJSON() ([]byte, error) {
 
 func (o AzureMarketplacePlanResource) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.ContainerTechnicalConfiguration) {
+		toSerialize["containerTechnicalConfiguration"] = o.ContainerTechnicalConfiguration
+	}
 	if !IsNil(o.Plan) {
 		toSerialize["plan"] = o.Plan
 	}
@@ -156,6 +225,9 @@ func (o AzureMarketplacePlanResource) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.PriceAndAvailabilityPlan) {
 		toSerialize["priceAndAvailabilityPlan"] = o.PriceAndAvailabilityPlan
+	}
+	if !IsNil(o.VmTechnicalConfiguration) {
+		toSerialize["vmTechnicalConfiguration"] = o.VmTechnicalConfiguration
 	}
 	return toSerialize, nil
 }

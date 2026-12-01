@@ -25,18 +25,26 @@ const (
 	PartnerService_ACE PartnerService = "ACE"
 	PartnerService_BIGQUERY PartnerService = "BIGQUERY"
 	PartnerService_BILLING PartnerService = "BILLING"
+	PartnerService_CALENDAR PartnerService = "CALENDAR"
 	PartnerService_CHATBOT PartnerService = "CHATBOT"
+	PartnerService_CLAUDE PartnerService = "CLAUDE"
+	PartnerService_CODEX PartnerService = "CODEX"
 	PartnerService_COSELL PartnerService = "COSELL"
 	PartnerService_CRM PartnerService = "CRM"
 	PartnerService_CPQ PartnerService = "CPQ"
 	PartnerService_DATABASE PartnerService = "DATABASE"
 	PartnerService_DRIVE PartnerService = "DRIVE"
 	PartnerService_EMAIL PartnerService = "EMAIL"
+	PartnerService_GEMINI PartnerService = "GEMINI"
+	PartnerService_LLM PartnerService = "LLM"
 	PartnerService_MARKETPLACE PartnerService = "MARKETPLACE"
+	PartnerService_MCP PartnerService = "MCP"
 	PartnerService_NETSUITE PartnerService = "NETSUITE"
 	PartnerService_PAYMENT PartnerService = "PAYMENT"
 	PartnerService_QUICKBOOKS PartnerService = "QUICKBOOKS"
 	PartnerService_STORAGE PartnerService = "STORAGE"
+	PartnerService_S3 PartnerService = "S3"
+	PartnerService_SUPPORT PartnerService = "SUPPORT"
 	PartnerService_TEAMS PartnerService = "TEAMS"
 )
 
@@ -46,18 +54,26 @@ var AllowedPartnerServiceEnumValues = []PartnerService{
 	"ACE",
 	"BIGQUERY",
 	"BILLING",
+	"CALENDAR",
 	"CHATBOT",
+	"CLAUDE",
+	"CODEX",
 	"COSELL",
 	"CRM",
 	"CPQ",
 	"DATABASE",
 	"DRIVE",
 	"EMAIL",
+	"GEMINI",
+	"LLM",
 	"MARKETPLACE",
+	"MCP",
 	"NETSUITE",
 	"PAYMENT",
 	"QUICKBOOKS",
 	"STORAGE",
+	"S3",
+	"SUPPORT",
 	"TEAMS",
 }
 

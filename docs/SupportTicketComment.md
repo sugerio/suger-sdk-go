@@ -8,7 +8,9 @@ Name | Type | Description | Notes
 **CommentText** | Pointer to **string** | When creating a new comment, only CommentText is required. | [optional] 
 **Creator** | Pointer to [**SupportTicketUser**](SupportTicketUser.md) | who created the comment | [optional] 
 **Date** | Pointer to **string** |  | [optional] 
+**Edited** | Pointer to **bool** | Edited is set when the comment was changed after it was posted (GitHub&#39;s updated_at is after its created_at). Response-only; comments are never stored on our side. | [optional] 
 **Id** | Pointer to **string** |  | [optional] 
+**Replies** | Pointer to [**[]SupportTicketComment**](SupportTicketComment.md) | Replies holds the threaded replies to this comment, oldest first. | [optional] 
 
 ## Methods
 
@@ -129,6 +131,31 @@ SetDate sets Date field to given value.
 
 HasDate returns a boolean if a field has been set.
 
+### GetEdited
+
+`func (o *SupportTicketComment) GetEdited() bool`
+
+GetEdited returns the Edited field if non-nil, zero value otherwise.
+
+### GetEditedOk
+
+`func (o *SupportTicketComment) GetEditedOk() (*bool, bool)`
+
+GetEditedOk returns a tuple with the Edited field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEdited
+
+`func (o *SupportTicketComment) SetEdited(v bool)`
+
+SetEdited sets Edited field to given value.
+
+### HasEdited
+
+`func (o *SupportTicketComment) HasEdited() bool`
+
+HasEdited returns a boolean if a field has been set.
+
 ### GetId
 
 `func (o *SupportTicketComment) GetId() string`
@@ -153,6 +180,31 @@ SetId sets Id field to given value.
 `func (o *SupportTicketComment) HasId() bool`
 
 HasId returns a boolean if a field has been set.
+
+### GetReplies
+
+`func (o *SupportTicketComment) GetReplies() []SupportTicketComment`
+
+GetReplies returns the Replies field if non-nil, zero value otherwise.
+
+### GetRepliesOk
+
+`func (o *SupportTicketComment) GetRepliesOk() (*[]SupportTicketComment, bool)`
+
+GetRepliesOk returns a tuple with the Replies field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetReplies
+
+`func (o *SupportTicketComment) SetReplies(v []SupportTicketComment)`
+
+SetReplies sets Replies field to given value.
+
+### HasReplies
+
+`func (o *SupportTicketComment) HasReplies() bool`
+
+HasReplies returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

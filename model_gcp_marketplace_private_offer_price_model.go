@@ -29,8 +29,8 @@ type GcpMarketplacePrivateOfferPriceModel struct {
 	Overage *GcpMarketplacePrivateOfferPriceModelOverage `json:"overage,omitempty"`
 	// Pay as you go.
 	Payg *GcpMarketplacePrivateOfferPriceModelPayg `json:"payg,omitempty"`
-	// such as \"PREVIOUS_CREDIT_BALANCE_POLICY_UNSPECIFIED\"
-	PreviousCreditBalancePolicy *string `json:"previousCreditBalancePolicy,omitempty"`
+	// What happens to the unused commitment balance and free credit carried from the prior installment when this one starts.
+	PreviousCreditBalancePolicy *GcpPreviousCreditBalancePolicy `json:"previousCreditBalancePolicy,omitempty"`
 }
 
 // NewGcpMarketplacePrivateOfferPriceModel instantiates a new GcpMarketplacePrivateOfferPriceModel object
@@ -243,9 +243,9 @@ func (o *GcpMarketplacePrivateOfferPriceModel) SetPayg(v GcpMarketplacePrivateOf
 }
 
 // GetPreviousCreditBalancePolicy returns the PreviousCreditBalancePolicy field value if set, zero value otherwise.
-func (o *GcpMarketplacePrivateOfferPriceModel) GetPreviousCreditBalancePolicy() string {
+func (o *GcpMarketplacePrivateOfferPriceModel) GetPreviousCreditBalancePolicy() GcpPreviousCreditBalancePolicy {
 	if o == nil || IsNil(o.PreviousCreditBalancePolicy) {
-		var ret string
+		var ret GcpPreviousCreditBalancePolicy
 		return ret
 	}
 	return *o.PreviousCreditBalancePolicy
@@ -253,7 +253,7 @@ func (o *GcpMarketplacePrivateOfferPriceModel) GetPreviousCreditBalancePolicy() 
 
 // GetPreviousCreditBalancePolicyOk returns a tuple with the PreviousCreditBalancePolicy field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GcpMarketplacePrivateOfferPriceModel) GetPreviousCreditBalancePolicyOk() (*string, bool) {
+func (o *GcpMarketplacePrivateOfferPriceModel) GetPreviousCreditBalancePolicyOk() (*GcpPreviousCreditBalancePolicy, bool) {
 	if o == nil || IsNil(o.PreviousCreditBalancePolicy) {
 		return nil, false
 	}
@@ -269,8 +269,8 @@ func (o *GcpMarketplacePrivateOfferPriceModel) HasPreviousCreditBalancePolicy() 
 	return false
 }
 
-// SetPreviousCreditBalancePolicy gets a reference to the given string and assigns it to the PreviousCreditBalancePolicy field.
-func (o *GcpMarketplacePrivateOfferPriceModel) SetPreviousCreditBalancePolicy(v string) {
+// SetPreviousCreditBalancePolicy gets a reference to the given GcpPreviousCreditBalancePolicy and assigns it to the PreviousCreditBalancePolicy field.
+func (o *GcpMarketplacePrivateOfferPriceModel) SetPreviousCreditBalancePolicy(v GcpPreviousCreditBalancePolicy) {
 	o.PreviousCreditBalancePolicy = &v
 }
 

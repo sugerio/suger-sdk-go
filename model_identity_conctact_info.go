@@ -22,9 +22,19 @@ var _ MappedNullable = &IdentityConctactInfo{}
 type IdentityConctactInfo struct {
 	CompanyLocation *string `json:"companyLocation,omitempty"`
 	CompanyName *string `json:"companyName,omitempty"`
+	// CosellPartnerMetrics holds computed metrics for partner contacts (AWS PDMs, Azure PMs, GCP contacts). Only populated for contacts with tags containing \"partner\".
+	CosellPartnerMetrics *CosellPartnerContactMetrics `json:"cosellPartnerMetrics,omitempty"`
+	// Enriched contact information from enrichment service
+	EnrichedContactInfo *CompanyContact `json:"enrichedContactInfo,omitempty"`
 	LastModifiedBy *string `json:"lastModifiedBy,omitempty"`
+	Partner *Partner `json:"partner,omitempty"`
 	PhoneNumber *string `json:"phoneNumber,omitempty"`
 	Role *string `json:"role,omitempty"`
+	// SalesforceAccountIDs and SalesforceOpportunityIDs are the Salesforce Accounts and Opportunities this contact was added to from that record's contact panel, which then lists them. Each CRM's records go under keys of their own.
+	SalesforceAccountIds []string `json:"salesforceAccountIds,omitempty"`
+	SalesforceOpportunityIds []string `json:"salesforceOpportunityIds,omitempty"`
+	// Sources records how Suger learned of this contact (ContactSource* values). It is an append-only set: writers add a value only when absent through AddContactSource, a targeted jsonb_set on this key, and never replace or remove values. Unrelated to CosellPartnerMetrics.Source, which is a co-sell field.
+	Sources []string `json:"sources,omitempty"`
 }
 
 // NewIdentityConctactInfo instantiates a new IdentityConctactInfo object
@@ -108,6 +118,70 @@ func (o *IdentityConctactInfo) SetCompanyName(v string) {
 	o.CompanyName = &v
 }
 
+// GetCosellPartnerMetrics returns the CosellPartnerMetrics field value if set, zero value otherwise.
+func (o *IdentityConctactInfo) GetCosellPartnerMetrics() CosellPartnerContactMetrics {
+	if o == nil || IsNil(o.CosellPartnerMetrics) {
+		var ret CosellPartnerContactMetrics
+		return ret
+	}
+	return *o.CosellPartnerMetrics
+}
+
+// GetCosellPartnerMetricsOk returns a tuple with the CosellPartnerMetrics field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *IdentityConctactInfo) GetCosellPartnerMetricsOk() (*CosellPartnerContactMetrics, bool) {
+	if o == nil || IsNil(o.CosellPartnerMetrics) {
+		return nil, false
+	}
+	return o.CosellPartnerMetrics, true
+}
+
+// HasCosellPartnerMetrics returns a boolean if a field has been set.
+func (o *IdentityConctactInfo) HasCosellPartnerMetrics() bool {
+	if o != nil && !IsNil(o.CosellPartnerMetrics) {
+		return true
+	}
+
+	return false
+}
+
+// SetCosellPartnerMetrics gets a reference to the given CosellPartnerContactMetrics and assigns it to the CosellPartnerMetrics field.
+func (o *IdentityConctactInfo) SetCosellPartnerMetrics(v CosellPartnerContactMetrics) {
+	o.CosellPartnerMetrics = &v
+}
+
+// GetEnrichedContactInfo returns the EnrichedContactInfo field value if set, zero value otherwise.
+func (o *IdentityConctactInfo) GetEnrichedContactInfo() CompanyContact {
+	if o == nil || IsNil(o.EnrichedContactInfo) {
+		var ret CompanyContact
+		return ret
+	}
+	return *o.EnrichedContactInfo
+}
+
+// GetEnrichedContactInfoOk returns a tuple with the EnrichedContactInfo field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *IdentityConctactInfo) GetEnrichedContactInfoOk() (*CompanyContact, bool) {
+	if o == nil || IsNil(o.EnrichedContactInfo) {
+		return nil, false
+	}
+	return o.EnrichedContactInfo, true
+}
+
+// HasEnrichedContactInfo returns a boolean if a field has been set.
+func (o *IdentityConctactInfo) HasEnrichedContactInfo() bool {
+	if o != nil && !IsNil(o.EnrichedContactInfo) {
+		return true
+	}
+
+	return false
+}
+
+// SetEnrichedContactInfo gets a reference to the given CompanyContact and assigns it to the EnrichedContactInfo field.
+func (o *IdentityConctactInfo) SetEnrichedContactInfo(v CompanyContact) {
+	o.EnrichedContactInfo = &v
+}
+
 // GetLastModifiedBy returns the LastModifiedBy field value if set, zero value otherwise.
 func (o *IdentityConctactInfo) GetLastModifiedBy() string {
 	if o == nil || IsNil(o.LastModifiedBy) {
@@ -138,6 +212,38 @@ func (o *IdentityConctactInfo) HasLastModifiedBy() bool {
 // SetLastModifiedBy gets a reference to the given string and assigns it to the LastModifiedBy field.
 func (o *IdentityConctactInfo) SetLastModifiedBy(v string) {
 	o.LastModifiedBy = &v
+}
+
+// GetPartner returns the Partner field value if set, zero value otherwise.
+func (o *IdentityConctactInfo) GetPartner() Partner {
+	if o == nil || IsNil(o.Partner) {
+		var ret Partner
+		return ret
+	}
+	return *o.Partner
+}
+
+// GetPartnerOk returns a tuple with the Partner field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *IdentityConctactInfo) GetPartnerOk() (*Partner, bool) {
+	if o == nil || IsNil(o.Partner) {
+		return nil, false
+	}
+	return o.Partner, true
+}
+
+// HasPartner returns a boolean if a field has been set.
+func (o *IdentityConctactInfo) HasPartner() bool {
+	if o != nil && !IsNil(o.Partner) {
+		return true
+	}
+
+	return false
+}
+
+// SetPartner gets a reference to the given Partner and assigns it to the Partner field.
+func (o *IdentityConctactInfo) SetPartner(v Partner) {
+	o.Partner = &v
 }
 
 // GetPhoneNumber returns the PhoneNumber field value if set, zero value otherwise.
@@ -204,6 +310,102 @@ func (o *IdentityConctactInfo) SetRole(v string) {
 	o.Role = &v
 }
 
+// GetSalesforceAccountIds returns the SalesforceAccountIds field value if set, zero value otherwise.
+func (o *IdentityConctactInfo) GetSalesforceAccountIds() []string {
+	if o == nil || IsNil(o.SalesforceAccountIds) {
+		var ret []string
+		return ret
+	}
+	return o.SalesforceAccountIds
+}
+
+// GetSalesforceAccountIdsOk returns a tuple with the SalesforceAccountIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *IdentityConctactInfo) GetSalesforceAccountIdsOk() ([]string, bool) {
+	if o == nil || IsNil(o.SalesforceAccountIds) {
+		return nil, false
+	}
+	return o.SalesforceAccountIds, true
+}
+
+// HasSalesforceAccountIds returns a boolean if a field has been set.
+func (o *IdentityConctactInfo) HasSalesforceAccountIds() bool {
+	if o != nil && !IsNil(o.SalesforceAccountIds) {
+		return true
+	}
+
+	return false
+}
+
+// SetSalesforceAccountIds gets a reference to the given []string and assigns it to the SalesforceAccountIds field.
+func (o *IdentityConctactInfo) SetSalesforceAccountIds(v []string) {
+	o.SalesforceAccountIds = v
+}
+
+// GetSalesforceOpportunityIds returns the SalesforceOpportunityIds field value if set, zero value otherwise.
+func (o *IdentityConctactInfo) GetSalesforceOpportunityIds() []string {
+	if o == nil || IsNil(o.SalesforceOpportunityIds) {
+		var ret []string
+		return ret
+	}
+	return o.SalesforceOpportunityIds
+}
+
+// GetSalesforceOpportunityIdsOk returns a tuple with the SalesforceOpportunityIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *IdentityConctactInfo) GetSalesforceOpportunityIdsOk() ([]string, bool) {
+	if o == nil || IsNil(o.SalesforceOpportunityIds) {
+		return nil, false
+	}
+	return o.SalesforceOpportunityIds, true
+}
+
+// HasSalesforceOpportunityIds returns a boolean if a field has been set.
+func (o *IdentityConctactInfo) HasSalesforceOpportunityIds() bool {
+	if o != nil && !IsNil(o.SalesforceOpportunityIds) {
+		return true
+	}
+
+	return false
+}
+
+// SetSalesforceOpportunityIds gets a reference to the given []string and assigns it to the SalesforceOpportunityIds field.
+func (o *IdentityConctactInfo) SetSalesforceOpportunityIds(v []string) {
+	o.SalesforceOpportunityIds = v
+}
+
+// GetSources returns the Sources field value if set, zero value otherwise.
+func (o *IdentityConctactInfo) GetSources() []string {
+	if o == nil || IsNil(o.Sources) {
+		var ret []string
+		return ret
+	}
+	return o.Sources
+}
+
+// GetSourcesOk returns a tuple with the Sources field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *IdentityConctactInfo) GetSourcesOk() ([]string, bool) {
+	if o == nil || IsNil(o.Sources) {
+		return nil, false
+	}
+	return o.Sources, true
+}
+
+// HasSources returns a boolean if a field has been set.
+func (o *IdentityConctactInfo) HasSources() bool {
+	if o != nil && !IsNil(o.Sources) {
+		return true
+	}
+
+	return false
+}
+
+// SetSources gets a reference to the given []string and assigns it to the Sources field.
+func (o *IdentityConctactInfo) SetSources(v []string) {
+	o.Sources = v
+}
+
 func (o IdentityConctactInfo) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -220,14 +422,32 @@ func (o IdentityConctactInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.CompanyName) {
 		toSerialize["companyName"] = o.CompanyName
 	}
+	if !IsNil(o.CosellPartnerMetrics) {
+		toSerialize["cosellPartnerMetrics"] = o.CosellPartnerMetrics
+	}
+	if !IsNil(o.EnrichedContactInfo) {
+		toSerialize["enrichedContactInfo"] = o.EnrichedContactInfo
+	}
 	if !IsNil(o.LastModifiedBy) {
 		toSerialize["lastModifiedBy"] = o.LastModifiedBy
+	}
+	if !IsNil(o.Partner) {
+		toSerialize["partner"] = o.Partner
 	}
 	if !IsNil(o.PhoneNumber) {
 		toSerialize["phoneNumber"] = o.PhoneNumber
 	}
 	if !IsNil(o.Role) {
 		toSerialize["role"] = o.Role
+	}
+	if !IsNil(o.SalesforceAccountIds) {
+		toSerialize["salesforceAccountIds"] = o.SalesforceAccountIds
+	}
+	if !IsNil(o.SalesforceOpportunityIds) {
+		toSerialize["salesforceOpportunityIds"] = o.SalesforceOpportunityIds
+	}
+	if !IsNil(o.Sources) {
+		toSerialize["sources"] = o.Sources
 	}
 	return toSerialize, nil
 }

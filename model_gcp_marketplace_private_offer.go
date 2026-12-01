@@ -56,6 +56,8 @@ type GcpMarketplacePrivateOffer struct {
 	PriceModelType *GcpMarketplacePrivateOfferPriceModelType `json:"priceModelType,omitempty"`
 	// Revenue share information for this private offer
 	PrivateOfferRevenueShare *GcpMarketplacePrivateOfferRevenueShare `json:"privateOfferRevenueShare,omitempty"`
+	// Proration controls whether GCP prorates the first installment on monthly-billed offers. When absent from the outbound payload GCP falls back to a plan-specific default, which for some commitment-discount plans is PRORATED and can surprise sellers (see CS-86474).  Send it explicitly on monthly, non-USAGE_DISCOUNT_ONLY offers. It is deliberately left unset — and dropped from the wire by omitempty — for non-monthly cadences and for USAGE_DISCOUNT_ONLY, where GCP has no prorated variant to ask for, and on an amendment that carries no policy of its own. resolveOutboundProration decides.
+	Proration *GcpMarketplaceOfferProration `json:"proration,omitempty"`
 	ProviderCancellationInternalNote *string `json:"providerCancellationInternalNote,omitempty"`
 	ProviderInfo *GcpMarketplacePrivateOfferProviderInfo `json:"providerInfo,omitempty"`
 	ProviderInternalNote *string `json:"providerInternalNote,omitempty"`
@@ -69,7 +71,8 @@ type GcpMarketplacePrivateOffer struct {
 	ServiceLevel *string `json:"serviceLevel,omitempty"`
 	UpdateTime *time.Time `json:"updateTime,omitempty"`
 	UseLegacyPartnerEula *bool `json:"useLegacyPartnerEula,omitempty"`
-	UserLabels []string `json:"userLabels,omitempty"`
+	// UserLabels are the key/value labels GCP attaches to the offer. Archiving an offer in the Producer Portal adds \"cloudmarketplace.googleapis.com/archive\": \"true\". This must stay an array of objects: it was typed []string, which made every archived offer's payload fail to unmarshal and silently stop syncing (PE-12366).
+	UserLabels []GcpMarketplaceUserLabel `json:"userLabels,omitempty"`
 }
 
 // NewGcpMarketplacePrivateOffer instantiates a new GcpMarketplacePrivateOffer object
@@ -889,6 +892,38 @@ func (o *GcpMarketplacePrivateOffer) SetPrivateOfferRevenueShare(v GcpMarketplac
 	o.PrivateOfferRevenueShare = &v
 }
 
+// GetProration returns the Proration field value if set, zero value otherwise.
+func (o *GcpMarketplacePrivateOffer) GetProration() GcpMarketplaceOfferProration {
+	if o == nil || IsNil(o.Proration) {
+		var ret GcpMarketplaceOfferProration
+		return ret
+	}
+	return *o.Proration
+}
+
+// GetProrationOk returns a tuple with the Proration field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GcpMarketplacePrivateOffer) GetProrationOk() (*GcpMarketplaceOfferProration, bool) {
+	if o == nil || IsNil(o.Proration) {
+		return nil, false
+	}
+	return o.Proration, true
+}
+
+// HasProration returns a boolean if a field has been set.
+func (o *GcpMarketplacePrivateOffer) HasProration() bool {
+	if o != nil && !IsNil(o.Proration) {
+		return true
+	}
+
+	return false
+}
+
+// SetProration gets a reference to the given GcpMarketplaceOfferProration and assigns it to the Proration field.
+func (o *GcpMarketplacePrivateOffer) SetProration(v GcpMarketplaceOfferProration) {
+	o.Proration = &v
+}
+
 // GetProviderCancellationInternalNote returns the ProviderCancellationInternalNote field value if set, zero value otherwise.
 func (o *GcpMarketplacePrivateOffer) GetProviderCancellationInternalNote() string {
 	if o == nil || IsNil(o.ProviderCancellationInternalNote) {
@@ -1242,9 +1277,9 @@ func (o *GcpMarketplacePrivateOffer) SetUseLegacyPartnerEula(v bool) {
 }
 
 // GetUserLabels returns the UserLabels field value if set, zero value otherwise.
-func (o *GcpMarketplacePrivateOffer) GetUserLabels() []string {
+func (o *GcpMarketplacePrivateOffer) GetUserLabels() []GcpMarketplaceUserLabel {
 	if o == nil || IsNil(o.UserLabels) {
-		var ret []string
+		var ret []GcpMarketplaceUserLabel
 		return ret
 	}
 	return o.UserLabels
@@ -1252,7 +1287,7 @@ func (o *GcpMarketplacePrivateOffer) GetUserLabels() []string {
 
 // GetUserLabelsOk returns a tuple with the UserLabels field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GcpMarketplacePrivateOffer) GetUserLabelsOk() ([]string, bool) {
+func (o *GcpMarketplacePrivateOffer) GetUserLabelsOk() ([]GcpMarketplaceUserLabel, bool) {
 	if o == nil || IsNil(o.UserLabels) {
 		return nil, false
 	}
@@ -1268,8 +1303,8 @@ func (o *GcpMarketplacePrivateOffer) HasUserLabels() bool {
 	return false
 }
 
-// SetUserLabels gets a reference to the given []string and assigns it to the UserLabels field.
-func (o *GcpMarketplacePrivateOffer) SetUserLabels(v []string) {
+// SetUserLabels gets a reference to the given []GcpMarketplaceUserLabel and assigns it to the UserLabels field.
+func (o *GcpMarketplacePrivateOffer) SetUserLabels(v []GcpMarketplaceUserLabel) {
 	o.UserLabels = v
 }
 
@@ -1357,6 +1392,9 @@ func (o GcpMarketplacePrivateOffer) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.PrivateOfferRevenueShare) {
 		toSerialize["privateOfferRevenueShare"] = o.PrivateOfferRevenueShare
+	}
+	if !IsNil(o.Proration) {
+		toSerialize["proration"] = o.Proration
 	}
 	if !IsNil(o.ProviderCancellationInternalNote) {
 		toSerialize["providerCancellationInternalNote"] = o.ProviderCancellationInternalNote

@@ -20,12 +20,16 @@ var _ MappedNullable = &TypesEntitlement{}
 
 // TypesEntitlement struct for TypesEntitlement
 type TypesEntitlement struct {
+	// The CustomerAWSAccountId parameter specifies the AWS account ID of the buyer.
+	CustomerAWSAccountId *string `json:"customerAWSAccountId,omitempty"`
 	// The customer identifier is a handle to each unique customer in an application. Customer identifiers are obtained through the ResolveCustomer operation in AWS Marketplace Metering Service.
 	CustomerIdentifier *string `json:"customerIdentifier,omitempty"`
 	// The dimension for which the given entitlement applies. Dimensions represent categories of capacity in a product and are specified when the product is listed in AWS Marketplace.
 	Dimension *string `json:"dimension,omitempty"`
 	// The expiration date represents the minimum date through which this entitlement is expected to remain valid. For contractual products listed on AWS Marketplace, the expiration date is the date at which the customer will renew or cancel their contract. Customers who are opting to renew their contract will still have entitlements with an expiration date.
 	ExpirationDate *string `json:"expirationDate,omitempty"`
+	// The LicenseArn is a unique identifier for a specific granted license. These are used for software purchased through AWS Marketplace.
+	LicenseArn *string `json:"licenseArn,omitempty"`
 	// The product code for which the given entitlement applies. Product codes are provided by AWS Marketplace when the product listing is created.
 	ProductCode *string `json:"productCode,omitempty"`
 	// The EntitlementValue represents the amount of capacity that the customer is entitled to for the product.
@@ -47,6 +51,38 @@ func NewTypesEntitlement() *TypesEntitlement {
 func NewTypesEntitlementWithDefaults() *TypesEntitlement {
 	this := TypesEntitlement{}
 	return &this
+}
+
+// GetCustomerAWSAccountId returns the CustomerAWSAccountId field value if set, zero value otherwise.
+func (o *TypesEntitlement) GetCustomerAWSAccountId() string {
+	if o == nil || IsNil(o.CustomerAWSAccountId) {
+		var ret string
+		return ret
+	}
+	return *o.CustomerAWSAccountId
+}
+
+// GetCustomerAWSAccountIdOk returns a tuple with the CustomerAWSAccountId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TypesEntitlement) GetCustomerAWSAccountIdOk() (*string, bool) {
+	if o == nil || IsNil(o.CustomerAWSAccountId) {
+		return nil, false
+	}
+	return o.CustomerAWSAccountId, true
+}
+
+// HasCustomerAWSAccountId returns a boolean if a field has been set.
+func (o *TypesEntitlement) HasCustomerAWSAccountId() bool {
+	if o != nil && !IsNil(o.CustomerAWSAccountId) {
+		return true
+	}
+
+	return false
+}
+
+// SetCustomerAWSAccountId gets a reference to the given string and assigns it to the CustomerAWSAccountId field.
+func (o *TypesEntitlement) SetCustomerAWSAccountId(v string) {
+	o.CustomerAWSAccountId = &v
 }
 
 // GetCustomerIdentifier returns the CustomerIdentifier field value if set, zero value otherwise.
@@ -145,6 +181,38 @@ func (o *TypesEntitlement) SetExpirationDate(v string) {
 	o.ExpirationDate = &v
 }
 
+// GetLicenseArn returns the LicenseArn field value if set, zero value otherwise.
+func (o *TypesEntitlement) GetLicenseArn() string {
+	if o == nil || IsNil(o.LicenseArn) {
+		var ret string
+		return ret
+	}
+	return *o.LicenseArn
+}
+
+// GetLicenseArnOk returns a tuple with the LicenseArn field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TypesEntitlement) GetLicenseArnOk() (*string, bool) {
+	if o == nil || IsNil(o.LicenseArn) {
+		return nil, false
+	}
+	return o.LicenseArn, true
+}
+
+// HasLicenseArn returns a boolean if a field has been set.
+func (o *TypesEntitlement) HasLicenseArn() bool {
+	if o != nil && !IsNil(o.LicenseArn) {
+		return true
+	}
+
+	return false
+}
+
+// SetLicenseArn gets a reference to the given string and assigns it to the LicenseArn field.
+func (o *TypesEntitlement) SetLicenseArn(v string) {
+	o.LicenseArn = &v
+}
+
 // GetProductCode returns the ProductCode field value if set, zero value otherwise.
 func (o *TypesEntitlement) GetProductCode() string {
 	if o == nil || IsNil(o.ProductCode) {
@@ -219,6 +287,9 @@ func (o TypesEntitlement) MarshalJSON() ([]byte, error) {
 
 func (o TypesEntitlement) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.CustomerAWSAccountId) {
+		toSerialize["customerAWSAccountId"] = o.CustomerAWSAccountId
+	}
 	if !IsNil(o.CustomerIdentifier) {
 		toSerialize["customerIdentifier"] = o.CustomerIdentifier
 	}
@@ -227,6 +298,9 @@ func (o TypesEntitlement) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ExpirationDate) {
 		toSerialize["expirationDate"] = o.ExpirationDate
+	}
+	if !IsNil(o.LicenseArn) {
+		toSerialize["licenseArn"] = o.LicenseArn
 	}
 	if !IsNil(o.ProductCode) {
 		toSerialize["productCode"] = o.ProductCode

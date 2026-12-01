@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **ExternalBuyerID** | Pointer to **string** |  | [optional] 
 **ExternalID** | Pointer to **string** |  | [optional] 
 **ExternalProductID** | Pointer to **string** |  | [optional] 
+**ExternalStatus** | Pointer to **string** |  | [optional] 
 **Id** | Pointer to **string** |  | [optional] 
 **Info** | Pointer to [**EntitlementInfo**](EntitlementInfo.md) |  | [optional] 
 **LastUpdateTime** | Pointer to **time.Time** |  | [optional] 
@@ -219,6 +220,31 @@ SetExternalProductID sets ExternalProductID field to given value.
 `func (o *WorkloadEntitlement) HasExternalProductID() bool`
 
 HasExternalProductID returns a boolean if a field has been set.
+
+### GetExternalStatus
+
+`func (o *WorkloadEntitlement) GetExternalStatus() string`
+
+GetExternalStatus returns the ExternalStatus field if non-nil, zero value otherwise.
+
+### GetExternalStatusOk
+
+`func (o *WorkloadEntitlement) GetExternalStatusOk() (*string, bool)`
+
+GetExternalStatusOk returns a tuple with the ExternalStatus field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetExternalStatus
+
+`func (o *WorkloadEntitlement) SetExternalStatus(v string)`
+
+SetExternalStatus sets ExternalStatus field to given value.
+
+### HasExternalStatus
+
+`func (o *WorkloadEntitlement) HasExternalStatus() bool`
+
+HasExternalStatus returns a boolean if a field has been set.
 
 ### GetId
 

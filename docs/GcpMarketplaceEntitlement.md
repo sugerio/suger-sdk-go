@@ -12,8 +12,8 @@ Name | Type | Description | Notes
 **MessageToUser** | Pointer to **string** | Provider-supplied message that is displayed to the end user. Currently this is used to communicate progress and ETA for provisioning. This field can be updated only when a user is waiting for an action from the provider, i.e. entitlement state is EntitlementState.ENTITLEMENT_ACTIVATION_REQUESTED or EntitlementState.ENTITLEMENT_PENDING_PLAN_CHANGE_APPROVAL. This field is cleared automatically when the entitlement state changes. | [optional] 
 **Name** | Pointer to **string** | The resource name of the entitlement. Entitlement names have the form of &#x60;providers/{provider_id}/entitlements/{entitlement_id}&#x60;. | [optional] 
 **NewOfferDuration** | Pointer to **string** | in ISO 8601 duration format, such as \&quot;P2Y3M\&quot;. For Marketplace pub/sub event. | [optional] 
-**NewOfferEndTime** | Pointer to **string** | Output only. The end time of the new offer. Field is empty if the pending plan change is not moving to an offer. If the offer was created with a term instead of a specified end date, this field is empty. | [optional] 
-**NewOfferStartTime** | Pointer to **string** | Output only. The start time of the new offer. Field is empty if the pending plan change is not moving to an offer. | [optional] 
+**NewOfferEndTime** | Pointer to **time.Time** | Output only. The end time of the new offer. Field is empty if the pending plan change is not moving to an offer. If the offer was created with a term instead of a specified end date, this field is empty. | [optional] 
+**NewOfferStartTime** | Pointer to **time.Time** | Output only. The start time of the new offer. Field is empty if the pending plan change is not moving to an offer. | [optional] 
 **NewPendingOffer** | Pointer to **string** | The name of the offer the entitlement is switching to upon a pending plan change. Only exists if the pending plan change is moving to an offer. Format: &#39;projects/{project}/services/{service}/privateOffers/{offer-id}&#39; OR &#39;projects/{project}/services/{service}/standardOffers/{offer-id}&#39;, depending on whether the offer is private or public. | [optional] 
 **NewPendingOfferDuration** | Pointer to **string** | The offer duration of the new offer in ISO 8601 duration format. Field is empty if the pending plan change is not moving to an offer since the entitlement is not pending, only the plan change is pending. | [optional] 
 **NewPendingPlan** | Pointer to **string** | The identifier of the pending new plan. Required if the product has plans and the entitlement has a pending plan change. | [optional] 
@@ -253,20 +253,20 @@ HasNewOfferDuration returns a boolean if a field has been set.
 
 ### GetNewOfferEndTime
 
-`func (o *GcpMarketplaceEntitlement) GetNewOfferEndTime() string`
+`func (o *GcpMarketplaceEntitlement) GetNewOfferEndTime() time.Time`
 
 GetNewOfferEndTime returns the NewOfferEndTime field if non-nil, zero value otherwise.
 
 ### GetNewOfferEndTimeOk
 
-`func (o *GcpMarketplaceEntitlement) GetNewOfferEndTimeOk() (*string, bool)`
+`func (o *GcpMarketplaceEntitlement) GetNewOfferEndTimeOk() (*time.Time, bool)`
 
 GetNewOfferEndTimeOk returns a tuple with the NewOfferEndTime field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetNewOfferEndTime
 
-`func (o *GcpMarketplaceEntitlement) SetNewOfferEndTime(v string)`
+`func (o *GcpMarketplaceEntitlement) SetNewOfferEndTime(v time.Time)`
 
 SetNewOfferEndTime sets NewOfferEndTime field to given value.
 
@@ -278,20 +278,20 @@ HasNewOfferEndTime returns a boolean if a field has been set.
 
 ### GetNewOfferStartTime
 
-`func (o *GcpMarketplaceEntitlement) GetNewOfferStartTime() string`
+`func (o *GcpMarketplaceEntitlement) GetNewOfferStartTime() time.Time`
 
 GetNewOfferStartTime returns the NewOfferStartTime field if non-nil, zero value otherwise.
 
 ### GetNewOfferStartTimeOk
 
-`func (o *GcpMarketplaceEntitlement) GetNewOfferStartTimeOk() (*string, bool)`
+`func (o *GcpMarketplaceEntitlement) GetNewOfferStartTimeOk() (*time.Time, bool)`
 
 GetNewOfferStartTimeOk returns a tuple with the NewOfferStartTime field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetNewOfferStartTime
 
-`func (o *GcpMarketplaceEntitlement) SetNewOfferStartTime(v string)`
+`func (o *GcpMarketplaceEntitlement) SetNewOfferStartTime(v time.Time)`
 
 SetNewOfferStartTime sets NewOfferStartTime field to given value.
 

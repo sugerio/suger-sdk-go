@@ -6,11 +6,14 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **BillingFrequency** | Pointer to [**AzureMarketplaceTerm**](AzureMarketplaceTerm.md) | billingFrequency defines the frequency of the billing for recurring price. | [optional] 
 **BillingTerm** | Pointer to [**AzureMarketplaceTerm**](AzureMarketplaceTerm.md) |  | [optional] 
-**ContractDuration** | Pointer to [**AzureMarketplaceTerm**](AzureMarketplaceTerm.md) | contractDuration defines the duration of the contract, should always be “year” with value 1 or 2 or 3 | [optional] 
+**ContractDuration** | Pointer to [**AzureMarketplaceTerm**](AzureMarketplaceTerm.md) | contractDuration defines the duration of the contract: month terms 1-120 (excluding multiples of 12 — use the year unit instead) or year terms 1-10. Custom (non-plan-derived) values require the early-access pricing schema 2026-07-01-preview1. | [optional] 
 **FlexibleSchedule** | Pointer to [**AzureMarketplacePriceFlexibleSchedule**](AzureMarketplacePriceFlexibleSchedule.md) | flexibleSchedule defines the payment installments for flexible billing. | [optional] 
 **PaymentOption** | Pointer to [**AzureMarketplaceTerm**](AzureMarketplaceTerm.md) |  | [optional] 
-**PricePerPaymentInUsd** | Pointer to **float32** |  | [optional] 
+**PricePerPaymentInUsd** | Pointer to **float32** | Using omitempty | [optional] 
 **Prices** | Pointer to [**[]AzureMarketplacePrice**](AzureMarketplacePrice.md) |  | [optional] 
+**RenewalBehavior** | Pointer to **string** | renewalBehavior controls what the subscription renews into when its term ends (pricing schema 2026-07-01, SaaS only). Values: \&quot;renewToPrivateOffer\&quot; (renew on the private offer terms while it is active, then fall back to the selected public offer term), \&quot;renewToPublicOffer\&quot; (renew directly to the selected public offer term). The 2026-07-01-preview1 names renewToBaseAtEndOfPrivateOffer / renewToBaseAtEndOfSubscription are accepted on input and normalized to the GA values on write. Pair it with renewalContractDuration (the term the subscription renews into, which must be a term published on the base public plan) and renewalBillingFrequency (a billing frequency published with that term: month or year — flexible is not allowed for a renewal). All three travel together; payloads carrying them are stamped with the 2026-07-01 pricing schema. | [optional] 
+**RenewalBillingFrequency** | Pointer to [**AzureMarketplaceTerm**](AzureMarketplaceTerm.md) |  | [optional] 
+**RenewalContractDuration** | Pointer to [**AzureMarketplaceTerm**](AzureMarketplaceTerm.md) |  | [optional] 
 
 ## Methods
 
@@ -205,6 +208,81 @@ SetPrices sets Prices field to given value.
 `func (o *AzureMarketplacePriceAndAvailabilityRecurrentPriceItem) HasPrices() bool`
 
 HasPrices returns a boolean if a field has been set.
+
+### GetRenewalBehavior
+
+`func (o *AzureMarketplacePriceAndAvailabilityRecurrentPriceItem) GetRenewalBehavior() string`
+
+GetRenewalBehavior returns the RenewalBehavior field if non-nil, zero value otherwise.
+
+### GetRenewalBehaviorOk
+
+`func (o *AzureMarketplacePriceAndAvailabilityRecurrentPriceItem) GetRenewalBehaviorOk() (*string, bool)`
+
+GetRenewalBehaviorOk returns a tuple with the RenewalBehavior field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRenewalBehavior
+
+`func (o *AzureMarketplacePriceAndAvailabilityRecurrentPriceItem) SetRenewalBehavior(v string)`
+
+SetRenewalBehavior sets RenewalBehavior field to given value.
+
+### HasRenewalBehavior
+
+`func (o *AzureMarketplacePriceAndAvailabilityRecurrentPriceItem) HasRenewalBehavior() bool`
+
+HasRenewalBehavior returns a boolean if a field has been set.
+
+### GetRenewalBillingFrequency
+
+`func (o *AzureMarketplacePriceAndAvailabilityRecurrentPriceItem) GetRenewalBillingFrequency() AzureMarketplaceTerm`
+
+GetRenewalBillingFrequency returns the RenewalBillingFrequency field if non-nil, zero value otherwise.
+
+### GetRenewalBillingFrequencyOk
+
+`func (o *AzureMarketplacePriceAndAvailabilityRecurrentPriceItem) GetRenewalBillingFrequencyOk() (*AzureMarketplaceTerm, bool)`
+
+GetRenewalBillingFrequencyOk returns a tuple with the RenewalBillingFrequency field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRenewalBillingFrequency
+
+`func (o *AzureMarketplacePriceAndAvailabilityRecurrentPriceItem) SetRenewalBillingFrequency(v AzureMarketplaceTerm)`
+
+SetRenewalBillingFrequency sets RenewalBillingFrequency field to given value.
+
+### HasRenewalBillingFrequency
+
+`func (o *AzureMarketplacePriceAndAvailabilityRecurrentPriceItem) HasRenewalBillingFrequency() bool`
+
+HasRenewalBillingFrequency returns a boolean if a field has been set.
+
+### GetRenewalContractDuration
+
+`func (o *AzureMarketplacePriceAndAvailabilityRecurrentPriceItem) GetRenewalContractDuration() AzureMarketplaceTerm`
+
+GetRenewalContractDuration returns the RenewalContractDuration field if non-nil, zero value otherwise.
+
+### GetRenewalContractDurationOk
+
+`func (o *AzureMarketplacePriceAndAvailabilityRecurrentPriceItem) GetRenewalContractDurationOk() (*AzureMarketplaceTerm, bool)`
+
+GetRenewalContractDurationOk returns a tuple with the RenewalContractDuration field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRenewalContractDuration
+
+`func (o *AzureMarketplacePriceAndAvailabilityRecurrentPriceItem) SetRenewalContractDuration(v AzureMarketplaceTerm)`
+
+SetRenewalContractDuration sets RenewalContractDuration field to given value.
+
+### HasRenewalContractDuration
+
+`func (o *AzureMarketplacePriceAndAvailabilityRecurrentPriceItem) HasRenewalContractDuration() bool`
+
+HasRenewalContractDuration returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

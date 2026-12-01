@@ -8,10 +8,18 @@ Name | Type | Description | Notes
 **AlertDaysBeforeEnd** | Pointer to **int32** | Alert days before the end of the entitlement | [optional] 
 **AlibabaEntitlements** | Pointer to [**[]ClientDescribeInstanceResponseBody**](ClientDescribeInstanceResponseBody.md) | Nullable. Alibaba Entitlements from Alibaba Marketplace. | [optional] 
 **AlibabaOrders** | Pointer to [**[]ClientDescribeOrderResponseBody**](ClientDescribeOrderResponseBody.md) | Nullable. Alibaba Orders from Alibaba Marketplace. | [optional] 
+**AnnualizedAmount** | Pointer to **float32** | AnnualizedAmount is the recurring contract value normalized to one year in Currency. Analytics converts this snapshot to USD before aggregation. A nil value means that the entitlement is usage-based, one-time, or cannot be annualized from authoritative contract terms. It is copied into entitlement-term snapshots so historical SaaS metrics do not depend on invoice frequency or payment timing. | [optional] 
 **AutoRenew** | Pointer to **bool** | Is this Entitlement Auto Renew enabled. | [optional] 
 **AwsAgreement** | Pointer to [**AwsMarketplaceAgreementV2**](AwsMarketplaceAgreementV2.md) | Nullable. AWS agreement from AWS Marketplace. | [optional] 
+**AwsAgreementPdfURL** | Pointer to **string** | AwsAgreementPdfURL is the S3 URL of the AWS Marketplace Agreement PDF. | [optional] 
+**AwsBuyerContact** | Pointer to [**AwsBuyerContactResult**](AwsBuyerContactResult.md) | AwsBuyerContact is saved through the targeted entitlement writer. Normal full-info updates retain the stored result; its presence means checked, even without a contact. | [optional] 
 **AwsChannelPartner** | Pointer to [**AwsChannelPartner**](AwsChannelPartner.md) | The AWS channel partner (reseller), only applicable if this entitlement is based on AWS CPPO offer. | [optional] 
 **AwsEntitlements** | Pointer to [**[]TypesEntitlement**](TypesEntitlement.md) | Nullable. AWS Entitlements from AWS Marketplace. | [optional] 
+**AwsLicenseArn** | Pointer to **string** | AwsLicenseArn for AWS concurrent agreement support | [optional] 
+**AwsNetPaymentTerm** | Pointer to [**NullableAwsMarketplaceNetPaymentTerm**](AwsMarketplaceNetPaymentTerm.md) | AwsNetPaymentTerm is the buyer term for purchase records and the maximum for resale authorizations. Downstream offers store only their buyer term; revenue stores only the accepted buyer term, while the linked authorization retains its maximum. | [optional] 
+**AwsOfferSetId** | Pointer to **string** | AwsOfferSetID is the AWS Marketplace OfferSet Id, available for agreements originated from an offer associated with an offerSet. | [optional] 
+**AwsRenewalTerm** | Pointer to [**AwsRenewalTerm**](AwsRenewalTerm.md) | Accepted pre-authorized auto-renewal (PAR) terms, projected from GetAgreementTerms (data-model Entity 2b). The runtime truth — carries the buyer&#39;s live opt-in and may diverge from the originating offer for amended agreements. Reuses Entity 1&#39;s type. | [optional] 
+**AzureAssetID** | Pointer to **string** | AzureAssetID is the Azure CMA AssetId (order identifier) for this entitlement. For VM offers, this differs from Entitlement.ExternalID (which stores ReferenceId for Metered Usage matching). Revenue matching uses this field as a fallback when ExternalID lookup fails. | [optional] 
 **AzureSubscriptions** | Pointer to [**[]AzureMarketplaceSubscription**](AzureMarketplaceSubscription.md) | Nullable. Azure Subscriptions from Azure Marketplace. | [optional] 
 **BillableDimensions** | Pointer to [**[]BillableDimension**](BillableDimension.md) | The dimensions for billable metric usage-based metering. It&#39;s for Suger(Stripe, Ayden) metering. | [optional] 
 **BillingCycle** | Pointer to [**BillingCycle**](BillingCycle.md) | Billing Cycle | [optional] 
@@ -21,11 +29,13 @@ Name | Type | Description | Notes
 **CommitAmount** | Pointer to **float32** | The amount that the buyer has committed to pay. It can be the sum of payment installments if applicable. | [optional] 
 **Commits** | Pointer to [**[]CommitDimension**](CommitDimension.md) | The dimensions for flatrate commitment (recurring or one-time). | [optional] 
 **Currency** | Pointer to **string** | The default Currency is USD. | [optional] 
+**DeliveryMethod** | Pointer to [**OfferDeliveryMethod**](OfferDeliveryMethod.md) | The public/private delivery method of the entitlement, derived from the linked offer&#39;s OfferType at creation time (see DeriveOfferDeliveryMethod). This is the user-facing rename of OfferVisibility; both carry the same value and OfferVisibility is retained for backwards compatibility. | [optional] 
 **Dimensions** | Pointer to [**[]MeteringDimension**](MeteringDimension.md) | The dimensions for usage-based metering. It&#39;s for usage metering in cloud marketplaces. The max size of dimensions is 50. The oversized dimensions won&#39;t be saved in the EntitlementInfo. But the dimensions can be accessed from the connected offer info or product info. | [optional] 
 **DimensionsOversized** | Pointer to **bool** | Whether the upper metering dimensions are oversized (exceed the max size 50). | [optional] 
 **DisbursedAmount** | Pointer to **float32** | The amount that has been disbursed to the seller account. | [optional] 
 **EulaType** | Pointer to [**EulaType**](EulaType.md) |  | [optional] 
 **EulaUrl** | Pointer to **string** |  | [optional] 
+**FallbackFromOffer** | Pointer to **bool** | A flag indicates that the current entitlement info is from offer (private or default/public), not awsAgreementTerms from AWS Marketplace. | [optional] 
 **GcpEntitlements** | Pointer to [**[]GcpMarketplaceEntitlement**](GcpMarketplaceEntitlement.md) | Nullable. GCP Entitlements from GCP Marketplace. | [optional] 
 **GcpPlans** | Pointer to [**[]GcpMarketplaceProductPurchaseOptionSpec**](GcpMarketplaceProductPurchaseOptionSpec.md) | Only applicable for GCP Marketplace Entitlements. | [optional] 
 **GracePeriodInDays** | Pointer to **int32** | The grace period for the offer. It is same as the TrialConfig in DirectOfferInfo. But can be overridden at the entitlement level. | [optional] 
@@ -33,6 +43,8 @@ Name | Type | Description | Notes
 **InvoicedAmount** | Pointer to **float32** | The amount that the buyer has got invoiced. | [optional] 
 **IsMeteringOverageCommit** | Pointer to **bool** | Whether the usage metering will be charged for the amount that exceeds the committed amount from the offer. | [optional] 
 **NetTermsInDays** | Pointer to **int32** | The net terms for the offer. It is same as the TrialConfig in DirectOfferInfo. But can be overridden at the entitlement level. | [optional] 
+**OfferVisibility** | Pointer to [**OfferVisibility**](OfferVisibility.md) | The public/private origin of the entitlement, derived from the linked offer&#39;s OfferType at creation time (see DeriveOfferVisibility): PUBLIC if the entitlement came through a public marketplace listing offer, PRIVATE if through a negotiated private offer. | [optional] 
+**OracleAcceptedOffer** | Pointer to [**OracleMarketplaceOffer**](OracleMarketplaceOffer.md) | Oracle accepted private-offer info, copied from the offer when it became ACTIVE. Oracle has no separate entitlement object; this is the derived copy. | [optional] 
 **PaymentInstallments** | Pointer to [**[]PaymentInstallment**](PaymentInstallment.md) | For flexible payment schedules | [optional] 
 **PaymentSchedule** | Pointer to [**PaymentScheduleType**](PaymentScheduleType.md) | The payment schedule for the entitlement. PREPAY means the buyer pays before the service is provided. POSTPAY means the buyer pays after the service is provided. | [optional] 
 **RefundCancellationPolicy** | Pointer to **string** |  | [optional] 
@@ -40,6 +52,7 @@ Name | Type | Description | Notes
 **SnowflakeOffer** | Pointer to [**SnowflakeMarketplaceOffer**](SnowflakeMarketplaceOffer.md) | Snowfalke offer info | [optional] 
 **SpaUrl** | Pointer to **string** | The URL with JWT as auth method for the entitlement SPA. It can be shared with the buyer to access the SPA without login. | [optional] 
 **TrialConfig** | Pointer to [**TrialConfig**](TrialConfig.md) | The trial configuration for the offer. It is same as the TrialConfig in DirectOfferInfo. But can be overridden at the entitlement level. | [optional] 
+**VendorName** | Pointer to **string** | VendorName is the name of the vendor/manufacturer of the product. It is populated from the product metadata (e.g., aws_marketplace_manufacturer_name attribute or AwsProduct.Description.Manufacturer). | [optional] 
 
 ## Methods
 
@@ -160,6 +173,31 @@ SetAlibabaOrders sets AlibabaOrders field to given value.
 
 HasAlibabaOrders returns a boolean if a field has been set.
 
+### GetAnnualizedAmount
+
+`func (o *EntitlementInfo) GetAnnualizedAmount() float32`
+
+GetAnnualizedAmount returns the AnnualizedAmount field if non-nil, zero value otherwise.
+
+### GetAnnualizedAmountOk
+
+`func (o *EntitlementInfo) GetAnnualizedAmountOk() (*float32, bool)`
+
+GetAnnualizedAmountOk returns a tuple with the AnnualizedAmount field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAnnualizedAmount
+
+`func (o *EntitlementInfo) SetAnnualizedAmount(v float32)`
+
+SetAnnualizedAmount sets AnnualizedAmount field to given value.
+
+### HasAnnualizedAmount
+
+`func (o *EntitlementInfo) HasAnnualizedAmount() bool`
+
+HasAnnualizedAmount returns a boolean if a field has been set.
+
 ### GetAutoRenew
 
 `func (o *EntitlementInfo) GetAutoRenew() bool`
@@ -210,6 +248,56 @@ SetAwsAgreement sets AwsAgreement field to given value.
 
 HasAwsAgreement returns a boolean if a field has been set.
 
+### GetAwsAgreementPdfURL
+
+`func (o *EntitlementInfo) GetAwsAgreementPdfURL() string`
+
+GetAwsAgreementPdfURL returns the AwsAgreementPdfURL field if non-nil, zero value otherwise.
+
+### GetAwsAgreementPdfURLOk
+
+`func (o *EntitlementInfo) GetAwsAgreementPdfURLOk() (*string, bool)`
+
+GetAwsAgreementPdfURLOk returns a tuple with the AwsAgreementPdfURL field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAwsAgreementPdfURL
+
+`func (o *EntitlementInfo) SetAwsAgreementPdfURL(v string)`
+
+SetAwsAgreementPdfURL sets AwsAgreementPdfURL field to given value.
+
+### HasAwsAgreementPdfURL
+
+`func (o *EntitlementInfo) HasAwsAgreementPdfURL() bool`
+
+HasAwsAgreementPdfURL returns a boolean if a field has been set.
+
+### GetAwsBuyerContact
+
+`func (o *EntitlementInfo) GetAwsBuyerContact() AwsBuyerContactResult`
+
+GetAwsBuyerContact returns the AwsBuyerContact field if non-nil, zero value otherwise.
+
+### GetAwsBuyerContactOk
+
+`func (o *EntitlementInfo) GetAwsBuyerContactOk() (*AwsBuyerContactResult, bool)`
+
+GetAwsBuyerContactOk returns a tuple with the AwsBuyerContact field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAwsBuyerContact
+
+`func (o *EntitlementInfo) SetAwsBuyerContact(v AwsBuyerContactResult)`
+
+SetAwsBuyerContact sets AwsBuyerContact field to given value.
+
+### HasAwsBuyerContact
+
+`func (o *EntitlementInfo) HasAwsBuyerContact() bool`
+
+HasAwsBuyerContact returns a boolean if a field has been set.
+
 ### GetAwsChannelPartner
 
 `func (o *EntitlementInfo) GetAwsChannelPartner() AwsChannelPartner`
@@ -259,6 +347,141 @@ SetAwsEntitlements sets AwsEntitlements field to given value.
 `func (o *EntitlementInfo) HasAwsEntitlements() bool`
 
 HasAwsEntitlements returns a boolean if a field has been set.
+
+### GetAwsLicenseArn
+
+`func (o *EntitlementInfo) GetAwsLicenseArn() string`
+
+GetAwsLicenseArn returns the AwsLicenseArn field if non-nil, zero value otherwise.
+
+### GetAwsLicenseArnOk
+
+`func (o *EntitlementInfo) GetAwsLicenseArnOk() (*string, bool)`
+
+GetAwsLicenseArnOk returns a tuple with the AwsLicenseArn field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAwsLicenseArn
+
+`func (o *EntitlementInfo) SetAwsLicenseArn(v string)`
+
+SetAwsLicenseArn sets AwsLicenseArn field to given value.
+
+### HasAwsLicenseArn
+
+`func (o *EntitlementInfo) HasAwsLicenseArn() bool`
+
+HasAwsLicenseArn returns a boolean if a field has been set.
+
+### GetAwsNetPaymentTerm
+
+`func (o *EntitlementInfo) GetAwsNetPaymentTerm() AwsMarketplaceNetPaymentTerm`
+
+GetAwsNetPaymentTerm returns the AwsNetPaymentTerm field if non-nil, zero value otherwise.
+
+### GetAwsNetPaymentTermOk
+
+`func (o *EntitlementInfo) GetAwsNetPaymentTermOk() (*AwsMarketplaceNetPaymentTerm, bool)`
+
+GetAwsNetPaymentTermOk returns a tuple with the AwsNetPaymentTerm field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAwsNetPaymentTerm
+
+`func (o *EntitlementInfo) SetAwsNetPaymentTerm(v AwsMarketplaceNetPaymentTerm)`
+
+SetAwsNetPaymentTerm sets AwsNetPaymentTerm field to given value.
+
+### HasAwsNetPaymentTerm
+
+`func (o *EntitlementInfo) HasAwsNetPaymentTerm() bool`
+
+HasAwsNetPaymentTerm returns a boolean if a field has been set.
+
+### SetAwsNetPaymentTermNil
+
+`func (o *EntitlementInfo) SetAwsNetPaymentTermNil(b bool)`
+
+ SetAwsNetPaymentTermNil sets the value for AwsNetPaymentTerm to be an explicit nil
+
+### UnsetAwsNetPaymentTerm
+`func (o *EntitlementInfo) UnsetAwsNetPaymentTerm()`
+
+UnsetAwsNetPaymentTerm ensures that no value is present for AwsNetPaymentTerm, not even an explicit nil
+### GetAwsOfferSetId
+
+`func (o *EntitlementInfo) GetAwsOfferSetId() string`
+
+GetAwsOfferSetId returns the AwsOfferSetId field if non-nil, zero value otherwise.
+
+### GetAwsOfferSetIdOk
+
+`func (o *EntitlementInfo) GetAwsOfferSetIdOk() (*string, bool)`
+
+GetAwsOfferSetIdOk returns a tuple with the AwsOfferSetId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAwsOfferSetId
+
+`func (o *EntitlementInfo) SetAwsOfferSetId(v string)`
+
+SetAwsOfferSetId sets AwsOfferSetId field to given value.
+
+### HasAwsOfferSetId
+
+`func (o *EntitlementInfo) HasAwsOfferSetId() bool`
+
+HasAwsOfferSetId returns a boolean if a field has been set.
+
+### GetAwsRenewalTerm
+
+`func (o *EntitlementInfo) GetAwsRenewalTerm() AwsRenewalTerm`
+
+GetAwsRenewalTerm returns the AwsRenewalTerm field if non-nil, zero value otherwise.
+
+### GetAwsRenewalTermOk
+
+`func (o *EntitlementInfo) GetAwsRenewalTermOk() (*AwsRenewalTerm, bool)`
+
+GetAwsRenewalTermOk returns a tuple with the AwsRenewalTerm field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAwsRenewalTerm
+
+`func (o *EntitlementInfo) SetAwsRenewalTerm(v AwsRenewalTerm)`
+
+SetAwsRenewalTerm sets AwsRenewalTerm field to given value.
+
+### HasAwsRenewalTerm
+
+`func (o *EntitlementInfo) HasAwsRenewalTerm() bool`
+
+HasAwsRenewalTerm returns a boolean if a field has been set.
+
+### GetAzureAssetID
+
+`func (o *EntitlementInfo) GetAzureAssetID() string`
+
+GetAzureAssetID returns the AzureAssetID field if non-nil, zero value otherwise.
+
+### GetAzureAssetIDOk
+
+`func (o *EntitlementInfo) GetAzureAssetIDOk() (*string, bool)`
+
+GetAzureAssetIDOk returns a tuple with the AzureAssetID field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAzureAssetID
+
+`func (o *EntitlementInfo) SetAzureAssetID(v string)`
+
+SetAzureAssetID sets AzureAssetID field to given value.
+
+### HasAzureAssetID
+
+`func (o *EntitlementInfo) HasAzureAssetID() bool`
+
+HasAzureAssetID returns a boolean if a field has been set.
 
 ### GetAzureSubscriptions
 
@@ -485,6 +708,31 @@ SetCurrency sets Currency field to given value.
 
 HasCurrency returns a boolean if a field has been set.
 
+### GetDeliveryMethod
+
+`func (o *EntitlementInfo) GetDeliveryMethod() OfferDeliveryMethod`
+
+GetDeliveryMethod returns the DeliveryMethod field if non-nil, zero value otherwise.
+
+### GetDeliveryMethodOk
+
+`func (o *EntitlementInfo) GetDeliveryMethodOk() (*OfferDeliveryMethod, bool)`
+
+GetDeliveryMethodOk returns a tuple with the DeliveryMethod field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDeliveryMethod
+
+`func (o *EntitlementInfo) SetDeliveryMethod(v OfferDeliveryMethod)`
+
+SetDeliveryMethod sets DeliveryMethod field to given value.
+
+### HasDeliveryMethod
+
+`func (o *EntitlementInfo) HasDeliveryMethod() bool`
+
+HasDeliveryMethod returns a boolean if a field has been set.
+
 ### GetDimensions
 
 `func (o *EntitlementInfo) GetDimensions() []MeteringDimension`
@@ -609,6 +857,31 @@ SetEulaUrl sets EulaUrl field to given value.
 `func (o *EntitlementInfo) HasEulaUrl() bool`
 
 HasEulaUrl returns a boolean if a field has been set.
+
+### GetFallbackFromOffer
+
+`func (o *EntitlementInfo) GetFallbackFromOffer() bool`
+
+GetFallbackFromOffer returns the FallbackFromOffer field if non-nil, zero value otherwise.
+
+### GetFallbackFromOfferOk
+
+`func (o *EntitlementInfo) GetFallbackFromOfferOk() (*bool, bool)`
+
+GetFallbackFromOfferOk returns a tuple with the FallbackFromOffer field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFallbackFromOffer
+
+`func (o *EntitlementInfo) SetFallbackFromOffer(v bool)`
+
+SetFallbackFromOffer sets FallbackFromOffer field to given value.
+
+### HasFallbackFromOffer
+
+`func (o *EntitlementInfo) HasFallbackFromOffer() bool`
+
+HasFallbackFromOffer returns a boolean if a field has been set.
 
 ### GetGcpEntitlements
 
@@ -785,6 +1058,56 @@ SetNetTermsInDays sets NetTermsInDays field to given value.
 
 HasNetTermsInDays returns a boolean if a field has been set.
 
+### GetOfferVisibility
+
+`func (o *EntitlementInfo) GetOfferVisibility() OfferVisibility`
+
+GetOfferVisibility returns the OfferVisibility field if non-nil, zero value otherwise.
+
+### GetOfferVisibilityOk
+
+`func (o *EntitlementInfo) GetOfferVisibilityOk() (*OfferVisibility, bool)`
+
+GetOfferVisibilityOk returns a tuple with the OfferVisibility field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOfferVisibility
+
+`func (o *EntitlementInfo) SetOfferVisibility(v OfferVisibility)`
+
+SetOfferVisibility sets OfferVisibility field to given value.
+
+### HasOfferVisibility
+
+`func (o *EntitlementInfo) HasOfferVisibility() bool`
+
+HasOfferVisibility returns a boolean if a field has been set.
+
+### GetOracleAcceptedOffer
+
+`func (o *EntitlementInfo) GetOracleAcceptedOffer() OracleMarketplaceOffer`
+
+GetOracleAcceptedOffer returns the OracleAcceptedOffer field if non-nil, zero value otherwise.
+
+### GetOracleAcceptedOfferOk
+
+`func (o *EntitlementInfo) GetOracleAcceptedOfferOk() (*OracleMarketplaceOffer, bool)`
+
+GetOracleAcceptedOfferOk returns a tuple with the OracleAcceptedOffer field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOracleAcceptedOffer
+
+`func (o *EntitlementInfo) SetOracleAcceptedOffer(v OracleMarketplaceOffer)`
+
+SetOracleAcceptedOffer sets OracleAcceptedOffer field to given value.
+
+### HasOracleAcceptedOffer
+
+`func (o *EntitlementInfo) HasOracleAcceptedOffer() bool`
+
+HasOracleAcceptedOffer returns a boolean if a field has been set.
+
 ### GetPaymentInstallments
 
 `func (o *EntitlementInfo) GetPaymentInstallments() []PaymentInstallment`
@@ -959,6 +1282,31 @@ SetTrialConfig sets TrialConfig field to given value.
 `func (o *EntitlementInfo) HasTrialConfig() bool`
 
 HasTrialConfig returns a boolean if a field has been set.
+
+### GetVendorName
+
+`func (o *EntitlementInfo) GetVendorName() string`
+
+GetVendorName returns the VendorName field if non-nil, zero value otherwise.
+
+### GetVendorNameOk
+
+`func (o *EntitlementInfo) GetVendorNameOk() (*string, bool)`
+
+GetVendorNameOk returns a tuple with the VendorName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetVendorName
+
+`func (o *EntitlementInfo) SetVendorName(v string)`
+
+SetVendorName sets VendorName field to given value.
+
+### HasVendorName
+
+`func (o *EntitlementInfo) HasVendorName() bool`
+
+HasVendorName returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

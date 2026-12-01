@@ -37,9 +37,9 @@ type GcpMarketplaceEntitlement struct {
 	// in ISO 8601 duration format, such as \"P2Y3M\". For Marketplace pub/sub event.
 	NewOfferDuration *string `json:"newOfferDuration,omitempty"`
 	// Output only. The end time of the new offer. Field is empty if the pending plan change is not moving to an offer. If the offer was created with a term instead of a specified end date, this field is empty.
-	NewOfferEndTime *string `json:"newOfferEndTime,omitempty"`
+	NewOfferEndTime *time.Time `json:"newOfferEndTime,omitempty"`
 	// Output only. The start time of the new offer. Field is empty if the pending plan change is not moving to an offer.
-	NewOfferStartTime *string `json:"newOfferStartTime,omitempty"`
+	NewOfferStartTime *time.Time `json:"newOfferStartTime,omitempty"`
 	// The name of the offer the entitlement is switching to upon a pending plan change. Only exists if the pending plan change is moving to an offer. Format: 'projects/{project}/services/{service}/privateOffers/{offer-id}' OR 'projects/{project}/services/{service}/standardOffers/{offer-id}', depending on whether the offer is private or public.
 	NewPendingOffer *string `json:"newPendingOffer,omitempty"`
 	// The offer duration of the new offer in ISO 8601 duration format. Field is empty if the pending plan change is not moving to an offer since the entitlement is not pending, only the plan change is pending.
@@ -350,9 +350,9 @@ func (o *GcpMarketplaceEntitlement) SetNewOfferDuration(v string) {
 }
 
 // GetNewOfferEndTime returns the NewOfferEndTime field value if set, zero value otherwise.
-func (o *GcpMarketplaceEntitlement) GetNewOfferEndTime() string {
+func (o *GcpMarketplaceEntitlement) GetNewOfferEndTime() time.Time {
 	if o == nil || IsNil(o.NewOfferEndTime) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.NewOfferEndTime
@@ -360,7 +360,7 @@ func (o *GcpMarketplaceEntitlement) GetNewOfferEndTime() string {
 
 // GetNewOfferEndTimeOk returns a tuple with the NewOfferEndTime field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GcpMarketplaceEntitlement) GetNewOfferEndTimeOk() (*string, bool) {
+func (o *GcpMarketplaceEntitlement) GetNewOfferEndTimeOk() (*time.Time, bool) {
 	if o == nil || IsNil(o.NewOfferEndTime) {
 		return nil, false
 	}
@@ -376,15 +376,15 @@ func (o *GcpMarketplaceEntitlement) HasNewOfferEndTime() bool {
 	return false
 }
 
-// SetNewOfferEndTime gets a reference to the given string and assigns it to the NewOfferEndTime field.
-func (o *GcpMarketplaceEntitlement) SetNewOfferEndTime(v string) {
+// SetNewOfferEndTime gets a reference to the given time.Time and assigns it to the NewOfferEndTime field.
+func (o *GcpMarketplaceEntitlement) SetNewOfferEndTime(v time.Time) {
 	o.NewOfferEndTime = &v
 }
 
 // GetNewOfferStartTime returns the NewOfferStartTime field value if set, zero value otherwise.
-func (o *GcpMarketplaceEntitlement) GetNewOfferStartTime() string {
+func (o *GcpMarketplaceEntitlement) GetNewOfferStartTime() time.Time {
 	if o == nil || IsNil(o.NewOfferStartTime) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.NewOfferStartTime
@@ -392,7 +392,7 @@ func (o *GcpMarketplaceEntitlement) GetNewOfferStartTime() string {
 
 // GetNewOfferStartTimeOk returns a tuple with the NewOfferStartTime field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GcpMarketplaceEntitlement) GetNewOfferStartTimeOk() (*string, bool) {
+func (o *GcpMarketplaceEntitlement) GetNewOfferStartTimeOk() (*time.Time, bool) {
 	if o == nil || IsNil(o.NewOfferStartTime) {
 		return nil, false
 	}
@@ -408,8 +408,8 @@ func (o *GcpMarketplaceEntitlement) HasNewOfferStartTime() bool {
 	return false
 }
 
-// SetNewOfferStartTime gets a reference to the given string and assigns it to the NewOfferStartTime field.
-func (o *GcpMarketplaceEntitlement) SetNewOfferStartTime(v string) {
+// SetNewOfferStartTime gets a reference to the given time.Time and assigns it to the NewOfferStartTime field.
+func (o *GcpMarketplaceEntitlement) SetNewOfferStartTime(v time.Time) {
 	o.NewOfferStartTime = &v
 }
 

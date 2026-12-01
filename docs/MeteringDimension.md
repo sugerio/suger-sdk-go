@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **PlanName** | Pointer to **string** | The name of the plan for the metering dimension. Applicable to GCP Marketplace only. It may contains the ISO duration suffix, such as P1Y. | [optional] 
 **PriceTiers** | Pointer to [**[]GcpPriceTier**](GcpPriceTier.md) | The price tiers of the metering dimension. Applicable to GCP Marketplace only. | [optional] 
 **Rate** | Pointer to **float32** | The unit price of this usage metering dimension. | [optional] 
+**RegionalRates** | Pointer to [**[]RegionalRate**](RegionalRate.md) | Per-region overrides of Rate. AWS Marketplace prices a dimension at Rate in every region unless a region is listed here, in which case that region is charged the override instead. Empty when the dimension has no regional overrides (one flat price everywhere). Applicable to AWS Marketplace. | [optional] 
 **SkuId** | Pointer to **string** | The SKU ID of the metering dimension. Applicable to GCP Marketplace only. | [optional] 
 **Types** | Pointer to **[]string** |  | [optional] 
 **UsageCount** | Pointer to [**UsageCount**](UsageCount.md) | The current Dimension Usage Count. Available when call GetEntitlement API. | [optional] 
@@ -261,6 +262,31 @@ SetRate sets Rate field to given value.
 `func (o *MeteringDimension) HasRate() bool`
 
 HasRate returns a boolean if a field has been set.
+
+### GetRegionalRates
+
+`func (o *MeteringDimension) GetRegionalRates() []RegionalRate`
+
+GetRegionalRates returns the RegionalRates field if non-nil, zero value otherwise.
+
+### GetRegionalRatesOk
+
+`func (o *MeteringDimension) GetRegionalRatesOk() (*[]RegionalRate, bool)`
+
+GetRegionalRatesOk returns a tuple with the RegionalRates field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRegionalRates
+
+`func (o *MeteringDimension) SetRegionalRates(v []RegionalRate)`
+
+SetRegionalRates sets RegionalRates field to given value.
+
+### HasRegionalRates
+
+`func (o *MeteringDimension) HasRegionalRates() bool`
+
+HasRegionalRates returns a boolean if a field has been set.
 
 ### GetSkuId
 

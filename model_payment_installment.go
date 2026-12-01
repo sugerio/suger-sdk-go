@@ -29,10 +29,18 @@ type PaymentInstallment struct {
 	ChargeOnStr *string `json:"chargeOnStr,omitempty"`
 	// Used in GCP Marketplace private offer as one-time credit. Default as zero if there is no credit.
 	Credit *float32 `json:"credit,omitempty"`
-	// The discount percentage off the original price. For GCP Marketplace, it can be discount off the commitment amount or discount off the usage price. The value is between 0 to 100. For example, 20 means 20% off. Default as zero if there is no discount.
+	// DiscountGroupApplications is the per-installment tag-based discount configuration (front-end-computed, backend store-only). It mirrors OfferInfo.DiscountGroupApplications but is scoped to this installment so GCP PREPAY offers can carry different metric discounts per installment under the dimension-tag (\"ON\") mode. It is an audit / re-render / re-resolve input — NOT the price source of truth (the submitted price is SkuDiscounts + DiscountPercentage).  Unlike the offer-level OfferInfo.DiscountGroupApplications (retained across marketplace sync), this per-installment field is BEST-EFFORT: preserved on Suger-side info writes (draft save / edit), but the GCP marketplace-sync path rebuilds PaymentInstallments from GCP-derived fields and may drop it. After such a sync the panel re-hydrates flat from SkuDiscounts, so the price is always correct and only the group-structure fidelity degrades. Do not assume durability through GCP sync.
+	DiscountGroupApplications []OfferDiscountGroupApplication `json:"discountGroupApplications,omitempty"`
+	// The discount percentage off the original price. For GCP Marketplace, it can be discount off the commitment amount or discount off the usage price. The value is between 0 to 100. For example, 20 means 20% off. Absent if it was never set; a saved 0 is returned as 0.
 	DiscountPercentage *float32 `json:"discountPercentage,omitempty"`
+	// For AWS agreement-based offers, invoice on acceptance instead of on a fixed date. The charge date is resolved to UTC today when the draft is submitted.
+	InvoiceOnAcceptance *bool `json:"invoiceOnAcceptance,omitempty"`
 	// The original amount before discount if there is a discount off the original price. nil if there is no discount.
 	OriginalAmount *float32 `json:"originalAmount,omitempty"`
+	// PreviousCreditBalancePolicy decides whether the unused commitment balance and free credit carried from the PRIOR installment survive into this one. GCP exposes it as a property of the commitment, so it only applies to a committed-use (CUD) usage plan on Custom payment recurrence; it is meaningless on the first installment, which has no prior balance.  The empty zero value is equivalent to GcpPreviousCreditBalancePolicy_UNSPECIFIED — every offer predating this field carries it, and both mean the balance rolls over.
+	PreviousCreditBalancePolicy *GcpPreviousCreditBalancePolicy `json:"previousCreditBalancePolicy,omitempty"`
+	// SkuDiscounts contains per-metric discount percentages for GCP marketplace offers (PREPAY). Each entry specifies a discount for a specific usage metric identified by its metricId (from the plan's priceInfo.usageFees). When specified, these per-SKU discounts are applied instead of the general DiscountPercentage for the corresponding metrics. The general DiscountPercentage still applies to metrics not listed in SkuDiscounts.
+	SkuDiscounts []GcpOfferSkuDiscount `json:"skuDiscounts,omitempty"`
 }
 
 // NewPaymentInstallment instantiates a new PaymentInstallment object
@@ -180,6 +188,38 @@ func (o *PaymentInstallment) SetCredit(v float32) {
 	o.Credit = &v
 }
 
+// GetDiscountGroupApplications returns the DiscountGroupApplications field value if set, zero value otherwise.
+func (o *PaymentInstallment) GetDiscountGroupApplications() []OfferDiscountGroupApplication {
+	if o == nil || IsNil(o.DiscountGroupApplications) {
+		var ret []OfferDiscountGroupApplication
+		return ret
+	}
+	return o.DiscountGroupApplications
+}
+
+// GetDiscountGroupApplicationsOk returns a tuple with the DiscountGroupApplications field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PaymentInstallment) GetDiscountGroupApplicationsOk() ([]OfferDiscountGroupApplication, bool) {
+	if o == nil || IsNil(o.DiscountGroupApplications) {
+		return nil, false
+	}
+	return o.DiscountGroupApplications, true
+}
+
+// HasDiscountGroupApplications returns a boolean if a field has been set.
+func (o *PaymentInstallment) HasDiscountGroupApplications() bool {
+	if o != nil && !IsNil(o.DiscountGroupApplications) {
+		return true
+	}
+
+	return false
+}
+
+// SetDiscountGroupApplications gets a reference to the given []OfferDiscountGroupApplication and assigns it to the DiscountGroupApplications field.
+func (o *PaymentInstallment) SetDiscountGroupApplications(v []OfferDiscountGroupApplication) {
+	o.DiscountGroupApplications = v
+}
+
 // GetDiscountPercentage returns the DiscountPercentage field value if set, zero value otherwise.
 func (o *PaymentInstallment) GetDiscountPercentage() float32 {
 	if o == nil || IsNil(o.DiscountPercentage) {
@@ -210,6 +250,38 @@ func (o *PaymentInstallment) HasDiscountPercentage() bool {
 // SetDiscountPercentage gets a reference to the given float32 and assigns it to the DiscountPercentage field.
 func (o *PaymentInstallment) SetDiscountPercentage(v float32) {
 	o.DiscountPercentage = &v
+}
+
+// GetInvoiceOnAcceptance returns the InvoiceOnAcceptance field value if set, zero value otherwise.
+func (o *PaymentInstallment) GetInvoiceOnAcceptance() bool {
+	if o == nil || IsNil(o.InvoiceOnAcceptance) {
+		var ret bool
+		return ret
+	}
+	return *o.InvoiceOnAcceptance
+}
+
+// GetInvoiceOnAcceptanceOk returns a tuple with the InvoiceOnAcceptance field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PaymentInstallment) GetInvoiceOnAcceptanceOk() (*bool, bool) {
+	if o == nil || IsNil(o.InvoiceOnAcceptance) {
+		return nil, false
+	}
+	return o.InvoiceOnAcceptance, true
+}
+
+// HasInvoiceOnAcceptance returns a boolean if a field has been set.
+func (o *PaymentInstallment) HasInvoiceOnAcceptance() bool {
+	if o != nil && !IsNil(o.InvoiceOnAcceptance) {
+		return true
+	}
+
+	return false
+}
+
+// SetInvoiceOnAcceptance gets a reference to the given bool and assigns it to the InvoiceOnAcceptance field.
+func (o *PaymentInstallment) SetInvoiceOnAcceptance(v bool) {
+	o.InvoiceOnAcceptance = &v
 }
 
 // GetOriginalAmount returns the OriginalAmount field value if set, zero value otherwise.
@@ -244,6 +316,70 @@ func (o *PaymentInstallment) SetOriginalAmount(v float32) {
 	o.OriginalAmount = &v
 }
 
+// GetPreviousCreditBalancePolicy returns the PreviousCreditBalancePolicy field value if set, zero value otherwise.
+func (o *PaymentInstallment) GetPreviousCreditBalancePolicy() GcpPreviousCreditBalancePolicy {
+	if o == nil || IsNil(o.PreviousCreditBalancePolicy) {
+		var ret GcpPreviousCreditBalancePolicy
+		return ret
+	}
+	return *o.PreviousCreditBalancePolicy
+}
+
+// GetPreviousCreditBalancePolicyOk returns a tuple with the PreviousCreditBalancePolicy field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PaymentInstallment) GetPreviousCreditBalancePolicyOk() (*GcpPreviousCreditBalancePolicy, bool) {
+	if o == nil || IsNil(o.PreviousCreditBalancePolicy) {
+		return nil, false
+	}
+	return o.PreviousCreditBalancePolicy, true
+}
+
+// HasPreviousCreditBalancePolicy returns a boolean if a field has been set.
+func (o *PaymentInstallment) HasPreviousCreditBalancePolicy() bool {
+	if o != nil && !IsNil(o.PreviousCreditBalancePolicy) {
+		return true
+	}
+
+	return false
+}
+
+// SetPreviousCreditBalancePolicy gets a reference to the given GcpPreviousCreditBalancePolicy and assigns it to the PreviousCreditBalancePolicy field.
+func (o *PaymentInstallment) SetPreviousCreditBalancePolicy(v GcpPreviousCreditBalancePolicy) {
+	o.PreviousCreditBalancePolicy = &v
+}
+
+// GetSkuDiscounts returns the SkuDiscounts field value if set, zero value otherwise.
+func (o *PaymentInstallment) GetSkuDiscounts() []GcpOfferSkuDiscount {
+	if o == nil || IsNil(o.SkuDiscounts) {
+		var ret []GcpOfferSkuDiscount
+		return ret
+	}
+	return o.SkuDiscounts
+}
+
+// GetSkuDiscountsOk returns a tuple with the SkuDiscounts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PaymentInstallment) GetSkuDiscountsOk() ([]GcpOfferSkuDiscount, bool) {
+	if o == nil || IsNil(o.SkuDiscounts) {
+		return nil, false
+	}
+	return o.SkuDiscounts, true
+}
+
+// HasSkuDiscounts returns a boolean if a field has been set.
+func (o *PaymentInstallment) HasSkuDiscounts() bool {
+	if o != nil && !IsNil(o.SkuDiscounts) {
+		return true
+	}
+
+	return false
+}
+
+// SetSkuDiscounts gets a reference to the given []GcpOfferSkuDiscount and assigns it to the SkuDiscounts field.
+func (o *PaymentInstallment) SetSkuDiscounts(v []GcpOfferSkuDiscount) {
+	o.SkuDiscounts = v
+}
+
 func (o PaymentInstallment) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -266,11 +402,23 @@ func (o PaymentInstallment) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Credit) {
 		toSerialize["credit"] = o.Credit
 	}
+	if !IsNil(o.DiscountGroupApplications) {
+		toSerialize["discountGroupApplications"] = o.DiscountGroupApplications
+	}
 	if !IsNil(o.DiscountPercentage) {
 		toSerialize["discountPercentage"] = o.DiscountPercentage
 	}
+	if !IsNil(o.InvoiceOnAcceptance) {
+		toSerialize["invoiceOnAcceptance"] = o.InvoiceOnAcceptance
+	}
 	if !IsNil(o.OriginalAmount) {
 		toSerialize["originalAmount"] = o.OriginalAmount
+	}
+	if !IsNil(o.PreviousCreditBalancePolicy) {
+		toSerialize["previousCreditBalancePolicy"] = o.PreviousCreditBalancePolicy
+	}
+	if !IsNil(o.SkuDiscounts) {
+		toSerialize["skuDiscounts"] = o.SkuDiscounts
 	}
 	return toSerialize, nil
 }

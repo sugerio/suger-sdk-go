@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **DisplayName** | Pointer to **string** | These fields are used for aws discovery API result. | [optional] 
 **Price** | Pointer to **string** |  | [optional] 
 **Quantity** | Pointer to **string** |  | [optional] 
+**RegionalPrices** | Pointer to [**[]AwsMarketplaceCatalogRegionalPrice**](AwsMarketplaceCatalogRegionalPrice.md) | RegionalPrices overrides Price for specific regions. AWS charges Price in every region unless a region appears here, in which case that region is charged the override. Omitted by AWS when the dimension is priced the same in all regions. | [optional] 
 **Unit** | Pointer to **string** |  | [optional] 
 
 ## Methods
@@ -154,6 +155,31 @@ SetQuantity sets Quantity field to given value.
 `func (o *AwsMarketplaceCatalogPricingTermRateCardItem) HasQuantity() bool`
 
 HasQuantity returns a boolean if a field has been set.
+
+### GetRegionalPrices
+
+`func (o *AwsMarketplaceCatalogPricingTermRateCardItem) GetRegionalPrices() []AwsMarketplaceCatalogRegionalPrice`
+
+GetRegionalPrices returns the RegionalPrices field if non-nil, zero value otherwise.
+
+### GetRegionalPricesOk
+
+`func (o *AwsMarketplaceCatalogPricingTermRateCardItem) GetRegionalPricesOk() (*[]AwsMarketplaceCatalogRegionalPrice, bool)`
+
+GetRegionalPricesOk returns a tuple with the RegionalPrices field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRegionalPrices
+
+`func (o *AwsMarketplaceCatalogPricingTermRateCardItem) SetRegionalPrices(v []AwsMarketplaceCatalogRegionalPrice)`
+
+SetRegionalPrices sets RegionalPrices field to given value.
+
+### HasRegionalPrices
+
+`func (o *AwsMarketplaceCatalogPricingTermRateCardItem) HasRegionalPrices() bool`
+
+HasRegionalPrices returns a boolean if a field has been set.
 
 ### GetUnit
 

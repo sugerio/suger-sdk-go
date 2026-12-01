@@ -26,9 +26,13 @@ type AwsProduct struct {
 	Repositories []AwsProductRepository `json:"Repositories,omitempty"`
 	SignatureVerificationKeys []AwsProductSignatureVerificationKey `json:"SignatureVerificationKeys,omitempty"`
 	SupportInformation *AwsProductSupportInformation `json:"SupportInformation,omitempty"`
+	// Targeting is the allowlist of a Limited-visibility product: the buyer AWS accounts that can view and subscribe to it before it goes Public. Read from DescribeEntity; written with UpdateTargeting.
+	Targeting *AwsProductTargeting `json:"Targeting,omitempty"`
 	Versions []AwsProductVersion `json:"Versions,omitempty"`
 	// The product Id in AWS Marketplace Data Feed Service.
 	DataFeedProductId *string `json:"dataFeedProductId,omitempty"`
+	// The listing ID in AWS Marketplace.
+	ListingId *string `json:"listingId,omitempty"`
 	// AWS Product ID
 	ProductId *string `json:"productId,omitempty"`
 }
@@ -242,6 +246,38 @@ func (o *AwsProduct) SetSupportInformation(v AwsProductSupportInformation) {
 	o.SupportInformation = &v
 }
 
+// GetTargeting returns the Targeting field value if set, zero value otherwise.
+func (o *AwsProduct) GetTargeting() AwsProductTargeting {
+	if o == nil || IsNil(o.Targeting) {
+		var ret AwsProductTargeting
+		return ret
+	}
+	return *o.Targeting
+}
+
+// GetTargetingOk returns a tuple with the Targeting field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AwsProduct) GetTargetingOk() (*AwsProductTargeting, bool) {
+	if o == nil || IsNil(o.Targeting) {
+		return nil, false
+	}
+	return o.Targeting, true
+}
+
+// HasTargeting returns a boolean if a field has been set.
+func (o *AwsProduct) HasTargeting() bool {
+	if o != nil && !IsNil(o.Targeting) {
+		return true
+	}
+
+	return false
+}
+
+// SetTargeting gets a reference to the given AwsProductTargeting and assigns it to the Targeting field.
+func (o *AwsProduct) SetTargeting(v AwsProductTargeting) {
+	o.Targeting = &v
+}
+
 // GetVersions returns the Versions field value if set, zero value otherwise.
 func (o *AwsProduct) GetVersions() []AwsProductVersion {
 	if o == nil || IsNil(o.Versions) {
@@ -306,6 +342,38 @@ func (o *AwsProduct) SetDataFeedProductId(v string) {
 	o.DataFeedProductId = &v
 }
 
+// GetListingId returns the ListingId field value if set, zero value otherwise.
+func (o *AwsProduct) GetListingId() string {
+	if o == nil || IsNil(o.ListingId) {
+		var ret string
+		return ret
+	}
+	return *o.ListingId
+}
+
+// GetListingIdOk returns a tuple with the ListingId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AwsProduct) GetListingIdOk() (*string, bool) {
+	if o == nil || IsNil(o.ListingId) {
+		return nil, false
+	}
+	return o.ListingId, true
+}
+
+// HasListingId returns a boolean if a field has been set.
+func (o *AwsProduct) HasListingId() bool {
+	if o != nil && !IsNil(o.ListingId) {
+		return true
+	}
+
+	return false
+}
+
+// SetListingId gets a reference to the given string and assigns it to the ListingId field.
+func (o *AwsProduct) SetListingId(v string) {
+	o.ListingId = &v
+}
+
 // GetProductId returns the ProductId field value if set, zero value otherwise.
 func (o *AwsProduct) GetProductId() string {
 	if o == nil || IsNil(o.ProductId) {
@@ -366,11 +434,17 @@ func (o AwsProduct) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.SupportInformation) {
 		toSerialize["SupportInformation"] = o.SupportInformation
 	}
+	if !IsNil(o.Targeting) {
+		toSerialize["Targeting"] = o.Targeting
+	}
 	if !IsNil(o.Versions) {
 		toSerialize["Versions"] = o.Versions
 	}
 	if !IsNil(o.DataFeedProductId) {
 		toSerialize["dataFeedProductId"] = o.DataFeedProductId
+	}
+	if !IsNil(o.ListingId) {
+		toSerialize["listingId"] = o.ListingId
 	}
 	if !IsNil(o.ProductId) {
 		toSerialize["productId"] = o.ProductId

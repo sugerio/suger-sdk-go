@@ -5,6 +5,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Schema** | Pointer to **string** |  | [optional] 
+**AutoActivation** | Pointer to **bool** | Requests that Azure activate the SaaS subscription automatically when the customer purchases the private offer. Defined on the 2026-07-01(-preview1)+ pricing schema, which every outbound plan resource is created on. omitempty keeps the field out of payloads that must not carry it: VM software reservations and container system-meter plans, which price no SaaS subscription for Azure to activate. | [optional] 
+**AutoActivationConfiguration** | Pointer to [**AzureMarketplacePrivateOfferPlanAutoActivationConfiguration**](AzureMarketplacePrivateOfferPlanAutoActivationConfiguration.md) | When the subscription activates and billing starts, for a single-click purchase offer (private-offer plan schema 2026-09-01+). Absent: at purchase (\&quot;Immediate start\&quot;). Set: on activationDate, which Partner Center requires to be after the offer&#39;s expiry date and at most one year ahead (\&quot;Future start date\&quot;). Only sent on a plan that requests auto-activation under single-click purchase; dropped elsewhere. | [optional] 
+**ExternalId** | Pointer to **string** | The azure plan external ID (e.g., the plan slug visible in the marketplace URL). | [optional] 
 **Id** | Pointer to **string** |  | [optional] 
 **LifecycleState** | Pointer to [**AzureMarketplaceResourceLifecycleState**](AzureMarketplaceResourceLifecycleState.md) |  | [optional] 
 **OfferPricingType** | Pointer to [**AzureMarketplaceOfferPricingType**](AzureMarketplaceOfferPricingType.md) | default \&quot;editExistingOfferPricingOnly\&quot; | [optional] 
@@ -14,6 +17,7 @@ Name | Type | Description | Notes
 **Product** | Pointer to **string** |  | [optional] 
 **ResourceName** | Pointer to **string** |  | [optional] 
 **SoftwareReservation** | Pointer to [**AzureMarketplacePriceAndAvailabilityPrivateOfferPlanSoftwareReservation**](AzureMarketplacePriceAndAvailabilityPrivateOfferPlanSoftwareReservation.md) |  | [optional] 
+**SubType** | Pointer to **string** | The plan subType for AzureApplication-type products (e.g., \&quot;solution-template\&quot;, \&quot;managed-application\&quot;). Preserved from the AzureProductVariant.SubType during product sync. | [optional] 
 **Validations** | Pointer to [**[]AzureMarketplaceValidation**](AzureMarketplaceValidation.md) |  | [optional] 
 **Visibility** | Pointer to **string** | default \&quot;visible\&quot; | [optional] 
 
@@ -60,6 +64,81 @@ SetSchema sets Schema field to given value.
 `func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPlan) HasSchema() bool`
 
 HasSchema returns a boolean if a field has been set.
+
+### GetAutoActivation
+
+`func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPlan) GetAutoActivation() bool`
+
+GetAutoActivation returns the AutoActivation field if non-nil, zero value otherwise.
+
+### GetAutoActivationOk
+
+`func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPlan) GetAutoActivationOk() (*bool, bool)`
+
+GetAutoActivationOk returns a tuple with the AutoActivation field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAutoActivation
+
+`func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPlan) SetAutoActivation(v bool)`
+
+SetAutoActivation sets AutoActivation field to given value.
+
+### HasAutoActivation
+
+`func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPlan) HasAutoActivation() bool`
+
+HasAutoActivation returns a boolean if a field has been set.
+
+### GetAutoActivationConfiguration
+
+`func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPlan) GetAutoActivationConfiguration() AzureMarketplacePrivateOfferPlanAutoActivationConfiguration`
+
+GetAutoActivationConfiguration returns the AutoActivationConfiguration field if non-nil, zero value otherwise.
+
+### GetAutoActivationConfigurationOk
+
+`func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPlan) GetAutoActivationConfigurationOk() (*AzureMarketplacePrivateOfferPlanAutoActivationConfiguration, bool)`
+
+GetAutoActivationConfigurationOk returns a tuple with the AutoActivationConfiguration field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAutoActivationConfiguration
+
+`func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPlan) SetAutoActivationConfiguration(v AzureMarketplacePrivateOfferPlanAutoActivationConfiguration)`
+
+SetAutoActivationConfiguration sets AutoActivationConfiguration field to given value.
+
+### HasAutoActivationConfiguration
+
+`func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPlan) HasAutoActivationConfiguration() bool`
+
+HasAutoActivationConfiguration returns a boolean if a field has been set.
+
+### GetExternalId
+
+`func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPlan) GetExternalId() string`
+
+GetExternalId returns the ExternalId field if non-nil, zero value otherwise.
+
+### GetExternalIdOk
+
+`func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPlan) GetExternalIdOk() (*string, bool)`
+
+GetExternalIdOk returns a tuple with the ExternalId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetExternalId
+
+`func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPlan) SetExternalId(v string)`
+
+SetExternalId sets ExternalId field to given value.
+
+### HasExternalId
+
+`func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPlan) HasExternalId() bool`
+
+HasExternalId returns a boolean if a field has been set.
 
 ### GetId
 
@@ -285,6 +364,31 @@ SetSoftwareReservation sets SoftwareReservation field to given value.
 `func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPlan) HasSoftwareReservation() bool`
 
 HasSoftwareReservation returns a boolean if a field has been set.
+
+### GetSubType
+
+`func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPlan) GetSubType() string`
+
+GetSubType returns the SubType field if non-nil, zero value otherwise.
+
+### GetSubTypeOk
+
+`func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPlan) GetSubTypeOk() (*string, bool)`
+
+GetSubTypeOk returns a tuple with the SubType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSubType
+
+`func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPlan) SetSubType(v string)`
+
+SetSubType sets SubType field to given value.
+
+### HasSubType
+
+`func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPlan) HasSubType() bool`
+
+HasSubType returns a boolean if a field has been set.
 
 ### GetValidations
 

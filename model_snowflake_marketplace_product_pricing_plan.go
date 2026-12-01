@@ -13,6 +13,7 @@ package suger
 
 import (
 	"encoding/json"
+	"time"
 )
 
 // checks if the SnowflakeMarketplaceProductPricingPlan type satisfies the MappedNullable interface at compile time
@@ -37,7 +38,7 @@ type SnowflakeMarketplaceProductPricingPlan struct {
 	SalesMotion *string `json:"sales_motion,omitempty"`
 	// state of pricing plan
 	State *string `json:"state,omitempty"`
-	UpdatedOn *string `json:"updated_on,omitempty"`
+	UpdatedOn *time.Time `json:"updated_on,omitempty"`
 	UsageDetails *SnowflakeMarketplacePricingPlanUsageDetails `json:"usage_details,omitempty"`
 	Visibility *string `json:"visibility,omitempty"`
 }
@@ -444,9 +445,9 @@ func (o *SnowflakeMarketplaceProductPricingPlan) SetState(v string) {
 }
 
 // GetUpdatedOn returns the UpdatedOn field value if set, zero value otherwise.
-func (o *SnowflakeMarketplaceProductPricingPlan) GetUpdatedOn() string {
+func (o *SnowflakeMarketplaceProductPricingPlan) GetUpdatedOn() time.Time {
 	if o == nil || IsNil(o.UpdatedOn) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.UpdatedOn
@@ -454,7 +455,7 @@ func (o *SnowflakeMarketplaceProductPricingPlan) GetUpdatedOn() string {
 
 // GetUpdatedOnOk returns a tuple with the UpdatedOn field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SnowflakeMarketplaceProductPricingPlan) GetUpdatedOnOk() (*string, bool) {
+func (o *SnowflakeMarketplaceProductPricingPlan) GetUpdatedOnOk() (*time.Time, bool) {
 	if o == nil || IsNil(o.UpdatedOn) {
 		return nil, false
 	}
@@ -470,8 +471,8 @@ func (o *SnowflakeMarketplaceProductPricingPlan) HasUpdatedOn() bool {
 	return false
 }
 
-// SetUpdatedOn gets a reference to the given string and assigns it to the UpdatedOn field.
-func (o *SnowflakeMarketplaceProductPricingPlan) SetUpdatedOn(v string) {
+// SetUpdatedOn gets a reference to the given time.Time and assigns it to the UpdatedOn field.
+func (o *SnowflakeMarketplaceProductPricingPlan) SetUpdatedOn(v time.Time) {
 	o.UpdatedOn = &v
 }
 

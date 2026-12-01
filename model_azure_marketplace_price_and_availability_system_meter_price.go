@@ -20,9 +20,10 @@ var _ MappedNullable = &AzureMarketplacePriceAndAvailabilitySystemMeterPrice{}
 
 // AzureMarketplacePriceAndAvailabilitySystemMeterPrice struct for AzureMarketplacePriceAndAvailabilitySystemMeterPrice
 type AzureMarketplacePriceAndAvailabilitySystemMeterPrice struct {
-	// default 0
+	// Monthly USD price per billing unit. Only one of Price or Prices should be set.
 	Price *float32 `json:"price,omitempty"`
 	PriceInputOption *string `json:"priceInputOption,omitempty"`
+	// Only set for perMarket pricing. minItems: 1 when present.
 	Prices []AzureMarketplacePrice `json:"prices,omitempty"`
 }
 

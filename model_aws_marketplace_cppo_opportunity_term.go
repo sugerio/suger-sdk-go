@@ -13,6 +13,7 @@ package suger
 
 import (
 	"encoding/json"
+	"time"
 )
 
 // checks if the AwsMarketplaceCppoOpportunityTerm type satisfies the MappedNullable interface at compile time
@@ -26,7 +27,9 @@ type AwsMarketplaceCppoOpportunityTerm struct {
 	Duration *string `json:"Duration,omitempty"`
 	Grants []AwsMarketplaceCppoOpportunityUpfrontPriceGrant `json:"Grants,omitempty"`
 	Id *string `json:"Id,omitempty"`
-	MaximumAgreementStartDate *string `json:"MaximumAgreementStartDate,omitempty"`
+	MaximumAgreementStartDate *time.Time `json:"MaximumAgreementStartDate,omitempty"`
+	// For ResaleNetPaymentTerm
+	PaymentDuePeriod *string `json:"PaymentDuePeriod,omitempty"`
 	PositiveTargeting *AwsMarketplaceCppoOpportunityPositiveTargeting `json:"PositiveTargeting,omitempty"`
 	// For ResaleFixedUpfrontPricingTerm
 	Price *string `json:"Price,omitempty"`
@@ -214,9 +217,9 @@ func (o *AwsMarketplaceCppoOpportunityTerm) SetId(v string) {
 }
 
 // GetMaximumAgreementStartDate returns the MaximumAgreementStartDate field value if set, zero value otherwise.
-func (o *AwsMarketplaceCppoOpportunityTerm) GetMaximumAgreementStartDate() string {
+func (o *AwsMarketplaceCppoOpportunityTerm) GetMaximumAgreementStartDate() time.Time {
 	if o == nil || IsNil(o.MaximumAgreementStartDate) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.MaximumAgreementStartDate
@@ -224,7 +227,7 @@ func (o *AwsMarketplaceCppoOpportunityTerm) GetMaximumAgreementStartDate() strin
 
 // GetMaximumAgreementStartDateOk returns a tuple with the MaximumAgreementStartDate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *AwsMarketplaceCppoOpportunityTerm) GetMaximumAgreementStartDateOk() (*string, bool) {
+func (o *AwsMarketplaceCppoOpportunityTerm) GetMaximumAgreementStartDateOk() (*time.Time, bool) {
 	if o == nil || IsNil(o.MaximumAgreementStartDate) {
 		return nil, false
 	}
@@ -240,9 +243,41 @@ func (o *AwsMarketplaceCppoOpportunityTerm) HasMaximumAgreementStartDate() bool 
 	return false
 }
 
-// SetMaximumAgreementStartDate gets a reference to the given string and assigns it to the MaximumAgreementStartDate field.
-func (o *AwsMarketplaceCppoOpportunityTerm) SetMaximumAgreementStartDate(v string) {
+// SetMaximumAgreementStartDate gets a reference to the given time.Time and assigns it to the MaximumAgreementStartDate field.
+func (o *AwsMarketplaceCppoOpportunityTerm) SetMaximumAgreementStartDate(v time.Time) {
 	o.MaximumAgreementStartDate = &v
+}
+
+// GetPaymentDuePeriod returns the PaymentDuePeriod field value if set, zero value otherwise.
+func (o *AwsMarketplaceCppoOpportunityTerm) GetPaymentDuePeriod() string {
+	if o == nil || IsNil(o.PaymentDuePeriod) {
+		var ret string
+		return ret
+	}
+	return *o.PaymentDuePeriod
+}
+
+// GetPaymentDuePeriodOk returns a tuple with the PaymentDuePeriod field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AwsMarketplaceCppoOpportunityTerm) GetPaymentDuePeriodOk() (*string, bool) {
+	if o == nil || IsNil(o.PaymentDuePeriod) {
+		return nil, false
+	}
+	return o.PaymentDuePeriod, true
+}
+
+// HasPaymentDuePeriod returns a boolean if a field has been set.
+func (o *AwsMarketplaceCppoOpportunityTerm) HasPaymentDuePeriod() bool {
+	if o != nil && !IsNil(o.PaymentDuePeriod) {
+		return true
+	}
+
+	return false
+}
+
+// SetPaymentDuePeriod gets a reference to the given string and assigns it to the PaymentDuePeriod field.
+func (o *AwsMarketplaceCppoOpportunityTerm) SetPaymentDuePeriod(v string) {
+	o.PaymentDuePeriod = &v
 }
 
 // GetPositiveTargeting returns the PositiveTargeting field value if set, zero value otherwise.
@@ -432,6 +467,9 @@ func (o AwsMarketplaceCppoOpportunityTerm) ToMap() (map[string]interface{}, erro
 	}
 	if !IsNil(o.MaximumAgreementStartDate) {
 		toSerialize["MaximumAgreementStartDate"] = o.MaximumAgreementStartDate
+	}
+	if !IsNil(o.PaymentDuePeriod) {
+		toSerialize["PaymentDuePeriod"] = o.PaymentDuePeriod
 	}
 	if !IsNil(o.PositiveTargeting) {
 		toSerialize["PositiveTargeting"] = o.PositiveTargeting

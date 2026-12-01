@@ -13,8 +13,8 @@ import (
 	"context"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	openapiclient "github.com/sugerio/suger-sdk-go"
 	"testing"
+	openapiclient "github.com/sugerio/suger-sdk-go"
 )
 
 func Test_suger_ProductAPIService(t *testing.T) {
@@ -24,7 +24,7 @@ func Test_suger_ProductAPIService(t *testing.T) {
 
 	t.Run("Test ProductAPIService CreateOrUpdateDraftProduct", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 
@@ -38,7 +38,7 @@ func Test_suger_ProductAPIService(t *testing.T) {
 
 	t.Run("Test ProductAPIService CreateProduct", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 
@@ -52,7 +52,7 @@ func Test_suger_ProductAPIService(t *testing.T) {
 
 	t.Run("Test ProductAPIService DeleteProduct", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var productId string
@@ -67,7 +67,7 @@ func Test_suger_ProductAPIService(t *testing.T) {
 
 	t.Run("Test ProductAPIService GetProduct", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var productId string
@@ -82,7 +82,7 @@ func Test_suger_ProductAPIService(t *testing.T) {
 
 	t.Run("Test ProductAPIService ListProductMeteringDimensions", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var productId string
@@ -97,7 +97,7 @@ func Test_suger_ProductAPIService(t *testing.T) {
 
 	t.Run("Test ProductAPIService ListProducts", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 
@@ -111,7 +111,7 @@ func Test_suger_ProductAPIService(t *testing.T) {
 
 	t.Run("Test ProductAPIService ListProductsByPartner", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var partner string
@@ -126,7 +126,7 @@ func Test_suger_ProductAPIService(t *testing.T) {
 
 	t.Run("Test ProductAPIService PublishProduct", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var productId string
@@ -139,9 +139,23 @@ func Test_suger_ProductAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test ProductAPIService QueryProducts", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+
+		resp, httpRes, err := apiClient.ProductAPI.QueryProducts(context.Background(), orgId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test ProductAPIService UpdateProduct", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var productId string
@@ -156,7 +170,7 @@ func Test_suger_ProductAPIService(t *testing.T) {
 
 	t.Run("Test ProductAPIService UpdateProductFulfillmentUrl", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var productId string
@@ -171,12 +185,57 @@ func Test_suger_ProductAPIService(t *testing.T) {
 
 	t.Run("Test ProductAPIService UpdateProductMetaInfo", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var productId string
 
 		resp, httpRes, err := apiClient.ProductAPI.UpdateProductMetaInfo(context.Background(), orgId, productId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ProductAPIService UpdateProductPrice", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+		var productId string
+
+		resp, httpRes, err := apiClient.ProductAPI.UpdateProductPrice(context.Background(), orgId, productId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ProductAPIService UpdateProductPricing", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+		var productId string
+
+		resp, httpRes, err := apiClient.ProductAPI.UpdateProductPricing(context.Background(), orgId, productId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ProductAPIService UpdateProductTargeting", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+		var productId string
+
+		resp, httpRes, err := apiClient.ProductAPI.UpdateProductTargeting(context.Background(), orgId, productId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

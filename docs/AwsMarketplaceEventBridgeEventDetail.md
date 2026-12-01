@@ -4,19 +4,29 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**ChangeSetId** | Pointer to **string** | The ID of the change set the event announces. | [optional] 
+**ChangeSetName** | Pointer to **string** | The name the submitter gave the change set. | [optional] 
+**EndTime** | Pointer to **time.Time** | When the change set finished. | [optional] 
+**Acceptor** | Pointer to [**AwsMarketplaceEventBridgeEventAccount**](AwsMarketplaceEventBridgeEventAccount.md) |  | [optional] 
+**Agreement** | Pointer to [**AwsMarketplaceEventBridgeEventAgreement**](AwsMarketplaceEventBridgeEventAgreement.md) |  | [optional] 
 **Catalog** | Pointer to **string** |  | [optional] 
+**EndTimeBehavior** | Pointer to [**AwsMarketplaceEventBridgeEndTimeBehavior**](AwsMarketplaceEventBridgeEndTimeBehavior.md) |  | [optional] 
 **EventCategory** | Pointer to **string** |  | [optional] 
 **EventID** | Pointer to **string** |  | [optional] 
 **EventName** | Pointer to **string** |  | [optional] 
 **EventSource** | Pointer to **string** |  | [optional] 
 **EventType** | Pointer to **string** |  | [optional] 
 **EventVersion** | Pointer to **string** |  | [optional] 
+**License** | Pointer to [**AwsMarketplaceEventBridgeEventLicense**](AwsMarketplaceEventBridgeEventLicense.md) |  | [optional] 
 **ManagementEvent** | Pointer to **bool** |  | [optional] 
 **Manufacturer** | Pointer to [**AwsMarketplaceEventBridgeEventAccount**](AwsMarketplaceEventBridgeEventAccount.md) | The seller/ISV&#39;s AWS Account Id. | [optional] 
 **Offer** | Pointer to [**AwsMarketplaceEventBridgeEventOffer**](AwsMarketplaceEventBridgeEventOffer.md) |  | [optional] 
 **Product** | Pointer to [**AwsMarketplaceEventBridgeEventProduct**](AwsMarketplaceEventBridgeEventProduct.md) |  | [optional] 
+**Proposer** | Pointer to [**AwsMarketplaceEventBridgeEventAccount**](AwsMarketplaceEventBridgeEventAccount.md) |  | [optional] 
+**RenewalSummary** | Pointer to [**AwsMarketplaceEventBridgeEventRenewalSummary**](AwsMarketplaceEventBridgeEventRenewalSummary.md) |  | [optional] 
 **RequestID** | Pointer to **string** |  | [optional] 
 **RequestParameters** | Pointer to **map[string]interface{}** |  | [optional] 
+**ResaleAuthorization** | Pointer to [**AwsMarketplaceEventBridgeEventResaleAuthorization**](AwsMarketplaceEventBridgeEventResaleAuthorization.md) |  | [optional] 
 **ResponseElements** | Pointer to **map[string]interface{}** |  | [optional] 
 **SellerOfRecord** | Pointer to [**AwsMarketplaceEventBridgeEventAccount**](AwsMarketplaceEventBridgeEventAccount.md) | For private offer created by a channel partner, this is the channel partner&#39;s AWS Account Id. For private offer created by a seller/ISV, this is the seller/ISV&#39;s AWS Account Id. | [optional] 
 **TargetedBuyerAccountIds** | Pointer to **[]string** |  | [optional] 
@@ -39,6 +49,131 @@ will change when the set of required properties is changed
 NewAwsMarketplaceEventBridgeEventDetailWithDefaults instantiates a new AwsMarketplaceEventBridgeEventDetail object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetChangeSetId
+
+`func (o *AwsMarketplaceEventBridgeEventDetail) GetChangeSetId() string`
+
+GetChangeSetId returns the ChangeSetId field if non-nil, zero value otherwise.
+
+### GetChangeSetIdOk
+
+`func (o *AwsMarketplaceEventBridgeEventDetail) GetChangeSetIdOk() (*string, bool)`
+
+GetChangeSetIdOk returns a tuple with the ChangeSetId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetChangeSetId
+
+`func (o *AwsMarketplaceEventBridgeEventDetail) SetChangeSetId(v string)`
+
+SetChangeSetId sets ChangeSetId field to given value.
+
+### HasChangeSetId
+
+`func (o *AwsMarketplaceEventBridgeEventDetail) HasChangeSetId() bool`
+
+HasChangeSetId returns a boolean if a field has been set.
+
+### GetChangeSetName
+
+`func (o *AwsMarketplaceEventBridgeEventDetail) GetChangeSetName() string`
+
+GetChangeSetName returns the ChangeSetName field if non-nil, zero value otherwise.
+
+### GetChangeSetNameOk
+
+`func (o *AwsMarketplaceEventBridgeEventDetail) GetChangeSetNameOk() (*string, bool)`
+
+GetChangeSetNameOk returns a tuple with the ChangeSetName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetChangeSetName
+
+`func (o *AwsMarketplaceEventBridgeEventDetail) SetChangeSetName(v string)`
+
+SetChangeSetName sets ChangeSetName field to given value.
+
+### HasChangeSetName
+
+`func (o *AwsMarketplaceEventBridgeEventDetail) HasChangeSetName() bool`
+
+HasChangeSetName returns a boolean if a field has been set.
+
+### GetEndTime
+
+`func (o *AwsMarketplaceEventBridgeEventDetail) GetEndTime() time.Time`
+
+GetEndTime returns the EndTime field if non-nil, zero value otherwise.
+
+### GetEndTimeOk
+
+`func (o *AwsMarketplaceEventBridgeEventDetail) GetEndTimeOk() (*time.Time, bool)`
+
+GetEndTimeOk returns a tuple with the EndTime field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEndTime
+
+`func (o *AwsMarketplaceEventBridgeEventDetail) SetEndTime(v time.Time)`
+
+SetEndTime sets EndTime field to given value.
+
+### HasEndTime
+
+`func (o *AwsMarketplaceEventBridgeEventDetail) HasEndTime() bool`
+
+HasEndTime returns a boolean if a field has been set.
+
+### GetAcceptor
+
+`func (o *AwsMarketplaceEventBridgeEventDetail) GetAcceptor() AwsMarketplaceEventBridgeEventAccount`
+
+GetAcceptor returns the Acceptor field if non-nil, zero value otherwise.
+
+### GetAcceptorOk
+
+`func (o *AwsMarketplaceEventBridgeEventDetail) GetAcceptorOk() (*AwsMarketplaceEventBridgeEventAccount, bool)`
+
+GetAcceptorOk returns a tuple with the Acceptor field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAcceptor
+
+`func (o *AwsMarketplaceEventBridgeEventDetail) SetAcceptor(v AwsMarketplaceEventBridgeEventAccount)`
+
+SetAcceptor sets Acceptor field to given value.
+
+### HasAcceptor
+
+`func (o *AwsMarketplaceEventBridgeEventDetail) HasAcceptor() bool`
+
+HasAcceptor returns a boolean if a field has been set.
+
+### GetAgreement
+
+`func (o *AwsMarketplaceEventBridgeEventDetail) GetAgreement() AwsMarketplaceEventBridgeEventAgreement`
+
+GetAgreement returns the Agreement field if non-nil, zero value otherwise.
+
+### GetAgreementOk
+
+`func (o *AwsMarketplaceEventBridgeEventDetail) GetAgreementOk() (*AwsMarketplaceEventBridgeEventAgreement, bool)`
+
+GetAgreementOk returns a tuple with the Agreement field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAgreement
+
+`func (o *AwsMarketplaceEventBridgeEventDetail) SetAgreement(v AwsMarketplaceEventBridgeEventAgreement)`
+
+SetAgreement sets Agreement field to given value.
+
+### HasAgreement
+
+`func (o *AwsMarketplaceEventBridgeEventDetail) HasAgreement() bool`
+
+HasAgreement returns a boolean if a field has been set.
 
 ### GetCatalog
 
@@ -64,6 +199,31 @@ SetCatalog sets Catalog field to given value.
 `func (o *AwsMarketplaceEventBridgeEventDetail) HasCatalog() bool`
 
 HasCatalog returns a boolean if a field has been set.
+
+### GetEndTimeBehavior
+
+`func (o *AwsMarketplaceEventBridgeEventDetail) GetEndTimeBehavior() AwsMarketplaceEventBridgeEndTimeBehavior`
+
+GetEndTimeBehavior returns the EndTimeBehavior field if non-nil, zero value otherwise.
+
+### GetEndTimeBehaviorOk
+
+`func (o *AwsMarketplaceEventBridgeEventDetail) GetEndTimeBehaviorOk() (*AwsMarketplaceEventBridgeEndTimeBehavior, bool)`
+
+GetEndTimeBehaviorOk returns a tuple with the EndTimeBehavior field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEndTimeBehavior
+
+`func (o *AwsMarketplaceEventBridgeEventDetail) SetEndTimeBehavior(v AwsMarketplaceEventBridgeEndTimeBehavior)`
+
+SetEndTimeBehavior sets EndTimeBehavior field to given value.
+
+### HasEndTimeBehavior
+
+`func (o *AwsMarketplaceEventBridgeEventDetail) HasEndTimeBehavior() bool`
+
+HasEndTimeBehavior returns a boolean if a field has been set.
 
 ### GetEventCategory
 
@@ -215,6 +375,31 @@ SetEventVersion sets EventVersion field to given value.
 
 HasEventVersion returns a boolean if a field has been set.
 
+### GetLicense
+
+`func (o *AwsMarketplaceEventBridgeEventDetail) GetLicense() AwsMarketplaceEventBridgeEventLicense`
+
+GetLicense returns the License field if non-nil, zero value otherwise.
+
+### GetLicenseOk
+
+`func (o *AwsMarketplaceEventBridgeEventDetail) GetLicenseOk() (*AwsMarketplaceEventBridgeEventLicense, bool)`
+
+GetLicenseOk returns a tuple with the License field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLicense
+
+`func (o *AwsMarketplaceEventBridgeEventDetail) SetLicense(v AwsMarketplaceEventBridgeEventLicense)`
+
+SetLicense sets License field to given value.
+
+### HasLicense
+
+`func (o *AwsMarketplaceEventBridgeEventDetail) HasLicense() bool`
+
+HasLicense returns a boolean if a field has been set.
+
 ### GetManagementEvent
 
 `func (o *AwsMarketplaceEventBridgeEventDetail) GetManagementEvent() bool`
@@ -315,6 +500,56 @@ SetProduct sets Product field to given value.
 
 HasProduct returns a boolean if a field has been set.
 
+### GetProposer
+
+`func (o *AwsMarketplaceEventBridgeEventDetail) GetProposer() AwsMarketplaceEventBridgeEventAccount`
+
+GetProposer returns the Proposer field if non-nil, zero value otherwise.
+
+### GetProposerOk
+
+`func (o *AwsMarketplaceEventBridgeEventDetail) GetProposerOk() (*AwsMarketplaceEventBridgeEventAccount, bool)`
+
+GetProposerOk returns a tuple with the Proposer field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetProposer
+
+`func (o *AwsMarketplaceEventBridgeEventDetail) SetProposer(v AwsMarketplaceEventBridgeEventAccount)`
+
+SetProposer sets Proposer field to given value.
+
+### HasProposer
+
+`func (o *AwsMarketplaceEventBridgeEventDetail) HasProposer() bool`
+
+HasProposer returns a boolean if a field has been set.
+
+### GetRenewalSummary
+
+`func (o *AwsMarketplaceEventBridgeEventDetail) GetRenewalSummary() AwsMarketplaceEventBridgeEventRenewalSummary`
+
+GetRenewalSummary returns the RenewalSummary field if non-nil, zero value otherwise.
+
+### GetRenewalSummaryOk
+
+`func (o *AwsMarketplaceEventBridgeEventDetail) GetRenewalSummaryOk() (*AwsMarketplaceEventBridgeEventRenewalSummary, bool)`
+
+GetRenewalSummaryOk returns a tuple with the RenewalSummary field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRenewalSummary
+
+`func (o *AwsMarketplaceEventBridgeEventDetail) SetRenewalSummary(v AwsMarketplaceEventBridgeEventRenewalSummary)`
+
+SetRenewalSummary sets RenewalSummary field to given value.
+
+### HasRenewalSummary
+
+`func (o *AwsMarketplaceEventBridgeEventDetail) HasRenewalSummary() bool`
+
+HasRenewalSummary returns a boolean if a field has been set.
+
 ### GetRequestID
 
 `func (o *AwsMarketplaceEventBridgeEventDetail) GetRequestID() string`
@@ -364,6 +599,31 @@ SetRequestParameters sets RequestParameters field to given value.
 `func (o *AwsMarketplaceEventBridgeEventDetail) HasRequestParameters() bool`
 
 HasRequestParameters returns a boolean if a field has been set.
+
+### GetResaleAuthorization
+
+`func (o *AwsMarketplaceEventBridgeEventDetail) GetResaleAuthorization() AwsMarketplaceEventBridgeEventResaleAuthorization`
+
+GetResaleAuthorization returns the ResaleAuthorization field if non-nil, zero value otherwise.
+
+### GetResaleAuthorizationOk
+
+`func (o *AwsMarketplaceEventBridgeEventDetail) GetResaleAuthorizationOk() (*AwsMarketplaceEventBridgeEventResaleAuthorization, bool)`
+
+GetResaleAuthorizationOk returns a tuple with the ResaleAuthorization field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetResaleAuthorization
+
+`func (o *AwsMarketplaceEventBridgeEventDetail) SetResaleAuthorization(v AwsMarketplaceEventBridgeEventResaleAuthorization)`
+
+SetResaleAuthorization sets ResaleAuthorization field to given value.
+
+### HasResaleAuthorization
+
+`func (o *AwsMarketplaceEventBridgeEventDetail) HasResaleAuthorization() bool`
+
+HasResaleAuthorization returns a boolean if a field has been set.
 
 ### GetResponseElements
 

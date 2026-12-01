@@ -13,6 +13,7 @@ package suger
 
 import (
 	"encoding/json"
+	"time"
 )
 
 // checks if the SnowflakeMarketplaceProduct type satisfies the MappedNullable interface at compile time
@@ -25,39 +26,41 @@ type SnowflakeMarketplaceProduct struct {
 	AttachedShare *string `json:"attachedShare,omitempty"`
 	Autofulfillment *bool `json:"autofulfillment,omitempty"`
 	Comment *string `json:"comment,omitempty"`
-	CreatedOn *string `json:"createdOn,omitempty"`
+	CreatedOn *time.Time `json:"createdOn,omitempty"`
 	CustomizedContactInfo *string `json:"customizedContactInfo,omitempty"`
 	DefaultPricingPlan *SnowflakeMarketplaceProductDefaultPricingPlan `json:"defaultPricingPlan,omitempty"`
 	DetailedTargetAccounts []SnowflakeMarketplaceProductDetailedTargetAccount `json:"detailedTargetAccounts,omitempty"`
 	Distribution *string `json:"distribution,omitempty"`
 	EvaluationPlan *string `json:"evaluationPlan,omitempty"`
-	FirstPublishedOn *string `json:"firstPublishedOn,omitempty"`
+	FirstPublishedOn *time.Time `json:"firstPublishedOn,omitempty"`
 	Flags *string `json:"flags,omitempty"`
 	FulfillmentType *string `json:"fulfillmentType,omitempty"`
 	GlobalName *string `json:"globalName,omitempty"`
 	IsMountlessQueryable *bool `json:"isMountlessQueryable,omitempty"`
-	LastApprovedOn *string `json:"lastApprovedOn,omitempty"`
-	LastPublishedOn *string `json:"lastPublishedOn,omitempty"`
-	LastSubmittedOn *string `json:"lastSubmittedOn,omitempty"`
+	LastApprovedOn *time.Time `json:"lastApprovedOn,omitempty"`
+	LastPublishedOn *time.Time `json:"lastPublishedOn,omitempty"`
+	LastSubmittedOn *time.Time `json:"lastSubmittedOn,omitempty"`
 	ListingType *string `json:"listingType,omitempty"`
 	Metadata *SnowflakeMarketplaceProductMetadata `json:"metadata,omitempty"`
+	MonetizationVersion *string `json:"monetizationVersion,omitempty"`
 	Name *string `json:"name,omitempty"`
 	PricingPlans []SnowflakeMarketplaceProductPricingPlan `json:"pricingPlans,omitempty"`
 	Private *bool `json:"private,omitempty"`
+	ProductTypes []SnowflakeMarketplaceProductType `json:"productTypes,omitempty"`
 	ProfileName *string `json:"profileName,omitempty"`
 	PublishOnApproval *bool `json:"publishOnApproval,omitempty"`
 	Regions *string `json:"regions,omitempty"`
-	RejectedOn *string `json:"rejectedOn,omitempty"`
+	RejectedOn *time.Time `json:"rejectedOn,omitempty"`
 	RejectedReason *string `json:"rejectedReason,omitempty"`
 	ReplicationSchedule *string `json:"replicationSchedule,omitempty"`
-	RetiredOn *string `json:"retiredOn,omitempty"`
-	ScheduledDropTime *string `json:"scheduledDropTime,omitempty"`
+	RetiredOn *time.Time `json:"retiredOn,omitempty"`
+	ScheduledDropTime *time.Time `json:"scheduledDropTime,omitempty"`
 	ShareType *string `json:"shareType,omitempty"`
 	State *string `json:"state,omitempty"`
 	TargetAccounts *string `json:"targetAccounts,omitempty"`
 	TrialDetails *SnowflakeMarketplaceTrialDetails `json:"trialDetails,omitempty"`
 	UnpublishedByAdminReason *string `json:"unpublishedByAdminReason,omitempty"`
-	UpdatedOn *string `json:"updatedOn,omitempty"`
+	UpdatedOn *time.Time `json:"updatedOn,omitempty"`
 }
 
 // NewSnowflakeMarketplaceProduct instantiates a new SnowflakeMarketplaceProduct object
@@ -238,9 +241,9 @@ func (o *SnowflakeMarketplaceProduct) SetComment(v string) {
 }
 
 // GetCreatedOn returns the CreatedOn field value if set, zero value otherwise.
-func (o *SnowflakeMarketplaceProduct) GetCreatedOn() string {
+func (o *SnowflakeMarketplaceProduct) GetCreatedOn() time.Time {
 	if o == nil || IsNil(o.CreatedOn) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.CreatedOn
@@ -248,7 +251,7 @@ func (o *SnowflakeMarketplaceProduct) GetCreatedOn() string {
 
 // GetCreatedOnOk returns a tuple with the CreatedOn field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SnowflakeMarketplaceProduct) GetCreatedOnOk() (*string, bool) {
+func (o *SnowflakeMarketplaceProduct) GetCreatedOnOk() (*time.Time, bool) {
 	if o == nil || IsNil(o.CreatedOn) {
 		return nil, false
 	}
@@ -264,8 +267,8 @@ func (o *SnowflakeMarketplaceProduct) HasCreatedOn() bool {
 	return false
 }
 
-// SetCreatedOn gets a reference to the given string and assigns it to the CreatedOn field.
-func (o *SnowflakeMarketplaceProduct) SetCreatedOn(v string) {
+// SetCreatedOn gets a reference to the given time.Time and assigns it to the CreatedOn field.
+func (o *SnowflakeMarketplaceProduct) SetCreatedOn(v time.Time) {
 	o.CreatedOn = &v
 }
 
@@ -430,9 +433,9 @@ func (o *SnowflakeMarketplaceProduct) SetEvaluationPlan(v string) {
 }
 
 // GetFirstPublishedOn returns the FirstPublishedOn field value if set, zero value otherwise.
-func (o *SnowflakeMarketplaceProduct) GetFirstPublishedOn() string {
+func (o *SnowflakeMarketplaceProduct) GetFirstPublishedOn() time.Time {
 	if o == nil || IsNil(o.FirstPublishedOn) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.FirstPublishedOn
@@ -440,7 +443,7 @@ func (o *SnowflakeMarketplaceProduct) GetFirstPublishedOn() string {
 
 // GetFirstPublishedOnOk returns a tuple with the FirstPublishedOn field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SnowflakeMarketplaceProduct) GetFirstPublishedOnOk() (*string, bool) {
+func (o *SnowflakeMarketplaceProduct) GetFirstPublishedOnOk() (*time.Time, bool) {
 	if o == nil || IsNil(o.FirstPublishedOn) {
 		return nil, false
 	}
@@ -456,8 +459,8 @@ func (o *SnowflakeMarketplaceProduct) HasFirstPublishedOn() bool {
 	return false
 }
 
-// SetFirstPublishedOn gets a reference to the given string and assigns it to the FirstPublishedOn field.
-func (o *SnowflakeMarketplaceProduct) SetFirstPublishedOn(v string) {
+// SetFirstPublishedOn gets a reference to the given time.Time and assigns it to the FirstPublishedOn field.
+func (o *SnowflakeMarketplaceProduct) SetFirstPublishedOn(v time.Time) {
 	o.FirstPublishedOn = &v
 }
 
@@ -590,9 +593,9 @@ func (o *SnowflakeMarketplaceProduct) SetIsMountlessQueryable(v bool) {
 }
 
 // GetLastApprovedOn returns the LastApprovedOn field value if set, zero value otherwise.
-func (o *SnowflakeMarketplaceProduct) GetLastApprovedOn() string {
+func (o *SnowflakeMarketplaceProduct) GetLastApprovedOn() time.Time {
 	if o == nil || IsNil(o.LastApprovedOn) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.LastApprovedOn
@@ -600,7 +603,7 @@ func (o *SnowflakeMarketplaceProduct) GetLastApprovedOn() string {
 
 // GetLastApprovedOnOk returns a tuple with the LastApprovedOn field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SnowflakeMarketplaceProduct) GetLastApprovedOnOk() (*string, bool) {
+func (o *SnowflakeMarketplaceProduct) GetLastApprovedOnOk() (*time.Time, bool) {
 	if o == nil || IsNil(o.LastApprovedOn) {
 		return nil, false
 	}
@@ -616,15 +619,15 @@ func (o *SnowflakeMarketplaceProduct) HasLastApprovedOn() bool {
 	return false
 }
 
-// SetLastApprovedOn gets a reference to the given string and assigns it to the LastApprovedOn field.
-func (o *SnowflakeMarketplaceProduct) SetLastApprovedOn(v string) {
+// SetLastApprovedOn gets a reference to the given time.Time and assigns it to the LastApprovedOn field.
+func (o *SnowflakeMarketplaceProduct) SetLastApprovedOn(v time.Time) {
 	o.LastApprovedOn = &v
 }
 
 // GetLastPublishedOn returns the LastPublishedOn field value if set, zero value otherwise.
-func (o *SnowflakeMarketplaceProduct) GetLastPublishedOn() string {
+func (o *SnowflakeMarketplaceProduct) GetLastPublishedOn() time.Time {
 	if o == nil || IsNil(o.LastPublishedOn) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.LastPublishedOn
@@ -632,7 +635,7 @@ func (o *SnowflakeMarketplaceProduct) GetLastPublishedOn() string {
 
 // GetLastPublishedOnOk returns a tuple with the LastPublishedOn field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SnowflakeMarketplaceProduct) GetLastPublishedOnOk() (*string, bool) {
+func (o *SnowflakeMarketplaceProduct) GetLastPublishedOnOk() (*time.Time, bool) {
 	if o == nil || IsNil(o.LastPublishedOn) {
 		return nil, false
 	}
@@ -648,15 +651,15 @@ func (o *SnowflakeMarketplaceProduct) HasLastPublishedOn() bool {
 	return false
 }
 
-// SetLastPublishedOn gets a reference to the given string and assigns it to the LastPublishedOn field.
-func (o *SnowflakeMarketplaceProduct) SetLastPublishedOn(v string) {
+// SetLastPublishedOn gets a reference to the given time.Time and assigns it to the LastPublishedOn field.
+func (o *SnowflakeMarketplaceProduct) SetLastPublishedOn(v time.Time) {
 	o.LastPublishedOn = &v
 }
 
 // GetLastSubmittedOn returns the LastSubmittedOn field value if set, zero value otherwise.
-func (o *SnowflakeMarketplaceProduct) GetLastSubmittedOn() string {
+func (o *SnowflakeMarketplaceProduct) GetLastSubmittedOn() time.Time {
 	if o == nil || IsNil(o.LastSubmittedOn) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.LastSubmittedOn
@@ -664,7 +667,7 @@ func (o *SnowflakeMarketplaceProduct) GetLastSubmittedOn() string {
 
 // GetLastSubmittedOnOk returns a tuple with the LastSubmittedOn field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SnowflakeMarketplaceProduct) GetLastSubmittedOnOk() (*string, bool) {
+func (o *SnowflakeMarketplaceProduct) GetLastSubmittedOnOk() (*time.Time, bool) {
 	if o == nil || IsNil(o.LastSubmittedOn) {
 		return nil, false
 	}
@@ -680,8 +683,8 @@ func (o *SnowflakeMarketplaceProduct) HasLastSubmittedOn() bool {
 	return false
 }
 
-// SetLastSubmittedOn gets a reference to the given string and assigns it to the LastSubmittedOn field.
-func (o *SnowflakeMarketplaceProduct) SetLastSubmittedOn(v string) {
+// SetLastSubmittedOn gets a reference to the given time.Time and assigns it to the LastSubmittedOn field.
+func (o *SnowflakeMarketplaceProduct) SetLastSubmittedOn(v time.Time) {
 	o.LastSubmittedOn = &v
 }
 
@@ -747,6 +750,38 @@ func (o *SnowflakeMarketplaceProduct) HasMetadata() bool {
 // SetMetadata gets a reference to the given SnowflakeMarketplaceProductMetadata and assigns it to the Metadata field.
 func (o *SnowflakeMarketplaceProduct) SetMetadata(v SnowflakeMarketplaceProductMetadata) {
 	o.Metadata = &v
+}
+
+// GetMonetizationVersion returns the MonetizationVersion field value if set, zero value otherwise.
+func (o *SnowflakeMarketplaceProduct) GetMonetizationVersion() string {
+	if o == nil || IsNil(o.MonetizationVersion) {
+		var ret string
+		return ret
+	}
+	return *o.MonetizationVersion
+}
+
+// GetMonetizationVersionOk returns a tuple with the MonetizationVersion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SnowflakeMarketplaceProduct) GetMonetizationVersionOk() (*string, bool) {
+	if o == nil || IsNil(o.MonetizationVersion) {
+		return nil, false
+	}
+	return o.MonetizationVersion, true
+}
+
+// HasMonetizationVersion returns a boolean if a field has been set.
+func (o *SnowflakeMarketplaceProduct) HasMonetizationVersion() bool {
+	if o != nil && !IsNil(o.MonetizationVersion) {
+		return true
+	}
+
+	return false
+}
+
+// SetMonetizationVersion gets a reference to the given string and assigns it to the MonetizationVersion field.
+func (o *SnowflakeMarketplaceProduct) SetMonetizationVersion(v string) {
+	o.MonetizationVersion = &v
 }
 
 // GetName returns the Name field value if set, zero value otherwise.
@@ -843,6 +878,38 @@ func (o *SnowflakeMarketplaceProduct) HasPrivate() bool {
 // SetPrivate gets a reference to the given bool and assigns it to the Private field.
 func (o *SnowflakeMarketplaceProduct) SetPrivate(v bool) {
 	o.Private = &v
+}
+
+// GetProductTypes returns the ProductTypes field value if set, zero value otherwise.
+func (o *SnowflakeMarketplaceProduct) GetProductTypes() []SnowflakeMarketplaceProductType {
+	if o == nil || IsNil(o.ProductTypes) {
+		var ret []SnowflakeMarketplaceProductType
+		return ret
+	}
+	return o.ProductTypes
+}
+
+// GetProductTypesOk returns a tuple with the ProductTypes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SnowflakeMarketplaceProduct) GetProductTypesOk() ([]SnowflakeMarketplaceProductType, bool) {
+	if o == nil || IsNil(o.ProductTypes) {
+		return nil, false
+	}
+	return o.ProductTypes, true
+}
+
+// HasProductTypes returns a boolean if a field has been set.
+func (o *SnowflakeMarketplaceProduct) HasProductTypes() bool {
+	if o != nil && !IsNil(o.ProductTypes) {
+		return true
+	}
+
+	return false
+}
+
+// SetProductTypes gets a reference to the given []SnowflakeMarketplaceProductType and assigns it to the ProductTypes field.
+func (o *SnowflakeMarketplaceProduct) SetProductTypes(v []SnowflakeMarketplaceProductType) {
+	o.ProductTypes = v
 }
 
 // GetProfileName returns the ProfileName field value if set, zero value otherwise.
@@ -942,9 +1009,9 @@ func (o *SnowflakeMarketplaceProduct) SetRegions(v string) {
 }
 
 // GetRejectedOn returns the RejectedOn field value if set, zero value otherwise.
-func (o *SnowflakeMarketplaceProduct) GetRejectedOn() string {
+func (o *SnowflakeMarketplaceProduct) GetRejectedOn() time.Time {
 	if o == nil || IsNil(o.RejectedOn) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.RejectedOn
@@ -952,7 +1019,7 @@ func (o *SnowflakeMarketplaceProduct) GetRejectedOn() string {
 
 // GetRejectedOnOk returns a tuple with the RejectedOn field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SnowflakeMarketplaceProduct) GetRejectedOnOk() (*string, bool) {
+func (o *SnowflakeMarketplaceProduct) GetRejectedOnOk() (*time.Time, bool) {
 	if o == nil || IsNil(o.RejectedOn) {
 		return nil, false
 	}
@@ -968,8 +1035,8 @@ func (o *SnowflakeMarketplaceProduct) HasRejectedOn() bool {
 	return false
 }
 
-// SetRejectedOn gets a reference to the given string and assigns it to the RejectedOn field.
-func (o *SnowflakeMarketplaceProduct) SetRejectedOn(v string) {
+// SetRejectedOn gets a reference to the given time.Time and assigns it to the RejectedOn field.
+func (o *SnowflakeMarketplaceProduct) SetRejectedOn(v time.Time) {
 	o.RejectedOn = &v
 }
 
@@ -1038,9 +1105,9 @@ func (o *SnowflakeMarketplaceProduct) SetReplicationSchedule(v string) {
 }
 
 // GetRetiredOn returns the RetiredOn field value if set, zero value otherwise.
-func (o *SnowflakeMarketplaceProduct) GetRetiredOn() string {
+func (o *SnowflakeMarketplaceProduct) GetRetiredOn() time.Time {
 	if o == nil || IsNil(o.RetiredOn) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.RetiredOn
@@ -1048,7 +1115,7 @@ func (o *SnowflakeMarketplaceProduct) GetRetiredOn() string {
 
 // GetRetiredOnOk returns a tuple with the RetiredOn field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SnowflakeMarketplaceProduct) GetRetiredOnOk() (*string, bool) {
+func (o *SnowflakeMarketplaceProduct) GetRetiredOnOk() (*time.Time, bool) {
 	if o == nil || IsNil(o.RetiredOn) {
 		return nil, false
 	}
@@ -1064,15 +1131,15 @@ func (o *SnowflakeMarketplaceProduct) HasRetiredOn() bool {
 	return false
 }
 
-// SetRetiredOn gets a reference to the given string and assigns it to the RetiredOn field.
-func (o *SnowflakeMarketplaceProduct) SetRetiredOn(v string) {
+// SetRetiredOn gets a reference to the given time.Time and assigns it to the RetiredOn field.
+func (o *SnowflakeMarketplaceProduct) SetRetiredOn(v time.Time) {
 	o.RetiredOn = &v
 }
 
 // GetScheduledDropTime returns the ScheduledDropTime field value if set, zero value otherwise.
-func (o *SnowflakeMarketplaceProduct) GetScheduledDropTime() string {
+func (o *SnowflakeMarketplaceProduct) GetScheduledDropTime() time.Time {
 	if o == nil || IsNil(o.ScheduledDropTime) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.ScheduledDropTime
@@ -1080,7 +1147,7 @@ func (o *SnowflakeMarketplaceProduct) GetScheduledDropTime() string {
 
 // GetScheduledDropTimeOk returns a tuple with the ScheduledDropTime field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SnowflakeMarketplaceProduct) GetScheduledDropTimeOk() (*string, bool) {
+func (o *SnowflakeMarketplaceProduct) GetScheduledDropTimeOk() (*time.Time, bool) {
 	if o == nil || IsNil(o.ScheduledDropTime) {
 		return nil, false
 	}
@@ -1096,8 +1163,8 @@ func (o *SnowflakeMarketplaceProduct) HasScheduledDropTime() bool {
 	return false
 }
 
-// SetScheduledDropTime gets a reference to the given string and assigns it to the ScheduledDropTime field.
-func (o *SnowflakeMarketplaceProduct) SetScheduledDropTime(v string) {
+// SetScheduledDropTime gets a reference to the given time.Time and assigns it to the ScheduledDropTime field.
+func (o *SnowflakeMarketplaceProduct) SetScheduledDropTime(v time.Time) {
 	o.ScheduledDropTime = &v
 }
 
@@ -1262,9 +1329,9 @@ func (o *SnowflakeMarketplaceProduct) SetUnpublishedByAdminReason(v string) {
 }
 
 // GetUpdatedOn returns the UpdatedOn field value if set, zero value otherwise.
-func (o *SnowflakeMarketplaceProduct) GetUpdatedOn() string {
+func (o *SnowflakeMarketplaceProduct) GetUpdatedOn() time.Time {
 	if o == nil || IsNil(o.UpdatedOn) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.UpdatedOn
@@ -1272,7 +1339,7 @@ func (o *SnowflakeMarketplaceProduct) GetUpdatedOn() string {
 
 // GetUpdatedOnOk returns a tuple with the UpdatedOn field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SnowflakeMarketplaceProduct) GetUpdatedOnOk() (*string, bool) {
+func (o *SnowflakeMarketplaceProduct) GetUpdatedOnOk() (*time.Time, bool) {
 	if o == nil || IsNil(o.UpdatedOn) {
 		return nil, false
 	}
@@ -1288,8 +1355,8 @@ func (o *SnowflakeMarketplaceProduct) HasUpdatedOn() bool {
 	return false
 }
 
-// SetUpdatedOn gets a reference to the given string and assigns it to the UpdatedOn field.
-func (o *SnowflakeMarketplaceProduct) SetUpdatedOn(v string) {
+// SetUpdatedOn gets a reference to the given time.Time and assigns it to the UpdatedOn field.
+func (o *SnowflakeMarketplaceProduct) SetUpdatedOn(v time.Time) {
 	o.UpdatedOn = &v
 }
 
@@ -1366,6 +1433,9 @@ func (o SnowflakeMarketplaceProduct) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Metadata) {
 		toSerialize["metadata"] = o.Metadata
 	}
+	if !IsNil(o.MonetizationVersion) {
+		toSerialize["monetizationVersion"] = o.MonetizationVersion
+	}
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
 	}
@@ -1374,6 +1444,9 @@ func (o SnowflakeMarketplaceProduct) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Private) {
 		toSerialize["private"] = o.Private
+	}
+	if !IsNil(o.ProductTypes) {
+		toSerialize["productTypes"] = o.ProductTypes
 	}
 	if !IsNil(o.ProfileName) {
 		toSerialize["profileName"] = o.ProfileName

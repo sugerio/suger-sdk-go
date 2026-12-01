@@ -15,7 +15,8 @@ Name | Type | Description | Notes
 **RevisionId** | Pointer to **string** |  | [optional] 
 **Service** | Pointer to **string** | In format of \&quot;services/{product-name}.endpoints.{provider-id}.cloud.goog\&quot; | [optional] 
 **ServiceConfig** | Pointer to [**GcpMarketplaceProductServiceConfig**](GcpMarketplaceProductServiceConfig.md) |  | [optional] 
-**ValidationSummary** | Pointer to **map[string]interface{}** | TODO: add type | [optional] 
+**StandardOffers** | Pointer to [**[]GcpMarketplaceStandardOffer**](GcpMarketplaceStandardOffer.md) | StandardOffers holds the currently-effective standard offers for this service, refreshed by SyncServicesViaAPI. They are the base offer used when creating a private offer via the Commerce Producer SDK, so create can resolve the base offer without a live lookup. | [optional] 
+**ValidationSummary** | Pointer to [**GcpMarketplaceProductValidationSummary**](GcpMarketplaceProductValidationSummary.md) | ValidationSummary is Google&#39;s own publish-readiness summary for the listing, mirrored verbatim from the Commerce Producer API response. Suger never computes or edits it. | [optional] 
 
 ## Methods
 
@@ -311,22 +312,47 @@ SetServiceConfig sets ServiceConfig field to given value.
 
 HasServiceConfig returns a boolean if a field has been set.
 
+### GetStandardOffers
+
+`func (o *GcpMarketplaceProduct) GetStandardOffers() []GcpMarketplaceStandardOffer`
+
+GetStandardOffers returns the StandardOffers field if non-nil, zero value otherwise.
+
+### GetStandardOffersOk
+
+`func (o *GcpMarketplaceProduct) GetStandardOffersOk() (*[]GcpMarketplaceStandardOffer, bool)`
+
+GetStandardOffersOk returns a tuple with the StandardOffers field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStandardOffers
+
+`func (o *GcpMarketplaceProduct) SetStandardOffers(v []GcpMarketplaceStandardOffer)`
+
+SetStandardOffers sets StandardOffers field to given value.
+
+### HasStandardOffers
+
+`func (o *GcpMarketplaceProduct) HasStandardOffers() bool`
+
+HasStandardOffers returns a boolean if a field has been set.
+
 ### GetValidationSummary
 
-`func (o *GcpMarketplaceProduct) GetValidationSummary() map[string]interface{}`
+`func (o *GcpMarketplaceProduct) GetValidationSummary() GcpMarketplaceProductValidationSummary`
 
 GetValidationSummary returns the ValidationSummary field if non-nil, zero value otherwise.
 
 ### GetValidationSummaryOk
 
-`func (o *GcpMarketplaceProduct) GetValidationSummaryOk() (*map[string]interface{}, bool)`
+`func (o *GcpMarketplaceProduct) GetValidationSummaryOk() (*GcpMarketplaceProductValidationSummary, bool)`
 
 GetValidationSummaryOk returns a tuple with the ValidationSummary field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetValidationSummary
 
-`func (o *GcpMarketplaceProduct) SetValidationSummary(v map[string]interface{})`
+`func (o *GcpMarketplaceProduct) SetValidationSummary(v GcpMarketplaceProductValidationSummary)`
 
 SetValidationSummary sets ValidationSummary field to given value.
 

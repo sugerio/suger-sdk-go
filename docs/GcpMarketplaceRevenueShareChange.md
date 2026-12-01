@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **RevenueShare** | Pointer to [**GcpMarketplaceRevenueShareValue**](GcpMarketplaceRevenueShareValue.md) |  | [optional] 
 **RevenueShareType** | Pointer to [**GcpMarketplaceRevenueShareType**](GcpMarketplaceRevenueShareType.md) |  | [optional] 
-**StartTime** | Pointer to **string** |  | [optional] 
+**StartTime** | Pointer to **time.Time** |  | [optional] 
 
 ## Methods
 
@@ -79,20 +79,20 @@ HasRevenueShareType returns a boolean if a field has been set.
 
 ### GetStartTime
 
-`func (o *GcpMarketplaceRevenueShareChange) GetStartTime() string`
+`func (o *GcpMarketplaceRevenueShareChange) GetStartTime() time.Time`
 
 GetStartTime returns the StartTime field if non-nil, zero value otherwise.
 
 ### GetStartTimeOk
 
-`func (o *GcpMarketplaceRevenueShareChange) GetStartTimeOk() (*string, bool)`
+`func (o *GcpMarketplaceRevenueShareChange) GetStartTimeOk() (*time.Time, bool)`
 
 GetStartTimeOk returns a tuple with the StartTime field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStartTime
 
-`func (o *GcpMarketplaceRevenueShareChange) SetStartTime(v string)`
+`func (o *GcpMarketplaceRevenueShareChange) SetStartTime(v time.Time)`
 
 SetStartTime sets StartTime field to given value.
 

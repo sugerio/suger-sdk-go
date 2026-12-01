@@ -23,6 +23,7 @@ var _ MappedNullable = &GcpMarketplacePrivateOfferTerm{}
 type GcpMarketplacePrivateOfferTerm struct {
 	EnableScheduledStartTimes *bool `json:"enableScheduledStartTimes,omitempty"`
 	EndTime *time.Time `json:"endTime,omitempty"`
+	PaymentRecurrence *string `json:"paymentRecurrence,omitempty"`
 	StartPolicy *GcpMarketplaceOfferStartPolicy `json:"startPolicy,omitempty"`
 	StartTime *time.Time `json:"startTime,omitempty"`
 	TermDuration *GcpPeriodDuration `json:"termDuration,omitempty"`
@@ -107,6 +108,38 @@ func (o *GcpMarketplacePrivateOfferTerm) HasEndTime() bool {
 // SetEndTime gets a reference to the given time.Time and assigns it to the EndTime field.
 func (o *GcpMarketplacePrivateOfferTerm) SetEndTime(v time.Time) {
 	o.EndTime = &v
+}
+
+// GetPaymentRecurrence returns the PaymentRecurrence field value if set, zero value otherwise.
+func (o *GcpMarketplacePrivateOfferTerm) GetPaymentRecurrence() string {
+	if o == nil || IsNil(o.PaymentRecurrence) {
+		var ret string
+		return ret
+	}
+	return *o.PaymentRecurrence
+}
+
+// GetPaymentRecurrenceOk returns a tuple with the PaymentRecurrence field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GcpMarketplacePrivateOfferTerm) GetPaymentRecurrenceOk() (*string, bool) {
+	if o == nil || IsNil(o.PaymentRecurrence) {
+		return nil, false
+	}
+	return o.PaymentRecurrence, true
+}
+
+// HasPaymentRecurrence returns a boolean if a field has been set.
+func (o *GcpMarketplacePrivateOfferTerm) HasPaymentRecurrence() bool {
+	if o != nil && !IsNil(o.PaymentRecurrence) {
+		return true
+	}
+
+	return false
+}
+
+// SetPaymentRecurrence gets a reference to the given string and assigns it to the PaymentRecurrence field.
+func (o *GcpMarketplacePrivateOfferTerm) SetPaymentRecurrence(v string) {
+	o.PaymentRecurrence = &v
 }
 
 // GetStartPolicy returns the StartPolicy field value if set, zero value otherwise.
@@ -220,6 +253,9 @@ func (o GcpMarketplacePrivateOfferTerm) ToMap() (map[string]interface{}, error) 
 	}
 	if !IsNil(o.EndTime) {
 		toSerialize["endTime"] = o.EndTime
+	}
+	if !IsNil(o.PaymentRecurrence) {
+		toSerialize["paymentRecurrence"] = o.PaymentRecurrence
 	}
 	if !IsNil(o.StartPolicy) {
 		toSerialize["startPolicy"] = o.StartPolicy

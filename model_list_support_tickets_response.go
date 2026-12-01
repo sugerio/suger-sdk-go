@@ -21,7 +21,7 @@ var _ MappedNullable = &ListSupportTicketsResponse{}
 // ListSupportTicketsResponse struct for ListSupportTicketsResponse
 type ListSupportTicketsResponse struct {
 	Items []SupportTicket `json:"items,omitempty"`
-	// Only available when the request is made with offset=0.
+	// Total number of tickets matching the request's filters (ignoring limit/offset). Returned on every page so pagination is accurate on exact page-size boundaries; may be nil when a response does not compute it.
 	TotalCount *int32 `json:"totalCount,omitempty"`
 }
 

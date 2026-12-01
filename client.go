@@ -52,19 +52,29 @@ type APIClient struct {
 
 	APIAPI *APIAPIService
 
-	BillingAPI *BillingAPIService
+	AuditingAPI *AuditingAPIService
 
 	BuyerAPI *BuyerAPIService
 
 	ContactAPI *ContactAPIService
 
+	CosellAPI *CosellAPIService
+
 	EntitlementAPI *EntitlementAPIService
+
+	FundingAPI *FundingAPIService
 
 	MeteringAPI *MeteringAPIService
 
 	NotificationAPI *NotificationAPIService
 
 	OfferAPI *OfferAPIService
+
+	OfferSetAPI *OfferSetAPIService
+
+	OperationAPI *OperationAPIService
+
+	OrganizationAPI *OrganizationAPIService
 
 	ProductAPI *ProductAPIService
 
@@ -90,13 +100,18 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 
 	// API Services
 	c.APIAPI = (*APIAPIService)(&c.common)
-	c.BillingAPI = (*BillingAPIService)(&c.common)
+	c.AuditingAPI = (*AuditingAPIService)(&c.common)
 	c.BuyerAPI = (*BuyerAPIService)(&c.common)
 	c.ContactAPI = (*ContactAPIService)(&c.common)
+	c.CosellAPI = (*CosellAPIService)(&c.common)
 	c.EntitlementAPI = (*EntitlementAPIService)(&c.common)
+	c.FundingAPI = (*FundingAPIService)(&c.common)
 	c.MeteringAPI = (*MeteringAPIService)(&c.common)
 	c.NotificationAPI = (*NotificationAPIService)(&c.common)
 	c.OfferAPI = (*OfferAPIService)(&c.common)
+	c.OfferSetAPI = (*OfferSetAPIService)(&c.common)
+	c.OperationAPI = (*OperationAPIService)(&c.common)
+	c.OrganizationAPI = (*OrganizationAPIService)(&c.common)
 	c.ProductAPI = (*ProductAPIService)(&c.common)
 	c.ReportAPI = (*ReportAPIService)(&c.common)
 	c.SupportAPI = (*SupportAPIService)(&c.common)
@@ -518,10 +533,7 @@ func addFile(w *multipart.Writer, fieldName, path string) error {
 	if err != nil {
 		return err
 	}
-	err = file.Close()
-	if err != nil {
-		return err
-	}
+	defer file.Close()
 
 	part, err := w.CreateFormFile(fieldName, filepath.Base(path))
 	if err != nil {

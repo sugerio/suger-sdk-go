@@ -21,7 +21,7 @@ Name | Type | Description | Notes
 **PaymentSchedule** | Pointer to [**PaymentScheduleType**](PaymentScheduleType.md) |  | [optional] 
 **PriceModelTemplate** | Pointer to [**GcpMarketplaceResellerPrivateOfferPlanPriceModelTemplate**](GcpMarketplaceResellerPrivateOfferPlanPriceModelTemplate.md) | Nill if this reseller private offer plan has installmentTimelineTemplate (payment installments). | [optional] 
 **ProductInfo** | Pointer to [**GcpMarketplaceProductInfo**](GcpMarketplaceProductInfo.md) |  | [optional] 
-**ReplacementMetadata** | Pointer to **map[string]interface{}** |  | [optional] 
+**ReplacementMetadata** | Pointer to [**GcpMarketplaceResellerPrivateOfferPlanReplacementMetadata**](GcpMarketplaceResellerPrivateOfferPlanReplacementMetadata.md) |  | [optional] 
 **ResellOfferTemplate** | Pointer to **string** | in format of \&quot;resellOfferTemplates/{resellOfferTemplateId}\&quot; | [optional] 
 **ResellerInfo** | Pointer to [**GcpMarketplaceResellerInfo**](GcpMarketplaceResellerInfo.md) |  | [optional] 
 **ReusePolicy** | Pointer to [**GcpMarketplaceResellerPrivateOfferPlanReusePolicy**](GcpMarketplaceResellerPrivateOfferPlanReusePolicy.md) |  | [optional] 
@@ -476,20 +476,20 @@ HasProductInfo returns a boolean if a field has been set.
 
 ### GetReplacementMetadata
 
-`func (o *GcpMarketplaceResellerPrivateOfferPlan) GetReplacementMetadata() map[string]interface{}`
+`func (o *GcpMarketplaceResellerPrivateOfferPlan) GetReplacementMetadata() GcpMarketplaceResellerPrivateOfferPlanReplacementMetadata`
 
 GetReplacementMetadata returns the ReplacementMetadata field if non-nil, zero value otherwise.
 
 ### GetReplacementMetadataOk
 
-`func (o *GcpMarketplaceResellerPrivateOfferPlan) GetReplacementMetadataOk() (*map[string]interface{}, bool)`
+`func (o *GcpMarketplaceResellerPrivateOfferPlan) GetReplacementMetadataOk() (*GcpMarketplaceResellerPrivateOfferPlanReplacementMetadata, bool)`
 
 GetReplacementMetadataOk returns a tuple with the ReplacementMetadata field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetReplacementMetadata
 
-`func (o *GcpMarketplaceResellerPrivateOfferPlan) SetReplacementMetadata(v map[string]interface{})`
+`func (o *GcpMarketplaceResellerPrivateOfferPlan) SetReplacementMetadata(v GcpMarketplaceResellerPrivateOfferPlanReplacementMetadata)`
 
 SetReplacementMetadata sets ReplacementMetadata field to given value.
 

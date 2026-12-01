@@ -5,7 +5,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CustomMeters** | Pointer to [**AzureMarketplacePriceAndAvailabilityPrivateOfferCustomMeters**](AzureMarketplacePriceAndAvailabilityPrivateOfferCustomMeters.md) |  | [optional] 
+**LicenseModel** | Pointer to **string** |  | [optional] 
 **RecurrentPrice** | Pointer to [**AzureMarketplacePriceAndAvailabilityRecurrentPrice**](AzureMarketplacePriceAndAvailabilityRecurrentPrice.md) |  | [optional] 
+**SystemMeterPricing** | Pointer to [**AzureMarketplacePriceAndAvailabilitySystemMeterPrice**](AzureMarketplacePriceAndAvailabilitySystemMeterPrice.md) |  | [optional] 
 
 ## Methods
 
@@ -51,6 +53,31 @@ SetCustomMeters sets CustomMeters field to given value.
 
 HasCustomMeters returns a boolean if a field has been set.
 
+### GetLicenseModel
+
+`func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPrice) GetLicenseModel() string`
+
+GetLicenseModel returns the LicenseModel field if non-nil, zero value otherwise.
+
+### GetLicenseModelOk
+
+`func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPrice) GetLicenseModelOk() (*string, bool)`
+
+GetLicenseModelOk returns a tuple with the LicenseModel field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLicenseModel
+
+`func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPrice) SetLicenseModel(v string)`
+
+SetLicenseModel sets LicenseModel field to given value.
+
+### HasLicenseModel
+
+`func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPrice) HasLicenseModel() bool`
+
+HasLicenseModel returns a boolean if a field has been set.
+
 ### GetRecurrentPrice
 
 `func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPrice) GetRecurrentPrice() AzureMarketplacePriceAndAvailabilityRecurrentPrice`
@@ -75,6 +102,31 @@ SetRecurrentPrice sets RecurrentPrice field to given value.
 `func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPrice) HasRecurrentPrice() bool`
 
 HasRecurrentPrice returns a boolean if a field has been set.
+
+### GetSystemMeterPricing
+
+`func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPrice) GetSystemMeterPricing() AzureMarketplacePriceAndAvailabilitySystemMeterPrice`
+
+GetSystemMeterPricing returns the SystemMeterPricing field if non-nil, zero value otherwise.
+
+### GetSystemMeterPricingOk
+
+`func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPrice) GetSystemMeterPricingOk() (*AzureMarketplacePriceAndAvailabilitySystemMeterPrice, bool)`
+
+GetSystemMeterPricingOk returns a tuple with the SystemMeterPricing field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSystemMeterPricing
+
+`func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPrice) SetSystemMeterPricing(v AzureMarketplacePriceAndAvailabilitySystemMeterPrice)`
+
+SetSystemMeterPricing sets SystemMeterPricing field to given value.
+
+### HasSystemMeterPricing
+
+`func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPrice) HasSystemMeterPricing() bool`
+
+HasSystemMeterPricing returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

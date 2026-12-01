@@ -27,7 +27,7 @@ type OfferInfo struct {
 	AdditionalResellerEulaUrls []string `json:"additionalResellerEulaUrls,omitempty"`
 	// Attach the standard EULA file to the CUSTOM EULA file. Only applicable when EulaType = CUSTOM
 	AttachEulaType *EulaType `json:"attachEulaType,omitempty"`
-	// Is this offer Auto Renew enabled.
+	// Is this offer Auto Renew enabled. Coarse/back-compat flag, derivable from AwsRenewalTerm != nil.
 	AutoRenew *bool `json:"autoRenew,omitempty"`
 	// Aws private subscription offer Usage duration. ISO8601 format. P300D means the contract Usage start date At acceptance, and with duration 300 days.
 	AwsAgreementDuration *string `json:"awsAgreementDuration,omitempty"`
@@ -41,14 +41,26 @@ type OfferInfo struct {
 	AwsMachineLearningContractDuration *int32 `json:"awsMachineLearningContractDuration,omitempty"`
 	// AWS private reseller offer using markup percentage. 10.0 represent 10% partner margin.
 	AwsMarkupPercentage *float32 `json:"awsMarkupPercentage,omitempty"`
+	// AwsNetPaymentTerm is the buyer term for purchase records and the maximum for resale authorizations. Downstream offers store only their buyer term; revenue stores only the accepted buyer term, while the linked authorization retains its maximum.
+	AwsNetPaymentTerm NullableAwsMarketplaceNetPaymentTerm `json:"awsNetPaymentTerm,omitempty"`
+	// For AWS Offer Set feature. If this offer is linked to an offer set, save the OfferSet ID in this field. An offer set is a collection of offers that can be shared with a customer.
+	AwsOfferSetId *string `json:"awsOfferSetId,omitempty"`
+	// Pre-authorized auto-renewal (PAR) config for AWS Contract offers — the seller's proposed renewal template, fixed at offer creation (data-model Entity 1). nil = no renewal term.
+	AwsRenewalTerm *AwsRenewalTerm `json:"awsRenewalTerm,omitempty"`
 	// AWS ResaleAuthorizationId(CPPO_IN offer id) for CPPO offers of the reseller.
 	AwsResaleAuthorizationId *string `json:"awsResaleAuthorizationId,omitempty"`
 	// The origin pricing of Azure plan. Only applicable for Azure Marketplace plans.
 	AzureOriginalPlan *AzureMarketplacePriceAndAvailabilityPrivateOfferPlan `json:"azureOriginalPlan,omitempty"`
+	// All software reservation billing term options from the Azure plan (e.g., monthly, 1-year, 3-year with different discounts). Only applicable for Azure Marketplace VM offers with software reservations.
+	AzurePlanSoftwareReservations []AzureMarketplacePriceAndAvailabilitySoftwareReservation `json:"azurePlanSoftwareReservations,omitempty"`
 	// The private offer for Azure Marketplace. Only applicable for Azure Marketplace private offers.
 	AzurePrivateOffer *AzureMarketplacePrivateOffer `json:"azurePrivateOffer,omitempty"`
 	// For Azure marketplace only.
 	AzureProductVariant *AzureProductVariant `json:"azureProductVariant,omitempty"`
+	// The resale-enabled offer authorization for Azure Marketplace: set when this Partner_AZURE + OfferType_CPPO_OUT offer is a publisher's standing grant to a resale partner rather than a private offer. Mutually exclusive with AzurePrivateOffer — the Azure offer routes, validation, workflows and sync all branch on this being non-nil. See partner/azure/marketplace_resale_authorization.go for the design note.
+	AzureResaleEnabledOfferAuthorization *AzureMarketplaceResaleEnabledOfferAuthorization `json:"azureResaleEnabledOfferAuthorization,omitempty"`
+	// VM image SKU ids associated with this VM plan (gen1/gen2/arm64 variants). Azure billing reports each customer's deployment as one of these skuId values in the CMA PlanId, so revenue matching uses this list to resolve a suffixed PlanId back to the base plan's offer. Only applicable for Azure Marketplace VM default offers.
+	AzureVmImageSkuIds []string `json:"azureVmImageSkuIds,omitempty"`
 	// Usage based metering dimensions based on Billable Metrics, managed by Suger only.
 	BillableDimensions []BillableDimension `json:"billableDimensions,omitempty"`
 	// Billing Cycle for the offer.
@@ -59,17 +71,23 @@ type OfferInfo struct {
 	BuyerAwsAccountIds []string `json:"buyerAwsAccountIds,omitempty"`
 	// The buyers' Azure tenants of this offer.
 	BuyerAzureTenants []AzureAudience `json:"buyerAzureTenants,omitempty"`
-	// The amount that the buyer has committed to pay, before discount if applicable. It can be monthly commitment or total commitment. For frontend display or analysis purposes, not used for billing.
+	// The buyer region availability of this AWS private offer, as ISO 3166-1 alpha-2 country codes. When set, the buyer can only accept the offer from one of these countries. Empty means no region restriction. Not applicable to CPPO_OUT (resale authorization) offers.
+	BuyerCountryCodes []string `json:"buyerCountryCodes,omitempty"`
+	// The amount that the buyer has committed to pay, before discount if applicable. It can be monthly commitment or total commitment. When you create a GCP private offer or reseller private offer plan without paymentInstallments, set this to the flat fee (or commitment) for one billing period of gcpPaymentRecurrence, in USD: it is the only field sent to GCP, and a fee left only on commits[].rate is rejected. On an offer read back from GCP Marketplace this same field is the total over the offer term, not the per-period fee. Elsewhere it is for display or analysis and not used for billing.
 	CommitAmount *float32 `json:"commitAmount,omitempty"`
 	// Deprecated: Use BillingIntervalInMonths instead.
 	CommitBillingIntervalInMonths *int32 `json:"commitBillingIntervalInMonths,omitempty"`
 	// Recurring flat fee for the offer, managed by cloud marketplaces or Suger.
 	Commits []CommitDimension `json:"commits,omitempty"`
-	// The currency code of the offer. ISO 4217 format.
+	// The currency code of the offer. ISO 4217 format. GCP Marketplace private offers are USD only; any other value is rejected.
 	Currency *string `json:"currency,omitempty"`
+	// The public/private delivery method of the offer, derived from OfferType at persistence time (see DeriveOfferDeliveryMethod). This is the user-facing rename of Visibility; both carry the same value and Visibility is retained for backwards compatibility.
+	DeliveryMethod *OfferDeliveryMethod `json:"deliveryMethod,omitempty"`
 	// Usage based metering dimensions defined on cloud marketplaces, managed by Cloud marketplaces only.
 	Dimensions []MeteringDimension `json:"dimensions,omitempty"`
-	// The discount percentage off the original price. For example, 20 means 20% off. 0 means no discount. It can be discount off the commitment amount or discount off the usage price.
+	// Discount groups applied to this offer's metering dimensions (Dimension Tagging & Discount Groups). Suger-managed: retained across marketplace sync. The slice order is the precedence (first match wins). This is an audit/re-render/re-resolve record — the submitted prices live in Dimensions[].Rate (AWS/Azure) / GcpSkuDiscounts (GCP).
+	DiscountGroupApplications []OfferDiscountGroupApplication `json:"discountGroupApplications,omitempty"`
+	// The discount percentage off the original price. For example, 20 means 20% off. 0 means no discount. Absent if it was never set; a saved 0 is returned as 0. It can be discount off the commitment amount or discount off the usage price.
 	DiscountPercentage *float32 `json:"discountPercentage,omitempty"`
 	// The Docusign envelope IDs generated for the offer. The key is the contact ID, the value is the Docusign envelope ID.
 	DocusignEnvelopeIds *map[string]string `json:"docusignEnvelopeIds,omitempty"`
@@ -77,15 +95,27 @@ type OfferInfo struct {
 	EulaMergeOrder []int32 `json:"eulaMergeOrder,omitempty"`
 	EulaType *EulaType `json:"eulaType,omitempty"`
 	EulaUrl *string `json:"eulaUrl,omitempty"`
+	// GcpCotermAlignment controls the end-time relationship between a GCP Marketplace replacement offer and the offer it replaces. ALIGN_END_TIME inherits the replaced offer's end time (coterming); COTERM_ALIGNMENT_UNSPECIFIED (the default) lets the provider set an explicit end time. Only applicable to GCP Marketplace replacement offers.
+	GcpCotermAlignment *StructsGcpMarketplaceCotermAlignment `json:"gcpCotermAlignment,omitempty"`
 	// Only required when creating GCP Marketplace private offer.
 	GcpCustomerInfo *GcpMarketplacePrivateOfferCustomerInfo `json:"gcpCustomerInfo,omitempty"`
 	// The duration of the offer in months. Only required when creating GCP Marketplace private offer.
 	GcpDuration *int32 `json:"gcpDuration,omitempty"`
+	// Optional when creating GCP Marketplace private offer. Custom feature values to set for the private offer. Each feature name must exist in the product's feature list. The feature list is available at product.Info.GcpProduct.ListingSpec.PurchaseSpec.Features.
+	GcpFeatures []GcpMarketplaceProductFeatureValue `json:"gcpFeatures,omitempty"`
+	// Optional when creating a GCP Marketplace private offer with AutoRenew enabled. The number of times the customer can renew the offer after its first term. The first term plus every renewal cannot exceed 84 months (7 years), so a 12-month term renews at most 6 times. 0 (unset) means 1 renewal. Ignored when AutoRenew is false, and for CUSTOM_PERIOD (installment) offers, which cannot renew.
+	GcpMaxRenewalTimes *int32 `json:"gcpMaxRenewalTimes,omitempty"`
 	// Only applicable for GCP Marketplace Offers (the default or private offer)
 	GcpMetrics []GcpMarketplaceProductMeteringMetric `json:"gcpMetrics,omitempty"`
+	// GcpOfferDataSource records which channel CREATED this offer — the Commerce Producer SDK (API) or gcp-chrome (CHROME) — and is what cancel/extend route on. Only the SDK create path sets it; sync never claims ownership of an offer it merely discovered, and an offer predating the SDK path carries no value (treated as CHROME).
+	GcpOfferDataSource *StructsGcpOfferDataSource `json:"gcpOfferDataSource,omitempty"`
 	// Optional when creating GCP Marketplace private offer and replacement offer.
 	GcpOfferDealType *GcpMarketplaceOfferDealType `json:"gcpOfferDealType,omitempty"`
-	// Only required when creating GCP Marketplace private offer, to specify the payment schedule for the private offer. TODO: It will be deprecated in the future and replaced by PaymentSchedule.
+	// GcpOfferEndTimeExclusive is a server-owned presentation boundary for the matching GCP resource: EndTime for a retained exclusive checkpoint, or one UTC calendar day after a duration-derived inclusive EndTime from SDK readback. It never changes a term or entitlement end. Create and draft requests cannot set it.
+	GcpOfferEndTimeExclusive *time.Time `json:"gcpOfferEndTimeExclusive,omitempty"`
+	// GcpPaymentRecurrence is the billing cadence selected by the provider when creating a GCP Marketplace private offer or amendment/replacement offer. One of MONTHLY_PERIOD, QUARTERLY_PERIOD, YEARLY_PERIOD, or CUSTOM_PERIOD. CUSTOM_PERIOD is the only value that pairs with PaymentInstallments; the other three denote GCP-managed billing on that cadence within the offer term.  This field is authoritative on submission: GcpPaymentSchedule is derived from it server-side, and ValidateGcpPaymentRecurrenceAndInstallments enforces the installments↔recurrence invariant before any payload reaches GCP.
+	GcpPaymentRecurrence *StructsGcpMarketplacePaymentRecurrence `json:"gcpPaymentRecurrence,omitempty"`
+	// GcpPaymentSchedule was previously set by the GCP private offer creation/amendment forms (PREPAY / POSTPAY). The forms now expose GcpPaymentRecurrence instead, and the marketplace service derives this field server-side from (GcpPaymentRecurrence, GcpPlans, GcpUsagePlanPriceModel) before sending the offer to GCP. The field is retained because downstream readers (pkg/etl, pkg/structs/gcp_util, pkg/structs/rds_db_util, and the legacy PREPAY/POSTPAY branching in partner/gcp/marketplace_private_offer.go) still consume it. TODO: It will be deprecated in the future and replaced by PaymentSchedule.
 	GcpPaymentSchedule *PaymentScheduleType `json:"gcpPaymentSchedule,omitempty"`
 	// Only applicable for GCP Marketplace
 	GcpPlans []GcpMarketplaceProductPurchaseOptionSpec `json:"gcpPlans,omitempty"`
@@ -98,6 +128,8 @@ type OfferInfo struct {
 	// Optional when creating GCP Marketplace private offer. By default, it is the same as offer name. The public note for the buyer. It is visible to the buyer.
 	GcpProviderPublicNote *string `json:"gcpProviderPublicNote,omitempty"`
 	GcpResellerPrivateOfferPlan *GcpMarketplaceResellerPrivateOfferPlan `json:"gcpResellerPrivateOfferPlan,omitempty"`
+	// GcpSkuDiscounts contains per-metric discount percentages for GCP POSTPAY offers. Each entry specifies a discount for a specific usage metric identified by its metricId (from the plan's priceInfo.usageFees). For PREPAY offers, use PaymentInstallment.SkuDiscounts instead.
+	GcpSkuDiscounts []GcpOfferSkuDiscount `json:"gcpSkuDiscounts,omitempty"`
 	// Optional when creating GCP Marketplace private offer for professional services.
 	GcpSowAgreementDocument *GcpAgreementDocument `json:"gcpSowAgreementDocument,omitempty"`
 	// Only applicable for GCP Marketplace with Usage plan. Not appliable for Subscription plan.
@@ -108,6 +140,8 @@ type OfferInfo struct {
 	IsMeteringOverageCommit *bool `json:"isMeteringOverageCommit,omitempty"`
 	// The net terms in days for the offer. This is the number of days the buyer has to pay the invoice. This filed can be overridden at the entitlement level.
 	NetTermsInDays *int32 `json:"netTermsInDays,omitempty"`
+	// The private offer for Oracle Cloud Marketplace. Only applicable for Oracle Marketplace private offers.
+	OracleOffer *OracleMarketplaceOffer `json:"oracleOffer,omitempty"`
 	// For flexible payment schedule, managed by cloud marketplaces or Suger.
 	PaymentInstallments []PaymentInstallment `json:"paymentInstallments,omitempty"`
 	// The payment schedule for the offer. PREPAY means the buyer pays before the service is provided. POSTPAY means the buyer pays after the service is provided.
@@ -135,7 +169,7 @@ type OfferInfo struct {
 	TrialConfig *TrialConfig `json:"trialConfig,omitempty"`
 	// Deprecated: Use BillingIntervalInMonths instead.
 	UsageBillingIntervalInMonths *int32 `json:"usageBillingIntervalInMonths,omitempty"`
-	// The default visibility of offer is PRIVATE.
+	// The public/private origin of the offer, derived from OfferType at persistence time (see DeriveOfferVisibility): PUBLIC for the marketplace default/free-trial listing offer, PRIVATE for negotiated private offers.
 	Visibility *string `json:"visibility,omitempty"`
 }
 
@@ -476,6 +510,112 @@ func (o *OfferInfo) SetAwsMarkupPercentage(v float32) {
 	o.AwsMarkupPercentage = &v
 }
 
+// GetAwsNetPaymentTerm returns the AwsNetPaymentTerm field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *OfferInfo) GetAwsNetPaymentTerm() AwsMarketplaceNetPaymentTerm {
+	if o == nil || IsNil(o.AwsNetPaymentTerm.Get()) {
+		var ret AwsMarketplaceNetPaymentTerm
+		return ret
+	}
+	return *o.AwsNetPaymentTerm.Get()
+}
+
+// GetAwsNetPaymentTermOk returns a tuple with the AwsNetPaymentTerm field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *OfferInfo) GetAwsNetPaymentTermOk() (*AwsMarketplaceNetPaymentTerm, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AwsNetPaymentTerm.Get(), o.AwsNetPaymentTerm.IsSet()
+}
+
+// HasAwsNetPaymentTerm returns a boolean if a field has been set.
+func (o *OfferInfo) HasAwsNetPaymentTerm() bool {
+	if o != nil && o.AwsNetPaymentTerm.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAwsNetPaymentTerm gets a reference to the given NullableAwsMarketplaceNetPaymentTerm and assigns it to the AwsNetPaymentTerm field.
+func (o *OfferInfo) SetAwsNetPaymentTerm(v AwsMarketplaceNetPaymentTerm) {
+	o.AwsNetPaymentTerm.Set(&v)
+}
+// SetAwsNetPaymentTermNil sets the value for AwsNetPaymentTerm to be an explicit nil
+func (o *OfferInfo) SetAwsNetPaymentTermNil() {
+	o.AwsNetPaymentTerm.Set(nil)
+}
+
+// UnsetAwsNetPaymentTerm ensures that no value is present for AwsNetPaymentTerm, not even an explicit nil
+func (o *OfferInfo) UnsetAwsNetPaymentTerm() {
+	o.AwsNetPaymentTerm.Unset()
+}
+
+// GetAwsOfferSetId returns the AwsOfferSetId field value if set, zero value otherwise.
+func (o *OfferInfo) GetAwsOfferSetId() string {
+	if o == nil || IsNil(o.AwsOfferSetId) {
+		var ret string
+		return ret
+	}
+	return *o.AwsOfferSetId
+}
+
+// GetAwsOfferSetIdOk returns a tuple with the AwsOfferSetId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OfferInfo) GetAwsOfferSetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.AwsOfferSetId) {
+		return nil, false
+	}
+	return o.AwsOfferSetId, true
+}
+
+// HasAwsOfferSetId returns a boolean if a field has been set.
+func (o *OfferInfo) HasAwsOfferSetId() bool {
+	if o != nil && !IsNil(o.AwsOfferSetId) {
+		return true
+	}
+
+	return false
+}
+
+// SetAwsOfferSetId gets a reference to the given string and assigns it to the AwsOfferSetId field.
+func (o *OfferInfo) SetAwsOfferSetId(v string) {
+	o.AwsOfferSetId = &v
+}
+
+// GetAwsRenewalTerm returns the AwsRenewalTerm field value if set, zero value otherwise.
+func (o *OfferInfo) GetAwsRenewalTerm() AwsRenewalTerm {
+	if o == nil || IsNil(o.AwsRenewalTerm) {
+		var ret AwsRenewalTerm
+		return ret
+	}
+	return *o.AwsRenewalTerm
+}
+
+// GetAwsRenewalTermOk returns a tuple with the AwsRenewalTerm field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OfferInfo) GetAwsRenewalTermOk() (*AwsRenewalTerm, bool) {
+	if o == nil || IsNil(o.AwsRenewalTerm) {
+		return nil, false
+	}
+	return o.AwsRenewalTerm, true
+}
+
+// HasAwsRenewalTerm returns a boolean if a field has been set.
+func (o *OfferInfo) HasAwsRenewalTerm() bool {
+	if o != nil && !IsNil(o.AwsRenewalTerm) {
+		return true
+	}
+
+	return false
+}
+
+// SetAwsRenewalTerm gets a reference to the given AwsRenewalTerm and assigns it to the AwsRenewalTerm field.
+func (o *OfferInfo) SetAwsRenewalTerm(v AwsRenewalTerm) {
+	o.AwsRenewalTerm = &v
+}
+
 // GetAwsResaleAuthorizationId returns the AwsResaleAuthorizationId field value if set, zero value otherwise.
 func (o *OfferInfo) GetAwsResaleAuthorizationId() string {
 	if o == nil || IsNil(o.AwsResaleAuthorizationId) {
@@ -540,6 +680,38 @@ func (o *OfferInfo) SetAzureOriginalPlan(v AzureMarketplacePriceAndAvailabilityP
 	o.AzureOriginalPlan = &v
 }
 
+// GetAzurePlanSoftwareReservations returns the AzurePlanSoftwareReservations field value if set, zero value otherwise.
+func (o *OfferInfo) GetAzurePlanSoftwareReservations() []AzureMarketplacePriceAndAvailabilitySoftwareReservation {
+	if o == nil || IsNil(o.AzurePlanSoftwareReservations) {
+		var ret []AzureMarketplacePriceAndAvailabilitySoftwareReservation
+		return ret
+	}
+	return o.AzurePlanSoftwareReservations
+}
+
+// GetAzurePlanSoftwareReservationsOk returns a tuple with the AzurePlanSoftwareReservations field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OfferInfo) GetAzurePlanSoftwareReservationsOk() ([]AzureMarketplacePriceAndAvailabilitySoftwareReservation, bool) {
+	if o == nil || IsNil(o.AzurePlanSoftwareReservations) {
+		return nil, false
+	}
+	return o.AzurePlanSoftwareReservations, true
+}
+
+// HasAzurePlanSoftwareReservations returns a boolean if a field has been set.
+func (o *OfferInfo) HasAzurePlanSoftwareReservations() bool {
+	if o != nil && !IsNil(o.AzurePlanSoftwareReservations) {
+		return true
+	}
+
+	return false
+}
+
+// SetAzurePlanSoftwareReservations gets a reference to the given []AzureMarketplacePriceAndAvailabilitySoftwareReservation and assigns it to the AzurePlanSoftwareReservations field.
+func (o *OfferInfo) SetAzurePlanSoftwareReservations(v []AzureMarketplacePriceAndAvailabilitySoftwareReservation) {
+	o.AzurePlanSoftwareReservations = v
+}
+
 // GetAzurePrivateOffer returns the AzurePrivateOffer field value if set, zero value otherwise.
 func (o *OfferInfo) GetAzurePrivateOffer() AzureMarketplacePrivateOffer {
 	if o == nil || IsNil(o.AzurePrivateOffer) {
@@ -602,6 +774,70 @@ func (o *OfferInfo) HasAzureProductVariant() bool {
 // SetAzureProductVariant gets a reference to the given AzureProductVariant and assigns it to the AzureProductVariant field.
 func (o *OfferInfo) SetAzureProductVariant(v AzureProductVariant) {
 	o.AzureProductVariant = &v
+}
+
+// GetAzureResaleEnabledOfferAuthorization returns the AzureResaleEnabledOfferAuthorization field value if set, zero value otherwise.
+func (o *OfferInfo) GetAzureResaleEnabledOfferAuthorization() AzureMarketplaceResaleEnabledOfferAuthorization {
+	if o == nil || IsNil(o.AzureResaleEnabledOfferAuthorization) {
+		var ret AzureMarketplaceResaleEnabledOfferAuthorization
+		return ret
+	}
+	return *o.AzureResaleEnabledOfferAuthorization
+}
+
+// GetAzureResaleEnabledOfferAuthorizationOk returns a tuple with the AzureResaleEnabledOfferAuthorization field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OfferInfo) GetAzureResaleEnabledOfferAuthorizationOk() (*AzureMarketplaceResaleEnabledOfferAuthorization, bool) {
+	if o == nil || IsNil(o.AzureResaleEnabledOfferAuthorization) {
+		return nil, false
+	}
+	return o.AzureResaleEnabledOfferAuthorization, true
+}
+
+// HasAzureResaleEnabledOfferAuthorization returns a boolean if a field has been set.
+func (o *OfferInfo) HasAzureResaleEnabledOfferAuthorization() bool {
+	if o != nil && !IsNil(o.AzureResaleEnabledOfferAuthorization) {
+		return true
+	}
+
+	return false
+}
+
+// SetAzureResaleEnabledOfferAuthorization gets a reference to the given AzureMarketplaceResaleEnabledOfferAuthorization and assigns it to the AzureResaleEnabledOfferAuthorization field.
+func (o *OfferInfo) SetAzureResaleEnabledOfferAuthorization(v AzureMarketplaceResaleEnabledOfferAuthorization) {
+	o.AzureResaleEnabledOfferAuthorization = &v
+}
+
+// GetAzureVmImageSkuIds returns the AzureVmImageSkuIds field value if set, zero value otherwise.
+func (o *OfferInfo) GetAzureVmImageSkuIds() []string {
+	if o == nil || IsNil(o.AzureVmImageSkuIds) {
+		var ret []string
+		return ret
+	}
+	return o.AzureVmImageSkuIds
+}
+
+// GetAzureVmImageSkuIdsOk returns a tuple with the AzureVmImageSkuIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OfferInfo) GetAzureVmImageSkuIdsOk() ([]string, bool) {
+	if o == nil || IsNil(o.AzureVmImageSkuIds) {
+		return nil, false
+	}
+	return o.AzureVmImageSkuIds, true
+}
+
+// HasAzureVmImageSkuIds returns a boolean if a field has been set.
+func (o *OfferInfo) HasAzureVmImageSkuIds() bool {
+	if o != nil && !IsNil(o.AzureVmImageSkuIds) {
+		return true
+	}
+
+	return false
+}
+
+// SetAzureVmImageSkuIds gets a reference to the given []string and assigns it to the AzureVmImageSkuIds field.
+func (o *OfferInfo) SetAzureVmImageSkuIds(v []string) {
+	o.AzureVmImageSkuIds = v
 }
 
 // GetBillableDimensions returns the BillableDimensions field value if set, zero value otherwise.
@@ -764,6 +1000,38 @@ func (o *OfferInfo) SetBuyerAzureTenants(v []AzureAudience) {
 	o.BuyerAzureTenants = v
 }
 
+// GetBuyerCountryCodes returns the BuyerCountryCodes field value if set, zero value otherwise.
+func (o *OfferInfo) GetBuyerCountryCodes() []string {
+	if o == nil || IsNil(o.BuyerCountryCodes) {
+		var ret []string
+		return ret
+	}
+	return o.BuyerCountryCodes
+}
+
+// GetBuyerCountryCodesOk returns a tuple with the BuyerCountryCodes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OfferInfo) GetBuyerCountryCodesOk() ([]string, bool) {
+	if o == nil || IsNil(o.BuyerCountryCodes) {
+		return nil, false
+	}
+	return o.BuyerCountryCodes, true
+}
+
+// HasBuyerCountryCodes returns a boolean if a field has been set.
+func (o *OfferInfo) HasBuyerCountryCodes() bool {
+	if o != nil && !IsNil(o.BuyerCountryCodes) {
+		return true
+	}
+
+	return false
+}
+
+// SetBuyerCountryCodes gets a reference to the given []string and assigns it to the BuyerCountryCodes field.
+func (o *OfferInfo) SetBuyerCountryCodes(v []string) {
+	o.BuyerCountryCodes = v
+}
+
 // GetCommitAmount returns the CommitAmount field value if set, zero value otherwise.
 func (o *OfferInfo) GetCommitAmount() float32 {
 	if o == nil || IsNil(o.CommitAmount) {
@@ -892,6 +1160,38 @@ func (o *OfferInfo) SetCurrency(v string) {
 	o.Currency = &v
 }
 
+// GetDeliveryMethod returns the DeliveryMethod field value if set, zero value otherwise.
+func (o *OfferInfo) GetDeliveryMethod() OfferDeliveryMethod {
+	if o == nil || IsNil(o.DeliveryMethod) {
+		var ret OfferDeliveryMethod
+		return ret
+	}
+	return *o.DeliveryMethod
+}
+
+// GetDeliveryMethodOk returns a tuple with the DeliveryMethod field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OfferInfo) GetDeliveryMethodOk() (*OfferDeliveryMethod, bool) {
+	if o == nil || IsNil(o.DeliveryMethod) {
+		return nil, false
+	}
+	return o.DeliveryMethod, true
+}
+
+// HasDeliveryMethod returns a boolean if a field has been set.
+func (o *OfferInfo) HasDeliveryMethod() bool {
+	if o != nil && !IsNil(o.DeliveryMethod) {
+		return true
+	}
+
+	return false
+}
+
+// SetDeliveryMethod gets a reference to the given OfferDeliveryMethod and assigns it to the DeliveryMethod field.
+func (o *OfferInfo) SetDeliveryMethod(v OfferDeliveryMethod) {
+	o.DeliveryMethod = &v
+}
+
 // GetDimensions returns the Dimensions field value if set, zero value otherwise.
 func (o *OfferInfo) GetDimensions() []MeteringDimension {
 	if o == nil || IsNil(o.Dimensions) {
@@ -922,6 +1222,38 @@ func (o *OfferInfo) HasDimensions() bool {
 // SetDimensions gets a reference to the given []MeteringDimension and assigns it to the Dimensions field.
 func (o *OfferInfo) SetDimensions(v []MeteringDimension) {
 	o.Dimensions = v
+}
+
+// GetDiscountGroupApplications returns the DiscountGroupApplications field value if set, zero value otherwise.
+func (o *OfferInfo) GetDiscountGroupApplications() []OfferDiscountGroupApplication {
+	if o == nil || IsNil(o.DiscountGroupApplications) {
+		var ret []OfferDiscountGroupApplication
+		return ret
+	}
+	return o.DiscountGroupApplications
+}
+
+// GetDiscountGroupApplicationsOk returns a tuple with the DiscountGroupApplications field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OfferInfo) GetDiscountGroupApplicationsOk() ([]OfferDiscountGroupApplication, bool) {
+	if o == nil || IsNil(o.DiscountGroupApplications) {
+		return nil, false
+	}
+	return o.DiscountGroupApplications, true
+}
+
+// HasDiscountGroupApplications returns a boolean if a field has been set.
+func (o *OfferInfo) HasDiscountGroupApplications() bool {
+	if o != nil && !IsNil(o.DiscountGroupApplications) {
+		return true
+	}
+
+	return false
+}
+
+// SetDiscountGroupApplications gets a reference to the given []OfferDiscountGroupApplication and assigns it to the DiscountGroupApplications field.
+func (o *OfferInfo) SetDiscountGroupApplications(v []OfferDiscountGroupApplication) {
+	o.DiscountGroupApplications = v
 }
 
 // GetDiscountPercentage returns the DiscountPercentage field value if set, zero value otherwise.
@@ -1084,6 +1416,38 @@ func (o *OfferInfo) SetEulaUrl(v string) {
 	o.EulaUrl = &v
 }
 
+// GetGcpCotermAlignment returns the GcpCotermAlignment field value if set, zero value otherwise.
+func (o *OfferInfo) GetGcpCotermAlignment() StructsGcpMarketplaceCotermAlignment {
+	if o == nil || IsNil(o.GcpCotermAlignment) {
+		var ret StructsGcpMarketplaceCotermAlignment
+		return ret
+	}
+	return *o.GcpCotermAlignment
+}
+
+// GetGcpCotermAlignmentOk returns a tuple with the GcpCotermAlignment field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OfferInfo) GetGcpCotermAlignmentOk() (*StructsGcpMarketplaceCotermAlignment, bool) {
+	if o == nil || IsNil(o.GcpCotermAlignment) {
+		return nil, false
+	}
+	return o.GcpCotermAlignment, true
+}
+
+// HasGcpCotermAlignment returns a boolean if a field has been set.
+func (o *OfferInfo) HasGcpCotermAlignment() bool {
+	if o != nil && !IsNil(o.GcpCotermAlignment) {
+		return true
+	}
+
+	return false
+}
+
+// SetGcpCotermAlignment gets a reference to the given StructsGcpMarketplaceCotermAlignment and assigns it to the GcpCotermAlignment field.
+func (o *OfferInfo) SetGcpCotermAlignment(v StructsGcpMarketplaceCotermAlignment) {
+	o.GcpCotermAlignment = &v
+}
+
 // GetGcpCustomerInfo returns the GcpCustomerInfo field value if set, zero value otherwise.
 func (o *OfferInfo) GetGcpCustomerInfo() GcpMarketplacePrivateOfferCustomerInfo {
 	if o == nil || IsNil(o.GcpCustomerInfo) {
@@ -1148,6 +1512,70 @@ func (o *OfferInfo) SetGcpDuration(v int32) {
 	o.GcpDuration = &v
 }
 
+// GetGcpFeatures returns the GcpFeatures field value if set, zero value otherwise.
+func (o *OfferInfo) GetGcpFeatures() []GcpMarketplaceProductFeatureValue {
+	if o == nil || IsNil(o.GcpFeatures) {
+		var ret []GcpMarketplaceProductFeatureValue
+		return ret
+	}
+	return o.GcpFeatures
+}
+
+// GetGcpFeaturesOk returns a tuple with the GcpFeatures field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OfferInfo) GetGcpFeaturesOk() ([]GcpMarketplaceProductFeatureValue, bool) {
+	if o == nil || IsNil(o.GcpFeatures) {
+		return nil, false
+	}
+	return o.GcpFeatures, true
+}
+
+// HasGcpFeatures returns a boolean if a field has been set.
+func (o *OfferInfo) HasGcpFeatures() bool {
+	if o != nil && !IsNil(o.GcpFeatures) {
+		return true
+	}
+
+	return false
+}
+
+// SetGcpFeatures gets a reference to the given []GcpMarketplaceProductFeatureValue and assigns it to the GcpFeatures field.
+func (o *OfferInfo) SetGcpFeatures(v []GcpMarketplaceProductFeatureValue) {
+	o.GcpFeatures = v
+}
+
+// GetGcpMaxRenewalTimes returns the GcpMaxRenewalTimes field value if set, zero value otherwise.
+func (o *OfferInfo) GetGcpMaxRenewalTimes() int32 {
+	if o == nil || IsNil(o.GcpMaxRenewalTimes) {
+		var ret int32
+		return ret
+	}
+	return *o.GcpMaxRenewalTimes
+}
+
+// GetGcpMaxRenewalTimesOk returns a tuple with the GcpMaxRenewalTimes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OfferInfo) GetGcpMaxRenewalTimesOk() (*int32, bool) {
+	if o == nil || IsNil(o.GcpMaxRenewalTimes) {
+		return nil, false
+	}
+	return o.GcpMaxRenewalTimes, true
+}
+
+// HasGcpMaxRenewalTimes returns a boolean if a field has been set.
+func (o *OfferInfo) HasGcpMaxRenewalTimes() bool {
+	if o != nil && !IsNil(o.GcpMaxRenewalTimes) {
+		return true
+	}
+
+	return false
+}
+
+// SetGcpMaxRenewalTimes gets a reference to the given int32 and assigns it to the GcpMaxRenewalTimes field.
+func (o *OfferInfo) SetGcpMaxRenewalTimes(v int32) {
+	o.GcpMaxRenewalTimes = &v
+}
+
 // GetGcpMetrics returns the GcpMetrics field value if set, zero value otherwise.
 func (o *OfferInfo) GetGcpMetrics() []GcpMarketplaceProductMeteringMetric {
 	if o == nil || IsNil(o.GcpMetrics) {
@@ -1180,6 +1608,38 @@ func (o *OfferInfo) SetGcpMetrics(v []GcpMarketplaceProductMeteringMetric) {
 	o.GcpMetrics = v
 }
 
+// GetGcpOfferDataSource returns the GcpOfferDataSource field value if set, zero value otherwise.
+func (o *OfferInfo) GetGcpOfferDataSource() StructsGcpOfferDataSource {
+	if o == nil || IsNil(o.GcpOfferDataSource) {
+		var ret StructsGcpOfferDataSource
+		return ret
+	}
+	return *o.GcpOfferDataSource
+}
+
+// GetGcpOfferDataSourceOk returns a tuple with the GcpOfferDataSource field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OfferInfo) GetGcpOfferDataSourceOk() (*StructsGcpOfferDataSource, bool) {
+	if o == nil || IsNil(o.GcpOfferDataSource) {
+		return nil, false
+	}
+	return o.GcpOfferDataSource, true
+}
+
+// HasGcpOfferDataSource returns a boolean if a field has been set.
+func (o *OfferInfo) HasGcpOfferDataSource() bool {
+	if o != nil && !IsNil(o.GcpOfferDataSource) {
+		return true
+	}
+
+	return false
+}
+
+// SetGcpOfferDataSource gets a reference to the given StructsGcpOfferDataSource and assigns it to the GcpOfferDataSource field.
+func (o *OfferInfo) SetGcpOfferDataSource(v StructsGcpOfferDataSource) {
+	o.GcpOfferDataSource = &v
+}
+
 // GetGcpOfferDealType returns the GcpOfferDealType field value if set, zero value otherwise.
 func (o *OfferInfo) GetGcpOfferDealType() GcpMarketplaceOfferDealType {
 	if o == nil || IsNil(o.GcpOfferDealType) {
@@ -1210,6 +1670,70 @@ func (o *OfferInfo) HasGcpOfferDealType() bool {
 // SetGcpOfferDealType gets a reference to the given GcpMarketplaceOfferDealType and assigns it to the GcpOfferDealType field.
 func (o *OfferInfo) SetGcpOfferDealType(v GcpMarketplaceOfferDealType) {
 	o.GcpOfferDealType = &v
+}
+
+// GetGcpOfferEndTimeExclusive returns the GcpOfferEndTimeExclusive field value if set, zero value otherwise.
+func (o *OfferInfo) GetGcpOfferEndTimeExclusive() time.Time {
+	if o == nil || IsNil(o.GcpOfferEndTimeExclusive) {
+		var ret time.Time
+		return ret
+	}
+	return *o.GcpOfferEndTimeExclusive
+}
+
+// GetGcpOfferEndTimeExclusiveOk returns a tuple with the GcpOfferEndTimeExclusive field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OfferInfo) GetGcpOfferEndTimeExclusiveOk() (*time.Time, bool) {
+	if o == nil || IsNil(o.GcpOfferEndTimeExclusive) {
+		return nil, false
+	}
+	return o.GcpOfferEndTimeExclusive, true
+}
+
+// HasGcpOfferEndTimeExclusive returns a boolean if a field has been set.
+func (o *OfferInfo) HasGcpOfferEndTimeExclusive() bool {
+	if o != nil && !IsNil(o.GcpOfferEndTimeExclusive) {
+		return true
+	}
+
+	return false
+}
+
+// SetGcpOfferEndTimeExclusive gets a reference to the given time.Time and assigns it to the GcpOfferEndTimeExclusive field.
+func (o *OfferInfo) SetGcpOfferEndTimeExclusive(v time.Time) {
+	o.GcpOfferEndTimeExclusive = &v
+}
+
+// GetGcpPaymentRecurrence returns the GcpPaymentRecurrence field value if set, zero value otherwise.
+func (o *OfferInfo) GetGcpPaymentRecurrence() StructsGcpMarketplacePaymentRecurrence {
+	if o == nil || IsNil(o.GcpPaymentRecurrence) {
+		var ret StructsGcpMarketplacePaymentRecurrence
+		return ret
+	}
+	return *o.GcpPaymentRecurrence
+}
+
+// GetGcpPaymentRecurrenceOk returns a tuple with the GcpPaymentRecurrence field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OfferInfo) GetGcpPaymentRecurrenceOk() (*StructsGcpMarketplacePaymentRecurrence, bool) {
+	if o == nil || IsNil(o.GcpPaymentRecurrence) {
+		return nil, false
+	}
+	return o.GcpPaymentRecurrence, true
+}
+
+// HasGcpPaymentRecurrence returns a boolean if a field has been set.
+func (o *OfferInfo) HasGcpPaymentRecurrence() bool {
+	if o != nil && !IsNil(o.GcpPaymentRecurrence) {
+		return true
+	}
+
+	return false
+}
+
+// SetGcpPaymentRecurrence gets a reference to the given StructsGcpMarketplacePaymentRecurrence and assigns it to the GcpPaymentRecurrence field.
+func (o *OfferInfo) SetGcpPaymentRecurrence(v StructsGcpMarketplacePaymentRecurrence) {
+	o.GcpPaymentRecurrence = &v
 }
 
 // GetGcpPaymentSchedule returns the GcpPaymentSchedule field value if set, zero value otherwise.
@@ -1436,6 +1960,38 @@ func (o *OfferInfo) SetGcpResellerPrivateOfferPlan(v GcpMarketplaceResellerPriva
 	o.GcpResellerPrivateOfferPlan = &v
 }
 
+// GetGcpSkuDiscounts returns the GcpSkuDiscounts field value if set, zero value otherwise.
+func (o *OfferInfo) GetGcpSkuDiscounts() []GcpOfferSkuDiscount {
+	if o == nil || IsNil(o.GcpSkuDiscounts) {
+		var ret []GcpOfferSkuDiscount
+		return ret
+	}
+	return o.GcpSkuDiscounts
+}
+
+// GetGcpSkuDiscountsOk returns a tuple with the GcpSkuDiscounts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OfferInfo) GetGcpSkuDiscountsOk() ([]GcpOfferSkuDiscount, bool) {
+	if o == nil || IsNil(o.GcpSkuDiscounts) {
+		return nil, false
+	}
+	return o.GcpSkuDiscounts, true
+}
+
+// HasGcpSkuDiscounts returns a boolean if a field has been set.
+func (o *OfferInfo) HasGcpSkuDiscounts() bool {
+	if o != nil && !IsNil(o.GcpSkuDiscounts) {
+		return true
+	}
+
+	return false
+}
+
+// SetGcpSkuDiscounts gets a reference to the given []GcpOfferSkuDiscount and assigns it to the GcpSkuDiscounts field.
+func (o *OfferInfo) SetGcpSkuDiscounts(v []GcpOfferSkuDiscount) {
+	o.GcpSkuDiscounts = v
+}
+
 // GetGcpSowAgreementDocument returns the GcpSowAgreementDocument field value if set, zero value otherwise.
 func (o *OfferInfo) GetGcpSowAgreementDocument() GcpAgreementDocument {
 	if o == nil || IsNil(o.GcpSowAgreementDocument) {
@@ -1594,6 +2150,38 @@ func (o *OfferInfo) HasNetTermsInDays() bool {
 // SetNetTermsInDays gets a reference to the given int32 and assigns it to the NetTermsInDays field.
 func (o *OfferInfo) SetNetTermsInDays(v int32) {
 	o.NetTermsInDays = &v
+}
+
+// GetOracleOffer returns the OracleOffer field value if set, zero value otherwise.
+func (o *OfferInfo) GetOracleOffer() OracleMarketplaceOffer {
+	if o == nil || IsNil(o.OracleOffer) {
+		var ret OracleMarketplaceOffer
+		return ret
+	}
+	return *o.OracleOffer
+}
+
+// GetOracleOfferOk returns a tuple with the OracleOffer field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OfferInfo) GetOracleOfferOk() (*OracleMarketplaceOffer, bool) {
+	if o == nil || IsNil(o.OracleOffer) {
+		return nil, false
+	}
+	return o.OracleOffer, true
+}
+
+// HasOracleOffer returns a boolean if a field has been set.
+func (o *OfferInfo) HasOracleOffer() bool {
+	if o != nil && !IsNil(o.OracleOffer) {
+		return true
+	}
+
+	return false
+}
+
+// SetOracleOffer gets a reference to the given OracleMarketplaceOffer and assigns it to the OracleOffer field.
+func (o *OfferInfo) SetOracleOffer(v OracleMarketplaceOffer) {
+	o.OracleOffer = &v
 }
 
 // GetPaymentInstallments returns the PaymentInstallments field value if set, zero value otherwise.
@@ -2148,17 +2736,35 @@ func (o OfferInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.AwsMarkupPercentage) {
 		toSerialize["awsMarkupPercentage"] = o.AwsMarkupPercentage
 	}
+	if o.AwsNetPaymentTerm.IsSet() {
+		toSerialize["awsNetPaymentTerm"] = o.AwsNetPaymentTerm.Get()
+	}
+	if !IsNil(o.AwsOfferSetId) {
+		toSerialize["awsOfferSetId"] = o.AwsOfferSetId
+	}
+	if !IsNil(o.AwsRenewalTerm) {
+		toSerialize["awsRenewalTerm"] = o.AwsRenewalTerm
+	}
 	if !IsNil(o.AwsResaleAuthorizationId) {
 		toSerialize["awsResaleAuthorizationId"] = o.AwsResaleAuthorizationId
 	}
 	if !IsNil(o.AzureOriginalPlan) {
 		toSerialize["azureOriginalPlan"] = o.AzureOriginalPlan
 	}
+	if !IsNil(o.AzurePlanSoftwareReservations) {
+		toSerialize["azurePlanSoftwareReservations"] = o.AzurePlanSoftwareReservations
+	}
 	if !IsNil(o.AzurePrivateOffer) {
 		toSerialize["azurePrivateOffer"] = o.AzurePrivateOffer
 	}
 	if !IsNil(o.AzureProductVariant) {
 		toSerialize["azureProductVariant"] = o.AzureProductVariant
+	}
+	if !IsNil(o.AzureResaleEnabledOfferAuthorization) {
+		toSerialize["azureResaleEnabledOfferAuthorization"] = o.AzureResaleEnabledOfferAuthorization
+	}
+	if !IsNil(o.AzureVmImageSkuIds) {
+		toSerialize["azureVmImageSkuIds"] = o.AzureVmImageSkuIds
 	}
 	if !IsNil(o.BillableDimensions) {
 		toSerialize["billableDimensions"] = o.BillableDimensions
@@ -2175,6 +2781,9 @@ func (o OfferInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.BuyerAzureTenants) {
 		toSerialize["buyerAzureTenants"] = o.BuyerAzureTenants
 	}
+	if !IsNil(o.BuyerCountryCodes) {
+		toSerialize["buyerCountryCodes"] = o.BuyerCountryCodes
+	}
 	if !IsNil(o.CommitAmount) {
 		toSerialize["commitAmount"] = o.CommitAmount
 	}
@@ -2187,8 +2796,14 @@ func (o OfferInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Currency) {
 		toSerialize["currency"] = o.Currency
 	}
+	if !IsNil(o.DeliveryMethod) {
+		toSerialize["deliveryMethod"] = o.DeliveryMethod
+	}
 	if !IsNil(o.Dimensions) {
 		toSerialize["dimensions"] = o.Dimensions
+	}
+	if !IsNil(o.DiscountGroupApplications) {
+		toSerialize["discountGroupApplications"] = o.DiscountGroupApplications
 	}
 	if !IsNil(o.DiscountPercentage) {
 		toSerialize["discountPercentage"] = o.DiscountPercentage
@@ -2205,17 +2820,35 @@ func (o OfferInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.EulaUrl) {
 		toSerialize["eulaUrl"] = o.EulaUrl
 	}
+	if !IsNil(o.GcpCotermAlignment) {
+		toSerialize["gcpCotermAlignment"] = o.GcpCotermAlignment
+	}
 	if !IsNil(o.GcpCustomerInfo) {
 		toSerialize["gcpCustomerInfo"] = o.GcpCustomerInfo
 	}
 	if !IsNil(o.GcpDuration) {
 		toSerialize["gcpDuration"] = o.GcpDuration
 	}
+	if !IsNil(o.GcpFeatures) {
+		toSerialize["gcpFeatures"] = o.GcpFeatures
+	}
+	if !IsNil(o.GcpMaxRenewalTimes) {
+		toSerialize["gcpMaxRenewalTimes"] = o.GcpMaxRenewalTimes
+	}
 	if !IsNil(o.GcpMetrics) {
 		toSerialize["gcpMetrics"] = o.GcpMetrics
 	}
+	if !IsNil(o.GcpOfferDataSource) {
+		toSerialize["gcpOfferDataSource"] = o.GcpOfferDataSource
+	}
 	if !IsNil(o.GcpOfferDealType) {
 		toSerialize["gcpOfferDealType"] = o.GcpOfferDealType
+	}
+	if !IsNil(o.GcpOfferEndTimeExclusive) {
+		toSerialize["gcpOfferEndTimeExclusive"] = o.GcpOfferEndTimeExclusive
+	}
+	if !IsNil(o.GcpPaymentRecurrence) {
+		toSerialize["gcpPaymentRecurrence"] = o.GcpPaymentRecurrence
 	}
 	if !IsNil(o.GcpPaymentSchedule) {
 		toSerialize["gcpPaymentSchedule"] = o.GcpPaymentSchedule
@@ -2238,6 +2871,9 @@ func (o OfferInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.GcpResellerPrivateOfferPlan) {
 		toSerialize["gcpResellerPrivateOfferPlan"] = o.GcpResellerPrivateOfferPlan
 	}
+	if !IsNil(o.GcpSkuDiscounts) {
+		toSerialize["gcpSkuDiscounts"] = o.GcpSkuDiscounts
+	}
 	if !IsNil(o.GcpSowAgreementDocument) {
 		toSerialize["gcpSowAgreementDocument"] = o.GcpSowAgreementDocument
 	}
@@ -2252,6 +2888,9 @@ func (o OfferInfo) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.NetTermsInDays) {
 		toSerialize["netTermsInDays"] = o.NetTermsInDays
+	}
+	if !IsNil(o.OracleOffer) {
+		toSerialize["oracleOffer"] = o.OracleOffer
 	}
 	if !IsNil(o.PaymentInstallments) {
 		toSerialize["paymentInstallments"] = o.PaymentInstallments

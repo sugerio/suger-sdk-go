@@ -13,8 +13,8 @@ import (
 	"context"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	openapiclient "github.com/sugerio/suger-sdk-go"
 	"testing"
+	openapiclient "github.com/sugerio/suger-sdk-go"
 )
 
 func Test_suger_BuyerAPIService(t *testing.T) {
@@ -24,7 +24,7 @@ func Test_suger_BuyerAPIService(t *testing.T) {
 
 	t.Run("Test BuyerAPIService CloseCreditWallet", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var buyerId string
@@ -40,7 +40,7 @@ func Test_suger_BuyerAPIService(t *testing.T) {
 
 	t.Run("Test BuyerAPIService CreateBuyer", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 
@@ -54,7 +54,7 @@ func Test_suger_BuyerAPIService(t *testing.T) {
 
 	t.Run("Test BuyerAPIService CreateCreditWallet", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var buyerId string
@@ -69,7 +69,7 @@ func Test_suger_BuyerAPIService(t *testing.T) {
 
 	t.Run("Test BuyerAPIService DeleteBuyerWallet", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var buyerId string
@@ -85,7 +85,7 @@ func Test_suger_BuyerAPIService(t *testing.T) {
 
 	t.Run("Test BuyerAPIService GetBuyer", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var buyerId string
@@ -100,7 +100,7 @@ func Test_suger_BuyerAPIService(t *testing.T) {
 
 	t.Run("Test BuyerAPIService ListBuyerWallets", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var buyerId string
@@ -115,7 +115,7 @@ func Test_suger_BuyerAPIService(t *testing.T) {
 
 	t.Run("Test BuyerAPIService ListBuyers", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 
@@ -127,9 +127,23 @@ func Test_suger_BuyerAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test BuyerAPIService QueryBuyers", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+
+		resp, httpRes, err := apiClient.BuyerAPI.QueryBuyers(context.Background(), orgId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test BuyerAPIService SetBuyerDefaultWallet", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var buyerId string
@@ -145,7 +159,7 @@ func Test_suger_BuyerAPIService(t *testing.T) {
 
 	t.Run("Test BuyerAPIService UpdateBuyer", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var buyerId string
@@ -160,7 +174,7 @@ func Test_suger_BuyerAPIService(t *testing.T) {
 
 	t.Run("Test BuyerAPIService UpdateCreditWallet", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var buyerId string

@@ -24,6 +24,144 @@ import (
 // NotificationAPIService NotificationAPI service
 type NotificationAPIService service
 
+type ApiGetNotificationConfigInfoRequest struct {
+	ctx context.Context
+	ApiService *NotificationAPIService
+	orgId string
+}
+
+func (r ApiGetNotificationConfigInfoRequest) Execute() (*NotificationConfigInfo, *http.Response, error) {
+	return r.ApiService.GetNotificationConfigInfoExecute(r)
+}
+
+/*
+GetNotificationConfigInfo get notification config info
+
+Get the notification config info of the given organization.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId Organization ID
+ @return ApiGetNotificationConfigInfoRequest
+*/
+func (a *NotificationAPIService) GetNotificationConfigInfo(ctx context.Context, orgId string) ApiGetNotificationConfigInfoRequest {
+	return ApiGetNotificationConfigInfoRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+	}
+}
+
+// Execute executes the request
+//  @return NotificationConfigInfo
+func (a *NotificationAPIService) GetNotificationConfigInfoExecute(r ApiGetNotificationConfigInfoRequest) (*NotificationConfigInfo, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *NotificationConfigInfo
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "NotificationAPIService.GetNotificationConfigInfo")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/org/{orgId}/notificationConfigInfo"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["APIKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v string
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v string
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiGetNotificationMessageRequest struct {
 	ctx context.Context
 	ApiService *NotificationAPIService
@@ -31,7 +169,7 @@ type ApiGetNotificationMessageRequest struct {
 	notificationMessageId string
 }
 
-func (r ApiGetNotificationMessageRequest) Execute() (*NotificationMessage, *http.Response, error) {
+func (r ApiGetNotificationMessageRequest) Execute() (*OrmNotificationMessage, *http.Response, error) {
 	return r.ApiService.GetNotificationMessageExecute(r)
 }
 
@@ -55,13 +193,13 @@ func (a *NotificationAPIService) GetNotificationMessage(ctx context.Context, org
 }
 
 // Execute executes the request
-//  @return NotificationMessage
-func (a *NotificationAPIService) GetNotificationMessageExecute(r ApiGetNotificationMessageRequest) (*NotificationMessage, *http.Response, error) {
+//  @return OrmNotificationMessage
+func (a *NotificationAPIService) GetNotificationMessageExecute(r ApiGetNotificationMessageRequest) (*OrmNotificationMessage, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *NotificationMessage
+		localVarReturnValue  *OrmNotificationMessage
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "NotificationAPIService.GetNotificationMessage")
@@ -175,6 +313,7 @@ type ApiListNotificationEventsRequest struct {
 	limit *int32
 	offset *int32
 	priorities *string
+	message *string
 }
 
 // start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate
@@ -204,6 +343,12 @@ func (r ApiListNotificationEventsRequest) Offset(offset int32) ApiListNotificati
 // Filter by priorities, empty means HIGH and CRITICAL only. Valid values are: LOW, MEDIUM, HIGH, CRITICAL. Multiple values are supported, separated by comma.
 func (r ApiListNotificationEventsRequest) Priorities(priorities string) ApiListNotificationEventsRequest {
 	r.priorities = &priorities
+	return r
+}
+
+// Filter by event message containing the specified string, case-insensitive.
+func (r ApiListNotificationEventsRequest) Message(message string) ApiListNotificationEventsRequest {
+	r.message = &message
 	return r
 }
 
@@ -264,6 +409,9 @@ func (a *NotificationAPIService) ListNotificationEventsExecute(r ApiListNotifica
 	}
 	if r.priorities != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "priorities", r.priorities, "form", "")
+	}
+	if r.message != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "message", r.message, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -525,12 +673,19 @@ type ApiListNotificationMessagesRequest struct {
 	ApiService *NotificationAPIService
 	orgId string
 	limit *int32
+	keyword *string
 	offset *int32
 }
 
 // List pagination size, default 1000, max value is 1000
 func (r ApiListNotificationMessagesRequest) Limit(limit int32) ApiListNotificationMessagesRequest {
 	r.limit = &limit
+	return r
+}
+
+// Keyword to search in subject/content
+func (r ApiListNotificationMessagesRequest) Keyword(keyword string) ApiListNotificationMessagesRequest {
+	r.keyword = &keyword
 	return r
 }
 
@@ -547,7 +702,7 @@ func (r ApiListNotificationMessagesRequest) Execute() (*ListNotificationMessages
 /*
 ListNotificationMessages list notification messages
 
-List the notification messages of the given organization with pagination.
+List or search the notification messages of the given organization with pagination.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId Organization ID
@@ -586,6 +741,9 @@ func (a *NotificationAPIService) ListNotificationMessagesExecute(r ApiListNotifi
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	}
+	if r.keyword != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "keyword", r.keyword, "form", "")
+	}
 	if r.offset != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "offset", r.offset, "form", "")
 	}
@@ -606,6 +764,156 @@ func (a *NotificationAPIService) ListNotificationMessagesExecute(r ApiListNotifi
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["APIKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v string
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v string
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiUpdateNotificationConfigInfoRequest struct {
+	ctx context.Context
+	ApiService *NotificationAPIService
+	orgId string
+	body *NotificationConfigInfo
+}
+
+// Notification config info
+func (r ApiUpdateNotificationConfigInfoRequest) Body(body NotificationConfigInfo) ApiUpdateNotificationConfigInfoRequest {
+	r.body = &body
+	return r
+}
+
+func (r ApiUpdateNotificationConfigInfoRequest) Execute() (*NotificationConfigInfo, *http.Response, error) {
+	return r.ApiService.UpdateNotificationConfigInfoExecute(r)
+}
+
+/*
+UpdateNotificationConfigInfo update notification config info
+
+Update the notification config info of the given organization.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId Organization ID
+ @return ApiUpdateNotificationConfigInfoRequest
+*/
+func (a *NotificationAPIService) UpdateNotificationConfigInfo(ctx context.Context, orgId string) ApiUpdateNotificationConfigInfoRequest {
+	return ApiUpdateNotificationConfigInfoRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+	}
+}
+
+// Execute executes the request
+//  @return NotificationConfigInfo
+func (a *NotificationAPIService) UpdateNotificationConfigInfoExecute(r ApiUpdateNotificationConfigInfoRequest) (*NotificationConfigInfo, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPatch
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *NotificationConfigInfo
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "NotificationAPIService.UpdateNotificationConfigInfo")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/org/{orgId}/notificationConfigInfo"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.body == nil {
+		return localVarReturnValue, nil, reportError("body is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.body
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {

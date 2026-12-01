@@ -13,6 +13,7 @@ package suger
 
 import (
 	"encoding/json"
+	"time"
 )
 
 // checks if the GcpMarketplaceRevenueShareChange type satisfies the MappedNullable interface at compile time
@@ -22,7 +23,7 @@ var _ MappedNullable = &GcpMarketplaceRevenueShareChange{}
 type GcpMarketplaceRevenueShareChange struct {
 	RevenueShare *GcpMarketplaceRevenueShareValue `json:"revenueShare,omitempty"`
 	RevenueShareType *GcpMarketplaceRevenueShareType `json:"revenueShareType,omitempty"`
-	StartTime *string `json:"startTime,omitempty"`
+	StartTime *time.Time `json:"startTime,omitempty"`
 }
 
 // NewGcpMarketplaceRevenueShareChange instantiates a new GcpMarketplaceRevenueShareChange object
@@ -107,9 +108,9 @@ func (o *GcpMarketplaceRevenueShareChange) SetRevenueShareType(v GcpMarketplaceR
 }
 
 // GetStartTime returns the StartTime field value if set, zero value otherwise.
-func (o *GcpMarketplaceRevenueShareChange) GetStartTime() string {
+func (o *GcpMarketplaceRevenueShareChange) GetStartTime() time.Time {
 	if o == nil || IsNil(o.StartTime) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.StartTime
@@ -117,7 +118,7 @@ func (o *GcpMarketplaceRevenueShareChange) GetStartTime() string {
 
 // GetStartTimeOk returns a tuple with the StartTime field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GcpMarketplaceRevenueShareChange) GetStartTimeOk() (*string, bool) {
+func (o *GcpMarketplaceRevenueShareChange) GetStartTimeOk() (*time.Time, bool) {
 	if o == nil || IsNil(o.StartTime) {
 		return nil, false
 	}
@@ -133,8 +134,8 @@ func (o *GcpMarketplaceRevenueShareChange) HasStartTime() bool {
 	return false
 }
 
-// SetStartTime gets a reference to the given string and assigns it to the StartTime field.
-func (o *GcpMarketplaceRevenueShareChange) SetStartTime(v string) {
+// SetStartTime gets a reference to the given time.Time and assigns it to the StartTime field.
+func (o *GcpMarketplaceRevenueShareChange) SetStartTime(v time.Time) {
 	o.StartTime = &v
 }
 

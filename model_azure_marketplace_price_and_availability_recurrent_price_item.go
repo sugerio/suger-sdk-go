@@ -23,13 +23,18 @@ type AzureMarketplacePriceAndAvailabilityRecurrentPriceItem struct {
 	// billingFrequency defines the frequency of the billing for recurring price.
 	BillingFrequency *AzureMarketplaceTerm `json:"billingFrequency,omitempty"`
 	BillingTerm *AzureMarketplaceTerm `json:"billingTerm,omitempty"`
-	// contractDuration defines the duration of the contract, should always be “year” with value 1 or 2 or 3
+	// contractDuration defines the duration of the contract: month terms 1-120 (excluding multiples of 12 — use the year unit instead) or year terms 1-10. Custom (non-plan-derived) values require the early-access pricing schema 2026-07-01-preview1.
 	ContractDuration *AzureMarketplaceTerm `json:"contractDuration,omitempty"`
 	// flexibleSchedule defines the payment installments for flexible billing.
 	FlexibleSchedule *AzureMarketplacePriceFlexibleSchedule `json:"flexibleSchedule,omitempty"`
 	PaymentOption *AzureMarketplaceTerm `json:"paymentOption,omitempty"`
+	// Using omitempty
 	PricePerPaymentInUsd *float32 `json:"pricePerPaymentInUsd,omitempty"`
 	Prices []AzureMarketplacePrice `json:"prices,omitempty"`
+	// renewalBehavior controls what the subscription renews into when its term ends (pricing schema 2026-07-01, SaaS only). Values: \"renewToPrivateOffer\" (renew on the private offer terms while it is active, then fall back to the selected public offer term), \"renewToPublicOffer\" (renew directly to the selected public offer term). The 2026-07-01-preview1 names renewToBaseAtEndOfPrivateOffer / renewToBaseAtEndOfSubscription are accepted on input and normalized to the GA values on write. Pair it with renewalContractDuration (the term the subscription renews into, which must be a term published on the base public plan) and renewalBillingFrequency (a billing frequency published with that term: month or year — flexible is not allowed for a renewal). All three travel together; payloads carrying them are stamped with the 2026-07-01 pricing schema.
+	RenewalBehavior *string `json:"renewalBehavior,omitempty"`
+	RenewalBillingFrequency *AzureMarketplaceTerm `json:"renewalBillingFrequency,omitempty"`
+	RenewalContractDuration *AzureMarketplaceTerm `json:"renewalContractDuration,omitempty"`
 }
 
 // NewAzureMarketplacePriceAndAvailabilityRecurrentPriceItem instantiates a new AzureMarketplacePriceAndAvailabilityRecurrentPriceItem object
@@ -273,6 +278,102 @@ func (o *AzureMarketplacePriceAndAvailabilityRecurrentPriceItem) SetPrices(v []A
 	o.Prices = v
 }
 
+// GetRenewalBehavior returns the RenewalBehavior field value if set, zero value otherwise.
+func (o *AzureMarketplacePriceAndAvailabilityRecurrentPriceItem) GetRenewalBehavior() string {
+	if o == nil || IsNil(o.RenewalBehavior) {
+		var ret string
+		return ret
+	}
+	return *o.RenewalBehavior
+}
+
+// GetRenewalBehaviorOk returns a tuple with the RenewalBehavior field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AzureMarketplacePriceAndAvailabilityRecurrentPriceItem) GetRenewalBehaviorOk() (*string, bool) {
+	if o == nil || IsNil(o.RenewalBehavior) {
+		return nil, false
+	}
+	return o.RenewalBehavior, true
+}
+
+// HasRenewalBehavior returns a boolean if a field has been set.
+func (o *AzureMarketplacePriceAndAvailabilityRecurrentPriceItem) HasRenewalBehavior() bool {
+	if o != nil && !IsNil(o.RenewalBehavior) {
+		return true
+	}
+
+	return false
+}
+
+// SetRenewalBehavior gets a reference to the given string and assigns it to the RenewalBehavior field.
+func (o *AzureMarketplacePriceAndAvailabilityRecurrentPriceItem) SetRenewalBehavior(v string) {
+	o.RenewalBehavior = &v
+}
+
+// GetRenewalBillingFrequency returns the RenewalBillingFrequency field value if set, zero value otherwise.
+func (o *AzureMarketplacePriceAndAvailabilityRecurrentPriceItem) GetRenewalBillingFrequency() AzureMarketplaceTerm {
+	if o == nil || IsNil(o.RenewalBillingFrequency) {
+		var ret AzureMarketplaceTerm
+		return ret
+	}
+	return *o.RenewalBillingFrequency
+}
+
+// GetRenewalBillingFrequencyOk returns a tuple with the RenewalBillingFrequency field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AzureMarketplacePriceAndAvailabilityRecurrentPriceItem) GetRenewalBillingFrequencyOk() (*AzureMarketplaceTerm, bool) {
+	if o == nil || IsNil(o.RenewalBillingFrequency) {
+		return nil, false
+	}
+	return o.RenewalBillingFrequency, true
+}
+
+// HasRenewalBillingFrequency returns a boolean if a field has been set.
+func (o *AzureMarketplacePriceAndAvailabilityRecurrentPriceItem) HasRenewalBillingFrequency() bool {
+	if o != nil && !IsNil(o.RenewalBillingFrequency) {
+		return true
+	}
+
+	return false
+}
+
+// SetRenewalBillingFrequency gets a reference to the given AzureMarketplaceTerm and assigns it to the RenewalBillingFrequency field.
+func (o *AzureMarketplacePriceAndAvailabilityRecurrentPriceItem) SetRenewalBillingFrequency(v AzureMarketplaceTerm) {
+	o.RenewalBillingFrequency = &v
+}
+
+// GetRenewalContractDuration returns the RenewalContractDuration field value if set, zero value otherwise.
+func (o *AzureMarketplacePriceAndAvailabilityRecurrentPriceItem) GetRenewalContractDuration() AzureMarketplaceTerm {
+	if o == nil || IsNil(o.RenewalContractDuration) {
+		var ret AzureMarketplaceTerm
+		return ret
+	}
+	return *o.RenewalContractDuration
+}
+
+// GetRenewalContractDurationOk returns a tuple with the RenewalContractDuration field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AzureMarketplacePriceAndAvailabilityRecurrentPriceItem) GetRenewalContractDurationOk() (*AzureMarketplaceTerm, bool) {
+	if o == nil || IsNil(o.RenewalContractDuration) {
+		return nil, false
+	}
+	return o.RenewalContractDuration, true
+}
+
+// HasRenewalContractDuration returns a boolean if a field has been set.
+func (o *AzureMarketplacePriceAndAvailabilityRecurrentPriceItem) HasRenewalContractDuration() bool {
+	if o != nil && !IsNil(o.RenewalContractDuration) {
+		return true
+	}
+
+	return false
+}
+
+// SetRenewalContractDuration gets a reference to the given AzureMarketplaceTerm and assigns it to the RenewalContractDuration field.
+func (o *AzureMarketplacePriceAndAvailabilityRecurrentPriceItem) SetRenewalContractDuration(v AzureMarketplaceTerm) {
+	o.RenewalContractDuration = &v
+}
+
 func (o AzureMarketplacePriceAndAvailabilityRecurrentPriceItem) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -303,6 +404,15 @@ func (o AzureMarketplacePriceAndAvailabilityRecurrentPriceItem) ToMap() (map[str
 	}
 	if !IsNil(o.Prices) {
 		toSerialize["prices"] = o.Prices
+	}
+	if !IsNil(o.RenewalBehavior) {
+		toSerialize["renewalBehavior"] = o.RenewalBehavior
+	}
+	if !IsNil(o.RenewalBillingFrequency) {
+		toSerialize["renewalBillingFrequency"] = o.RenewalBillingFrequency
+	}
+	if !IsNil(o.RenewalContractDuration) {
+		toSerialize["renewalContractDuration"] = o.RenewalContractDuration
 	}
 	return toSerialize, nil
 }

@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **FreeUnitKind** | Pointer to **string** |  | [optional] 
 **FreeUnits** | Pointer to **float32** |  | [optional] 
 **MaxFee** | Pointer to **float32** |  | [optional] 
+**ProviderUsageCharges** | Pointer to [**[]SnowflakeProviderUsageCharge**](SnowflakeProviderUsageCharge.md) | ProviderUsageCharges is the catalog of billable event types for a Connected App listing, reported via SYSTEM$CREATE_MARKETPLACE_CHARGE. Authored by the provider on the listing pricing plan; Suger reads it (it is never written back). | [optional] 
 **UsageUnitKind** | Pointer to **string** |  | [optional] 
 **UsageUnitPrice** | Pointer to **float32** |  | [optional] 
 
@@ -103,6 +104,31 @@ SetMaxFee sets MaxFee field to given value.
 `func (o *SnowflakeMarketplacePricingPlanUsageDetails) HasMaxFee() bool`
 
 HasMaxFee returns a boolean if a field has been set.
+
+### GetProviderUsageCharges
+
+`func (o *SnowflakeMarketplacePricingPlanUsageDetails) GetProviderUsageCharges() []SnowflakeProviderUsageCharge`
+
+GetProviderUsageCharges returns the ProviderUsageCharges field if non-nil, zero value otherwise.
+
+### GetProviderUsageChargesOk
+
+`func (o *SnowflakeMarketplacePricingPlanUsageDetails) GetProviderUsageChargesOk() (*[]SnowflakeProviderUsageCharge, bool)`
+
+GetProviderUsageChargesOk returns a tuple with the ProviderUsageCharges field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetProviderUsageCharges
+
+`func (o *SnowflakeMarketplacePricingPlanUsageDetails) SetProviderUsageCharges(v []SnowflakeProviderUsageCharge)`
+
+SetProviderUsageCharges sets ProviderUsageCharges field to given value.
+
+### HasProviderUsageCharges
+
+`func (o *SnowflakeMarketplacePricingPlanUsageDetails) HasProviderUsageCharges() bool`
+
+HasProviderUsageCharges returns a boolean if a field has been set.
 
 ### GetUsageUnitKind
 

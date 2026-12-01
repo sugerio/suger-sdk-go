@@ -35,8 +35,10 @@ type GcpMarketplaceProduct struct {
 	// In format of \"services/{product-name}.endpoints.{provider-id}.cloud.goog\"
 	Service *string `json:"service,omitempty"`
 	ServiceConfig *GcpMarketplaceProductServiceConfig `json:"serviceConfig,omitempty"`
-	// TODO: add type
-	ValidationSummary map[string]interface{} `json:"validationSummary,omitempty"`
+	// StandardOffers holds the currently-effective standard offers for this service, refreshed by SyncServicesViaAPI. They are the base offer used when creating a private offer via the Commerce Producer SDK, so create can resolve the base offer without a live lookup.
+	StandardOffers []GcpMarketplaceStandardOffer `json:"standardOffers,omitempty"`
+	// ValidationSummary is Google's own publish-readiness summary for the listing, mirrored verbatim from the Commerce Producer API response. Suger never computes or edits it.
+	ValidationSummary *GcpMarketplaceProductValidationSummary `json:"validationSummary,omitempty"`
 }
 
 // NewGcpMarketplaceProduct instantiates a new GcpMarketplaceProduct object
@@ -408,20 +410,52 @@ func (o *GcpMarketplaceProduct) SetServiceConfig(v GcpMarketplaceProductServiceC
 	o.ServiceConfig = &v
 }
 
-// GetValidationSummary returns the ValidationSummary field value if set, zero value otherwise.
-func (o *GcpMarketplaceProduct) GetValidationSummary() map[string]interface{} {
-	if o == nil || IsNil(o.ValidationSummary) {
-		var ret map[string]interface{}
+// GetStandardOffers returns the StandardOffers field value if set, zero value otherwise.
+func (o *GcpMarketplaceProduct) GetStandardOffers() []GcpMarketplaceStandardOffer {
+	if o == nil || IsNil(o.StandardOffers) {
+		var ret []GcpMarketplaceStandardOffer
 		return ret
 	}
-	return o.ValidationSummary
+	return o.StandardOffers
+}
+
+// GetStandardOffersOk returns a tuple with the StandardOffers field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GcpMarketplaceProduct) GetStandardOffersOk() ([]GcpMarketplaceStandardOffer, bool) {
+	if o == nil || IsNil(o.StandardOffers) {
+		return nil, false
+	}
+	return o.StandardOffers, true
+}
+
+// HasStandardOffers returns a boolean if a field has been set.
+func (o *GcpMarketplaceProduct) HasStandardOffers() bool {
+	if o != nil && !IsNil(o.StandardOffers) {
+		return true
+	}
+
+	return false
+}
+
+// SetStandardOffers gets a reference to the given []GcpMarketplaceStandardOffer and assigns it to the StandardOffers field.
+func (o *GcpMarketplaceProduct) SetStandardOffers(v []GcpMarketplaceStandardOffer) {
+	o.StandardOffers = v
+}
+
+// GetValidationSummary returns the ValidationSummary field value if set, zero value otherwise.
+func (o *GcpMarketplaceProduct) GetValidationSummary() GcpMarketplaceProductValidationSummary {
+	if o == nil || IsNil(o.ValidationSummary) {
+		var ret GcpMarketplaceProductValidationSummary
+		return ret
+	}
+	return *o.ValidationSummary
 }
 
 // GetValidationSummaryOk returns a tuple with the ValidationSummary field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GcpMarketplaceProduct) GetValidationSummaryOk() (map[string]interface{}, bool) {
+func (o *GcpMarketplaceProduct) GetValidationSummaryOk() (*GcpMarketplaceProductValidationSummary, bool) {
 	if o == nil || IsNil(o.ValidationSummary) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
 	return o.ValidationSummary, true
 }
@@ -435,9 +469,9 @@ func (o *GcpMarketplaceProduct) HasValidationSummary() bool {
 	return false
 }
 
-// SetValidationSummary gets a reference to the given map[string]interface{} and assigns it to the ValidationSummary field.
-func (o *GcpMarketplaceProduct) SetValidationSummary(v map[string]interface{}) {
-	o.ValidationSummary = v
+// SetValidationSummary gets a reference to the given GcpMarketplaceProductValidationSummary and assigns it to the ValidationSummary field.
+func (o *GcpMarketplaceProduct) SetValidationSummary(v GcpMarketplaceProductValidationSummary) {
+	o.ValidationSummary = &v
 }
 
 func (o GcpMarketplaceProduct) MarshalJSON() ([]byte, error) {
@@ -482,6 +516,9 @@ func (o GcpMarketplaceProduct) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ServiceConfig) {
 		toSerialize["serviceConfig"] = o.ServiceConfig
+	}
+	if !IsNil(o.StandardOffers) {
+		toSerialize["standardOffers"] = o.StandardOffers
 	}
 	if !IsNil(o.ValidationSummary) {
 		toSerialize["validationSummary"] = o.ValidationSummary
