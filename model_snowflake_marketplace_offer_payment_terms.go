@@ -20,9 +20,13 @@ var _ MappedNullable = &SnowflakeMarketplaceOfferPaymentTerms{}
 
 // SnowflakeMarketplaceOfferPaymentTerms struct for SnowflakeMarketplaceOfferPaymentTerms
 type SnowflakeMarketplaceOfferPaymentTerms struct {
+	// Allowed payment methods. Accepted values are CREDIT_CARD, INVOICE.
+	AllowedPaymentMethods []string `json:"allowed_payment_methods,omitempty"`
 	// The installment schedule for the offer.
 	InstallmentSchedule *SnowflakeMarketplacePlanInstallmentSchedule `json:"installment_schedule,omitempty"`
-	// The pricing plan payment types. Accepted values are INVOICE, CREDIT_CARD, INSTALLMENT.
+	// Net payment terms in days. Accepted values are 30, 60, 90. Omit for \"Due on receipt\".
+	NetPaymentTermsDays *int32 `json:"net_payment_terms_days,omitempty"`
+	// The payment type. Accepted values are FULL, UPFRONT, INSTALLMENT.
 	PaymentType *string `json:"payment_type,omitempty"`
 }
 
@@ -41,6 +45,38 @@ func NewSnowflakeMarketplaceOfferPaymentTerms() *SnowflakeMarketplaceOfferPaymen
 func NewSnowflakeMarketplaceOfferPaymentTermsWithDefaults() *SnowflakeMarketplaceOfferPaymentTerms {
 	this := SnowflakeMarketplaceOfferPaymentTerms{}
 	return &this
+}
+
+// GetAllowedPaymentMethods returns the AllowedPaymentMethods field value if set, zero value otherwise.
+func (o *SnowflakeMarketplaceOfferPaymentTerms) GetAllowedPaymentMethods() []string {
+	if o == nil || IsNil(o.AllowedPaymentMethods) {
+		var ret []string
+		return ret
+	}
+	return o.AllowedPaymentMethods
+}
+
+// GetAllowedPaymentMethodsOk returns a tuple with the AllowedPaymentMethods field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SnowflakeMarketplaceOfferPaymentTerms) GetAllowedPaymentMethodsOk() ([]string, bool) {
+	if o == nil || IsNil(o.AllowedPaymentMethods) {
+		return nil, false
+	}
+	return o.AllowedPaymentMethods, true
+}
+
+// HasAllowedPaymentMethods returns a boolean if a field has been set.
+func (o *SnowflakeMarketplaceOfferPaymentTerms) HasAllowedPaymentMethods() bool {
+	if o != nil && !IsNil(o.AllowedPaymentMethods) {
+		return true
+	}
+
+	return false
+}
+
+// SetAllowedPaymentMethods gets a reference to the given []string and assigns it to the AllowedPaymentMethods field.
+func (o *SnowflakeMarketplaceOfferPaymentTerms) SetAllowedPaymentMethods(v []string) {
+	o.AllowedPaymentMethods = v
 }
 
 // GetInstallmentSchedule returns the InstallmentSchedule field value if set, zero value otherwise.
@@ -73,6 +109,38 @@ func (o *SnowflakeMarketplaceOfferPaymentTerms) HasInstallmentSchedule() bool {
 // SetInstallmentSchedule gets a reference to the given SnowflakeMarketplacePlanInstallmentSchedule and assigns it to the InstallmentSchedule field.
 func (o *SnowflakeMarketplaceOfferPaymentTerms) SetInstallmentSchedule(v SnowflakeMarketplacePlanInstallmentSchedule) {
 	o.InstallmentSchedule = &v
+}
+
+// GetNetPaymentTermsDays returns the NetPaymentTermsDays field value if set, zero value otherwise.
+func (o *SnowflakeMarketplaceOfferPaymentTerms) GetNetPaymentTermsDays() int32 {
+	if o == nil || IsNil(o.NetPaymentTermsDays) {
+		var ret int32
+		return ret
+	}
+	return *o.NetPaymentTermsDays
+}
+
+// GetNetPaymentTermsDaysOk returns a tuple with the NetPaymentTermsDays field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SnowflakeMarketplaceOfferPaymentTerms) GetNetPaymentTermsDaysOk() (*int32, bool) {
+	if o == nil || IsNil(o.NetPaymentTermsDays) {
+		return nil, false
+	}
+	return o.NetPaymentTermsDays, true
+}
+
+// HasNetPaymentTermsDays returns a boolean if a field has been set.
+func (o *SnowflakeMarketplaceOfferPaymentTerms) HasNetPaymentTermsDays() bool {
+	if o != nil && !IsNil(o.NetPaymentTermsDays) {
+		return true
+	}
+
+	return false
+}
+
+// SetNetPaymentTermsDays gets a reference to the given int32 and assigns it to the NetPaymentTermsDays field.
+func (o *SnowflakeMarketplaceOfferPaymentTerms) SetNetPaymentTermsDays(v int32) {
+	o.NetPaymentTermsDays = &v
 }
 
 // GetPaymentType returns the PaymentType field value if set, zero value otherwise.
@@ -117,8 +185,14 @@ func (o SnowflakeMarketplaceOfferPaymentTerms) MarshalJSON() ([]byte, error) {
 
 func (o SnowflakeMarketplaceOfferPaymentTerms) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.AllowedPaymentMethods) {
+		toSerialize["allowed_payment_methods"] = o.AllowedPaymentMethods
+	}
 	if !IsNil(o.InstallmentSchedule) {
 		toSerialize["installment_schedule"] = o.InstallmentSchedule
+	}
+	if !IsNil(o.NetPaymentTermsDays) {
+		toSerialize["net_payment_terms_days"] = o.NetPaymentTermsDays
 	}
 	if !IsNil(o.PaymentType) {
 		toSerialize["payment_type"] = o.PaymentType

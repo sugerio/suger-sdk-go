@@ -21,23 +21,33 @@ type SupportTicketStatus string
 
 // List of SupportTicketStatus
 const (
-	SupportTicketStatus_OPEN SupportTicketStatus = "OPEN"
+	SupportTicketStatus_TODO SupportTicketStatus = "TODO"
 	SupportTicketStatus_IN_PROGRESS SupportTicketStatus = "IN PROGRESS"
+	SupportTicketStatus_DONE SupportTicketStatus = "DONE"
+	SupportTicketStatus_OPEN SupportTicketStatus = "OPEN"
 	SupportTicketStatus_IN_REVIEW SupportTicketStatus = "IN REVIEW"
 	SupportTicketStatus_BLOCKED SupportTicketStatus = "BLOCKED"
 	SupportTicketStatus_CLOSED SupportTicketStatus = "CLOSED"
 	SupportTicketStatus_ARCHIVED SupportTicketStatus = "ARCHIVED"
+	SupportTicketStatus_PENDING_DEPLOYMENT SupportTicketStatus = "PENDING DEPLOYMENT"
+	SupportTicketStatus_PENDING_VERIFICATION SupportTicketStatus = "PENDING VERIFICATION"
+	SupportTicketStatus_WAITING_ON_CUSTOMER SupportTicketStatus = "WAITING ON CUSTOMER"
 	SupportTicketStatus_DELETED SupportTicketStatus = "DELETED"
 )
 
 // All allowed values of SupportTicketStatus enum
 var AllowedSupportTicketStatusEnumValues = []SupportTicketStatus{
-	"OPEN",
+	"TODO",
 	"IN PROGRESS",
+	"DONE",
+	"OPEN",
 	"IN REVIEW",
 	"BLOCKED",
 	"CLOSED",
 	"ARCHIVED",
+	"PENDING DEPLOYMENT",
+	"PENDING VERIFICATION",
+	"WAITING ON CUSTOMER",
 	"DELETED",
 }
 

@@ -24,6 +24,9 @@ const (
 	AzureMarketplacePrivateOfferSubState_pendingAcceptance AzureMarketplacePrivateOfferSubState = "pendingAcceptance"
 	AzureMarketplacePrivateOfferSubState_accepted AzureMarketplacePrivateOfferSubState = "accepted"
 	AzureMarketplacePrivateOfferSubState_pendingPartnerAction AzureMarketplacePrivateOfferSubState = "pendingPartnerAction"
+	AzureMarketplacePrivateOfferSubState_pendingPurchase AzureMarketplacePrivateOfferSubState = "pendingPurchase"
+	AzureMarketplacePrivateOfferSubState_purchased AzureMarketplacePrivateOfferSubState = "purchased"
+	AzureMarketplacePrivateOfferSubState_purchaseIncomplete AzureMarketplacePrivateOfferSubState = "purchaseIncomplete"
 )
 
 // All allowed values of AzureMarketplacePrivateOfferSubState enum
@@ -31,6 +34,9 @@ var AllowedAzureMarketplacePrivateOfferSubStateEnumValues = []AzureMarketplacePr
 	"pendingAcceptance",
 	"accepted",
 	"pendingPartnerAction",
+	"pendingPurchase",
+	"purchased",
+	"purchaseIncomplete",
 }
 
 func (v *AzureMarketplacePrivateOfferSubState) UnmarshalJSON(src []byte) error {

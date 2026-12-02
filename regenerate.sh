@@ -1,12 +1,15 @@
 #!/bin/bash
 
-# Regenerate Suger Go SDK from OpenAPI specification
-# This script uses the same command that was used to generate the current codebase
+# Regenerate the Go SDK from api/openapi.yaml (run ./update-openapi.sh first).
+#
+# Uses openapi-generator v7.20.0 in docker by default; set OPENAPI_GENERATOR to a
+# local openapi-generator binary to use that instead.
 
-# Default version
-DEFAULT_VERSION="v3.128.220"
+set -euo pipefail
 
-# Parse command line arguments
+DEFAULT_VERSION="v3.129.0"
+OPENAPI_GENERATOR_IMAGE="${OPENAPI_GENERATOR_IMAGE:-openapitools/openapi-generator-cli:v7.20.0}"
+
 while [[ $# -gt 0 ]]; do
   case $1 in
     --version)
@@ -14,37 +17,31 @@ while [[ $# -gt 0 ]]; do
       shift 2
       ;;
     *)
-      echo "Unknown parameter: $1"
+      echo "Unknown option: $1"
       echo "Usage: $0 [--version VERSION]"
       exit 1
       ;;
   esac
 done
 
-# Use provided version or default
 VERSION=${VERSION:-$DEFAULT_VERSION}
+cd "$(dirname "$0")"
 
-echo "Regenerating Suger Go SDK from OpenAPI specification..."
-echo "Using version: $VERSION"
+ARGS=(generate
+  -i api/openapi.yaml
+  -g go
+  -o ./
+  --package-name suger
+  --git-repo-id suger-sdk-go
+  --git-user-id sugerio
+  --artifact-version "$VERSION")
 
-# Make sure we have openapi-generator installed
-if ! command -v openapi-generator &> /dev/null; then
-    echo "Error: openapi-generator is not installed."
-    echo "Install it with: npm install @openapitools/openapi-generator-cli -g"
-    echo "Or use: brew install openapi-generator"
-    exit 1
+echo "Regenerating Go SDK $VERSION..."
+if [ -n "${OPENAPI_GENERATOR:-}" ]; then
+    "$OPENAPI_GENERATOR" "${ARGS[@]}"
+else
+    docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/local" -w /local \
+        "$OPENAPI_GENERATOR_IMAGE" "${ARGS[@]}"
 fi
-
-
-# Run the OpenAPI generator
-echo "Running OpenAPI generator..."
-openapi-generator generate \
-  -i api/openapi.yaml \
-  -g go \
-  -o ./ \
-  --package-name suger \
-  --git-repo-id suger-sdk-go \
-  --git-user-id sugerio \
-  --artifact-version "$VERSION"
 
 echo "Code regeneration complete!"

@@ -13,8 +13,8 @@ import (
 	"context"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	openapiclient "github.com/sugerio/suger-sdk-go"
 	"testing"
+	openapiclient "github.com/sugerio/suger-sdk-go"
 )
 
 func Test_suger_APIAPIService(t *testing.T) {
@@ -24,7 +24,7 @@ func Test_suger_APIAPIService(t *testing.T) {
 
 	t.Run("Test APIAPIService GetApiClient", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var apiClientId string
@@ -39,7 +39,7 @@ func Test_suger_APIAPIService(t *testing.T) {
 
 	t.Run("Test APIAPIService ListApiClients", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 

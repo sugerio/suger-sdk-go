@@ -30,6 +30,7 @@ const (
 	AwsMarketplaceCppoOpportunityTermType_ResaleConfigurableUpfrontPricingTerm AwsMarketplaceCppoOpportunityTermType = "ResaleConfigurableUpfrontPricingTerm"
 	AwsMarketplaceCppoOpportunityTermType_ResaleFixedUpfrontPricingTerm AwsMarketplaceCppoOpportunityTermType = "ResaleFixedUpfrontPricingTerm"
 	AwsMarketplaceCppoOpportunityTermType_ResalePaymentScheduleTerm AwsMarketplaceCppoOpportunityTermType = "ResalePaymentScheduleTerm"
+	AwsMarketplaceCppoOpportunityTermType_ResaleNetPaymentTerm AwsMarketplaceCppoOpportunityTermType = "ResaleNetPaymentTerm"
 )
 
 // All allowed values of AwsMarketplaceCppoOpportunityTermType enum
@@ -43,6 +44,7 @@ var AllowedAwsMarketplaceCppoOpportunityTermTypeEnumValues = []AwsMarketplaceCpp
 	"ResaleConfigurableUpfrontPricingTerm",
 	"ResaleFixedUpfrontPricingTerm",
 	"ResalePaymentScheduleTerm",
+	"ResaleNetPaymentTerm",
 }
 
 func (v *AwsMarketplaceCppoOpportunityTermType) UnmarshalJSON(src []byte) error {

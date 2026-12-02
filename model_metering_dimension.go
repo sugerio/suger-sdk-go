@@ -35,6 +35,8 @@ type MeteringDimension struct {
 	PriceTiers []GcpPriceTier `json:"priceTiers,omitempty"`
 	// The unit price of this usage metering dimension.
 	Rate *float32 `json:"rate,omitempty"`
+	// Per-region overrides of Rate. AWS Marketplace prices a dimension at Rate in every region unless a region is listed here, in which case that region is charged the override instead. Empty when the dimension has no regional overrides (one flat price everywhere). Applicable to AWS Marketplace.
+	RegionalRates []RegionalRate `json:"regionalRates,omitempty"`
 	// The SKU ID of the metering dimension. Applicable to GCP Marketplace only.
 	SkuId *string `json:"skuId,omitempty"`
 	Types []string `json:"types,omitempty"`
@@ -349,6 +351,38 @@ func (o *MeteringDimension) SetRate(v float32) {
 	o.Rate = &v
 }
 
+// GetRegionalRates returns the RegionalRates field value if set, zero value otherwise.
+func (o *MeteringDimension) GetRegionalRates() []RegionalRate {
+	if o == nil || IsNil(o.RegionalRates) {
+		var ret []RegionalRate
+		return ret
+	}
+	return o.RegionalRates
+}
+
+// GetRegionalRatesOk returns a tuple with the RegionalRates field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *MeteringDimension) GetRegionalRatesOk() ([]RegionalRate, bool) {
+	if o == nil || IsNil(o.RegionalRates) {
+		return nil, false
+	}
+	return o.RegionalRates, true
+}
+
+// HasRegionalRates returns a boolean if a field has been set.
+func (o *MeteringDimension) HasRegionalRates() bool {
+	if o != nil && !IsNil(o.RegionalRates) {
+		return true
+	}
+
+	return false
+}
+
+// SetRegionalRates gets a reference to the given []RegionalRate and assigns it to the RegionalRates field.
+func (o *MeteringDimension) SetRegionalRates(v []RegionalRate) {
+	o.RegionalRates = v
+}
+
 // GetSkuId returns the SkuId field value if set, zero value otherwise.
 func (o *MeteringDimension) GetSkuId() string {
 	if o == nil || IsNil(o.SkuId) {
@@ -513,6 +547,9 @@ func (o MeteringDimension) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Rate) {
 		toSerialize["rate"] = o.Rate
+	}
+	if !IsNil(o.RegionalRates) {
+		toSerialize["regionalRates"] = o.RegionalRates
 	}
 	if !IsNil(o.SkuId) {
 		toSerialize["skuId"] = o.SkuId

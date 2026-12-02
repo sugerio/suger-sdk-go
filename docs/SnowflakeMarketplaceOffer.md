@@ -4,28 +4,33 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AccessEndTime** | Pointer to **string** |  | [optional] 
+**AccessEndTime** | Pointer to **time.Time** |  | [optional] 
 **AccessStartDatePreference** | Pointer to **string** |  | [optional] 
-**AccessStartTime** | Pointer to **string** |  | [optional] 
+**AccessStartTime** | Pointer to **time.Time** |  | [optional] 
 **AdditionalInformation** | Pointer to **string** |  | [optional] 
+**Attachments** | Pointer to [**[]SnowflakeMarketplaceOfferAttachment**](SnowflakeMarketplaceOfferAttachment.md) | Attachments are the PDF files the consumer can download while viewing the private offer (offer manifest &#x60;attachments&#x60;). Snowflake allows up to 5 per offer, 5 MB each; they are uploaded to the listing stage under offers/&lt;offer_name&gt;/attachments/. | [optional] 
 **Comment** | Pointer to **string** |  | [optional] 
 **ContractDurationMonths** | Pointer to **int32** |  | [optional] 
 **ContractType** | Pointer to **string** |  | [optional] 
 **ContractValue** | Pointer to **string** |  | [optional] 
 **Discount** | Pointer to **float32** |  | [optional] 
 **DisplayName** | Pointer to **string** |  | [optional] 
-**ExpirationTime** | Pointer to **string** |  | [optional] 
+**ExpirationTime** | Pointer to **time.Time** |  | [optional] 
 **InvoiceStartDatePreference** | Pointer to **string** | invoice start date preference: FIRST_DAY_NEXT_MONTH, OFFER_ACCEPTED_DATE | [optional] 
-**InvoiceStartTime** | Pointer to **string** |  | [optional] 
+**InvoiceStartTime** | Pointer to **time.Time** |  | [optional] 
 **IsDefault** | Pointer to **bool** |  | [optional] 
 **Name** | Pointer to **string** |  | [optional] 
 **PaymentTerms** | Pointer to [**SnowflakeMarketplaceOfferPaymentTerms**](SnowflakeMarketplaceOfferPaymentTerms.md) |  | [optional] 
+**PricingPlanDetails** | Pointer to [**SnowflakeMarketplaceOfferPricingPlanDetails**](SnowflakeMarketplaceOfferPricingPlanDetails.md) | The overrides for the one time offer. It doesn&#39;t have pricing plan name | [optional] 
 **PricingPlanName** | Pointer to **string** |  | [optional] 
+**ProviderUsageCharges** | Pointer to [**[]SnowflakeProviderUsageCharge**](SnowflakeProviderUsageCharge.md) | ProviderUsageCharges is the Connected App billable-event catalog, snapshotted from the referenced pricing plan at offer build time so the metering reporter can map usage dimensions to event names. Not part of the offer manifest. | [optional] 
+**SalesMotion** | Pointer to **string** |  | [optional] 
 **State** | Pointer to **string** |  | [optional] 
-**StateUpdatedOn** | Pointer to **string** |  | [optional] 
+**StateUpdatedOn** | Pointer to **time.Time** |  | [optional] 
 **TargetConsumer** | Pointer to **string** |  | [optional] 
 **TermsOfService** | Pointer to [**SnowflakeMarketplaceOfferTermsOfService**](SnowflakeMarketplaceOfferTermsOfService.md) | terms of service: {\&quot;type\&quot;:\&quot;DEFAULT\&quot;} | [optional] 
-**UpdatedOn** | Pointer to **string** |  | [optional] 
+**UpdatedOn** | Pointer to **time.Time** |  | [optional] 
+**Version** | Pointer to **string** |  | [optional] 
 
 ## Methods
 
@@ -48,20 +53,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetAccessEndTime
 
-`func (o *SnowflakeMarketplaceOffer) GetAccessEndTime() string`
+`func (o *SnowflakeMarketplaceOffer) GetAccessEndTime() time.Time`
 
 GetAccessEndTime returns the AccessEndTime field if non-nil, zero value otherwise.
 
 ### GetAccessEndTimeOk
 
-`func (o *SnowflakeMarketplaceOffer) GetAccessEndTimeOk() (*string, bool)`
+`func (o *SnowflakeMarketplaceOffer) GetAccessEndTimeOk() (*time.Time, bool)`
 
 GetAccessEndTimeOk returns a tuple with the AccessEndTime field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAccessEndTime
 
-`func (o *SnowflakeMarketplaceOffer) SetAccessEndTime(v string)`
+`func (o *SnowflakeMarketplaceOffer) SetAccessEndTime(v time.Time)`
 
 SetAccessEndTime sets AccessEndTime field to given value.
 
@@ -98,20 +103,20 @@ HasAccessStartDatePreference returns a boolean if a field has been set.
 
 ### GetAccessStartTime
 
-`func (o *SnowflakeMarketplaceOffer) GetAccessStartTime() string`
+`func (o *SnowflakeMarketplaceOffer) GetAccessStartTime() time.Time`
 
 GetAccessStartTime returns the AccessStartTime field if non-nil, zero value otherwise.
 
 ### GetAccessStartTimeOk
 
-`func (o *SnowflakeMarketplaceOffer) GetAccessStartTimeOk() (*string, bool)`
+`func (o *SnowflakeMarketplaceOffer) GetAccessStartTimeOk() (*time.Time, bool)`
 
 GetAccessStartTimeOk returns a tuple with the AccessStartTime field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAccessStartTime
 
-`func (o *SnowflakeMarketplaceOffer) SetAccessStartTime(v string)`
+`func (o *SnowflakeMarketplaceOffer) SetAccessStartTime(v time.Time)`
 
 SetAccessStartTime sets AccessStartTime field to given value.
 
@@ -145,6 +150,31 @@ SetAdditionalInformation sets AdditionalInformation field to given value.
 `func (o *SnowflakeMarketplaceOffer) HasAdditionalInformation() bool`
 
 HasAdditionalInformation returns a boolean if a field has been set.
+
+### GetAttachments
+
+`func (o *SnowflakeMarketplaceOffer) GetAttachments() []SnowflakeMarketplaceOfferAttachment`
+
+GetAttachments returns the Attachments field if non-nil, zero value otherwise.
+
+### GetAttachmentsOk
+
+`func (o *SnowflakeMarketplaceOffer) GetAttachmentsOk() (*[]SnowflakeMarketplaceOfferAttachment, bool)`
+
+GetAttachmentsOk returns a tuple with the Attachments field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAttachments
+
+`func (o *SnowflakeMarketplaceOffer) SetAttachments(v []SnowflakeMarketplaceOfferAttachment)`
+
+SetAttachments sets Attachments field to given value.
+
+### HasAttachments
+
+`func (o *SnowflakeMarketplaceOffer) HasAttachments() bool`
+
+HasAttachments returns a boolean if a field has been set.
 
 ### GetComment
 
@@ -298,20 +328,20 @@ HasDisplayName returns a boolean if a field has been set.
 
 ### GetExpirationTime
 
-`func (o *SnowflakeMarketplaceOffer) GetExpirationTime() string`
+`func (o *SnowflakeMarketplaceOffer) GetExpirationTime() time.Time`
 
 GetExpirationTime returns the ExpirationTime field if non-nil, zero value otherwise.
 
 ### GetExpirationTimeOk
 
-`func (o *SnowflakeMarketplaceOffer) GetExpirationTimeOk() (*string, bool)`
+`func (o *SnowflakeMarketplaceOffer) GetExpirationTimeOk() (*time.Time, bool)`
 
 GetExpirationTimeOk returns a tuple with the ExpirationTime field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetExpirationTime
 
-`func (o *SnowflakeMarketplaceOffer) SetExpirationTime(v string)`
+`func (o *SnowflakeMarketplaceOffer) SetExpirationTime(v time.Time)`
 
 SetExpirationTime sets ExpirationTime field to given value.
 
@@ -348,20 +378,20 @@ HasInvoiceStartDatePreference returns a boolean if a field has been set.
 
 ### GetInvoiceStartTime
 
-`func (o *SnowflakeMarketplaceOffer) GetInvoiceStartTime() string`
+`func (o *SnowflakeMarketplaceOffer) GetInvoiceStartTime() time.Time`
 
 GetInvoiceStartTime returns the InvoiceStartTime field if non-nil, zero value otherwise.
 
 ### GetInvoiceStartTimeOk
 
-`func (o *SnowflakeMarketplaceOffer) GetInvoiceStartTimeOk() (*string, bool)`
+`func (o *SnowflakeMarketplaceOffer) GetInvoiceStartTimeOk() (*time.Time, bool)`
 
 GetInvoiceStartTimeOk returns a tuple with the InvoiceStartTime field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetInvoiceStartTime
 
-`func (o *SnowflakeMarketplaceOffer) SetInvoiceStartTime(v string)`
+`func (o *SnowflakeMarketplaceOffer) SetInvoiceStartTime(v time.Time)`
 
 SetInvoiceStartTime sets InvoiceStartTime field to given value.
 
@@ -446,6 +476,31 @@ SetPaymentTerms sets PaymentTerms field to given value.
 
 HasPaymentTerms returns a boolean if a field has been set.
 
+### GetPricingPlanDetails
+
+`func (o *SnowflakeMarketplaceOffer) GetPricingPlanDetails() SnowflakeMarketplaceOfferPricingPlanDetails`
+
+GetPricingPlanDetails returns the PricingPlanDetails field if non-nil, zero value otherwise.
+
+### GetPricingPlanDetailsOk
+
+`func (o *SnowflakeMarketplaceOffer) GetPricingPlanDetailsOk() (*SnowflakeMarketplaceOfferPricingPlanDetails, bool)`
+
+GetPricingPlanDetailsOk returns a tuple with the PricingPlanDetails field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPricingPlanDetails
+
+`func (o *SnowflakeMarketplaceOffer) SetPricingPlanDetails(v SnowflakeMarketplaceOfferPricingPlanDetails)`
+
+SetPricingPlanDetails sets PricingPlanDetails field to given value.
+
+### HasPricingPlanDetails
+
+`func (o *SnowflakeMarketplaceOffer) HasPricingPlanDetails() bool`
+
+HasPricingPlanDetails returns a boolean if a field has been set.
+
 ### GetPricingPlanName
 
 `func (o *SnowflakeMarketplaceOffer) GetPricingPlanName() string`
@@ -470,6 +525,56 @@ SetPricingPlanName sets PricingPlanName field to given value.
 `func (o *SnowflakeMarketplaceOffer) HasPricingPlanName() bool`
 
 HasPricingPlanName returns a boolean if a field has been set.
+
+### GetProviderUsageCharges
+
+`func (o *SnowflakeMarketplaceOffer) GetProviderUsageCharges() []SnowflakeProviderUsageCharge`
+
+GetProviderUsageCharges returns the ProviderUsageCharges field if non-nil, zero value otherwise.
+
+### GetProviderUsageChargesOk
+
+`func (o *SnowflakeMarketplaceOffer) GetProviderUsageChargesOk() (*[]SnowflakeProviderUsageCharge, bool)`
+
+GetProviderUsageChargesOk returns a tuple with the ProviderUsageCharges field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetProviderUsageCharges
+
+`func (o *SnowflakeMarketplaceOffer) SetProviderUsageCharges(v []SnowflakeProviderUsageCharge)`
+
+SetProviderUsageCharges sets ProviderUsageCharges field to given value.
+
+### HasProviderUsageCharges
+
+`func (o *SnowflakeMarketplaceOffer) HasProviderUsageCharges() bool`
+
+HasProviderUsageCharges returns a boolean if a field has been set.
+
+### GetSalesMotion
+
+`func (o *SnowflakeMarketplaceOffer) GetSalesMotion() string`
+
+GetSalesMotion returns the SalesMotion field if non-nil, zero value otherwise.
+
+### GetSalesMotionOk
+
+`func (o *SnowflakeMarketplaceOffer) GetSalesMotionOk() (*string, bool)`
+
+GetSalesMotionOk returns a tuple with the SalesMotion field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSalesMotion
+
+`func (o *SnowflakeMarketplaceOffer) SetSalesMotion(v string)`
+
+SetSalesMotion sets SalesMotion field to given value.
+
+### HasSalesMotion
+
+`func (o *SnowflakeMarketplaceOffer) HasSalesMotion() bool`
+
+HasSalesMotion returns a boolean if a field has been set.
 
 ### GetState
 
@@ -498,20 +603,20 @@ HasState returns a boolean if a field has been set.
 
 ### GetStateUpdatedOn
 
-`func (o *SnowflakeMarketplaceOffer) GetStateUpdatedOn() string`
+`func (o *SnowflakeMarketplaceOffer) GetStateUpdatedOn() time.Time`
 
 GetStateUpdatedOn returns the StateUpdatedOn field if non-nil, zero value otherwise.
 
 ### GetStateUpdatedOnOk
 
-`func (o *SnowflakeMarketplaceOffer) GetStateUpdatedOnOk() (*string, bool)`
+`func (o *SnowflakeMarketplaceOffer) GetStateUpdatedOnOk() (*time.Time, bool)`
 
 GetStateUpdatedOnOk returns a tuple with the StateUpdatedOn field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStateUpdatedOn
 
-`func (o *SnowflakeMarketplaceOffer) SetStateUpdatedOn(v string)`
+`func (o *SnowflakeMarketplaceOffer) SetStateUpdatedOn(v time.Time)`
 
 SetStateUpdatedOn sets StateUpdatedOn field to given value.
 
@@ -573,20 +678,20 @@ HasTermsOfService returns a boolean if a field has been set.
 
 ### GetUpdatedOn
 
-`func (o *SnowflakeMarketplaceOffer) GetUpdatedOn() string`
+`func (o *SnowflakeMarketplaceOffer) GetUpdatedOn() time.Time`
 
 GetUpdatedOn returns the UpdatedOn field if non-nil, zero value otherwise.
 
 ### GetUpdatedOnOk
 
-`func (o *SnowflakeMarketplaceOffer) GetUpdatedOnOk() (*string, bool)`
+`func (o *SnowflakeMarketplaceOffer) GetUpdatedOnOk() (*time.Time, bool)`
 
 GetUpdatedOnOk returns a tuple with the UpdatedOn field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUpdatedOn
 
-`func (o *SnowflakeMarketplaceOffer) SetUpdatedOn(v string)`
+`func (o *SnowflakeMarketplaceOffer) SetUpdatedOn(v time.Time)`
 
 SetUpdatedOn sets UpdatedOn field to given value.
 
@@ -595,6 +700,31 @@ SetUpdatedOn sets UpdatedOn field to given value.
 `func (o *SnowflakeMarketplaceOffer) HasUpdatedOn() bool`
 
 HasUpdatedOn returns a boolean if a field has been set.
+
+### GetVersion
+
+`func (o *SnowflakeMarketplaceOffer) GetVersion() string`
+
+GetVersion returns the Version field if non-nil, zero value otherwise.
+
+### GetVersionOk
+
+`func (o *SnowflakeMarketplaceOffer) GetVersionOk() (*string, bool)`
+
+GetVersionOk returns a tuple with the Version field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetVersion
+
+`func (o *SnowflakeMarketplaceOffer) SetVersion(v string)`
+
+SetVersion sets Version field to given value.
+
+### HasVersion
+
+`func (o *SnowflakeMarketplaceOffer) HasVersion() bool`
+
+HasVersion returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -13,6 +13,7 @@ package suger
 
 import (
 	"encoding/json"
+	"time"
 )
 
 // checks if the AwsMarketplaceCppoOpportunityRule type satisfies the MappedNullable interface at compile time
@@ -20,7 +21,7 @@ var _ MappedNullable = &AwsMarketplaceCppoOpportunityRule{}
 
 // AwsMarketplaceCppoOpportunityRule struct for AwsMarketplaceCppoOpportunityRule
 type AwsMarketplaceCppoOpportunityRule struct {
-	AvailabilityEndDate *string `json:"AvailabilityEndDate,omitempty"`
+	AvailabilityEndDate *time.Time `json:"AvailabilityEndDate,omitempty"`
 	// Output only.
 	Id *string `json:"Id,omitempty"`
 	// Negative targeting defines the criteria which any customer's profile should fulfill to be restricted to access the offer.
@@ -30,6 +31,7 @@ type AwsMarketplaceCppoOpportunityRule struct {
 	PositiveTargeting *AwsMarketplaceCppoOpportunityPositiveTargeting `json:"PositiveTargeting,omitempty"`
 	ResellerAccountId *string `json:"ResellerAccountId,omitempty"`
 	ResellerLegalName *string `json:"ResellerLegalName,omitempty"`
+	ResellerRole *AwsMarketplaceResellerRole `json:"ResellerRole,omitempty"`
 	Type *AwsMarketplaceCppoOpportunityRuleType `json:"Type,omitempty"`
 	Usage *string `json:"Usage,omitempty"`
 }
@@ -52,9 +54,9 @@ func NewAwsMarketplaceCppoOpportunityRuleWithDefaults() *AwsMarketplaceCppoOppor
 }
 
 // GetAvailabilityEndDate returns the AvailabilityEndDate field value if set, zero value otherwise.
-func (o *AwsMarketplaceCppoOpportunityRule) GetAvailabilityEndDate() string {
+func (o *AwsMarketplaceCppoOpportunityRule) GetAvailabilityEndDate() time.Time {
 	if o == nil || IsNil(o.AvailabilityEndDate) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.AvailabilityEndDate
@@ -62,7 +64,7 @@ func (o *AwsMarketplaceCppoOpportunityRule) GetAvailabilityEndDate() string {
 
 // GetAvailabilityEndDateOk returns a tuple with the AvailabilityEndDate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *AwsMarketplaceCppoOpportunityRule) GetAvailabilityEndDateOk() (*string, bool) {
+func (o *AwsMarketplaceCppoOpportunityRule) GetAvailabilityEndDateOk() (*time.Time, bool) {
 	if o == nil || IsNil(o.AvailabilityEndDate) {
 		return nil, false
 	}
@@ -78,8 +80,8 @@ func (o *AwsMarketplaceCppoOpportunityRule) HasAvailabilityEndDate() bool {
 	return false
 }
 
-// SetAvailabilityEndDate gets a reference to the given string and assigns it to the AvailabilityEndDate field.
-func (o *AwsMarketplaceCppoOpportunityRule) SetAvailabilityEndDate(v string) {
+// SetAvailabilityEndDate gets a reference to the given time.Time and assigns it to the AvailabilityEndDate field.
+func (o *AwsMarketplaceCppoOpportunityRule) SetAvailabilityEndDate(v time.Time) {
 	o.AvailabilityEndDate = &v
 }
 
@@ -275,6 +277,38 @@ func (o *AwsMarketplaceCppoOpportunityRule) SetResellerLegalName(v string) {
 	o.ResellerLegalName = &v
 }
 
+// GetResellerRole returns the ResellerRole field value if set, zero value otherwise.
+func (o *AwsMarketplaceCppoOpportunityRule) GetResellerRole() AwsMarketplaceResellerRole {
+	if o == nil || IsNil(o.ResellerRole) {
+		var ret AwsMarketplaceResellerRole
+		return ret
+	}
+	return *o.ResellerRole
+}
+
+// GetResellerRoleOk returns a tuple with the ResellerRole field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AwsMarketplaceCppoOpportunityRule) GetResellerRoleOk() (*AwsMarketplaceResellerRole, bool) {
+	if o == nil || IsNil(o.ResellerRole) {
+		return nil, false
+	}
+	return o.ResellerRole, true
+}
+
+// HasResellerRole returns a boolean if a field has been set.
+func (o *AwsMarketplaceCppoOpportunityRule) HasResellerRole() bool {
+	if o != nil && !IsNil(o.ResellerRole) {
+		return true
+	}
+
+	return false
+}
+
+// SetResellerRole gets a reference to the given AwsMarketplaceResellerRole and assigns it to the ResellerRole field.
+func (o *AwsMarketplaceCppoOpportunityRule) SetResellerRole(v AwsMarketplaceResellerRole) {
+	o.ResellerRole = &v
+}
+
 // GetType returns the Type field value if set, zero value otherwise.
 func (o *AwsMarketplaceCppoOpportunityRule) GetType() AwsMarketplaceCppoOpportunityRuleType {
 	if o == nil || IsNil(o.Type) {
@@ -369,6 +403,9 @@ func (o AwsMarketplaceCppoOpportunityRule) ToMap() (map[string]interface{}, erro
 	}
 	if !IsNil(o.ResellerLegalName) {
 		toSerialize["ResellerLegalName"] = o.ResellerLegalName
+	}
+	if !IsNil(o.ResellerRole) {
+		toSerialize["ResellerRole"] = o.ResellerRole
 	}
 	if !IsNil(o.Type) {
 		toSerialize["Type"] = o.Type

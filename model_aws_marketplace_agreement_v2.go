@@ -28,8 +28,18 @@ type AwsMarketplaceAgreementV2 struct {
 	// The AWS Account Id of the buyer in AWS Marketplace
 	BuyerAccountId *string `json:"buyerAccountId,omitempty"`
 	EndTime *time.Time `json:"endTime,omitempty"`
+	// Renewal end-of-term behavior for pre-authorized auto-renewal (PAR), read from DescribeAgreement. Present only while ACTIVE with an end time; nil for terminal/perpetual.
+	EndTimeBehavior *AwsEndTimeBehavior `json:"endTimeBehavior,omitempty"`
+	// When the agreement's free trial ends, from the AWS Agreement API (SearchAgreements FreeTrialEndTime / DescribeAgreement FreeTrialSummary.TrialEndTime). nil when the agreement has no trial, or when it was built from an EventBridge event. For a legacy trial it equals EndTime.
+	FreeTrialEndTime *time.Time `json:"freeTrialEndTime,omitempty"`
+	// Root of the agreement provenance chain (DescribeAgreement.InitialAgreementId). Present on every agreement incl. terminal ones; equals the agreement's own id for standalone agreements, or the chain root for renewals. The single stored renewal-chain grouping key — predecessor and cycle \"N of M\" are DERIVED at read time from this + StartTime ordering (data-model Entity 3).
+	InitialAgreementId *string `json:"initialAgreementId,omitempty"`
+	// AWS License Manager license ARN associated with this agreement (Concurrent Agreement support).
+	LicenseArn *string `json:"licenseArn,omitempty"`
 	// AWS Marketplace Offer Id
 	OfferId *string `json:"offerId,omitempty"`
+	// AWS Marketplace OfferSet Id, available for agreements originated from an offer associated with an offerSet.
+	OfferSetId *string `json:"offerSetId,omitempty"`
 	// AWS Marketplace Product Id
 	ProductId *string `json:"productId,omitempty"`
 	ProductType *string `json:"productType,omitempty"`
@@ -216,6 +226,134 @@ func (o *AwsMarketplaceAgreementV2) SetEndTime(v time.Time) {
 	o.EndTime = &v
 }
 
+// GetEndTimeBehavior returns the EndTimeBehavior field value if set, zero value otherwise.
+func (o *AwsMarketplaceAgreementV2) GetEndTimeBehavior() AwsEndTimeBehavior {
+	if o == nil || IsNil(o.EndTimeBehavior) {
+		var ret AwsEndTimeBehavior
+		return ret
+	}
+	return *o.EndTimeBehavior
+}
+
+// GetEndTimeBehaviorOk returns a tuple with the EndTimeBehavior field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AwsMarketplaceAgreementV2) GetEndTimeBehaviorOk() (*AwsEndTimeBehavior, bool) {
+	if o == nil || IsNil(o.EndTimeBehavior) {
+		return nil, false
+	}
+	return o.EndTimeBehavior, true
+}
+
+// HasEndTimeBehavior returns a boolean if a field has been set.
+func (o *AwsMarketplaceAgreementV2) HasEndTimeBehavior() bool {
+	if o != nil && !IsNil(o.EndTimeBehavior) {
+		return true
+	}
+
+	return false
+}
+
+// SetEndTimeBehavior gets a reference to the given AwsEndTimeBehavior and assigns it to the EndTimeBehavior field.
+func (o *AwsMarketplaceAgreementV2) SetEndTimeBehavior(v AwsEndTimeBehavior) {
+	o.EndTimeBehavior = &v
+}
+
+// GetFreeTrialEndTime returns the FreeTrialEndTime field value if set, zero value otherwise.
+func (o *AwsMarketplaceAgreementV2) GetFreeTrialEndTime() time.Time {
+	if o == nil || IsNil(o.FreeTrialEndTime) {
+		var ret time.Time
+		return ret
+	}
+	return *o.FreeTrialEndTime
+}
+
+// GetFreeTrialEndTimeOk returns a tuple with the FreeTrialEndTime field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AwsMarketplaceAgreementV2) GetFreeTrialEndTimeOk() (*time.Time, bool) {
+	if o == nil || IsNil(o.FreeTrialEndTime) {
+		return nil, false
+	}
+	return o.FreeTrialEndTime, true
+}
+
+// HasFreeTrialEndTime returns a boolean if a field has been set.
+func (o *AwsMarketplaceAgreementV2) HasFreeTrialEndTime() bool {
+	if o != nil && !IsNil(o.FreeTrialEndTime) {
+		return true
+	}
+
+	return false
+}
+
+// SetFreeTrialEndTime gets a reference to the given time.Time and assigns it to the FreeTrialEndTime field.
+func (o *AwsMarketplaceAgreementV2) SetFreeTrialEndTime(v time.Time) {
+	o.FreeTrialEndTime = &v
+}
+
+// GetInitialAgreementId returns the InitialAgreementId field value if set, zero value otherwise.
+func (o *AwsMarketplaceAgreementV2) GetInitialAgreementId() string {
+	if o == nil || IsNil(o.InitialAgreementId) {
+		var ret string
+		return ret
+	}
+	return *o.InitialAgreementId
+}
+
+// GetInitialAgreementIdOk returns a tuple with the InitialAgreementId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AwsMarketplaceAgreementV2) GetInitialAgreementIdOk() (*string, bool) {
+	if o == nil || IsNil(o.InitialAgreementId) {
+		return nil, false
+	}
+	return o.InitialAgreementId, true
+}
+
+// HasInitialAgreementId returns a boolean if a field has been set.
+func (o *AwsMarketplaceAgreementV2) HasInitialAgreementId() bool {
+	if o != nil && !IsNil(o.InitialAgreementId) {
+		return true
+	}
+
+	return false
+}
+
+// SetInitialAgreementId gets a reference to the given string and assigns it to the InitialAgreementId field.
+func (o *AwsMarketplaceAgreementV2) SetInitialAgreementId(v string) {
+	o.InitialAgreementId = &v
+}
+
+// GetLicenseArn returns the LicenseArn field value if set, zero value otherwise.
+func (o *AwsMarketplaceAgreementV2) GetLicenseArn() string {
+	if o == nil || IsNil(o.LicenseArn) {
+		var ret string
+		return ret
+	}
+	return *o.LicenseArn
+}
+
+// GetLicenseArnOk returns a tuple with the LicenseArn field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AwsMarketplaceAgreementV2) GetLicenseArnOk() (*string, bool) {
+	if o == nil || IsNil(o.LicenseArn) {
+		return nil, false
+	}
+	return o.LicenseArn, true
+}
+
+// HasLicenseArn returns a boolean if a field has been set.
+func (o *AwsMarketplaceAgreementV2) HasLicenseArn() bool {
+	if o != nil && !IsNil(o.LicenseArn) {
+		return true
+	}
+
+	return false
+}
+
+// SetLicenseArn gets a reference to the given string and assigns it to the LicenseArn field.
+func (o *AwsMarketplaceAgreementV2) SetLicenseArn(v string) {
+	o.LicenseArn = &v
+}
+
 // GetOfferId returns the OfferId field value if set, zero value otherwise.
 func (o *AwsMarketplaceAgreementV2) GetOfferId() string {
 	if o == nil || IsNil(o.OfferId) {
@@ -246,6 +384,38 @@ func (o *AwsMarketplaceAgreementV2) HasOfferId() bool {
 // SetOfferId gets a reference to the given string and assigns it to the OfferId field.
 func (o *AwsMarketplaceAgreementV2) SetOfferId(v string) {
 	o.OfferId = &v
+}
+
+// GetOfferSetId returns the OfferSetId field value if set, zero value otherwise.
+func (o *AwsMarketplaceAgreementV2) GetOfferSetId() string {
+	if o == nil || IsNil(o.OfferSetId) {
+		var ret string
+		return ret
+	}
+	return *o.OfferSetId
+}
+
+// GetOfferSetIdOk returns a tuple with the OfferSetId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AwsMarketplaceAgreementV2) GetOfferSetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.OfferSetId) {
+		return nil, false
+	}
+	return o.OfferSetId, true
+}
+
+// HasOfferSetId returns a boolean if a field has been set.
+func (o *AwsMarketplaceAgreementV2) HasOfferSetId() bool {
+	if o != nil && !IsNil(o.OfferSetId) {
+		return true
+	}
+
+	return false
+}
+
+// SetOfferSetId gets a reference to the given string and assigns it to the OfferSetId field.
+func (o *AwsMarketplaceAgreementV2) SetOfferSetId(v string) {
+	o.OfferSetId = &v
 }
 
 // GetProductId returns the ProductId field value if set, zero value otherwise.
@@ -433,8 +603,23 @@ func (o AwsMarketplaceAgreementV2) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.EndTime) {
 		toSerialize["endTime"] = o.EndTime
 	}
+	if !IsNil(o.EndTimeBehavior) {
+		toSerialize["endTimeBehavior"] = o.EndTimeBehavior
+	}
+	if !IsNil(o.FreeTrialEndTime) {
+		toSerialize["freeTrialEndTime"] = o.FreeTrialEndTime
+	}
+	if !IsNil(o.InitialAgreementId) {
+		toSerialize["initialAgreementId"] = o.InitialAgreementId
+	}
+	if !IsNil(o.LicenseArn) {
+		toSerialize["licenseArn"] = o.LicenseArn
+	}
 	if !IsNil(o.OfferId) {
 		toSerialize["offerId"] = o.OfferId
+	}
+	if !IsNil(o.OfferSetId) {
+		toSerialize["offerSetId"] = o.OfferSetId
 	}
 	if !IsNil(o.ProductId) {
 		toSerialize["productId"] = o.ProductId

@@ -5,8 +5,12 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Amount** | Pointer to **float32** | The revenue amount for the revenue report | [optional] 
+**AwsTaxAmount** | Pointer to **float32** | AwsTaxAmount is buyer tax collected and remitted by AWS. AWS classifies an AWS_TAX_SHARE row as buyer tax when buyer_transaction_reference_id equals transaction_reference_id. It is informational to the seller and does not affect the seller balance; tax on AWS&#39;s listing-fee seller invoice is stored separately in Info.AwsListingFeeTaxAmount. | [optional] 
 **BuyerID** | Pointer to **string** |  | [optional] 
+**ChannelFeeAmount** | Pointer to **float32** | ChannelFeeAmount is the marketplace commission/fee for this record per F16 / data-model.md. Nullable pointer so partner handlers can leave it unset (post-sync normalization respects nil and skips the URR write, preserving any previous value). Azure derives &#x3D; RevenueUsd − EarningUsd; AWS derives &#x3D; -SUM(AWS_REV_SHARE rows) per invoice relationship; listing-fee tax is stored separately in Info.AwsListingFeeTaxAmount and buyer tax in TaxAmount. GCP derives &#x3D; charges − prepay credits − due vendor. | [optional] 
 **CollectableAmount** | Pointer to **float32** | The revenue amount that the seller/ISV can collect. | [optional] 
+**CollectedAmount** | Pointer to **float32** |  | [optional] 
+**CollectedDate** | Pointer to **time.Time** |  | [optional] 
 **Currency** | Pointer to **string** | The currency of the revenue in ISO 4217 format, such as \&quot;USD\&quot;. | [optional] 
 **Date** | Pointer to **time.Time** | The date for the revenue report | [optional] 
 **DisburseAmount** | Pointer to **float32** |  | [optional] 
@@ -19,11 +23,14 @@ Name | Type | Description | Notes
 **OrganizationID** | Pointer to **string** |  | [optional] 
 **Partner** | Pointer to **string** | The value is from type Partner string | [optional] 
 **PaymentDueDate** | Pointer to **time.Time** |  | [optional] 
+**PaymentStatus** | Pointer to **string** |  | [optional] 
 **ProductID** | Pointer to **string** |  | [optional] 
 **RefundDisburseAmount** | Pointer to **float32** |  | [optional] 
 **RefundDisburseDate** | Pointer to **time.Time** |  | [optional] 
 **RefundInvoiceAmount** | Pointer to **float32** |  | [optional] 
 **RefundInvoiceDate** | Pointer to **time.Time** |  | [optional] 
+**RefundStatus** | Pointer to **string** |  | [optional] 
+**SellerTaxAmount** | Pointer to **float32** | SellerTaxAmount is tax collected by the marketplace and disbursed to the seller, who is responsible for remitting it. | [optional] 
 **TaxAmount** | Pointer to **float32** |  | [optional] 
 
 ## Methods
@@ -70,6 +77,31 @@ SetAmount sets Amount field to given value.
 
 HasAmount returns a boolean if a field has been set.
 
+### GetAwsTaxAmount
+
+`func (o *RevenueRecord) GetAwsTaxAmount() float32`
+
+GetAwsTaxAmount returns the AwsTaxAmount field if non-nil, zero value otherwise.
+
+### GetAwsTaxAmountOk
+
+`func (o *RevenueRecord) GetAwsTaxAmountOk() (*float32, bool)`
+
+GetAwsTaxAmountOk returns a tuple with the AwsTaxAmount field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAwsTaxAmount
+
+`func (o *RevenueRecord) SetAwsTaxAmount(v float32)`
+
+SetAwsTaxAmount sets AwsTaxAmount field to given value.
+
+### HasAwsTaxAmount
+
+`func (o *RevenueRecord) HasAwsTaxAmount() bool`
+
+HasAwsTaxAmount returns a boolean if a field has been set.
+
 ### GetBuyerID
 
 `func (o *RevenueRecord) GetBuyerID() string`
@@ -95,6 +127,31 @@ SetBuyerID sets BuyerID field to given value.
 
 HasBuyerID returns a boolean if a field has been set.
 
+### GetChannelFeeAmount
+
+`func (o *RevenueRecord) GetChannelFeeAmount() float32`
+
+GetChannelFeeAmount returns the ChannelFeeAmount field if non-nil, zero value otherwise.
+
+### GetChannelFeeAmountOk
+
+`func (o *RevenueRecord) GetChannelFeeAmountOk() (*float32, bool)`
+
+GetChannelFeeAmountOk returns a tuple with the ChannelFeeAmount field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetChannelFeeAmount
+
+`func (o *RevenueRecord) SetChannelFeeAmount(v float32)`
+
+SetChannelFeeAmount sets ChannelFeeAmount field to given value.
+
+### HasChannelFeeAmount
+
+`func (o *RevenueRecord) HasChannelFeeAmount() bool`
+
+HasChannelFeeAmount returns a boolean if a field has been set.
+
 ### GetCollectableAmount
 
 `func (o *RevenueRecord) GetCollectableAmount() float32`
@@ -119,6 +176,56 @@ SetCollectableAmount sets CollectableAmount field to given value.
 `func (o *RevenueRecord) HasCollectableAmount() bool`
 
 HasCollectableAmount returns a boolean if a field has been set.
+
+### GetCollectedAmount
+
+`func (o *RevenueRecord) GetCollectedAmount() float32`
+
+GetCollectedAmount returns the CollectedAmount field if non-nil, zero value otherwise.
+
+### GetCollectedAmountOk
+
+`func (o *RevenueRecord) GetCollectedAmountOk() (*float32, bool)`
+
+GetCollectedAmountOk returns a tuple with the CollectedAmount field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCollectedAmount
+
+`func (o *RevenueRecord) SetCollectedAmount(v float32)`
+
+SetCollectedAmount sets CollectedAmount field to given value.
+
+### HasCollectedAmount
+
+`func (o *RevenueRecord) HasCollectedAmount() bool`
+
+HasCollectedAmount returns a boolean if a field has been set.
+
+### GetCollectedDate
+
+`func (o *RevenueRecord) GetCollectedDate() time.Time`
+
+GetCollectedDate returns the CollectedDate field if non-nil, zero value otherwise.
+
+### GetCollectedDateOk
+
+`func (o *RevenueRecord) GetCollectedDateOk() (*time.Time, bool)`
+
+GetCollectedDateOk returns a tuple with the CollectedDate field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCollectedDate
+
+`func (o *RevenueRecord) SetCollectedDate(v time.Time)`
+
+SetCollectedDate sets CollectedDate field to given value.
+
+### HasCollectedDate
+
+`func (o *RevenueRecord) HasCollectedDate() bool`
+
+HasCollectedDate returns a boolean if a field has been set.
 
 ### GetCurrency
 
@@ -420,6 +527,31 @@ SetPaymentDueDate sets PaymentDueDate field to given value.
 
 HasPaymentDueDate returns a boolean if a field has been set.
 
+### GetPaymentStatus
+
+`func (o *RevenueRecord) GetPaymentStatus() string`
+
+GetPaymentStatus returns the PaymentStatus field if non-nil, zero value otherwise.
+
+### GetPaymentStatusOk
+
+`func (o *RevenueRecord) GetPaymentStatusOk() (*string, bool)`
+
+GetPaymentStatusOk returns a tuple with the PaymentStatus field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPaymentStatus
+
+`func (o *RevenueRecord) SetPaymentStatus(v string)`
+
+SetPaymentStatus sets PaymentStatus field to given value.
+
+### HasPaymentStatus
+
+`func (o *RevenueRecord) HasPaymentStatus() bool`
+
+HasPaymentStatus returns a boolean if a field has been set.
+
 ### GetProductID
 
 `func (o *RevenueRecord) GetProductID() string`
@@ -544,6 +676,56 @@ SetRefundInvoiceDate sets RefundInvoiceDate field to given value.
 `func (o *RevenueRecord) HasRefundInvoiceDate() bool`
 
 HasRefundInvoiceDate returns a boolean if a field has been set.
+
+### GetRefundStatus
+
+`func (o *RevenueRecord) GetRefundStatus() string`
+
+GetRefundStatus returns the RefundStatus field if non-nil, zero value otherwise.
+
+### GetRefundStatusOk
+
+`func (o *RevenueRecord) GetRefundStatusOk() (*string, bool)`
+
+GetRefundStatusOk returns a tuple with the RefundStatus field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRefundStatus
+
+`func (o *RevenueRecord) SetRefundStatus(v string)`
+
+SetRefundStatus sets RefundStatus field to given value.
+
+### HasRefundStatus
+
+`func (o *RevenueRecord) HasRefundStatus() bool`
+
+HasRefundStatus returns a boolean if a field has been set.
+
+### GetSellerTaxAmount
+
+`func (o *RevenueRecord) GetSellerTaxAmount() float32`
+
+GetSellerTaxAmount returns the SellerTaxAmount field if non-nil, zero value otherwise.
+
+### GetSellerTaxAmountOk
+
+`func (o *RevenueRecord) GetSellerTaxAmountOk() (*float32, bool)`
+
+GetSellerTaxAmountOk returns a tuple with the SellerTaxAmount field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSellerTaxAmount
+
+`func (o *RevenueRecord) SetSellerTaxAmount(v float32)`
+
+SetSellerTaxAmount sets SellerTaxAmount field to given value.
+
+### HasSellerTaxAmount
+
+`func (o *RevenueRecord) HasSellerTaxAmount() bool`
+
+HasSellerTaxAmount returns a boolean if a field has been set.
 
 ### GetTaxAmount
 

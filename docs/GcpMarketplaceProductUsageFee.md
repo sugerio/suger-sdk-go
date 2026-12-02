@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **DisplayQuantity** | Pointer to **int32** | such as 1 | [optional] 
 **MetricId** | Pointer to **string** | such as \&quot;Starter_storage\&quot; | [optional] 
 **PriceTiers** | Pointer to [**[]GcpPriceTier**](GcpPriceTier.md) |  | [optional] 
+**SkuId** | Pointer to **string** | SkuID is the short id of the usage SKU this fee was priced from (\&quot;6433-8887-7596\&quot;). Written only by the Commerce Producer API sync; absent on gcp-chrome-scraped plans. | [optional] 
 
 ## Methods
 
@@ -101,6 +102,31 @@ SetPriceTiers sets PriceTiers field to given value.
 `func (o *GcpMarketplaceProductUsageFee) HasPriceTiers() bool`
 
 HasPriceTiers returns a boolean if a field has been set.
+
+### GetSkuId
+
+`func (o *GcpMarketplaceProductUsageFee) GetSkuId() string`
+
+GetSkuId returns the SkuId field if non-nil, zero value otherwise.
+
+### GetSkuIdOk
+
+`func (o *GcpMarketplaceProductUsageFee) GetSkuIdOk() (*string, bool)`
+
+GetSkuIdOk returns a tuple with the SkuId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSkuId
+
+`func (o *GcpMarketplaceProductUsageFee) SetSkuId(v string)`
+
+SetSkuId sets SkuId field to given value.
+
+### HasSkuId
+
+`func (o *GcpMarketplaceProductUsageFee) HasSkuId() bool`
+
+HasSkuId returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

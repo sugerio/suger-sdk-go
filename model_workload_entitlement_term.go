@@ -23,7 +23,7 @@ var _ MappedNullable = &WorkloadEntitlementTerm{}
 type WorkloadEntitlementTerm struct {
 	BuyerID *string `json:"buyerID,omitempty"`
 	CommitAmount *float32 `json:"commitAmount,omitempty"`
-	CreationTime *string `json:"creationTime,omitempty"`
+	CreationTime *time.Time `json:"creationTime,omitempty"`
 	CreditAmount *float32 `json:"creditAmount,omitempty"`
 	// nullable
 	EndTime *time.Time `json:"endTime,omitempty"`
@@ -32,7 +32,7 @@ type WorkloadEntitlementTerm struct {
 	ExternalEntitlementID *string `json:"externalEntitlementID,omitempty"`
 	Id *string `json:"id,omitempty"`
 	Info *EntitlementTermInfo `json:"info,omitempty"`
-	LastUpdateTime *string `json:"lastUpdateTime,omitempty"`
+	LastUpdateTime *time.Time `json:"lastUpdateTime,omitempty"`
 	OfferID *string `json:"offerID,omitempty"`
 	OrganizationID *string `json:"organizationID,omitempty"`
 	Partner *Partner `json:"partner,omitempty"`
@@ -126,9 +126,9 @@ func (o *WorkloadEntitlementTerm) SetCommitAmount(v float32) {
 }
 
 // GetCreationTime returns the CreationTime field value if set, zero value otherwise.
-func (o *WorkloadEntitlementTerm) GetCreationTime() string {
+func (o *WorkloadEntitlementTerm) GetCreationTime() time.Time {
 	if o == nil || IsNil(o.CreationTime) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.CreationTime
@@ -136,7 +136,7 @@ func (o *WorkloadEntitlementTerm) GetCreationTime() string {
 
 // GetCreationTimeOk returns a tuple with the CreationTime field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *WorkloadEntitlementTerm) GetCreationTimeOk() (*string, bool) {
+func (o *WorkloadEntitlementTerm) GetCreationTimeOk() (*time.Time, bool) {
 	if o == nil || IsNil(o.CreationTime) {
 		return nil, false
 	}
@@ -152,8 +152,8 @@ func (o *WorkloadEntitlementTerm) HasCreationTime() bool {
 	return false
 }
 
-// SetCreationTime gets a reference to the given string and assigns it to the CreationTime field.
-func (o *WorkloadEntitlementTerm) SetCreationTime(v string) {
+// SetCreationTime gets a reference to the given time.Time and assigns it to the CreationTime field.
+func (o *WorkloadEntitlementTerm) SetCreationTime(v time.Time) {
 	o.CreationTime = &v
 }
 
@@ -382,9 +382,9 @@ func (o *WorkloadEntitlementTerm) SetInfo(v EntitlementTermInfo) {
 }
 
 // GetLastUpdateTime returns the LastUpdateTime field value if set, zero value otherwise.
-func (o *WorkloadEntitlementTerm) GetLastUpdateTime() string {
+func (o *WorkloadEntitlementTerm) GetLastUpdateTime() time.Time {
 	if o == nil || IsNil(o.LastUpdateTime) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.LastUpdateTime
@@ -392,7 +392,7 @@ func (o *WorkloadEntitlementTerm) GetLastUpdateTime() string {
 
 // GetLastUpdateTimeOk returns a tuple with the LastUpdateTime field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *WorkloadEntitlementTerm) GetLastUpdateTimeOk() (*string, bool) {
+func (o *WorkloadEntitlementTerm) GetLastUpdateTimeOk() (*time.Time, bool) {
 	if o == nil || IsNil(o.LastUpdateTime) {
 		return nil, false
 	}
@@ -408,8 +408,8 @@ func (o *WorkloadEntitlementTerm) HasLastUpdateTime() bool {
 	return false
 }
 
-// SetLastUpdateTime gets a reference to the given string and assigns it to the LastUpdateTime field.
-func (o *WorkloadEntitlementTerm) SetLastUpdateTime(v string) {
+// SetLastUpdateTime gets a reference to the given time.Time and assigns it to the LastUpdateTime field.
+func (o *WorkloadEntitlementTerm) SetLastUpdateTime(v time.Time) {
 	o.LastUpdateTime = &v
 }
 

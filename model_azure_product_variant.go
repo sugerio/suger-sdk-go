@@ -33,6 +33,7 @@ type AzureProductVariant struct {
 	ReferenceVariantID *string `json:"referenceVariantID,omitempty"`
 	ResourceType *string `json:"resourceType,omitempty"`
 	State *string `json:"state,omitempty"`
+	SubType *AzureProductVariantSubType `json:"subType,omitempty"`
 }
 
 // NewAzureProductVariant instantiates a new AzureProductVariant object
@@ -436,6 +437,38 @@ func (o *AzureProductVariant) SetState(v string) {
 	o.State = &v
 }
 
+// GetSubType returns the SubType field value if set, zero value otherwise.
+func (o *AzureProductVariant) GetSubType() AzureProductVariantSubType {
+	if o == nil || IsNil(o.SubType) {
+		var ret AzureProductVariantSubType
+		return ret
+	}
+	return *o.SubType
+}
+
+// GetSubTypeOk returns a tuple with the SubType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AzureProductVariant) GetSubTypeOk() (*AzureProductVariantSubType, bool) {
+	if o == nil || IsNil(o.SubType) {
+		return nil, false
+	}
+	return o.SubType, true
+}
+
+// HasSubType returns a boolean if a field has been set.
+func (o *AzureProductVariant) HasSubType() bool {
+	if o != nil && !IsNil(o.SubType) {
+		return true
+	}
+
+	return false
+}
+
+// SetSubType gets a reference to the given AzureProductVariantSubType and assigns it to the SubType field.
+func (o *AzureProductVariant) SetSubType(v AzureProductVariantSubType) {
+	o.SubType = &v
+}
+
 func (o AzureProductVariant) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -481,6 +514,9 @@ func (o AzureProductVariant) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.State) {
 		toSerialize["state"] = o.State
+	}
+	if !IsNil(o.SubType) {
+		toSerialize["subType"] = o.SubType
 	}
 	return toSerialize, nil
 }

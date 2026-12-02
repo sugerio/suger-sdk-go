@@ -1,19 +1,91 @@
 # \NotificationAPI
 
-All URIs are relative to *http://https://api.suger.cloud*
+All URIs are relative to *https://api.suger.cloud*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**GetNotificationConfigInfo**](NotificationAPI.md#GetNotificationConfigInfo) | **Get** /org/{orgId}/notificationConfigInfo | get notification config info
 [**GetNotificationMessage**](NotificationAPI.md#GetNotificationMessage) | **Get** /org/{orgId}/notificationMessage/{notificationMessageId} | get notification message
 [**ListNotificationEvents**](NotificationAPI.md#ListNotificationEvents) | **Get** /org/{orgId}/notificationEvent | list notification events
 [**ListNotificationEventsByEntity**](NotificationAPI.md#ListNotificationEventsByEntity) | **Get** /org/{orgId}/notificationEvent/{entityType}/{entityId} | list notification events by entity
 [**ListNotificationMessages**](NotificationAPI.md#ListNotificationMessages) | **Get** /org/{orgId}/notificationMessage | list notification messages
+[**UpdateNotificationConfigInfo**](NotificationAPI.md#UpdateNotificationConfigInfo) | **Patch** /org/{orgId}/notificationConfigInfo | update notification config info
 
+
+
+## GetNotificationConfigInfo
+
+> NotificationConfigInfo GetNotificationConfigInfo(ctx, orgId).Execute()
+
+get notification config info
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/sugerio/suger-sdk-go"
+)
+
+func main() {
+	orgId := "orgId_example" // string | Organization ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.NotificationAPI.GetNotificationConfigInfo(context.Background(), orgId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `NotificationAPI.GetNotificationConfigInfo``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetNotificationConfigInfo`: NotificationConfigInfo
+	fmt.Fprintf(os.Stdout, "Response from `NotificationAPI.GetNotificationConfigInfo`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** | Organization ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetNotificationConfigInfoRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**NotificationConfigInfo**](NotificationConfigInfo.md)
+
+### Authorization
+
+[APIKeyAuth](../README.md#APIKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
 
 
 ## GetNotificationMessage
 
-> NotificationMessage GetNotificationMessage(ctx, orgId, notificationMessageId).Execute()
+> OrmNotificationMessage GetNotificationMessage(ctx, orgId, notificationMessageId).Execute()
 
 get notification message
 
@@ -42,7 +114,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `NotificationAPI.GetNotificationMessage``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetNotificationMessage`: NotificationMessage
+	// response from `GetNotificationMessage`: OrmNotificationMessage
 	fmt.Fprintf(os.Stdout, "Response from `NotificationAPI.GetNotificationMessage`: %v\n", resp)
 }
 ```
@@ -68,7 +140,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**NotificationMessage**](NotificationMessage.md)
+[**OrmNotificationMessage**](OrmNotificationMessage.md)
 
 ### Authorization
 
@@ -86,7 +158,7 @@ Name | Type | Description  | Notes
 
 ## ListNotificationEvents
 
-> ListNotificationEventsResponse ListNotificationEvents(ctx, orgId).StartDate(startDate).EndDate(endDate).Limit(limit).Offset(offset).Priorities(priorities).Execute()
+> ListNotificationEventsResponse ListNotificationEvents(ctx, orgId).StartDate(startDate).EndDate(endDate).Limit(limit).Offset(offset).Priorities(priorities).Message(message).Execute()
 
 list notification events
 
@@ -111,10 +183,11 @@ func main() {
 	limit := int32(56) // int32 | List pagination size, default 1000, max value is 1000 (optional)
 	offset := int32(56) // int32 | List pagination offset, default 0 (optional)
 	priorities := "priorities_example" // string | Filter by priorities, empty means HIGH and CRITICAL only. Valid values are: LOW, MEDIUM, HIGH, CRITICAL. Multiple values are supported, separated by comma. (optional)
+	message := "message_example" // string | Filter by event message containing the specified string, case-insensitive. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.NotificationAPI.ListNotificationEvents(context.Background(), orgId).StartDate(startDate).EndDate(endDate).Limit(limit).Offset(offset).Priorities(priorities).Execute()
+	resp, r, err := apiClient.NotificationAPI.ListNotificationEvents(context.Background(), orgId).StartDate(startDate).EndDate(endDate).Limit(limit).Offset(offset).Priorities(priorities).Message(message).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `NotificationAPI.ListNotificationEvents``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -145,6 +218,7 @@ Name | Type | Description  | Notes
  **limit** | **int32** | List pagination size, default 1000, max value is 1000 | 
  **offset** | **int32** | List pagination offset, default 0 | 
  **priorities** | **string** | Filter by priorities, empty means HIGH and CRITICAL only. Valid values are: LOW, MEDIUM, HIGH, CRITICAL. Multiple values are supported, separated by comma. | 
+ **message** | **string** | Filter by event message containing the specified string, case-insensitive. | 
 
 ### Return type
 
@@ -246,7 +320,7 @@ Name | Type | Description  | Notes
 
 ## ListNotificationMessages
 
-> ListNotificationMessagesResponse ListNotificationMessages(ctx, orgId).Limit(limit).Offset(offset).Execute()
+> ListNotificationMessagesResponse ListNotificationMessages(ctx, orgId).Limit(limit).Keyword(keyword).Offset(offset).Execute()
 
 list notification messages
 
@@ -267,11 +341,12 @@ import (
 func main() {
 	orgId := "orgId_example" // string | Organization ID
 	limit := int32(56) // int32 | List pagination size, default 1000, max value is 1000 (optional)
+	keyword := "keyword_example" // string | Keyword to search in subject/content (optional)
 	offset := int32(56) // int32 | List pagination offset, default 0 (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.NotificationAPI.ListNotificationMessages(context.Background(), orgId).Limit(limit).Offset(offset).Execute()
+	resp, r, err := apiClient.NotificationAPI.ListNotificationMessages(context.Background(), orgId).Limit(limit).Keyword(keyword).Offset(offset).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `NotificationAPI.ListNotificationMessages``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -298,6 +373,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **limit** | **int32** | List pagination size, default 1000, max value is 1000 | 
+ **keyword** | **string** | Keyword to search in subject/content | 
  **offset** | **int32** | List pagination offset, default 0 | 
 
 ### Return type
@@ -311,6 +387,78 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## UpdateNotificationConfigInfo
+
+> NotificationConfigInfo UpdateNotificationConfigInfo(ctx, orgId).Body(body).Execute()
+
+update notification config info
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/sugerio/suger-sdk-go"
+)
+
+func main() {
+	orgId := "orgId_example" // string | Organization ID
+	body := *openapiclient.NewNotificationConfigInfo() // NotificationConfigInfo | Notification config info
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.NotificationAPI.UpdateNotificationConfigInfo(context.Background(), orgId).Body(body).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `NotificationAPI.UpdateNotificationConfigInfo``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `UpdateNotificationConfigInfo`: NotificationConfigInfo
+	fmt.Fprintf(os.Stdout, "Response from `NotificationAPI.UpdateNotificationConfigInfo`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** | Organization ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateNotificationConfigInfoRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **body** | [**NotificationConfigInfo**](NotificationConfigInfo.md) | Notification config info | 
+
+### Return type
+
+[**NotificationConfigInfo**](NotificationConfigInfo.md)
+
+### Authorization
+
+[APIKeyAuth](../README.md#APIKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

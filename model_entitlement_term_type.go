@@ -28,6 +28,7 @@ const (
 	EntitlementTermTypeQuantityChange EntitlementTermType = "QuantityChange"
 	EntitlementTermTypeSignup EntitlementTermType = "Signup"
 	EntitlementTermTypeDivideCommit EntitlementTermType = "DivideCommit"
+	EntitlementTermTypeFreeTrialConverted EntitlementTermType = "FreeTrialConverted"
 )
 
 // All allowed values of EntitlementTermType enum
@@ -39,6 +40,7 @@ var AllowedEntitlementTermTypeEnumValues = []EntitlementTermType{
 	"QuantityChange",
 	"Signup",
 	"DivideCommit",
+	"FreeTrialConverted",
 }
 
 func (v *EntitlementTermType) UnmarshalJSON(src []byte) error {

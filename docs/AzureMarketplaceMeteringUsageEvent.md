@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Dimension** | Pointer to **string** | Dimension identifier | [optional] 
-**EffectiveStartTime** | Pointer to **string** | Time in UTC when the usage event occurred | [optional] 
+**EffectiveStartTime** | Pointer to **time.Time** | Time in UTC when the usage event occurred | [optional] 
 **PlanId** | Pointer to **string** | Plan associated with the purchased offer | [optional] 
 **Quantity** | Pointer to **float32** | Number of units consumed | [optional] 
 **ResourceId** | Pointer to **string** | subscriptionId property value for SaaS offer subscriptions; resourceUsageId property on the managed application resource for managed application offers. For managed applications, only use one of resourceId or resourceUri. | [optional] 
@@ -57,20 +57,20 @@ HasDimension returns a boolean if a field has been set.
 
 ### GetEffectiveStartTime
 
-`func (o *AzureMarketplaceMeteringUsageEvent) GetEffectiveStartTime() string`
+`func (o *AzureMarketplaceMeteringUsageEvent) GetEffectiveStartTime() time.Time`
 
 GetEffectiveStartTime returns the EffectiveStartTime field if non-nil, zero value otherwise.
 
 ### GetEffectiveStartTimeOk
 
-`func (o *AzureMarketplaceMeteringUsageEvent) GetEffectiveStartTimeOk() (*string, bool)`
+`func (o *AzureMarketplaceMeteringUsageEvent) GetEffectiveStartTimeOk() (*time.Time, bool)`
 
 GetEffectiveStartTimeOk returns a tuple with the EffectiveStartTime field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetEffectiveStartTime
 
-`func (o *AzureMarketplaceMeteringUsageEvent) SetEffectiveStartTime(v string)`
+`func (o *AzureMarketplaceMeteringUsageEvent) SetEffectiveStartTime(v time.Time)`
 
 SetEffectiveStartTime sets EffectiveStartTime field to given value.
 

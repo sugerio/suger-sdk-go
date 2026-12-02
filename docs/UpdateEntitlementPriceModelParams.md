@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ApplyTime** | Pointer to **string** |  | [optional] 
+**ApplyTime** | Pointer to **time.Time** |  | [optional] 
 **BillableDimensions** | Pointer to [**[]BillableDimension**](BillableDimension.md) |  | [optional] 
 **Commits** | Pointer to [**[]CommitDimension**](CommitDimension.md) |  | [optional] 
 
@@ -29,20 +29,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetApplyTime
 
-`func (o *UpdateEntitlementPriceModelParams) GetApplyTime() string`
+`func (o *UpdateEntitlementPriceModelParams) GetApplyTime() time.Time`
 
 GetApplyTime returns the ApplyTime field if non-nil, zero value otherwise.
 
 ### GetApplyTimeOk
 
-`func (o *UpdateEntitlementPriceModelParams) GetApplyTimeOk() (*string, bool)`
+`func (o *UpdateEntitlementPriceModelParams) GetApplyTimeOk() (*time.Time, bool)`
 
 GetApplyTimeOk returns a tuple with the ApplyTime field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetApplyTime
 
-`func (o *UpdateEntitlementPriceModelParams) SetApplyTime(v string)`
+`func (o *UpdateEntitlementPriceModelParams) SetApplyTime(v time.Time)`
 
 SetApplyTime sets ApplyTime field to given value.
 

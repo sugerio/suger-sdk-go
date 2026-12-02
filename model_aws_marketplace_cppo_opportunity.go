@@ -13,6 +13,7 @@ package suger
 
 import (
 	"encoding/json"
+	"time"
 )
 
 // checks if the AwsMarketplaceCppoOpportunity type satisfies the MappedNullable interface at compile time
@@ -20,7 +21,7 @@ var _ MappedNullable = &AwsMarketplaceCppoOpportunity{}
 
 // AwsMarketplaceCppoOpportunity struct for AwsMarketplaceCppoOpportunity
 type AwsMarketplaceCppoOpportunity struct {
-	CreatedDate *string `json:"CreatedDate,omitempty"`
+	CreatedDate *time.Time `json:"CreatedDate,omitempty"`
 	Description *string `json:"Description,omitempty"`
 	Dimensions []AwsProductDimension `json:"Dimensions,omitempty"`
 	ManufacturerAccountId *string `json:"ManufacturerAccountId,omitempty"`
@@ -35,9 +36,13 @@ type AwsMarketplaceCppoOpportunity struct {
 	Terms []AwsMarketplaceCppoOpportunityTerm `json:"Terms,omitempty"`
 	// The following fields are not from aws catalog API, only used for cppo_out offer create. They shouldn't be read in other places because they will absent when fetch opportunity from aws catalog API.
 	DiscountType *AwsMarketplaceCppoDiscountType `json:"discountType,omitempty"`
+	// Use this field to modify and control the product agreement duration.
+	MaximumAgreementStartDate *time.Time `json:"maximumAgreementStartDate,omitempty"`
 	OpportunityDurationType *AwsMarketplaceCppoDurationType `json:"opportunityDurationType,omitempty"`
 	OpportunityId *string `json:"opportunityId,omitempty"`
 	PartnerId *string `json:"partnerId,omitempty"`
+	// The role of the reseller that receives the authorization: ChannelPartner or Distributor. Defaults to ChannelPartner when omitted. ChannelPartner: the channel partner uses the authorization to create CPPOs for buyers. Distributor: for AWS Brazil 2P only. partnerId must be AWS Brazil (664418980131), which creates the offer for the buyer. AWS Brazil accepts no other role. A Distributor authorization requires a SaaS product, opportunityDurationType ONE_TIME, one buyerAwsAccountIds entry, currency USD, eulaType CUSTOM, and the BR entry of metaInfo.awsCppoAcknowledgments with both acknowledgments true. Unsupported fields, such as info.awsNetPaymentTerm, are removed on create.
+	ResellerRole *string `json:"resellerRole,omitempty"`
 }
 
 // NewAwsMarketplaceCppoOpportunity instantiates a new AwsMarketplaceCppoOpportunity object
@@ -58,9 +63,9 @@ func NewAwsMarketplaceCppoOpportunityWithDefaults() *AwsMarketplaceCppoOpportuni
 }
 
 // GetCreatedDate returns the CreatedDate field value if set, zero value otherwise.
-func (o *AwsMarketplaceCppoOpportunity) GetCreatedDate() string {
+func (o *AwsMarketplaceCppoOpportunity) GetCreatedDate() time.Time {
 	if o == nil || IsNil(o.CreatedDate) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.CreatedDate
@@ -68,7 +73,7 @@ func (o *AwsMarketplaceCppoOpportunity) GetCreatedDate() string {
 
 // GetCreatedDateOk returns a tuple with the CreatedDate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *AwsMarketplaceCppoOpportunity) GetCreatedDateOk() (*string, bool) {
+func (o *AwsMarketplaceCppoOpportunity) GetCreatedDateOk() (*time.Time, bool) {
 	if o == nil || IsNil(o.CreatedDate) {
 		return nil, false
 	}
@@ -84,8 +89,8 @@ func (o *AwsMarketplaceCppoOpportunity) HasCreatedDate() bool {
 	return false
 }
 
-// SetCreatedDate gets a reference to the given string and assigns it to the CreatedDate field.
-func (o *AwsMarketplaceCppoOpportunity) SetCreatedDate(v string) {
+// SetCreatedDate gets a reference to the given time.Time and assigns it to the CreatedDate field.
+func (o *AwsMarketplaceCppoOpportunity) SetCreatedDate(v time.Time) {
 	o.CreatedDate = &v
 }
 
@@ -505,6 +510,38 @@ func (o *AwsMarketplaceCppoOpportunity) SetDiscountType(v AwsMarketplaceCppoDisc
 	o.DiscountType = &v
 }
 
+// GetMaximumAgreementStartDate returns the MaximumAgreementStartDate field value if set, zero value otherwise.
+func (o *AwsMarketplaceCppoOpportunity) GetMaximumAgreementStartDate() time.Time {
+	if o == nil || IsNil(o.MaximumAgreementStartDate) {
+		var ret time.Time
+		return ret
+	}
+	return *o.MaximumAgreementStartDate
+}
+
+// GetMaximumAgreementStartDateOk returns a tuple with the MaximumAgreementStartDate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AwsMarketplaceCppoOpportunity) GetMaximumAgreementStartDateOk() (*time.Time, bool) {
+	if o == nil || IsNil(o.MaximumAgreementStartDate) {
+		return nil, false
+	}
+	return o.MaximumAgreementStartDate, true
+}
+
+// HasMaximumAgreementStartDate returns a boolean if a field has been set.
+func (o *AwsMarketplaceCppoOpportunity) HasMaximumAgreementStartDate() bool {
+	if o != nil && !IsNil(o.MaximumAgreementStartDate) {
+		return true
+	}
+
+	return false
+}
+
+// SetMaximumAgreementStartDate gets a reference to the given time.Time and assigns it to the MaximumAgreementStartDate field.
+func (o *AwsMarketplaceCppoOpportunity) SetMaximumAgreementStartDate(v time.Time) {
+	o.MaximumAgreementStartDate = &v
+}
+
 // GetOpportunityDurationType returns the OpportunityDurationType field value if set, zero value otherwise.
 func (o *AwsMarketplaceCppoOpportunity) GetOpportunityDurationType() AwsMarketplaceCppoDurationType {
 	if o == nil || IsNil(o.OpportunityDurationType) {
@@ -601,6 +638,38 @@ func (o *AwsMarketplaceCppoOpportunity) SetPartnerId(v string) {
 	o.PartnerId = &v
 }
 
+// GetResellerRole returns the ResellerRole field value if set, zero value otherwise.
+func (o *AwsMarketplaceCppoOpportunity) GetResellerRole() string {
+	if o == nil || IsNil(o.ResellerRole) {
+		var ret string
+		return ret
+	}
+	return *o.ResellerRole
+}
+
+// GetResellerRoleOk returns a tuple with the ResellerRole field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AwsMarketplaceCppoOpportunity) GetResellerRoleOk() (*string, bool) {
+	if o == nil || IsNil(o.ResellerRole) {
+		return nil, false
+	}
+	return o.ResellerRole, true
+}
+
+// HasResellerRole returns a boolean if a field has been set.
+func (o *AwsMarketplaceCppoOpportunity) HasResellerRole() bool {
+	if o != nil && !IsNil(o.ResellerRole) {
+		return true
+	}
+
+	return false
+}
+
+// SetResellerRole gets a reference to the given string and assigns it to the ResellerRole field.
+func (o *AwsMarketplaceCppoOpportunity) SetResellerRole(v string) {
+	o.ResellerRole = &v
+}
+
 func (o AwsMarketplaceCppoOpportunity) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -653,6 +722,9 @@ func (o AwsMarketplaceCppoOpportunity) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.DiscountType) {
 		toSerialize["discountType"] = o.DiscountType
 	}
+	if !IsNil(o.MaximumAgreementStartDate) {
+		toSerialize["maximumAgreementStartDate"] = o.MaximumAgreementStartDate
+	}
 	if !IsNil(o.OpportunityDurationType) {
 		toSerialize["opportunityDurationType"] = o.OpportunityDurationType
 	}
@@ -661,6 +733,9 @@ func (o AwsMarketplaceCppoOpportunity) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.PartnerId) {
 		toSerialize["partnerId"] = o.PartnerId
+	}
+	if !IsNil(o.ResellerRole) {
+		toSerialize["resellerRole"] = o.ResellerRole
 	}
 	return toSerialize, nil
 }

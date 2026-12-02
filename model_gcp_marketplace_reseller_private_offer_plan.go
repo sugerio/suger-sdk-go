@@ -41,7 +41,7 @@ type GcpMarketplaceResellerPrivateOfferPlan struct {
 	// Nill if this reseller private offer plan has installmentTimelineTemplate (payment installments).
 	PriceModelTemplate *GcpMarketplaceResellerPrivateOfferPlanPriceModelTemplate `json:"priceModelTemplate,omitempty"`
 	ProductInfo *GcpMarketplaceProductInfo `json:"productInfo,omitempty"`
-	ReplacementMetadata map[string]interface{} `json:"replacementMetadata,omitempty"`
+	ReplacementMetadata *GcpMarketplaceResellerPrivateOfferPlanReplacementMetadata `json:"replacementMetadata,omitempty"`
 	// in format of \"resellOfferTemplates/{resellOfferTemplateId}\"
 	ResellOfferTemplate *string `json:"resellOfferTemplate,omitempty"`
 	ResellerInfo *GcpMarketplaceResellerInfo `json:"resellerInfo,omitempty"`
@@ -614,19 +614,19 @@ func (o *GcpMarketplaceResellerPrivateOfferPlan) SetProductInfo(v GcpMarketplace
 }
 
 // GetReplacementMetadata returns the ReplacementMetadata field value if set, zero value otherwise.
-func (o *GcpMarketplaceResellerPrivateOfferPlan) GetReplacementMetadata() map[string]interface{} {
+func (o *GcpMarketplaceResellerPrivateOfferPlan) GetReplacementMetadata() GcpMarketplaceResellerPrivateOfferPlanReplacementMetadata {
 	if o == nil || IsNil(o.ReplacementMetadata) {
-		var ret map[string]interface{}
+		var ret GcpMarketplaceResellerPrivateOfferPlanReplacementMetadata
 		return ret
 	}
-	return o.ReplacementMetadata
+	return *o.ReplacementMetadata
 }
 
 // GetReplacementMetadataOk returns a tuple with the ReplacementMetadata field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GcpMarketplaceResellerPrivateOfferPlan) GetReplacementMetadataOk() (map[string]interface{}, bool) {
+func (o *GcpMarketplaceResellerPrivateOfferPlan) GetReplacementMetadataOk() (*GcpMarketplaceResellerPrivateOfferPlanReplacementMetadata, bool) {
 	if o == nil || IsNil(o.ReplacementMetadata) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
 	return o.ReplacementMetadata, true
 }
@@ -640,9 +640,9 @@ func (o *GcpMarketplaceResellerPrivateOfferPlan) HasReplacementMetadata() bool {
 	return false
 }
 
-// SetReplacementMetadata gets a reference to the given map[string]interface{} and assigns it to the ReplacementMetadata field.
-func (o *GcpMarketplaceResellerPrivateOfferPlan) SetReplacementMetadata(v map[string]interface{}) {
-	o.ReplacementMetadata = v
+// SetReplacementMetadata gets a reference to the given GcpMarketplaceResellerPrivateOfferPlanReplacementMetadata and assigns it to the ReplacementMetadata field.
+func (o *GcpMarketplaceResellerPrivateOfferPlan) SetReplacementMetadata(v GcpMarketplaceResellerPrivateOfferPlanReplacementMetadata) {
+	o.ReplacementMetadata = &v
 }
 
 // GetResellOfferTemplate returns the ResellOfferTemplate field value if set, zero value otherwise.

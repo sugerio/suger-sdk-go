@@ -45,7 +45,7 @@ func (r ApiAddEntitlementCreditRequest) Execute() (*AddEntitlementCreditResponse
 /*
 AddEntitlementCredit add entitlement credit
 
-Add the credit amount to the given Entitlement. The credit amount is accumulated & saved in the current Entitlement Term of the gvien Entitlement.
+Add the credit amount to the given Entitlement. The credit amount is accumulated & saved in the current Entitlement Term of the given Entitlement.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId Organization ID
@@ -162,6 +162,125 @@ func (a *EntitlementAPIService) AddEntitlementCreditExecute(r ApiAddEntitlementC
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiAdjustEntitlementRenewalUpliftRequest struct {
+	ctx context.Context
+	ApiService *EntitlementAPIService
+	orgId string
+	entitlementId string
+	body *AwsRenewalAdjustUpliftInput
+}
+
+// Chosen uplift percentage
+func (r ApiAdjustEntitlementRenewalUpliftRequest) Body(body AwsRenewalAdjustUpliftInput) ApiAdjustEntitlementRenewalUpliftRequest {
+	r.body = &body
+	return r
+}
+
+func (r ApiAdjustEntitlementRenewalUpliftRequest) Execute() (*WorkloadEntitlement, *http.Response, error) {
+	return r.ApiService.AdjustEntitlementRenewalUpliftExecute(r)
+}
+
+/*
+AdjustEntitlementRenewalUplift Adjust the renewal uplift for an entitlement
+
+Reprice the pending renewal offer to a seller-chosen in-range uplift (AWS). Runs asynchronously; returns the entitlement.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId Organization ID
+ @param entitlementId Entitlement ID
+ @return ApiAdjustEntitlementRenewalUpliftRequest
+*/
+func (a *EntitlementAPIService) AdjustEntitlementRenewalUplift(ctx context.Context, orgId string, entitlementId string) ApiAdjustEntitlementRenewalUpliftRequest {
+	return ApiAdjustEntitlementRenewalUpliftRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+		entitlementId: entitlementId,
+	}
+}
+
+// Execute executes the request
+//  @return WorkloadEntitlement
+func (a *EntitlementAPIService) AdjustEntitlementRenewalUpliftExecute(r ApiAdjustEntitlementRenewalUpliftRequest) (*WorkloadEntitlement, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *WorkloadEntitlement
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EntitlementAPIService.AdjustEntitlementRenewalUplift")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/org/{orgId}/entitlement/{entitlementId}/renewal/adjustUplift"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"entitlementId"+"}", url.PathEscape(parameterValueToString(r.entitlementId, "entitlementId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.body == nil {
+		return localVarReturnValue, nil, reportError("body is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.body
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -490,6 +609,13 @@ type ApiCancelEntitlementRequest struct {
 	ApiService *EntitlementAPIService
 	orgId string
 	entitlementId string
+	data *EntitlementCancellationRequestInput
+}
+
+// Cancellation request body — reasonCode is required for AWS entitlements; ignored for Azure
+func (r ApiCancelEntitlementRequest) Data(data EntitlementCancellationRequestInput) ApiCancelEntitlementRequest {
+	r.data = &data
+	return r
 }
 
 func (r ApiCancelEntitlementRequest) Execute() (*WorkloadEntitlement, *http.Response, error) {
@@ -499,7 +625,7 @@ func (r ApiCancelEntitlementRequest) Execute() (*WorkloadEntitlement, *http.Resp
 /*
 CancelEntitlement cancel entitlement
 
-Cancel the active subscription in Azure Marketplace.
+Cancel the active subscription. Azure cancels immediately (no body); AWS submits a cancellation request and requires a JSON body with reasonCode.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId Organization ID
@@ -539,7 +665,7 @@ func (a *EntitlementAPIService) CancelEntitlementExecute(r ApiCancelEntitlementR
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -555,6 +681,8 @@ func (a *EntitlementAPIService) CancelEntitlementExecute(r ApiCancelEntitlementR
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.data
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -638,6 +766,168 @@ func (a *EntitlementAPIService) CancelEntitlementExecute(r ApiCancelEntitlementR
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiCreateBillingRefundRequestsRequest struct {
+	ctx context.Context
+	ApiService *EntitlementAPIService
+	orgId string
+	entitlementId string
+	data *CreateBillingRefundRequestsRequest
+}
+
+// RequestBody
+func (r ApiCreateBillingRefundRequestsRequest) Data(data CreateBillingRefundRequestsRequest) ApiCreateBillingRefundRequestsRequest {
+	r.data = &data
+	return r
+}
+
+func (r ApiCreateBillingRefundRequestsRequest) Execute() ([]OrmBillingRefundRequest, *http.Response, error) {
+	return r.ApiService.CreateBillingRefundRequestsExecute(r)
+}
+
+/*
+CreateBillingRefundRequests create billing refund requests
+
+Request AWS Marketplace refunds (billing adjustments) on invoices of an AWS entitlement. Each item refunds part or all of one invoice; call ListBillingRefundInvoices first to find the invoices and the most each one allows.
+
+- `items`: 1 to 5 entries, each with `originalInvoiceId` and `adjustmentAmount` (greater than 0, before tax, and no more than the invoice's `maxAdjustmentAmount`). `agreementId` names the billing term the invoice belongs to; omit it for the current term. `currencyCode` defaults to the entitlement's currency. The same invoice id may appear under two different billing terms, but not twice under one.
+- `reasonCode` (required): one of INCORRECT_TERMS_ACCEPTED, INCORRECT_METERING, TEST_ENVIRONMENT_CHARGES, ALTERNATIVE_PROCUREMENT_CHANNEL, UNINTENDED_RENEWAL, BUYER_DISSATISFACTION, OTHER.
+- `description`: required when `reasonCode` is OTHER; at most 500 characters of letters, digits, spaces, line breaks and `-`, `!`, `?`, `.`.
+
+The entitlement must be ACTIVE with no scheduled cancellation, so submit refunds before cancelling it. Invoices issued by AWS EMEA SARL (`kycRefundRestricted` in ListBillingRefundInvoices) are rejected: AWS requires a KYC-verified user with MFA, so refund them in the AWS Marketplace console. An invoice that already has a refund in progress is rejected too.
+
+The call returns the created requests in status DRAFT and submits them to AWS in the background. Read their progress with ListBillingRefundRequests: PENDING_SUBMIT, then PENDING once AWS accepts the request (or SUBMIT_FAILED), then COMPLETED or FAILED. A refund AWS has processed cannot be undone.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId Organization ID
+ @param entitlementId Entitlement ID
+ @return ApiCreateBillingRefundRequestsRequest
+*/
+func (a *EntitlementAPIService) CreateBillingRefundRequests(ctx context.Context, orgId string, entitlementId string) ApiCreateBillingRefundRequestsRequest {
+	return ApiCreateBillingRefundRequestsRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+		entitlementId: entitlementId,
+	}
+}
+
+// Execute executes the request
+//  @return []OrmBillingRefundRequest
+func (a *EntitlementAPIService) CreateBillingRefundRequestsExecute(r ApiCreateBillingRefundRequestsRequest) ([]OrmBillingRefundRequest, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  []OrmBillingRefundRequest
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EntitlementAPIService.CreateBillingRefundRequests")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/org/{orgId}/entitlement/{entitlementId}/refund"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"entitlementId"+"}", url.PathEscape(parameterValueToString(r.entitlementId, "entitlementId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.data == nil {
+		return localVarReturnValue, nil, reportError("data is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.data
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["APIKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v string
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v string
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiCreateEntitlementRequest struct {
 	ctx context.Context
 	ApiService *EntitlementAPIService
@@ -658,7 +948,7 @@ func (r ApiCreateEntitlementRequest) Execute() (*WorkloadEntitlement, *http.Resp
 /*
 CreateEntitlement create entitlement
 
-Create an new entitlement for the given buyer & offer. Only applicable to non cloud billing partners.
+Create a new entitlement for the given buyer & offer. Only applicable to non cloud billing partners.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId Organization ID
@@ -1241,6 +1531,266 @@ func (a *EntitlementAPIService) GetEntitlementExecute(r ApiGetEntitlementRequest
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiGetEntitlementPdfRequest struct {
+	ctx context.Context
+	ApiService *EntitlementAPIService
+	orgId string
+	entitlementId string
+}
+
+func (r ApiGetEntitlementPdfRequest) Execute() (string, *http.Response, error) {
+	return r.ApiService.GetEntitlementPdfExecute(r)
+}
+
+/*
+GetEntitlementPdf get entitlement agreement PDF
+
+Returns a presigned S3 URL for the agreement PDF of the given AWS entitlement. The URL is valid for 24 hours. Returns 404 if no agreement PDF has been synced yet.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId Organization ID
+ @param entitlementId Entitlement ID
+ @return ApiGetEntitlementPdfRequest
+*/
+func (a *EntitlementAPIService) GetEntitlementPdf(ctx context.Context, orgId string, entitlementId string) ApiGetEntitlementPdfRequest {
+	return ApiGetEntitlementPdfRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+		entitlementId: entitlementId,
+	}
+}
+
+// Execute executes the request
+//  @return string
+func (a *EntitlementAPIService) GetEntitlementPdfExecute(r ApiGetEntitlementPdfRequest) (string, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  string
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EntitlementAPIService.GetEntitlementPdf")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/org/{orgId}/entitlement/{entitlementId}/pdf"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"entitlementId"+"}", url.PathEscape(parameterValueToString(r.entitlementId, "entitlementId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"text/plain"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["APIKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v string
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v string
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v string
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiGetEntitlementRenewalDraftOfferRequest struct {
+	ctx context.Context
+	ApiService *EntitlementAPIService
+	orgId string
+	entitlementId string
+}
+
+func (r ApiGetEntitlementRenewalDraftOfferRequest) Execute() (*WorkloadOffer, *http.Response, error) {
+	return r.ApiService.GetEntitlementRenewalDraftOfferExecute(r)
+}
+
+/*
+GetEntitlementRenewalDraftOffer Get the draft renewal offer for an entitlement
+
+Return the pending draft renewal offer as a WorkloadOffer so the seller can resume editing it (AWS). 404 when there is no draft.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId Organization ID
+ @param entitlementId Entitlement ID
+ @return ApiGetEntitlementRenewalDraftOfferRequest
+*/
+func (a *EntitlementAPIService) GetEntitlementRenewalDraftOffer(ctx context.Context, orgId string, entitlementId string) ApiGetEntitlementRenewalDraftOfferRequest {
+	return ApiGetEntitlementRenewalDraftOfferRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+		entitlementId: entitlementId,
+	}
+}
+
+// Execute executes the request
+//  @return WorkloadOffer
+func (a *EntitlementAPIService) GetEntitlementRenewalDraftOfferExecute(r ApiGetEntitlementRenewalDraftOfferRequest) (*WorkloadOffer, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *WorkloadOffer
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EntitlementAPIService.GetEntitlementRenewalDraftOffer")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/org/{orgId}/entitlement/{entitlementId}/renewal/draftOffer"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"entitlementId"+"}", url.PathEscape(parameterValueToString(r.entitlementId, "entitlementId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiGetEntitlementTermRequest struct {
 	ctx context.Context
 	ApiService *EntitlementAPIService
@@ -1298,6 +1848,528 @@ func (a *EntitlementAPIService) GetEntitlementTermExecute(r ApiGetEntitlementTer
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["APIKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v string
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v string
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiListBillingRefundInvoicesRequest struct {
+	ctx context.Context
+	ApiService *EntitlementAPIService
+	orgId string
+	entitlementId string
+	agreementId *string
+}
+
+// Billing term&#39;s marketplace agreement id; defaults to the current term
+func (r ApiListBillingRefundInvoicesRequest) AgreementId(agreementId string) ApiListBillingRefundInvoicesRequest {
+	r.agreementId = &agreementId
+	return r
+}
+
+func (r ApiListBillingRefundInvoicesRequest) Execute() ([]RefundableInvoice, *http.Response, error) {
+	return r.ApiService.ListBillingRefundInvoicesExecute(r)
+}
+
+/*
+ListBillingRefundInvoices list refundable invoices
+
+List the invoices of an AWS entitlement that can still be refunded, for one billing term. Use it to pick the `invoiceId`, `agreementId` and amount for CreateBillingRefundRequests.
+
+Each invoice carries `maxAdjustmentAmount`, the most that can still be refunded on it before tax; only invoices with an amount left are listed. An invoice with `kycRefundRestricted` true was issued by AWS EMEA SARL: AWS requires a KYC-verified user with MFA to refund it, so it cannot be refunded through this API and has to be adjusted in the AWS Marketplace console.
+
+`agreementId` selects the billing term and must be one of this entitlement's terms; omit it for the current term. Refunds are AWS only and need an ACTIVE entitlement with no scheduled cancellation; any other entitlement returns 400.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId Organization ID
+ @param entitlementId Entitlement ID
+ @return ApiListBillingRefundInvoicesRequest
+*/
+func (a *EntitlementAPIService) ListBillingRefundInvoices(ctx context.Context, orgId string, entitlementId string) ApiListBillingRefundInvoicesRequest {
+	return ApiListBillingRefundInvoicesRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+		entitlementId: entitlementId,
+	}
+}
+
+// Execute executes the request
+//  @return []RefundableInvoice
+func (a *EntitlementAPIService) ListBillingRefundInvoicesExecute(r ApiListBillingRefundInvoicesRequest) ([]RefundableInvoice, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  []RefundableInvoice
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EntitlementAPIService.ListBillingRefundInvoices")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/org/{orgId}/entitlement/{entitlementId}/refund/invoice"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"entitlementId"+"}", url.PathEscape(parameterValueToString(r.entitlementId, "entitlementId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.agreementId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "agreementId", r.agreementId, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["APIKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v string
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v string
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiListBillingRefundRequestsRequest struct {
+	ctx context.Context
+	ApiService *EntitlementAPIService
+	orgId string
+	entitlementId string
+	pageSize *int32
+	pageNumber *int32
+	q *string
+	s *string
+}
+
+// Number of items per page (default 20, max 200)
+func (r ApiListBillingRefundRequestsRequest) PageSize(pageSize int32) ApiListBillingRefundRequestsRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+// Page number (default 1)
+func (r ApiListBillingRefundRequestsRequest) PageNumber(pageNumber int32) ApiListBillingRefundRequestsRequest {
+	r.pageNumber = &pageNumber
+	return r
+}
+
+// LISP-style filter expression (e.g., &#39;(&#x3D; status \\
+func (r ApiListBillingRefundRequestsRequest) Q(q string) ApiListBillingRefundRequestsRequest {
+	r.q = &q
+	return r
+}
+
+// Sort fields: &#39;field:asc,field2:desc&#39; or &#39;-field,field2&#39; format (e.g., &#39;creation_time:desc,status:asc&#39; or &#39;-creation_time,status&#39;)
+func (r ApiListBillingRefundRequestsRequest) S(s string) ApiListBillingRefundRequestsRequest {
+	r.s = &s
+	return r
+}
+
+func (r ApiListBillingRefundRequestsRequest) Execute() (*CrudListBaseResponseOrmBillingRefundRequest, *http.Response, error) {
+	return r.ApiService.ListBillingRefundRequestsExecute(r)
+}
+
+/*
+ListBillingRefundRequests list billing refund requests
+
+List the refund requests of an entitlement, newest first, with filtering, sorting and pagination using the CRUD query language.
+
+Use it to follow requests made with CreateBillingRefundRequests: `status` is DRAFT when created, PENDING_SUBMIT while it is being sent to AWS, SUBMIT_FAILED if AWS refused it, PENDING once AWS accepted it, then COMPLETED or FAILED when AWS has processed it.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId Organization ID
+ @param entitlementId Entitlement ID
+ @return ApiListBillingRefundRequestsRequest
+*/
+func (a *EntitlementAPIService) ListBillingRefundRequests(ctx context.Context, orgId string, entitlementId string) ApiListBillingRefundRequestsRequest {
+	return ApiListBillingRefundRequestsRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+		entitlementId: entitlementId,
+	}
+}
+
+// Execute executes the request
+//  @return CrudListBaseResponseOrmBillingRefundRequest
+func (a *EntitlementAPIService) ListBillingRefundRequestsExecute(r ApiListBillingRefundRequestsRequest) (*CrudListBaseResponseOrmBillingRefundRequest, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *CrudListBaseResponseOrmBillingRefundRequest
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EntitlementAPIService.ListBillingRefundRequests")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/org/{orgId}/entitlement/{entitlementId}/refund"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"entitlementId"+"}", url.PathEscape(parameterValueToString(r.entitlementId, "entitlementId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", r.pageSize, "form", "")
+	}
+	if r.pageNumber != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page_number", r.pageNumber, "form", "")
+	}
+	if r.q != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "q", r.q, "form", "")
+	}
+	if r.s != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "s", r.s, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["APIKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v string
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v string
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiListEntitlementCancellationRequestsRequest struct {
+	ctx context.Context
+	ApiService *EntitlementAPIService
+	orgId string
+	entitlementId string
+	pageSize *int32
+	pageNumber *int32
+	q *string
+	s *string
+}
+
+// Number of items per page (default 20, max 1000)
+func (r ApiListEntitlementCancellationRequestsRequest) PageSize(pageSize int32) ApiListEntitlementCancellationRequestsRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+// Page number (default 1)
+func (r ApiListEntitlementCancellationRequestsRequest) PageNumber(pageNumber int32) ApiListEntitlementCancellationRequestsRequest {
+	r.pageNumber = &pageNumber
+	return r
+}
+
+// LISP-style filter expression (e.g., &#39;(&#x3D; status \\
+func (r ApiListEntitlementCancellationRequestsRequest) Q(q string) ApiListEntitlementCancellationRequestsRequest {
+	r.q = &q
+	return r
+}
+
+// Sort fields: &#39;field:asc,field2:desc&#39; or &#39;-field,field2&#39; format (e.g., &#39;created_at:desc,status:asc&#39;)
+func (r ApiListEntitlementCancellationRequestsRequest) S(s string) ApiListEntitlementCancellationRequestsRequest {
+	r.s = &s
+	return r
+}
+
+func (r ApiListEntitlementCancellationRequestsRequest) Execute() (*CrudListBaseResponseOrmEntitlementCancellationRequest, *http.Response, error) {
+	return r.ApiService.ListEntitlementCancellationRequestsExecute(r)
+}
+
+/*
+ListEntitlementCancellationRequests list entitlement cancellation requests
+
+List entitlement cancellation requests with filtering, sorting, and pagination.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId Organization ID
+ @param entitlementId Entitlement ID
+ @return ApiListEntitlementCancellationRequestsRequest
+*/
+func (a *EntitlementAPIService) ListEntitlementCancellationRequests(ctx context.Context, orgId string, entitlementId string) ApiListEntitlementCancellationRequestsRequest {
+	return ApiListEntitlementCancellationRequestsRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+		entitlementId: entitlementId,
+	}
+}
+
+// Execute executes the request
+//  @return CrudListBaseResponseOrmEntitlementCancellationRequest
+func (a *EntitlementAPIService) ListEntitlementCancellationRequestsExecute(r ApiListEntitlementCancellationRequestsRequest) (*CrudListBaseResponseOrmEntitlementCancellationRequest, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *CrudListBaseResponseOrmEntitlementCancellationRequest
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EntitlementAPIService.ListEntitlementCancellationRequests")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/org/{orgId}/entitlement/{entitlementId}/cancel"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"entitlementId"+"}", url.PathEscape(parameterValueToString(r.entitlementId, "entitlementId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", r.pageSize, "form", "")
+	}
+	if r.pageNumber != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page_number", r.pageNumber, "form", "")
+	}
+	if r.q != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "q", r.q, "form", "")
+	}
+	if r.s != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "s", r.s, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1538,7 +2610,10 @@ type ApiListEntitlementsRequest struct {
 	offerId *string
 	buyerId *string
 	externalId *string
-	buyerAccountId *string
+	awsAccountId *string
+	hubspotDealId *string
+	salesforceOpportunityId *string
+	dynamics365OpportunityId *string
 	limit *int32
 	offset *int32
 }
@@ -1573,9 +2648,27 @@ func (r ApiListEntitlementsRequest) ExternalId(externalId string) ApiListEntitle
 	return r
 }
 
-// filter by buyerAccountId is currently supported only for AWS
-func (r ApiListEntitlementsRequest) BuyerAccountId(buyerAccountId string) ApiListEntitlementsRequest {
-	r.buyerAccountId = &buyerAccountId
+// filter by awsAccountId of the entitlement buyer
+func (r ApiListEntitlementsRequest) AwsAccountId(awsAccountId string) ApiListEntitlementsRequest {
+	r.awsAccountId = &awsAccountId
+	return r
+}
+
+// filter by hubspotDealId
+func (r ApiListEntitlementsRequest) HubspotDealId(hubspotDealId string) ApiListEntitlementsRequest {
+	r.hubspotDealId = &hubspotDealId
+	return r
+}
+
+// filter by salesforceOpportunityId
+func (r ApiListEntitlementsRequest) SalesforceOpportunityId(salesforceOpportunityId string) ApiListEntitlementsRequest {
+	r.salesforceOpportunityId = &salesforceOpportunityId
+	return r
+}
+
+// filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
+func (r ApiListEntitlementsRequest) Dynamics365OpportunityId(dynamics365OpportunityId string) ApiListEntitlementsRequest {
+	r.dynamics365OpportunityId = &dynamics365OpportunityId
 	return r
 }
 
@@ -1598,7 +2691,7 @@ func (r ApiListEntitlementsRequest) Execute() ([]WorkloadEntitlement, *http.Resp
 /*
 ListEntitlements list entitlements
 
-List entitlements under the given organization with pagination and optional filters.
+List entitlements under the given organization with pagination and optional filters. NOTE: limit defaults to 1000 — always pass one. Use QueryEntitlements when you need to select fields, sort, or read fewer than a page: this endpoint returns whole records in no particular order.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId Organization ID
@@ -1649,14 +2742,308 @@ func (a *EntitlementAPIService) ListEntitlementsExecute(r ApiListEntitlementsReq
 	if r.externalId != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "externalId", r.externalId, "form", "")
 	}
-	if r.buyerAccountId != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "buyerAccountId", r.buyerAccountId, "form", "")
+	if r.awsAccountId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "awsAccountId", r.awsAccountId, "form", "")
+	}
+	if r.hubspotDealId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hubspotDealId", r.hubspotDealId, "form", "")
+	}
+	if r.salesforceOpportunityId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "salesforceOpportunityId", r.salesforceOpportunityId, "form", "")
+	}
+	if r.dynamics365OpportunityId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "dynamics365OpportunityId", r.dynamics365OpportunityId, "form", "")
 	}
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	}
 	if r.offset != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "offset", r.offset, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["APIKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v string
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v string
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiOptOutEntitlementRenewalRequest struct {
+	ctx context.Context
+	ApiService *EntitlementAPIService
+	orgId string
+	entitlementId string
+}
+
+func (r ApiOptOutEntitlementRenewalRequest) Execute() (*WorkloadEntitlement, *http.Response, error) {
+	return r.ApiService.OptOutEntitlementRenewalExecute(r)
+}
+
+/*
+OptOutEntitlementRenewal Opt out of auto-renewal for an entitlement
+
+Expire the pending renewal offer so the agreement does not auto-renew (AWS). Runs asynchronously; returns the entitlement.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId Organization ID
+ @param entitlementId Entitlement ID
+ @return ApiOptOutEntitlementRenewalRequest
+*/
+func (a *EntitlementAPIService) OptOutEntitlementRenewal(ctx context.Context, orgId string, entitlementId string) ApiOptOutEntitlementRenewalRequest {
+	return ApiOptOutEntitlementRenewalRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+		entitlementId: entitlementId,
+	}
+}
+
+// Execute executes the request
+//  @return WorkloadEntitlement
+func (a *EntitlementAPIService) OptOutEntitlementRenewalExecute(r ApiOptOutEntitlementRenewalRequest) (*WorkloadEntitlement, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *WorkloadEntitlement
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EntitlementAPIService.OptOutEntitlementRenewal")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/org/{orgId}/entitlement/{entitlementId}/renewal/optOut"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"entitlementId"+"}", url.PathEscape(parameterValueToString(r.entitlementId, "entitlementId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiQueryEntitlementsRequest struct {
+	ctx context.Context
+	ApiService *EntitlementAPIService
+	orgId string
+	pageSize *int32
+	pageNumber *int32
+	q *string
+	s *string
+}
+
+// Number of items per page (default 20, max 1000)
+func (r ApiQueryEntitlementsRequest) PageSize(pageSize int32) ApiQueryEntitlementsRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+// Page number (default 1)
+func (r ApiQueryEntitlementsRequest) PageNumber(pageNumber int32) ApiQueryEntitlementsRequest {
+	r.pageNumber = &pageNumber
+	return r
+}
+
+// LISP-style filter expression (e.g., &#39;(&#x3D; status \\
+func (r ApiQueryEntitlementsRequest) Q(q string) ApiQueryEntitlementsRequest {
+	r.q = &q
+	return r
+}
+
+// Sort fields: &#39;field:asc,field2:desc&#39; or &#39;-field,field2&#39; format (e.g., &#39;creation_time:desc,product_id:asc&#39; or &#39;-creation_time,product_id&#39;)
+func (r ApiQueryEntitlementsRequest) S(s string) ApiQueryEntitlementsRequest {
+	r.s = &s
+	return r
+}
+
+func (r ApiQueryEntitlementsRequest) Execute() (*CrudListBaseResponseOrmWorkloadEntitlement, *http.Response, error) {
+	return r.ApiService.QueryEntitlementsExecute(r)
+}
+
+/*
+QueryEntitlements query entitlements
+
+Query entitlements with filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId Organization ID
+ @return ApiQueryEntitlementsRequest
+*/
+func (a *EntitlementAPIService) QueryEntitlements(ctx context.Context, orgId string) ApiQueryEntitlementsRequest {
+	return ApiQueryEntitlementsRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+	}
+}
+
+// Execute executes the request
+//  @return CrudListBaseResponseOrmWorkloadEntitlement
+func (a *EntitlementAPIService) QueryEntitlementsExecute(r ApiQueryEntitlementsRequest) (*CrudListBaseResponseOrmWorkloadEntitlement, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *CrudListBaseResponseOrmWorkloadEntitlement
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EntitlementAPIService.QueryEntitlements")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/org/{orgId}/entitlement/query"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", r.pageSize, "form", "")
+	}
+	if r.pageNumber != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page_number", r.pageNumber, "form", "")
+	}
+	if r.q != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "q", r.q, "form", "")
+	}
+	if r.s != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "s", r.s, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -2202,11 +3589,11 @@ type ApiUpdateEntitlementNameRequest struct {
 	ApiService *EntitlementAPIService
 	orgId string
 	entitlementId string
-	data *GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibUpdateEntitlementNameParams
+	data *LibUpdateEntitlementNameParams
 }
 
 // UpdateEntitlementNameParams
-func (r ApiUpdateEntitlementNameRequest) Data(data GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibUpdateEntitlementNameParams) ApiUpdateEntitlementNameRequest {
+func (r ApiUpdateEntitlementNameRequest) Data(data LibUpdateEntitlementNameParams) ApiUpdateEntitlementNameRequest {
 	r.data = &data
 	return r
 }
@@ -2586,6 +3973,160 @@ func (a *EntitlementAPIService) UpdateEntitlementSeatExecute(r ApiUpdateEntitlem
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["APIKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v string
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v string
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiWithdrawEntitlementCancellationRequestRequest struct {
+	ctx context.Context
+	ApiService *EntitlementAPIService
+	orgId string
+	entitlementId string
+	data *EntitlementCancellationRequestWithdraw
+}
+
+// Withdraw request body
+func (r ApiWithdrawEntitlementCancellationRequestRequest) Data(data EntitlementCancellationRequestWithdraw) ApiWithdrawEntitlementCancellationRequestRequest {
+	r.data = &data
+	return r
+}
+
+func (r ApiWithdrawEntitlementCancellationRequestRequest) Execute() (*OrmEntitlementCancellationRequest, *http.Response, error) {
+	return r.ApiService.WithdrawEntitlementCancellationRequestExecute(r)
+}
+
+/*
+WithdrawEntitlementCancellationRequest withdraw entitlement cancellation request
+
+Withdraw an entitlement cancellation request.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId Organization ID
+ @param entitlementId Entitlement ID
+ @return ApiWithdrawEntitlementCancellationRequestRequest
+*/
+func (a *EntitlementAPIService) WithdrawEntitlementCancellationRequest(ctx context.Context, orgId string, entitlementId string) ApiWithdrawEntitlementCancellationRequestRequest {
+	return ApiWithdrawEntitlementCancellationRequestRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+		entitlementId: entitlementId,
+	}
+}
+
+// Execute executes the request
+//  @return OrmEntitlementCancellationRequest
+func (a *EntitlementAPIService) WithdrawEntitlementCancellationRequestExecute(r ApiWithdrawEntitlementCancellationRequestRequest) (*OrmEntitlementCancellationRequest, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OrmEntitlementCancellationRequest
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EntitlementAPIService.WithdrawEntitlementCancellationRequest")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/org/{orgId}/entitlement/{entitlementId}/cancel/withdraw"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"entitlementId"+"}", url.PathEscape(parameterValueToString(r.entitlementId, "entitlementId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.data == nil {
+		return localVarReturnValue, nil, reportError("data is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.data
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {

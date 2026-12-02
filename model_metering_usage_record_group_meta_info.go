@@ -25,6 +25,24 @@ type MeteringUsageRecordGroupMetaInfo struct {
 	SkipValidation *bool `json:"SkipValidation,omitempty"`
 	// for usage metering API v2
 	BillableRecords []MeteringUsageRecord `json:"billableRecords,omitempty"`
+	// The credit this record granted, as a Chargebee currency amount, added to the entitlement term's credit as-is. Set only on credit markers.
+	ChargebeeCreditAmount *float32 `json:"chargebeeCreditAmount,omitempty"`
+	// Whether the credit in ChargebeeCreditAmount was actually granted on the entitlement term. The marker is written before the grant, so a record carrying an amount with this false is an interrupted grant that the next sync completes rather than leaving the buyer over-billed.
+	ChargebeeCreditGranted *bool `json:"chargebeeCreditGranted,omitempty"`
+	// The running total accounted for so far for the window, major units. Settlement lowers it to the net invoiced figure, so it is not what the live step diffs against.
+	ChargebeeCumulativeAmount *float32 `json:"chargebeeCumulativeAmount,omitempty"`
+	// The gross Chargebee figure this record was built from, major units. The live counter is gross and never moves when a discount or a void lowers the cumulative, so the live step diffs against this to tell real new usage from an accounting adjustment.
+	ChargebeeGrossAmount *float32 `json:"chargebeeGrossAmount,omitempty"`
+	// The Chargebee invoice this record settled. Empty on records the hourly step wrote, which read the usage counter before any invoice existed.
+	ChargebeeInvoiceID *string `json:"chargebeeInvoiceID,omitempty"`
+	// The Chargebee metered addon item price the usage belongs to.
+	ChargebeeMeteredItemPriceID *string `json:"chargebeeMeteredItemPriceID,omitempty"`
+	// The Chargebee subscription the usage belongs to. Set on records with source CHARGEBEE.
+	ChargebeeSubscriptionID *string `json:"chargebeeSubscriptionID,omitempty"`
+	// The start of the Chargebee billing window as unix seconds, matched as an integer.
+	ChargebeeUsageDateFrom *int32 `json:"chargebeeUsageDateFrom,omitempty"`
+	// ERP invoice ID for tracking usage against external ERP service.
+	ErpInvoiceID *string `json:"erpInvoiceID,omitempty"`
 	// The lago amount (in dollars) of the customer. This field keeps the largest of the monthly amount. So it can only be updated when the invoice month increases.
 	LagoAmount *float32 `json:"lagoAmount,omitempty"`
 	// The lago subscription ID of the customer.
@@ -33,14 +51,28 @@ type MeteringUsageRecordGroupMetaInfo struct {
 	LagoUsageStartTime *time.Time `json:"lagoUsageStartTime,omitempty"`
 	// The metronome daily cost amount (in dollars) of the customer.
 	MetronomeDailyCostAmount *float32 `json:"metronomeDailyCostAmount,omitempty"`
+	// Whether the metronome invoice has been credited back.
+	MetronomeInvoiceCreditBack *bool `json:"metronomeInvoiceCreditBack,omitempty"`
+	// The metronome invoice amount (in dollars) of the customer.
+	MetronomeInvoiceCreditBackAmount *float32 `json:"metronomeInvoiceCreditBackAmount,omitempty"`
 	// The metronome invoice ID of the customer.
 	MetronomeInvoiceID *string `json:"metronomeInvoiceID,omitempty"`
 	// The metronome monthly invoice amount (in dollars) of the customer. This field keeps the largest amount of the invoice month. So it can only be updated when the invoice month increases.
 	MetronomeMonthlyInvoiceAmount *float32 `json:"metronomeMonthlyInvoiceAmount,omitempty"`
 	// The metronome monthly invoice amount (in dollars) of the customer, which is adjusted by the seller. This field is populated only when the invoice amount is decreased by the seller via credit granting.
 	MetronomeMonthlyInvoiceAmountAdjusted *float32 `json:"metronomeMonthlyInvoiceAmountAdjusted,omitempty"`
+	// Whether the void orb invoice has been credited back.
+	OrbInvoiceCreditBack *bool `json:"orbInvoiceCreditBack,omitempty"`
+	// The credited-back amount (in dollars) for a voided orb invoice.
+	OrbInvoiceCreditBackAmount *float32 `json:"orbInvoiceCreditBackAmount,omitempty"`
+	// The orb invoice ID of the customer.
+	OrbInvoiceID *string `json:"orbInvoiceID,omitempty"`
+	// The Orb subscriptions whose usage this record holds. Set on records with source ORB.
+	OrbSubscriptionIDs []string `json:"orbSubscriptionIDs,omitempty"`
 	// The original records reported by the customer before convertion. If no dimension mapping is applied, this field is the same as the records field.
 	OriginRecords *map[string]float32 `json:"originRecords,omitempty"`
+	// The marketplace error from the hourly report that last failed for this group. Set when the group becomes REPORT_FAILED and cleared on the next status change.
+	ReportErrorMessage *string `json:"reportErrorMessage,omitempty"`
 	// The source of the usage record group. Can be from Suger API or other third party services, such as Metronome.
 	Source *UsageRecordGroupSource `json:"source,omitempty"`
 	StripeInvoiceID *string `json:"stripeInvoiceID,omitempty"`
@@ -53,6 +85,8 @@ type MeteringUsageRecordGroupMetaInfo struct {
 	StripeUsageRecordSummaryTotalUsage *int32 `json:"stripeUsageRecordSummaryTotalUsage,omitempty"`
 	// The timestamp (UTC)) of when the usage records were generated. Optional, if not provided, the current report timestamp will be used.
 	Timestamp *time.Time `json:"timestamp,omitempty"`
+	// usage allocation information, dimension key -> UsageAllocation array. Only supported for AWS marketplace usage metering at this moment.
+	UsageAllocations *map[string][]UsageAllocation `json:"usageAllocations,omitempty"`
 }
 
 // NewMeteringUsageRecordGroupMetaInfo instantiates a new MeteringUsageRecordGroupMetaInfo object
@@ -134,6 +168,294 @@ func (o *MeteringUsageRecordGroupMetaInfo) HasBillableRecords() bool {
 // SetBillableRecords gets a reference to the given []MeteringUsageRecord and assigns it to the BillableRecords field.
 func (o *MeteringUsageRecordGroupMetaInfo) SetBillableRecords(v []MeteringUsageRecord) {
 	o.BillableRecords = v
+}
+
+// GetChargebeeCreditAmount returns the ChargebeeCreditAmount field value if set, zero value otherwise.
+func (o *MeteringUsageRecordGroupMetaInfo) GetChargebeeCreditAmount() float32 {
+	if o == nil || IsNil(o.ChargebeeCreditAmount) {
+		var ret float32
+		return ret
+	}
+	return *o.ChargebeeCreditAmount
+}
+
+// GetChargebeeCreditAmountOk returns a tuple with the ChargebeeCreditAmount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *MeteringUsageRecordGroupMetaInfo) GetChargebeeCreditAmountOk() (*float32, bool) {
+	if o == nil || IsNil(o.ChargebeeCreditAmount) {
+		return nil, false
+	}
+	return o.ChargebeeCreditAmount, true
+}
+
+// HasChargebeeCreditAmount returns a boolean if a field has been set.
+func (o *MeteringUsageRecordGroupMetaInfo) HasChargebeeCreditAmount() bool {
+	if o != nil && !IsNil(o.ChargebeeCreditAmount) {
+		return true
+	}
+
+	return false
+}
+
+// SetChargebeeCreditAmount gets a reference to the given float32 and assigns it to the ChargebeeCreditAmount field.
+func (o *MeteringUsageRecordGroupMetaInfo) SetChargebeeCreditAmount(v float32) {
+	o.ChargebeeCreditAmount = &v
+}
+
+// GetChargebeeCreditGranted returns the ChargebeeCreditGranted field value if set, zero value otherwise.
+func (o *MeteringUsageRecordGroupMetaInfo) GetChargebeeCreditGranted() bool {
+	if o == nil || IsNil(o.ChargebeeCreditGranted) {
+		var ret bool
+		return ret
+	}
+	return *o.ChargebeeCreditGranted
+}
+
+// GetChargebeeCreditGrantedOk returns a tuple with the ChargebeeCreditGranted field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *MeteringUsageRecordGroupMetaInfo) GetChargebeeCreditGrantedOk() (*bool, bool) {
+	if o == nil || IsNil(o.ChargebeeCreditGranted) {
+		return nil, false
+	}
+	return o.ChargebeeCreditGranted, true
+}
+
+// HasChargebeeCreditGranted returns a boolean if a field has been set.
+func (o *MeteringUsageRecordGroupMetaInfo) HasChargebeeCreditGranted() bool {
+	if o != nil && !IsNil(o.ChargebeeCreditGranted) {
+		return true
+	}
+
+	return false
+}
+
+// SetChargebeeCreditGranted gets a reference to the given bool and assigns it to the ChargebeeCreditGranted field.
+func (o *MeteringUsageRecordGroupMetaInfo) SetChargebeeCreditGranted(v bool) {
+	o.ChargebeeCreditGranted = &v
+}
+
+// GetChargebeeCumulativeAmount returns the ChargebeeCumulativeAmount field value if set, zero value otherwise.
+func (o *MeteringUsageRecordGroupMetaInfo) GetChargebeeCumulativeAmount() float32 {
+	if o == nil || IsNil(o.ChargebeeCumulativeAmount) {
+		var ret float32
+		return ret
+	}
+	return *o.ChargebeeCumulativeAmount
+}
+
+// GetChargebeeCumulativeAmountOk returns a tuple with the ChargebeeCumulativeAmount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *MeteringUsageRecordGroupMetaInfo) GetChargebeeCumulativeAmountOk() (*float32, bool) {
+	if o == nil || IsNil(o.ChargebeeCumulativeAmount) {
+		return nil, false
+	}
+	return o.ChargebeeCumulativeAmount, true
+}
+
+// HasChargebeeCumulativeAmount returns a boolean if a field has been set.
+func (o *MeteringUsageRecordGroupMetaInfo) HasChargebeeCumulativeAmount() bool {
+	if o != nil && !IsNil(o.ChargebeeCumulativeAmount) {
+		return true
+	}
+
+	return false
+}
+
+// SetChargebeeCumulativeAmount gets a reference to the given float32 and assigns it to the ChargebeeCumulativeAmount field.
+func (o *MeteringUsageRecordGroupMetaInfo) SetChargebeeCumulativeAmount(v float32) {
+	o.ChargebeeCumulativeAmount = &v
+}
+
+// GetChargebeeGrossAmount returns the ChargebeeGrossAmount field value if set, zero value otherwise.
+func (o *MeteringUsageRecordGroupMetaInfo) GetChargebeeGrossAmount() float32 {
+	if o == nil || IsNil(o.ChargebeeGrossAmount) {
+		var ret float32
+		return ret
+	}
+	return *o.ChargebeeGrossAmount
+}
+
+// GetChargebeeGrossAmountOk returns a tuple with the ChargebeeGrossAmount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *MeteringUsageRecordGroupMetaInfo) GetChargebeeGrossAmountOk() (*float32, bool) {
+	if o == nil || IsNil(o.ChargebeeGrossAmount) {
+		return nil, false
+	}
+	return o.ChargebeeGrossAmount, true
+}
+
+// HasChargebeeGrossAmount returns a boolean if a field has been set.
+func (o *MeteringUsageRecordGroupMetaInfo) HasChargebeeGrossAmount() bool {
+	if o != nil && !IsNil(o.ChargebeeGrossAmount) {
+		return true
+	}
+
+	return false
+}
+
+// SetChargebeeGrossAmount gets a reference to the given float32 and assigns it to the ChargebeeGrossAmount field.
+func (o *MeteringUsageRecordGroupMetaInfo) SetChargebeeGrossAmount(v float32) {
+	o.ChargebeeGrossAmount = &v
+}
+
+// GetChargebeeInvoiceID returns the ChargebeeInvoiceID field value if set, zero value otherwise.
+func (o *MeteringUsageRecordGroupMetaInfo) GetChargebeeInvoiceID() string {
+	if o == nil || IsNil(o.ChargebeeInvoiceID) {
+		var ret string
+		return ret
+	}
+	return *o.ChargebeeInvoiceID
+}
+
+// GetChargebeeInvoiceIDOk returns a tuple with the ChargebeeInvoiceID field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *MeteringUsageRecordGroupMetaInfo) GetChargebeeInvoiceIDOk() (*string, bool) {
+	if o == nil || IsNil(o.ChargebeeInvoiceID) {
+		return nil, false
+	}
+	return o.ChargebeeInvoiceID, true
+}
+
+// HasChargebeeInvoiceID returns a boolean if a field has been set.
+func (o *MeteringUsageRecordGroupMetaInfo) HasChargebeeInvoiceID() bool {
+	if o != nil && !IsNil(o.ChargebeeInvoiceID) {
+		return true
+	}
+
+	return false
+}
+
+// SetChargebeeInvoiceID gets a reference to the given string and assigns it to the ChargebeeInvoiceID field.
+func (o *MeteringUsageRecordGroupMetaInfo) SetChargebeeInvoiceID(v string) {
+	o.ChargebeeInvoiceID = &v
+}
+
+// GetChargebeeMeteredItemPriceID returns the ChargebeeMeteredItemPriceID field value if set, zero value otherwise.
+func (o *MeteringUsageRecordGroupMetaInfo) GetChargebeeMeteredItemPriceID() string {
+	if o == nil || IsNil(o.ChargebeeMeteredItemPriceID) {
+		var ret string
+		return ret
+	}
+	return *o.ChargebeeMeteredItemPriceID
+}
+
+// GetChargebeeMeteredItemPriceIDOk returns a tuple with the ChargebeeMeteredItemPriceID field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *MeteringUsageRecordGroupMetaInfo) GetChargebeeMeteredItemPriceIDOk() (*string, bool) {
+	if o == nil || IsNil(o.ChargebeeMeteredItemPriceID) {
+		return nil, false
+	}
+	return o.ChargebeeMeteredItemPriceID, true
+}
+
+// HasChargebeeMeteredItemPriceID returns a boolean if a field has been set.
+func (o *MeteringUsageRecordGroupMetaInfo) HasChargebeeMeteredItemPriceID() bool {
+	if o != nil && !IsNil(o.ChargebeeMeteredItemPriceID) {
+		return true
+	}
+
+	return false
+}
+
+// SetChargebeeMeteredItemPriceID gets a reference to the given string and assigns it to the ChargebeeMeteredItemPriceID field.
+func (o *MeteringUsageRecordGroupMetaInfo) SetChargebeeMeteredItemPriceID(v string) {
+	o.ChargebeeMeteredItemPriceID = &v
+}
+
+// GetChargebeeSubscriptionID returns the ChargebeeSubscriptionID field value if set, zero value otherwise.
+func (o *MeteringUsageRecordGroupMetaInfo) GetChargebeeSubscriptionID() string {
+	if o == nil || IsNil(o.ChargebeeSubscriptionID) {
+		var ret string
+		return ret
+	}
+	return *o.ChargebeeSubscriptionID
+}
+
+// GetChargebeeSubscriptionIDOk returns a tuple with the ChargebeeSubscriptionID field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *MeteringUsageRecordGroupMetaInfo) GetChargebeeSubscriptionIDOk() (*string, bool) {
+	if o == nil || IsNil(o.ChargebeeSubscriptionID) {
+		return nil, false
+	}
+	return o.ChargebeeSubscriptionID, true
+}
+
+// HasChargebeeSubscriptionID returns a boolean if a field has been set.
+func (o *MeteringUsageRecordGroupMetaInfo) HasChargebeeSubscriptionID() bool {
+	if o != nil && !IsNil(o.ChargebeeSubscriptionID) {
+		return true
+	}
+
+	return false
+}
+
+// SetChargebeeSubscriptionID gets a reference to the given string and assigns it to the ChargebeeSubscriptionID field.
+func (o *MeteringUsageRecordGroupMetaInfo) SetChargebeeSubscriptionID(v string) {
+	o.ChargebeeSubscriptionID = &v
+}
+
+// GetChargebeeUsageDateFrom returns the ChargebeeUsageDateFrom field value if set, zero value otherwise.
+func (o *MeteringUsageRecordGroupMetaInfo) GetChargebeeUsageDateFrom() int32 {
+	if o == nil || IsNil(o.ChargebeeUsageDateFrom) {
+		var ret int32
+		return ret
+	}
+	return *o.ChargebeeUsageDateFrom
+}
+
+// GetChargebeeUsageDateFromOk returns a tuple with the ChargebeeUsageDateFrom field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *MeteringUsageRecordGroupMetaInfo) GetChargebeeUsageDateFromOk() (*int32, bool) {
+	if o == nil || IsNil(o.ChargebeeUsageDateFrom) {
+		return nil, false
+	}
+	return o.ChargebeeUsageDateFrom, true
+}
+
+// HasChargebeeUsageDateFrom returns a boolean if a field has been set.
+func (o *MeteringUsageRecordGroupMetaInfo) HasChargebeeUsageDateFrom() bool {
+	if o != nil && !IsNil(o.ChargebeeUsageDateFrom) {
+		return true
+	}
+
+	return false
+}
+
+// SetChargebeeUsageDateFrom gets a reference to the given int32 and assigns it to the ChargebeeUsageDateFrom field.
+func (o *MeteringUsageRecordGroupMetaInfo) SetChargebeeUsageDateFrom(v int32) {
+	o.ChargebeeUsageDateFrom = &v
+}
+
+// GetErpInvoiceID returns the ErpInvoiceID field value if set, zero value otherwise.
+func (o *MeteringUsageRecordGroupMetaInfo) GetErpInvoiceID() string {
+	if o == nil || IsNil(o.ErpInvoiceID) {
+		var ret string
+		return ret
+	}
+	return *o.ErpInvoiceID
+}
+
+// GetErpInvoiceIDOk returns a tuple with the ErpInvoiceID field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *MeteringUsageRecordGroupMetaInfo) GetErpInvoiceIDOk() (*string, bool) {
+	if o == nil || IsNil(o.ErpInvoiceID) {
+		return nil, false
+	}
+	return o.ErpInvoiceID, true
+}
+
+// HasErpInvoiceID returns a boolean if a field has been set.
+func (o *MeteringUsageRecordGroupMetaInfo) HasErpInvoiceID() bool {
+	if o != nil && !IsNil(o.ErpInvoiceID) {
+		return true
+	}
+
+	return false
+}
+
+// SetErpInvoiceID gets a reference to the given string and assigns it to the ErpInvoiceID field.
+func (o *MeteringUsageRecordGroupMetaInfo) SetErpInvoiceID(v string) {
+	o.ErpInvoiceID = &v
 }
 
 // GetLagoAmount returns the LagoAmount field value if set, zero value otherwise.
@@ -264,6 +586,70 @@ func (o *MeteringUsageRecordGroupMetaInfo) SetMetronomeDailyCostAmount(v float32
 	o.MetronomeDailyCostAmount = &v
 }
 
+// GetMetronomeInvoiceCreditBack returns the MetronomeInvoiceCreditBack field value if set, zero value otherwise.
+func (o *MeteringUsageRecordGroupMetaInfo) GetMetronomeInvoiceCreditBack() bool {
+	if o == nil || IsNil(o.MetronomeInvoiceCreditBack) {
+		var ret bool
+		return ret
+	}
+	return *o.MetronomeInvoiceCreditBack
+}
+
+// GetMetronomeInvoiceCreditBackOk returns a tuple with the MetronomeInvoiceCreditBack field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *MeteringUsageRecordGroupMetaInfo) GetMetronomeInvoiceCreditBackOk() (*bool, bool) {
+	if o == nil || IsNil(o.MetronomeInvoiceCreditBack) {
+		return nil, false
+	}
+	return o.MetronomeInvoiceCreditBack, true
+}
+
+// HasMetronomeInvoiceCreditBack returns a boolean if a field has been set.
+func (o *MeteringUsageRecordGroupMetaInfo) HasMetronomeInvoiceCreditBack() bool {
+	if o != nil && !IsNil(o.MetronomeInvoiceCreditBack) {
+		return true
+	}
+
+	return false
+}
+
+// SetMetronomeInvoiceCreditBack gets a reference to the given bool and assigns it to the MetronomeInvoiceCreditBack field.
+func (o *MeteringUsageRecordGroupMetaInfo) SetMetronomeInvoiceCreditBack(v bool) {
+	o.MetronomeInvoiceCreditBack = &v
+}
+
+// GetMetronomeInvoiceCreditBackAmount returns the MetronomeInvoiceCreditBackAmount field value if set, zero value otherwise.
+func (o *MeteringUsageRecordGroupMetaInfo) GetMetronomeInvoiceCreditBackAmount() float32 {
+	if o == nil || IsNil(o.MetronomeInvoiceCreditBackAmount) {
+		var ret float32
+		return ret
+	}
+	return *o.MetronomeInvoiceCreditBackAmount
+}
+
+// GetMetronomeInvoiceCreditBackAmountOk returns a tuple with the MetronomeInvoiceCreditBackAmount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *MeteringUsageRecordGroupMetaInfo) GetMetronomeInvoiceCreditBackAmountOk() (*float32, bool) {
+	if o == nil || IsNil(o.MetronomeInvoiceCreditBackAmount) {
+		return nil, false
+	}
+	return o.MetronomeInvoiceCreditBackAmount, true
+}
+
+// HasMetronomeInvoiceCreditBackAmount returns a boolean if a field has been set.
+func (o *MeteringUsageRecordGroupMetaInfo) HasMetronomeInvoiceCreditBackAmount() bool {
+	if o != nil && !IsNil(o.MetronomeInvoiceCreditBackAmount) {
+		return true
+	}
+
+	return false
+}
+
+// SetMetronomeInvoiceCreditBackAmount gets a reference to the given float32 and assigns it to the MetronomeInvoiceCreditBackAmount field.
+func (o *MeteringUsageRecordGroupMetaInfo) SetMetronomeInvoiceCreditBackAmount(v float32) {
+	o.MetronomeInvoiceCreditBackAmount = &v
+}
+
 // GetMetronomeInvoiceID returns the MetronomeInvoiceID field value if set, zero value otherwise.
 func (o *MeteringUsageRecordGroupMetaInfo) GetMetronomeInvoiceID() string {
 	if o == nil || IsNil(o.MetronomeInvoiceID) {
@@ -360,6 +746,134 @@ func (o *MeteringUsageRecordGroupMetaInfo) SetMetronomeMonthlyInvoiceAmountAdjus
 	o.MetronomeMonthlyInvoiceAmountAdjusted = &v
 }
 
+// GetOrbInvoiceCreditBack returns the OrbInvoiceCreditBack field value if set, zero value otherwise.
+func (o *MeteringUsageRecordGroupMetaInfo) GetOrbInvoiceCreditBack() bool {
+	if o == nil || IsNil(o.OrbInvoiceCreditBack) {
+		var ret bool
+		return ret
+	}
+	return *o.OrbInvoiceCreditBack
+}
+
+// GetOrbInvoiceCreditBackOk returns a tuple with the OrbInvoiceCreditBack field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *MeteringUsageRecordGroupMetaInfo) GetOrbInvoiceCreditBackOk() (*bool, bool) {
+	if o == nil || IsNil(o.OrbInvoiceCreditBack) {
+		return nil, false
+	}
+	return o.OrbInvoiceCreditBack, true
+}
+
+// HasOrbInvoiceCreditBack returns a boolean if a field has been set.
+func (o *MeteringUsageRecordGroupMetaInfo) HasOrbInvoiceCreditBack() bool {
+	if o != nil && !IsNil(o.OrbInvoiceCreditBack) {
+		return true
+	}
+
+	return false
+}
+
+// SetOrbInvoiceCreditBack gets a reference to the given bool and assigns it to the OrbInvoiceCreditBack field.
+func (o *MeteringUsageRecordGroupMetaInfo) SetOrbInvoiceCreditBack(v bool) {
+	o.OrbInvoiceCreditBack = &v
+}
+
+// GetOrbInvoiceCreditBackAmount returns the OrbInvoiceCreditBackAmount field value if set, zero value otherwise.
+func (o *MeteringUsageRecordGroupMetaInfo) GetOrbInvoiceCreditBackAmount() float32 {
+	if o == nil || IsNil(o.OrbInvoiceCreditBackAmount) {
+		var ret float32
+		return ret
+	}
+	return *o.OrbInvoiceCreditBackAmount
+}
+
+// GetOrbInvoiceCreditBackAmountOk returns a tuple with the OrbInvoiceCreditBackAmount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *MeteringUsageRecordGroupMetaInfo) GetOrbInvoiceCreditBackAmountOk() (*float32, bool) {
+	if o == nil || IsNil(o.OrbInvoiceCreditBackAmount) {
+		return nil, false
+	}
+	return o.OrbInvoiceCreditBackAmount, true
+}
+
+// HasOrbInvoiceCreditBackAmount returns a boolean if a field has been set.
+func (o *MeteringUsageRecordGroupMetaInfo) HasOrbInvoiceCreditBackAmount() bool {
+	if o != nil && !IsNil(o.OrbInvoiceCreditBackAmount) {
+		return true
+	}
+
+	return false
+}
+
+// SetOrbInvoiceCreditBackAmount gets a reference to the given float32 and assigns it to the OrbInvoiceCreditBackAmount field.
+func (o *MeteringUsageRecordGroupMetaInfo) SetOrbInvoiceCreditBackAmount(v float32) {
+	o.OrbInvoiceCreditBackAmount = &v
+}
+
+// GetOrbInvoiceID returns the OrbInvoiceID field value if set, zero value otherwise.
+func (o *MeteringUsageRecordGroupMetaInfo) GetOrbInvoiceID() string {
+	if o == nil || IsNil(o.OrbInvoiceID) {
+		var ret string
+		return ret
+	}
+	return *o.OrbInvoiceID
+}
+
+// GetOrbInvoiceIDOk returns a tuple with the OrbInvoiceID field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *MeteringUsageRecordGroupMetaInfo) GetOrbInvoiceIDOk() (*string, bool) {
+	if o == nil || IsNil(o.OrbInvoiceID) {
+		return nil, false
+	}
+	return o.OrbInvoiceID, true
+}
+
+// HasOrbInvoiceID returns a boolean if a field has been set.
+func (o *MeteringUsageRecordGroupMetaInfo) HasOrbInvoiceID() bool {
+	if o != nil && !IsNil(o.OrbInvoiceID) {
+		return true
+	}
+
+	return false
+}
+
+// SetOrbInvoiceID gets a reference to the given string and assigns it to the OrbInvoiceID field.
+func (o *MeteringUsageRecordGroupMetaInfo) SetOrbInvoiceID(v string) {
+	o.OrbInvoiceID = &v
+}
+
+// GetOrbSubscriptionIDs returns the OrbSubscriptionIDs field value if set, zero value otherwise.
+func (o *MeteringUsageRecordGroupMetaInfo) GetOrbSubscriptionIDs() []string {
+	if o == nil || IsNil(o.OrbSubscriptionIDs) {
+		var ret []string
+		return ret
+	}
+	return o.OrbSubscriptionIDs
+}
+
+// GetOrbSubscriptionIDsOk returns a tuple with the OrbSubscriptionIDs field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *MeteringUsageRecordGroupMetaInfo) GetOrbSubscriptionIDsOk() ([]string, bool) {
+	if o == nil || IsNil(o.OrbSubscriptionIDs) {
+		return nil, false
+	}
+	return o.OrbSubscriptionIDs, true
+}
+
+// HasOrbSubscriptionIDs returns a boolean if a field has been set.
+func (o *MeteringUsageRecordGroupMetaInfo) HasOrbSubscriptionIDs() bool {
+	if o != nil && !IsNil(o.OrbSubscriptionIDs) {
+		return true
+	}
+
+	return false
+}
+
+// SetOrbSubscriptionIDs gets a reference to the given []string and assigns it to the OrbSubscriptionIDs field.
+func (o *MeteringUsageRecordGroupMetaInfo) SetOrbSubscriptionIDs(v []string) {
+	o.OrbSubscriptionIDs = v
+}
+
 // GetOriginRecords returns the OriginRecords field value if set, zero value otherwise.
 func (o *MeteringUsageRecordGroupMetaInfo) GetOriginRecords() map[string]float32 {
 	if o == nil || IsNil(o.OriginRecords) {
@@ -390,6 +904,38 @@ func (o *MeteringUsageRecordGroupMetaInfo) HasOriginRecords() bool {
 // SetOriginRecords gets a reference to the given map[string]float32 and assigns it to the OriginRecords field.
 func (o *MeteringUsageRecordGroupMetaInfo) SetOriginRecords(v map[string]float32) {
 	o.OriginRecords = &v
+}
+
+// GetReportErrorMessage returns the ReportErrorMessage field value if set, zero value otherwise.
+func (o *MeteringUsageRecordGroupMetaInfo) GetReportErrorMessage() string {
+	if o == nil || IsNil(o.ReportErrorMessage) {
+		var ret string
+		return ret
+	}
+	return *o.ReportErrorMessage
+}
+
+// GetReportErrorMessageOk returns a tuple with the ReportErrorMessage field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *MeteringUsageRecordGroupMetaInfo) GetReportErrorMessageOk() (*string, bool) {
+	if o == nil || IsNil(o.ReportErrorMessage) {
+		return nil, false
+	}
+	return o.ReportErrorMessage, true
+}
+
+// HasReportErrorMessage returns a boolean if a field has been set.
+func (o *MeteringUsageRecordGroupMetaInfo) HasReportErrorMessage() bool {
+	if o != nil && !IsNil(o.ReportErrorMessage) {
+		return true
+	}
+
+	return false
+}
+
+// SetReportErrorMessage gets a reference to the given string and assigns it to the ReportErrorMessage field.
+func (o *MeteringUsageRecordGroupMetaInfo) SetReportErrorMessage(v string) {
+	o.ReportErrorMessage = &v
 }
 
 // GetSource returns the Source field value if set, zero value otherwise.
@@ -648,6 +1194,38 @@ func (o *MeteringUsageRecordGroupMetaInfo) SetTimestamp(v time.Time) {
 	o.Timestamp = &v
 }
 
+// GetUsageAllocations returns the UsageAllocations field value if set, zero value otherwise.
+func (o *MeteringUsageRecordGroupMetaInfo) GetUsageAllocations() map[string][]UsageAllocation {
+	if o == nil || IsNil(o.UsageAllocations) {
+		var ret map[string][]UsageAllocation
+		return ret
+	}
+	return *o.UsageAllocations
+}
+
+// GetUsageAllocationsOk returns a tuple with the UsageAllocations field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *MeteringUsageRecordGroupMetaInfo) GetUsageAllocationsOk() (*map[string][]UsageAllocation, bool) {
+	if o == nil || IsNil(o.UsageAllocations) {
+		return nil, false
+	}
+	return o.UsageAllocations, true
+}
+
+// HasUsageAllocations returns a boolean if a field has been set.
+func (o *MeteringUsageRecordGroupMetaInfo) HasUsageAllocations() bool {
+	if o != nil && !IsNil(o.UsageAllocations) {
+		return true
+	}
+
+	return false
+}
+
+// SetUsageAllocations gets a reference to the given map[string][]UsageAllocation and assigns it to the UsageAllocations field.
+func (o *MeteringUsageRecordGroupMetaInfo) SetUsageAllocations(v map[string][]UsageAllocation) {
+	o.UsageAllocations = &v
+}
+
 func (o MeteringUsageRecordGroupMetaInfo) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -664,6 +1242,33 @@ func (o MeteringUsageRecordGroupMetaInfo) ToMap() (map[string]interface{}, error
 	if !IsNil(o.BillableRecords) {
 		toSerialize["billableRecords"] = o.BillableRecords
 	}
+	if !IsNil(o.ChargebeeCreditAmount) {
+		toSerialize["chargebeeCreditAmount"] = o.ChargebeeCreditAmount
+	}
+	if !IsNil(o.ChargebeeCreditGranted) {
+		toSerialize["chargebeeCreditGranted"] = o.ChargebeeCreditGranted
+	}
+	if !IsNil(o.ChargebeeCumulativeAmount) {
+		toSerialize["chargebeeCumulativeAmount"] = o.ChargebeeCumulativeAmount
+	}
+	if !IsNil(o.ChargebeeGrossAmount) {
+		toSerialize["chargebeeGrossAmount"] = o.ChargebeeGrossAmount
+	}
+	if !IsNil(o.ChargebeeInvoiceID) {
+		toSerialize["chargebeeInvoiceID"] = o.ChargebeeInvoiceID
+	}
+	if !IsNil(o.ChargebeeMeteredItemPriceID) {
+		toSerialize["chargebeeMeteredItemPriceID"] = o.ChargebeeMeteredItemPriceID
+	}
+	if !IsNil(o.ChargebeeSubscriptionID) {
+		toSerialize["chargebeeSubscriptionID"] = o.ChargebeeSubscriptionID
+	}
+	if !IsNil(o.ChargebeeUsageDateFrom) {
+		toSerialize["chargebeeUsageDateFrom"] = o.ChargebeeUsageDateFrom
+	}
+	if !IsNil(o.ErpInvoiceID) {
+		toSerialize["erpInvoiceID"] = o.ErpInvoiceID
+	}
 	if !IsNil(o.LagoAmount) {
 		toSerialize["lagoAmount"] = o.LagoAmount
 	}
@@ -676,6 +1281,12 @@ func (o MeteringUsageRecordGroupMetaInfo) ToMap() (map[string]interface{}, error
 	if !IsNil(o.MetronomeDailyCostAmount) {
 		toSerialize["metronomeDailyCostAmount"] = o.MetronomeDailyCostAmount
 	}
+	if !IsNil(o.MetronomeInvoiceCreditBack) {
+		toSerialize["metronomeInvoiceCreditBack"] = o.MetronomeInvoiceCreditBack
+	}
+	if !IsNil(o.MetronomeInvoiceCreditBackAmount) {
+		toSerialize["metronomeInvoiceCreditBackAmount"] = o.MetronomeInvoiceCreditBackAmount
+	}
 	if !IsNil(o.MetronomeInvoiceID) {
 		toSerialize["metronomeInvoiceID"] = o.MetronomeInvoiceID
 	}
@@ -685,8 +1296,23 @@ func (o MeteringUsageRecordGroupMetaInfo) ToMap() (map[string]interface{}, error
 	if !IsNil(o.MetronomeMonthlyInvoiceAmountAdjusted) {
 		toSerialize["metronomeMonthlyInvoiceAmountAdjusted"] = o.MetronomeMonthlyInvoiceAmountAdjusted
 	}
+	if !IsNil(o.OrbInvoiceCreditBack) {
+		toSerialize["orbInvoiceCreditBack"] = o.OrbInvoiceCreditBack
+	}
+	if !IsNil(o.OrbInvoiceCreditBackAmount) {
+		toSerialize["orbInvoiceCreditBackAmount"] = o.OrbInvoiceCreditBackAmount
+	}
+	if !IsNil(o.OrbInvoiceID) {
+		toSerialize["orbInvoiceID"] = o.OrbInvoiceID
+	}
+	if !IsNil(o.OrbSubscriptionIDs) {
+		toSerialize["orbSubscriptionIDs"] = o.OrbSubscriptionIDs
+	}
 	if !IsNil(o.OriginRecords) {
 		toSerialize["originRecords"] = o.OriginRecords
+	}
+	if !IsNil(o.ReportErrorMessage) {
+		toSerialize["reportErrorMessage"] = o.ReportErrorMessage
 	}
 	if !IsNil(o.Source) {
 		toSerialize["source"] = o.Source
@@ -711,6 +1337,9 @@ func (o MeteringUsageRecordGroupMetaInfo) ToMap() (map[string]interface{}, error
 	}
 	if !IsNil(o.Timestamp) {
 		toSerialize["timestamp"] = o.Timestamp
+	}
+	if !IsNil(o.UsageAllocations) {
+		toSerialize["usageAllocations"] = o.UsageAllocations
 	}
 	return toSerialize, nil
 }

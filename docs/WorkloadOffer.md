@@ -5,12 +5,14 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **BuyerID** | Pointer to **string** |  | [optional] 
+**ChannelType** | Pointer to [**ChannelType**](ChannelType.md) |  | [optional] 
 **ContactIds** | Pointer to **[]string** |  | [optional] 
 **CreatedBy** | Pointer to **string** |  | [optional] 
 **CreationTime** | Pointer to **time.Time** |  | [optional] 
 **EndTime** | Pointer to **time.Time** | nullable | [optional] 
 **ExpireTime** | Pointer to **time.Time** | nullable | [optional] 
 **ExternalID** | Pointer to **string** |  | [optional] 
+**ExternalStatus** | Pointer to **string** | ExternalStatus is the raw status/state AWS reports on the offer entity (e.g. \&quot;Draft\&quot;, \&quot;Released\&quot;), stored verbatim -- distinct from Status, which Suger derives for its own business logic. Mirrors WorkloadEntitlement.ExternalStatus. | [optional] 
 **Id** | Pointer to **string** |  | [optional] 
 **Info** | Pointer to [**OfferInfo**](OfferInfo.md) |  | [optional] 
 **LastUpdateTime** | Pointer to **time.Time** |  | [optional] 
@@ -21,9 +23,12 @@ Name | Type | Description | Notes
 **OrganizationID** | Pointer to **string** |  | [optional] 
 **Partner** | Pointer to [**Partner**](Partner.md) |  | [optional] 
 **PartnerID** | Pointer to **string** |  | [optional] 
+**PricingType** | Pointer to [**PricingType**](PricingType.md) |  | [optional] 
 **ProductID** | Pointer to **string** |  | [optional] 
+**ProductType** | Pointer to [**ProductType**](ProductType.md) |  | [optional] 
 **Service** | Pointer to [**PartnerService**](PartnerService.md) |  | [optional] 
 **Status** | Pointer to [**OfferStatus**](OfferStatus.md) |  | [optional] 
+**SubStatus** | Pointer to [**OfferSubStatus**](OfferSubStatus.md) |  | [optional] 
 
 ## Methods
 
@@ -68,6 +73,31 @@ SetBuyerID sets BuyerID field to given value.
 `func (o *WorkloadOffer) HasBuyerID() bool`
 
 HasBuyerID returns a boolean if a field has been set.
+
+### GetChannelType
+
+`func (o *WorkloadOffer) GetChannelType() ChannelType`
+
+GetChannelType returns the ChannelType field if non-nil, zero value otherwise.
+
+### GetChannelTypeOk
+
+`func (o *WorkloadOffer) GetChannelTypeOk() (*ChannelType, bool)`
+
+GetChannelTypeOk returns a tuple with the ChannelType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetChannelType
+
+`func (o *WorkloadOffer) SetChannelType(v ChannelType)`
+
+SetChannelType sets ChannelType field to given value.
+
+### HasChannelType
+
+`func (o *WorkloadOffer) HasChannelType() bool`
+
+HasChannelType returns a boolean if a field has been set.
 
 ### GetContactIds
 
@@ -218,6 +248,31 @@ SetExternalID sets ExternalID field to given value.
 `func (o *WorkloadOffer) HasExternalID() bool`
 
 HasExternalID returns a boolean if a field has been set.
+
+### GetExternalStatus
+
+`func (o *WorkloadOffer) GetExternalStatus() string`
+
+GetExternalStatus returns the ExternalStatus field if non-nil, zero value otherwise.
+
+### GetExternalStatusOk
+
+`func (o *WorkloadOffer) GetExternalStatusOk() (*string, bool)`
+
+GetExternalStatusOk returns a tuple with the ExternalStatus field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetExternalStatus
+
+`func (o *WorkloadOffer) SetExternalStatus(v string)`
+
+SetExternalStatus sets ExternalStatus field to given value.
+
+### HasExternalStatus
+
+`func (o *WorkloadOffer) HasExternalStatus() bool`
+
+HasExternalStatus returns a boolean if a field has been set.
 
 ### GetId
 
@@ -469,6 +524,31 @@ SetPartnerID sets PartnerID field to given value.
 
 HasPartnerID returns a boolean if a field has been set.
 
+### GetPricingType
+
+`func (o *WorkloadOffer) GetPricingType() PricingType`
+
+GetPricingType returns the PricingType field if non-nil, zero value otherwise.
+
+### GetPricingTypeOk
+
+`func (o *WorkloadOffer) GetPricingTypeOk() (*PricingType, bool)`
+
+GetPricingTypeOk returns a tuple with the PricingType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPricingType
+
+`func (o *WorkloadOffer) SetPricingType(v PricingType)`
+
+SetPricingType sets PricingType field to given value.
+
+### HasPricingType
+
+`func (o *WorkloadOffer) HasPricingType() bool`
+
+HasPricingType returns a boolean if a field has been set.
+
 ### GetProductID
 
 `func (o *WorkloadOffer) GetProductID() string`
@@ -493,6 +573,31 @@ SetProductID sets ProductID field to given value.
 `func (o *WorkloadOffer) HasProductID() bool`
 
 HasProductID returns a boolean if a field has been set.
+
+### GetProductType
+
+`func (o *WorkloadOffer) GetProductType() ProductType`
+
+GetProductType returns the ProductType field if non-nil, zero value otherwise.
+
+### GetProductTypeOk
+
+`func (o *WorkloadOffer) GetProductTypeOk() (*ProductType, bool)`
+
+GetProductTypeOk returns a tuple with the ProductType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetProductType
+
+`func (o *WorkloadOffer) SetProductType(v ProductType)`
+
+SetProductType sets ProductType field to given value.
+
+### HasProductType
+
+`func (o *WorkloadOffer) HasProductType() bool`
+
+HasProductType returns a boolean if a field has been set.
 
 ### GetService
 
@@ -543,6 +648,31 @@ SetStatus sets Status field to given value.
 `func (o *WorkloadOffer) HasStatus() bool`
 
 HasStatus returns a boolean if a field has been set.
+
+### GetSubStatus
+
+`func (o *WorkloadOffer) GetSubStatus() OfferSubStatus`
+
+GetSubStatus returns the SubStatus field if non-nil, zero value otherwise.
+
+### GetSubStatusOk
+
+`func (o *WorkloadOffer) GetSubStatusOk() (*OfferSubStatus, bool)`
+
+GetSubStatusOk returns a tuple with the SubStatus field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSubStatus
+
+`func (o *WorkloadOffer) SetSubStatus(v OfferSubStatus)`
+
+SetSubStatus sets SubStatus field to given value.
+
+### HasSubStatus
+
+`func (o *WorkloadOffer) HasSubStatus() bool`
+
+HasSubStatus returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

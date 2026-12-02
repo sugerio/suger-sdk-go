@@ -23,6 +23,7 @@ type UsageRecordGroupSource string
 const (
 	UsageRecordGroupSourceUNKNOWN UsageRecordGroupSource = ""
 	UsageRecordGroupSourceAPI UsageRecordGroupSource = "API"
+	UsageRecordGroupSourceCHARGEBEE UsageRecordGroupSource = "CHARGEBEE"
 	UsageRecordGroupSourceINTERNAL UsageRecordGroupSource = "INTERNAL"
 	UsageRecordGroupSourceLAGO UsageRecordGroupSource = "LAGO"
 	UsageRecordGroupSourceMETRONOME UsageRecordGroupSource = "METRONOME"
@@ -34,6 +35,7 @@ const (
 var AllowedUsageRecordGroupSourceEnumValues = []UsageRecordGroupSource{
 	"",
 	"API",
+	"CHARGEBEE",
 	"INTERNAL",
 	"LAGO",
 	"METRONOME",

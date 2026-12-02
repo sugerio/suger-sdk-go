@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **EnableScheduledStartTimes** | Pointer to **bool** |  | [optional] 
 **EndTime** | Pointer to **time.Time** |  | [optional] 
+**PaymentRecurrence** | Pointer to **string** |  | [optional] 
 **StartPolicy** | Pointer to [**GcpMarketplaceOfferStartPolicy**](GcpMarketplaceOfferStartPolicy.md) |  | [optional] 
 **StartTime** | Pointer to **time.Time** |  | [optional] 
 **TermDuration** | Pointer to [**GcpPeriodDuration**](GcpPeriodDuration.md) |  | [optional] 
@@ -78,6 +79,31 @@ SetEndTime sets EndTime field to given value.
 `func (o *GcpMarketplacePrivateOfferTerm) HasEndTime() bool`
 
 HasEndTime returns a boolean if a field has been set.
+
+### GetPaymentRecurrence
+
+`func (o *GcpMarketplacePrivateOfferTerm) GetPaymentRecurrence() string`
+
+GetPaymentRecurrence returns the PaymentRecurrence field if non-nil, zero value otherwise.
+
+### GetPaymentRecurrenceOk
+
+`func (o *GcpMarketplacePrivateOfferTerm) GetPaymentRecurrenceOk() (*string, bool)`
+
+GetPaymentRecurrenceOk returns a tuple with the PaymentRecurrence field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPaymentRecurrence
+
+`func (o *GcpMarketplacePrivateOfferTerm) SetPaymentRecurrence(v string)`
+
+SetPaymentRecurrence sets PaymentRecurrence field to given value.
+
+### HasPaymentRecurrence
+
+`func (o *GcpMarketplacePrivateOfferTerm) HasPaymentRecurrence() bool`
+
+HasPaymentRecurrence returns a boolean if a field has been set.
 
 ### GetStartPolicy
 

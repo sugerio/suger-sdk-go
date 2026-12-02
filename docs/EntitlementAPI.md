@@ -1,26 +1,36 @@
 # \EntitlementAPI
 
-All URIs are relative to *http://https://api.suger.cloud*
+All URIs are relative to *https://api.suger.cloud*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**AddEntitlementCredit**](EntitlementAPI.md#AddEntitlementCredit) | **Post** /org/{orgId}/entitlement/{entitlementId}/addCredit | add entitlement credit
+[**AdjustEntitlementRenewalUplift**](EntitlementAPI.md#AdjustEntitlementRenewalUplift) | **Post** /org/{orgId}/entitlement/{entitlementId}/renewal/adjustUplift | Adjust the renewal uplift for an entitlement
 [**ApplyAddonToEntitlement**](EntitlementAPI.md#ApplyAddonToEntitlement) | **Post** /org/{orgId}/entitlement/{entitlementId}/addon | apply addon to entitlement
 [**ApproveEntitlement**](EntitlementAPI.md#ApproveEntitlement) | **Post** /org/{orgId}/entitlement/{entitlementId}/approve | approve entitlement
 [**CancelEntitlement**](EntitlementAPI.md#CancelEntitlement) | **Post** /org/{orgId}/entitlement/{entitlementId}/cancel | cancel entitlement
+[**CreateBillingRefundRequests**](EntitlementAPI.md#CreateBillingRefundRequests) | **Post** /org/{orgId}/entitlement/{entitlementId}/refund | create billing refund requests
 [**CreateEntitlement**](EntitlementAPI.md#CreateEntitlement) | **Post** /org/{orgId}/entitlement | create entitlement
 [**DeleteEntitlementTerm**](EntitlementAPI.md#DeleteEntitlementTerm) | **Delete** /org/{orgId}/entitlement/{entitlementId}/entitlementTerm/{entitlementTermId} | delete entitlement term
 [**DivideEntitlementCommit**](EntitlementAPI.md#DivideEntitlementCommit) | **Post** /org/{orgId}/entitlement/{entitlementId}/divideCommit | divide entitlement commit
 [**GetEntitlement**](EntitlementAPI.md#GetEntitlement) | **Get** /org/{orgId}/entitlement/{entitlementId} | get entitlement
+[**GetEntitlementPdf**](EntitlementAPI.md#GetEntitlementPdf) | **Get** /org/{orgId}/entitlement/{entitlementId}/pdf | get entitlement agreement PDF
+[**GetEntitlementRenewalDraftOffer**](EntitlementAPI.md#GetEntitlementRenewalDraftOffer) | **Get** /org/{orgId}/entitlement/{entitlementId}/renewal/draftOffer | Get the draft renewal offer for an entitlement
 [**GetEntitlementTerm**](EntitlementAPI.md#GetEntitlementTerm) | **Get** /org/{orgId}/entitlement/{entitlementId}/entitlementTerm/{entitlementTermId} | get entitlement term
+[**ListBillingRefundInvoices**](EntitlementAPI.md#ListBillingRefundInvoices) | **Get** /org/{orgId}/entitlement/{entitlementId}/refund/invoice | list refundable invoices
+[**ListBillingRefundRequests**](EntitlementAPI.md#ListBillingRefundRequests) | **Get** /org/{orgId}/entitlement/{entitlementId}/refund | list billing refund requests
+[**ListEntitlementCancellationRequests**](EntitlementAPI.md#ListEntitlementCancellationRequests) | **Get** /org/{orgId}/entitlement/{entitlementId}/cancel | list entitlement cancellation requests
 [**ListEntitlementTerms**](EntitlementAPI.md#ListEntitlementTerms) | **Get** /org/{orgId}/entitlement/{entitlementId}/entitlementTerm | list entitlement terms
 [**ListEntitlements**](EntitlementAPI.md#ListEntitlements) | **Get** /org/{orgId}/entitlement | list entitlements
+[**OptOutEntitlementRenewal**](EntitlementAPI.md#OptOutEntitlementRenewal) | **Post** /org/{orgId}/entitlement/{entitlementId}/renewal/optOut | Opt out of auto-renewal for an entitlement
+[**QueryEntitlements**](EntitlementAPI.md#QueryEntitlements) | **Get** /org/{orgId}/entitlement/query | query entitlements
 [**ScheduleEntitlementCancellation**](EntitlementAPI.md#ScheduleEntitlementCancellation) | **Post** /org/{orgId}/entitlement/{entitlementId}/scheduleCancellation | schedule entitlement cancellation
 [**UnscheduleEntitlementCancellation**](EntitlementAPI.md#UnscheduleEntitlementCancellation) | **Post** /org/{orgId}/entitlement/{entitlementId}/unscheduleCancellation | unschedule entitlement cancellation
 [**UpdateEntitlementMetaInfo**](EntitlementAPI.md#UpdateEntitlementMetaInfo) | **Patch** /org/{orgId}/entitlement/{entitlementId}/metaInfo | update entitlement meta info
 [**UpdateEntitlementName**](EntitlementAPI.md#UpdateEntitlementName) | **Patch** /org/{orgId}/entitlement/{entitlementId}/entitlementName | update entitlement name
 [**UpdateEntitlementPriceModel**](EntitlementAPI.md#UpdateEntitlementPriceModel) | **Patch** /org/{orgId}/entitlement/{entitlementId}/priceModel | update entitlement price model
 [**UpdateEntitlementSeat**](EntitlementAPI.md#UpdateEntitlementSeat) | **Patch** /org/{orgId}/entitlement/{entitlementId}/seat | update seat for the active AZURE subscription
+[**WithdrawEntitlementCancellationRequest**](EntitlementAPI.md#WithdrawEntitlementCancellationRequest) | **Post** /org/{orgId}/entitlement/{entitlementId}/cancel/withdraw | withdraw entitlement cancellation request
 
 
 
@@ -88,6 +98,81 @@ Name | Type | Description  | Notes
 ### Authorization
 
 [APIKeyAuth](../README.md#APIKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## AdjustEntitlementRenewalUplift
+
+> WorkloadEntitlement AdjustEntitlementRenewalUplift(ctx, orgId, entitlementId).Body(body).Execute()
+
+Adjust the renewal uplift for an entitlement
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/sugerio/suger-sdk-go"
+)
+
+func main() {
+	orgId := "orgId_example" // string | Organization ID
+	entitlementId := "entitlementId_example" // string | Entitlement ID
+	body := *openapiclient.NewAwsRenewalAdjustUpliftInput() // AwsRenewalAdjustUpliftInput | Chosen uplift percentage
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.EntitlementAPI.AdjustEntitlementRenewalUplift(context.Background(), orgId, entitlementId).Body(body).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `EntitlementAPI.AdjustEntitlementRenewalUplift``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `AdjustEntitlementRenewalUplift`: WorkloadEntitlement
+	fmt.Fprintf(os.Stdout, "Response from `EntitlementAPI.AdjustEntitlementRenewalUplift`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** | Organization ID | 
+**entitlementId** | **string** | Entitlement ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiAdjustEntitlementRenewalUpliftRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **body** | [**AwsRenewalAdjustUpliftInput**](AwsRenewalAdjustUpliftInput.md) | Chosen uplift percentage | 
+
+### Return type
+
+[**WorkloadEntitlement**](WorkloadEntitlement.md)
+
+### Authorization
+
+No authorization required
 
 ### HTTP request headers
 
@@ -249,7 +334,7 @@ Name | Type | Description  | Notes
 
 ## CancelEntitlement
 
-> WorkloadEntitlement CancelEntitlement(ctx, orgId, entitlementId).Execute()
+> WorkloadEntitlement CancelEntitlement(ctx, orgId, entitlementId).Data(data).Execute()
 
 cancel entitlement
 
@@ -270,10 +355,11 @@ import (
 func main() {
 	orgId := "orgId_example" // string | Organization ID
 	entitlementId := "entitlementId_example" // string | Entitlement ID
+	data := *openapiclient.NewEntitlementCancellationRequestInput() // EntitlementCancellationRequestInput | Cancellation request body — reasonCode is required for AWS entitlements; ignored for Azure (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.EntitlementAPI.CancelEntitlement(context.Background(), orgId, entitlementId).Execute()
+	resp, r, err := apiClient.EntitlementAPI.CancelEntitlement(context.Background(), orgId, entitlementId).Data(data).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `EntitlementAPI.CancelEntitlement``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -301,6 +387,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **data** | [**EntitlementCancellationRequestInput**](EntitlementCancellationRequestInput.md) | Cancellation request body — reasonCode is required for AWS entitlements; ignored for Azure | 
 
 ### Return type
 
@@ -312,7 +399,82 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## CreateBillingRefundRequests
+
+> []OrmBillingRefundRequest CreateBillingRefundRequests(ctx, orgId, entitlementId).Data(data).Execute()
+
+create billing refund requests
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/sugerio/suger-sdk-go"
+)
+
+func main() {
+	orgId := "orgId_example" // string | Organization ID
+	entitlementId := "entitlementId_example" // string | Entitlement ID
+	data := *openapiclient.NewCreateBillingRefundRequestsRequest([]openapiclient.CreateBillingRefundRequestItem{*openapiclient.NewCreateBillingRefundRequestItem(float32(123), "OriginalInvoiceId_example")}, openapiclient.BillingRefundReasonCode("INCORRECT_TERMS_ACCEPTED")) // CreateBillingRefundRequestsRequest | RequestBody
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.EntitlementAPI.CreateBillingRefundRequests(context.Background(), orgId, entitlementId).Data(data).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `EntitlementAPI.CreateBillingRefundRequests``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CreateBillingRefundRequests`: []OrmBillingRefundRequest
+	fmt.Fprintf(os.Stdout, "Response from `EntitlementAPI.CreateBillingRefundRequests`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** | Organization ID | 
+**entitlementId** | **string** | Entitlement ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateBillingRefundRequestsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **data** | [**CreateBillingRefundRequestsRequest**](CreateBillingRefundRequestsRequest.md) | RequestBody | 
+
+### Return type
+
+[**[]OrmBillingRefundRequest**](OrmBillingRefundRequest.md)
+
+### Authorization
+
+[APIKeyAuth](../README.md#APIKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -616,6 +778,152 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetEntitlementPdf
+
+> string GetEntitlementPdf(ctx, orgId, entitlementId).Execute()
+
+get entitlement agreement PDF
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/sugerio/suger-sdk-go"
+)
+
+func main() {
+	orgId := "orgId_example" // string | Organization ID
+	entitlementId := "entitlementId_example" // string | Entitlement ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.EntitlementAPI.GetEntitlementPdf(context.Background(), orgId, entitlementId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `EntitlementAPI.GetEntitlementPdf``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetEntitlementPdf`: string
+	fmt.Fprintf(os.Stdout, "Response from `EntitlementAPI.GetEntitlementPdf`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** | Organization ID | 
+**entitlementId** | **string** | Entitlement ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetEntitlementPdfRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+**string**
+
+### Authorization
+
+[APIKeyAuth](../README.md#APIKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: text/plain
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetEntitlementRenewalDraftOffer
+
+> WorkloadOffer GetEntitlementRenewalDraftOffer(ctx, orgId, entitlementId).Execute()
+
+Get the draft renewal offer for an entitlement
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/sugerio/suger-sdk-go"
+)
+
+func main() {
+	orgId := "orgId_example" // string | Organization ID
+	entitlementId := "entitlementId_example" // string | Entitlement ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.EntitlementAPI.GetEntitlementRenewalDraftOffer(context.Background(), orgId, entitlementId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `EntitlementAPI.GetEntitlementRenewalDraftOffer``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetEntitlementRenewalDraftOffer`: WorkloadOffer
+	fmt.Fprintf(os.Stdout, "Response from `EntitlementAPI.GetEntitlementRenewalDraftOffer`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** | Organization ID | 
+**entitlementId** | **string** | Entitlement ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetEntitlementRenewalDraftOfferRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+[**WorkloadOffer**](WorkloadOffer.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## GetEntitlementTerm
 
 > WorkloadEntitlementTerm GetEntitlementTerm(ctx, orgId, entitlementId, entitlementTermId).Execute()
@@ -677,6 +985,243 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**WorkloadEntitlementTerm**](WorkloadEntitlementTerm.md)
+
+### Authorization
+
+[APIKeyAuth](../README.md#APIKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ListBillingRefundInvoices
+
+> []RefundableInvoice ListBillingRefundInvoices(ctx, orgId, entitlementId).AgreementId(agreementId).Execute()
+
+list refundable invoices
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/sugerio/suger-sdk-go"
+)
+
+func main() {
+	orgId := "orgId_example" // string | Organization ID
+	entitlementId := "entitlementId_example" // string | Entitlement ID
+	agreementId := "agreementId_example" // string | Billing term's marketplace agreement id; defaults to the current term (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.EntitlementAPI.ListBillingRefundInvoices(context.Background(), orgId, entitlementId).AgreementId(agreementId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `EntitlementAPI.ListBillingRefundInvoices``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ListBillingRefundInvoices`: []RefundableInvoice
+	fmt.Fprintf(os.Stdout, "Response from `EntitlementAPI.ListBillingRefundInvoices`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** | Organization ID | 
+**entitlementId** | **string** | Entitlement ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListBillingRefundInvoicesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **agreementId** | **string** | Billing term&#39;s marketplace agreement id; defaults to the current term | 
+
+### Return type
+
+[**[]RefundableInvoice**](RefundableInvoice.md)
+
+### Authorization
+
+[APIKeyAuth](../README.md#APIKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ListBillingRefundRequests
+
+> CrudListBaseResponseOrmBillingRefundRequest ListBillingRefundRequests(ctx, orgId, entitlementId).PageSize(pageSize).PageNumber(pageNumber).Q(q).S(s).Execute()
+
+list billing refund requests
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/sugerio/suger-sdk-go"
+)
+
+func main() {
+	orgId := "orgId_example" // string | Organization ID
+	entitlementId := "entitlementId_example" // string | Entitlement ID
+	pageSize := int32(56) // int32 | Number of items per page (default 20, max 200) (optional)
+	pageNumber := int32(56) // int32 | Page number (default 1) (optional)
+	q := "q_example" // string | LISP-style filter expression (e.g., '(= status \\ (optional)
+	s := "s_example" // string | Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,status:asc' or '-creation_time,status') (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.EntitlementAPI.ListBillingRefundRequests(context.Background(), orgId, entitlementId).PageSize(pageSize).PageNumber(pageNumber).Q(q).S(s).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `EntitlementAPI.ListBillingRefundRequests``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ListBillingRefundRequests`: CrudListBaseResponseOrmBillingRefundRequest
+	fmt.Fprintf(os.Stdout, "Response from `EntitlementAPI.ListBillingRefundRequests`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** | Organization ID | 
+**entitlementId** | **string** | Entitlement ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListBillingRefundRequestsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **pageSize** | **int32** | Number of items per page (default 20, max 200) | 
+ **pageNumber** | **int32** | Page number (default 1) | 
+ **q** | **string** | LISP-style filter expression (e.g., &#39;(&#x3D; status \\ | 
+ **s** | **string** | Sort fields: &#39;field:asc,field2:desc&#39; or &#39;-field,field2&#39; format (e.g., &#39;creation_time:desc,status:asc&#39; or &#39;-creation_time,status&#39;) | 
+
+### Return type
+
+[**CrudListBaseResponseOrmBillingRefundRequest**](CrudListBaseResponseOrmBillingRefundRequest.md)
+
+### Authorization
+
+[APIKeyAuth](../README.md#APIKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ListEntitlementCancellationRequests
+
+> CrudListBaseResponseOrmEntitlementCancellationRequest ListEntitlementCancellationRequests(ctx, orgId, entitlementId).PageSize(pageSize).PageNumber(pageNumber).Q(q).S(s).Execute()
+
+list entitlement cancellation requests
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/sugerio/suger-sdk-go"
+)
+
+func main() {
+	orgId := "orgId_example" // string | Organization ID
+	entitlementId := "entitlementId_example" // string | Entitlement ID
+	pageSize := int32(56) // int32 | Number of items per page (default 20, max 1000) (optional)
+	pageNumber := int32(56) // int32 | Page number (default 1) (optional)
+	q := "q_example" // string | LISP-style filter expression (e.g., '(= status \\ (optional)
+	s := "s_example" // string | Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'created_at:desc,status:asc') (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.EntitlementAPI.ListEntitlementCancellationRequests(context.Background(), orgId, entitlementId).PageSize(pageSize).PageNumber(pageNumber).Q(q).S(s).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `EntitlementAPI.ListEntitlementCancellationRequests``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ListEntitlementCancellationRequests`: CrudListBaseResponseOrmEntitlementCancellationRequest
+	fmt.Fprintf(os.Stdout, "Response from `EntitlementAPI.ListEntitlementCancellationRequests`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** | Organization ID | 
+**entitlementId** | **string** | Entitlement ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListEntitlementCancellationRequestsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **pageSize** | **int32** | Number of items per page (default 20, max 1000) | 
+ **pageNumber** | **int32** | Page number (default 1) | 
+ **q** | **string** | LISP-style filter expression (e.g., &#39;(&#x3D; status \\ | 
+ **s** | **string** | Sort fields: &#39;field:asc,field2:desc&#39; or &#39;-field,field2&#39; format (e.g., &#39;created_at:desc,status:asc&#39;) | 
+
+### Return type
+
+[**CrudListBaseResponseOrmEntitlementCancellationRequest**](CrudListBaseResponseOrmEntitlementCancellationRequest.md)
 
 ### Authorization
 
@@ -767,7 +1312,7 @@ Name | Type | Description  | Notes
 
 ## ListEntitlements
 
-> []WorkloadEntitlement ListEntitlements(ctx, orgId).Partner(partner).ProductId(productId).OfferId(offerId).BuyerId(buyerId).ExternalId(externalId).BuyerAccountId(buyerAccountId).Limit(limit).Offset(offset).Execute()
+> []WorkloadEntitlement ListEntitlements(ctx, orgId).Partner(partner).ProductId(productId).OfferId(offerId).BuyerId(buyerId).ExternalId(externalId).AwsAccountId(awsAccountId).HubspotDealId(hubspotDealId).SalesforceOpportunityId(salesforceOpportunityId).Dynamics365OpportunityId(dynamics365OpportunityId).Limit(limit).Offset(offset).Execute()
 
 list entitlements
 
@@ -792,13 +1337,16 @@ func main() {
 	offerId := "offerId_example" // string | filter by offerId (optional)
 	buyerId := "buyerId_example" // string | filter by buyerId (optional)
 	externalId := "externalId_example" // string | filter by externalId (optional)
-	buyerAccountId := "buyerAccountId_example" // string | filter by buyerAccountId is currently supported only for AWS (optional)
+	awsAccountId := "awsAccountId_example" // string | filter by awsAccountId of the entitlement buyer (optional)
+	hubspotDealId := "hubspotDealId_example" // string | filter by hubspotDealId (optional)
+	salesforceOpportunityId := "salesforceOpportunityId_example" // string | filter by salesforceOpportunityId (optional)
+	dynamics365OpportunityId := "dynamics365OpportunityId_example" // string | filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces) (optional)
 	limit := int32(56) // int32 | List pagination size, default 1000, max value is 1000 (optional)
 	offset := int32(56) // int32 | List pagination offset, default 0 (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.EntitlementAPI.ListEntitlements(context.Background(), orgId).Partner(partner).ProductId(productId).OfferId(offerId).BuyerId(buyerId).ExternalId(externalId).BuyerAccountId(buyerAccountId).Limit(limit).Offset(offset).Execute()
+	resp, r, err := apiClient.EntitlementAPI.ListEntitlements(context.Background(), orgId).Partner(partner).ProductId(productId).OfferId(offerId).BuyerId(buyerId).ExternalId(externalId).AwsAccountId(awsAccountId).HubspotDealId(hubspotDealId).SalesforceOpportunityId(salesforceOpportunityId).Dynamics365OpportunityId(dynamics365OpportunityId).Limit(limit).Offset(offset).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `EntitlementAPI.ListEntitlements``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -829,13 +1377,167 @@ Name | Type | Description  | Notes
  **offerId** | **string** | filter by offerId | 
  **buyerId** | **string** | filter by buyerId | 
  **externalId** | **string** | filter by externalId | 
- **buyerAccountId** | **string** | filter by buyerAccountId is currently supported only for AWS | 
+ **awsAccountId** | **string** | filter by awsAccountId of the entitlement buyer | 
+ **hubspotDealId** | **string** | filter by hubspotDealId | 
+ **salesforceOpportunityId** | **string** | filter by salesforceOpportunityId | 
+ **dynamics365OpportunityId** | **string** | filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces) | 
  **limit** | **int32** | List pagination size, default 1000, max value is 1000 | 
  **offset** | **int32** | List pagination offset, default 0 | 
 
 ### Return type
 
 [**[]WorkloadEntitlement**](WorkloadEntitlement.md)
+
+### Authorization
+
+[APIKeyAuth](../README.md#APIKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## OptOutEntitlementRenewal
+
+> WorkloadEntitlement OptOutEntitlementRenewal(ctx, orgId, entitlementId).Execute()
+
+Opt out of auto-renewal for an entitlement
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/sugerio/suger-sdk-go"
+)
+
+func main() {
+	orgId := "orgId_example" // string | Organization ID
+	entitlementId := "entitlementId_example" // string | Entitlement ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.EntitlementAPI.OptOutEntitlementRenewal(context.Background(), orgId, entitlementId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `EntitlementAPI.OptOutEntitlementRenewal``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `OptOutEntitlementRenewal`: WorkloadEntitlement
+	fmt.Fprintf(os.Stdout, "Response from `EntitlementAPI.OptOutEntitlementRenewal`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** | Organization ID | 
+**entitlementId** | **string** | Entitlement ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiOptOutEntitlementRenewalRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+[**WorkloadEntitlement**](WorkloadEntitlement.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## QueryEntitlements
+
+> CrudListBaseResponseOrmWorkloadEntitlement QueryEntitlements(ctx, orgId).PageSize(pageSize).PageNumber(pageNumber).Q(q).S(s).Execute()
+
+query entitlements
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/sugerio/suger-sdk-go"
+)
+
+func main() {
+	orgId := "orgId_example" // string | Organization ID
+	pageSize := int32(56) // int32 | Number of items per page (default 20, max 1000) (optional)
+	pageNumber := int32(56) // int32 | Page number (default 1) (optional)
+	q := "q_example" // string | LISP-style filter expression (e.g., '(= status \\ (optional)
+	s := "s_example" // string | Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,product_id:asc' or '-creation_time,product_id') (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.EntitlementAPI.QueryEntitlements(context.Background(), orgId).PageSize(pageSize).PageNumber(pageNumber).Q(q).S(s).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `EntitlementAPI.QueryEntitlements``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `QueryEntitlements`: CrudListBaseResponseOrmWorkloadEntitlement
+	fmt.Fprintf(os.Stdout, "Response from `EntitlementAPI.QueryEntitlements`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** | Organization ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiQueryEntitlementsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **pageSize** | **int32** | Number of items per page (default 20, max 1000) | 
+ **pageNumber** | **int32** | Page number (default 1) | 
+ **q** | **string** | LISP-style filter expression (e.g., &#39;(&#x3D; status \\ | 
+ **s** | **string** | Sort fields: &#39;field:asc,field2:desc&#39; or &#39;-field,field2&#39; format (e.g., &#39;creation_time:desc,product_id:asc&#39; or &#39;-creation_time,product_id&#39;) | 
+
+### Return type
+
+[**CrudListBaseResponseOrmWorkloadEntitlement**](CrudListBaseResponseOrmWorkloadEntitlement.md)
 
 ### Authorization
 
@@ -1097,7 +1799,7 @@ import (
 func main() {
 	orgId := "orgId_example" // string | Organization ID
 	entitlementId := "entitlementId_example" // string | Entitlement ID
-	data := *openapiclient.NewGithubComSugerioMarketplaceServicePkgLegacyRdsDbLibUpdateEntitlementNameParams() // GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibUpdateEntitlementNameParams | UpdateEntitlementNameParams
+	data := *openapiclient.NewLibUpdateEntitlementNameParams() // LibUpdateEntitlementNameParams | UpdateEntitlementNameParams
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1129,7 +1831,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **data** | [**GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibUpdateEntitlementNameParams**](GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibUpdateEntitlementNameParams.md) | UpdateEntitlementNameParams | 
+ **data** | [**LibUpdateEntitlementNameParams**](LibUpdateEntitlementNameParams.md) | UpdateEntitlementNameParams | 
 
 ### Return type
 
@@ -1292,6 +1994,81 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## WithdrawEntitlementCancellationRequest
+
+> OrmEntitlementCancellationRequest WithdrawEntitlementCancellationRequest(ctx, orgId, entitlementId).Data(data).Execute()
+
+withdraw entitlement cancellation request
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/sugerio/suger-sdk-go"
+)
+
+func main() {
+	orgId := "orgId_example" // string | Organization ID
+	entitlementId := "entitlementId_example" // string | Entitlement ID
+	data := *openapiclient.NewEntitlementCancellationRequestWithdraw() // EntitlementCancellationRequestWithdraw | Withdraw request body
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.EntitlementAPI.WithdrawEntitlementCancellationRequest(context.Background(), orgId, entitlementId).Data(data).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `EntitlementAPI.WithdrawEntitlementCancellationRequest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `WithdrawEntitlementCancellationRequest`: OrmEntitlementCancellationRequest
+	fmt.Fprintf(os.Stdout, "Response from `EntitlementAPI.WithdrawEntitlementCancellationRequest`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** | Organization ID | 
+**entitlementId** | **string** | Entitlement ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiWithdrawEntitlementCancellationRequestRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **data** | [**EntitlementCancellationRequestWithdraw**](EntitlementCancellationRequestWithdraw.md) | Withdraw request body | 
+
+### Return type
+
+[**OrmEntitlementCancellationRequest**](OrmEntitlementCancellationRequest.md)
+
+### Authorization
+
+[APIKeyAuth](../README.md#APIKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

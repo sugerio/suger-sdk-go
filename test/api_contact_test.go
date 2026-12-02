@@ -13,8 +13,8 @@ import (
 	"context"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	openapiclient "github.com/sugerio/suger-sdk-go"
 	"testing"
+	openapiclient "github.com/sugerio/suger-sdk-go"
 )
 
 func Test_suger_ContactAPIService(t *testing.T) {
@@ -24,7 +24,7 @@ func Test_suger_ContactAPIService(t *testing.T) {
 
 	t.Run("Test ContactAPIService AddContactToBuyer", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var buyerId string
@@ -40,7 +40,7 @@ func Test_suger_ContactAPIService(t *testing.T) {
 
 	t.Run("Test ContactAPIService AddContactToOffer", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var contactId string
@@ -56,7 +56,7 @@ func Test_suger_ContactAPIService(t *testing.T) {
 
 	t.Run("Test ContactAPIService BatchCreateContacts", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 
@@ -70,7 +70,7 @@ func Test_suger_ContactAPIService(t *testing.T) {
 
 	t.Run("Test ContactAPIService CreateContact", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 
@@ -84,7 +84,7 @@ func Test_suger_ContactAPIService(t *testing.T) {
 
 	t.Run("Test ContactAPIService GetContact", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var contactId string
@@ -97,13 +97,27 @@ func Test_suger_ContactAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ContactAPIService ListContactsByOrganization", func(t *testing.T) {
+	t.Run("Test ContactAPIService ListContacts", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 
-		resp, httpRes, err := apiClient.ContactAPI.ListContactsByOrganization(context.Background(), orgId).Execute()
+		resp, httpRes, err := apiClient.ContactAPI.ListContacts(context.Background(), orgId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ContactAPIService QueryContacts", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+
+		resp, httpRes, err := apiClient.ContactAPI.QueryContacts(context.Background(), orgId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -113,7 +127,7 @@ func Test_suger_ContactAPIService(t *testing.T) {
 
 	t.Run("Test ContactAPIService RemoveContactFromBuyer", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var buyerId string
@@ -129,7 +143,7 @@ func Test_suger_ContactAPIService(t *testing.T) {
 
 	t.Run("Test ContactAPIService RemoveContactFromOffer", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var contactId string
@@ -145,12 +159,27 @@ func Test_suger_ContactAPIService(t *testing.T) {
 
 	t.Run("Test ContactAPIService UpdateContact", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var contactId string
 
 		resp, httpRes, err := apiClient.ContactAPI.UpdateContact(context.Background(), orgId, contactId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ContactAPIService UpdateContactTags", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+		var contactId string
+
+		resp, httpRes, err := apiClient.ContactAPI.UpdateContactTags(context.Background(), orgId, contactId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

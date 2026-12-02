@@ -5,10 +5,10 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **BuyerId** | Pointer to **string** |  | [optional] 
-**EndDate** | Pointer to **string** | The end date of the entitlement. If it is null, the entitlement will ends based on the offer. If it is in the past, the entitlement will be created as CANCELLED status. | [optional] 
+**EndDate** | Pointer to **time.Time** | The end date of the entitlement. If it is null, the entitlement will ends based on the offer. If it is in the past, the entitlement will be created as CANCELLED status. | [optional] 
 **OfferId** | Pointer to **string** |  | [optional] 
 **OrganizationId** | Pointer to **string** |  | [optional] 
-**StartDate** | Pointer to **string** | The start date of the entitlement. If it is null, the entitlement starts immediately. It can be in the future or in the past. | [optional] 
+**StartDate** | Pointer to **time.Time** | The start date of the entitlement. If it is null, the entitlement starts immediately. It can be in the future or in the past. | [optional] 
 
 ## Methods
 
@@ -56,20 +56,20 @@ HasBuyerId returns a boolean if a field has been set.
 
 ### GetEndDate
 
-`func (o *CreateEntitlementParams) GetEndDate() string`
+`func (o *CreateEntitlementParams) GetEndDate() time.Time`
 
 GetEndDate returns the EndDate field if non-nil, zero value otherwise.
 
 ### GetEndDateOk
 
-`func (o *CreateEntitlementParams) GetEndDateOk() (*string, bool)`
+`func (o *CreateEntitlementParams) GetEndDateOk() (*time.Time, bool)`
 
 GetEndDateOk returns a tuple with the EndDate field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetEndDate
 
-`func (o *CreateEntitlementParams) SetEndDate(v string)`
+`func (o *CreateEntitlementParams) SetEndDate(v time.Time)`
 
 SetEndDate sets EndDate field to given value.
 
@@ -131,20 +131,20 @@ HasOrganizationId returns a boolean if a field has been set.
 
 ### GetStartDate
 
-`func (o *CreateEntitlementParams) GetStartDate() string`
+`func (o *CreateEntitlementParams) GetStartDate() time.Time`
 
 GetStartDate returns the StartDate field if non-nil, zero value otherwise.
 
 ### GetStartDateOk
 
-`func (o *CreateEntitlementParams) GetStartDateOk() (*string, bool)`
+`func (o *CreateEntitlementParams) GetStartDateOk() (*time.Time, bool)`
 
 GetStartDateOk returns a tuple with the StartDate field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStartDate
 
-`func (o *CreateEntitlementParams) SetStartDate(v string)`
+`func (o *CreateEntitlementParams) SetStartDate(v time.Time)`
 
 SetStartDate sets StartDate field to given value.
 

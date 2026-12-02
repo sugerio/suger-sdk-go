@@ -9,7 +9,8 @@ Name | Type | Description | Notes
 **Duration** | Pointer to **string** | ISO 8601 duration format. For example, \&quot;P12M\&quot; represents 12 months. | [optional] 
 **Grants** | Pointer to [**[]AwsMarketplaceCppoOpportunityUpfrontPriceGrant**](AwsMarketplaceCppoOpportunityUpfrontPriceGrant.md) |  | [optional] 
 **Id** | Pointer to **string** |  | [optional] 
-**MaximumAgreementStartDate** | Pointer to **string** |  | [optional] 
+**MaximumAgreementStartDate** | Pointer to **time.Time** |  | [optional] 
+**PaymentDuePeriod** | Pointer to **string** | For ResaleNetPaymentTerm | [optional] 
 **PositiveTargeting** | Pointer to [**AwsMarketplaceCppoOpportunityPositiveTargeting**](AwsMarketplaceCppoOpportunityPositiveTargeting.md) |  | [optional] 
 **Price** | Pointer to **string** | For ResaleFixedUpfrontPricingTerm | [optional] 
 **RateCards** | Pointer to [**[]AwsMarketplaceCatalogPricingTermRateCard**](AwsMarketplaceCatalogPricingTermRateCard.md) |  | [optional] 
@@ -162,20 +163,20 @@ HasId returns a boolean if a field has been set.
 
 ### GetMaximumAgreementStartDate
 
-`func (o *AwsMarketplaceCppoOpportunityTerm) GetMaximumAgreementStartDate() string`
+`func (o *AwsMarketplaceCppoOpportunityTerm) GetMaximumAgreementStartDate() time.Time`
 
 GetMaximumAgreementStartDate returns the MaximumAgreementStartDate field if non-nil, zero value otherwise.
 
 ### GetMaximumAgreementStartDateOk
 
-`func (o *AwsMarketplaceCppoOpportunityTerm) GetMaximumAgreementStartDateOk() (*string, bool)`
+`func (o *AwsMarketplaceCppoOpportunityTerm) GetMaximumAgreementStartDateOk() (*time.Time, bool)`
 
 GetMaximumAgreementStartDateOk returns a tuple with the MaximumAgreementStartDate field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMaximumAgreementStartDate
 
-`func (o *AwsMarketplaceCppoOpportunityTerm) SetMaximumAgreementStartDate(v string)`
+`func (o *AwsMarketplaceCppoOpportunityTerm) SetMaximumAgreementStartDate(v time.Time)`
 
 SetMaximumAgreementStartDate sets MaximumAgreementStartDate field to given value.
 
@@ -184,6 +185,31 @@ SetMaximumAgreementStartDate sets MaximumAgreementStartDate field to given value
 `func (o *AwsMarketplaceCppoOpportunityTerm) HasMaximumAgreementStartDate() bool`
 
 HasMaximumAgreementStartDate returns a boolean if a field has been set.
+
+### GetPaymentDuePeriod
+
+`func (o *AwsMarketplaceCppoOpportunityTerm) GetPaymentDuePeriod() string`
+
+GetPaymentDuePeriod returns the PaymentDuePeriod field if non-nil, zero value otherwise.
+
+### GetPaymentDuePeriodOk
+
+`func (o *AwsMarketplaceCppoOpportunityTerm) GetPaymentDuePeriodOk() (*string, bool)`
+
+GetPaymentDuePeriodOk returns a tuple with the PaymentDuePeriod field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPaymentDuePeriod
+
+`func (o *AwsMarketplaceCppoOpportunityTerm) SetPaymentDuePeriod(v string)`
+
+SetPaymentDuePeriod sets PaymentDuePeriod field to given value.
+
+### HasPaymentDuePeriod
+
+`func (o *AwsMarketplaceCppoOpportunityTerm) HasPaymentDuePeriod() bool`
+
+HasPaymentDuePeriod returns a boolean if a field has been set.
 
 ### GetPositiveTargeting
 

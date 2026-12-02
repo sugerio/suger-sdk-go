@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **OneTimeCredit** | Pointer to [**GcpPriceValue**](GcpPriceValue.md) | The one time credit in amount of money | [optional] 
 **Overage** | Pointer to [**GcpMarketplacePrivateOfferPriceModelOverage**](GcpMarketplacePrivateOfferPriceModelOverage.md) |  | [optional] 
 **Payg** | Pointer to [**GcpMarketplacePrivateOfferPriceModelPayg**](GcpMarketplacePrivateOfferPriceModelPayg.md) | Pay as you go. | [optional] 
-**PreviousCreditBalancePolicy** | Pointer to **string** | such as \&quot;PREVIOUS_CREDIT_BALANCE_POLICY_UNSPECIFIED\&quot; | [optional] 
+**PreviousCreditBalancePolicy** | Pointer to [**GcpPreviousCreditBalancePolicy**](GcpPreviousCreditBalancePolicy.md) | What happens to the unused commitment balance and free credit carried from the prior installment when this one starts. | [optional] 
 
 ## Methods
 
@@ -183,20 +183,20 @@ HasPayg returns a boolean if a field has been set.
 
 ### GetPreviousCreditBalancePolicy
 
-`func (o *GcpMarketplacePrivateOfferPriceModel) GetPreviousCreditBalancePolicy() string`
+`func (o *GcpMarketplacePrivateOfferPriceModel) GetPreviousCreditBalancePolicy() GcpPreviousCreditBalancePolicy`
 
 GetPreviousCreditBalancePolicy returns the PreviousCreditBalancePolicy field if non-nil, zero value otherwise.
 
 ### GetPreviousCreditBalancePolicyOk
 
-`func (o *GcpMarketplacePrivateOfferPriceModel) GetPreviousCreditBalancePolicyOk() (*string, bool)`
+`func (o *GcpMarketplacePrivateOfferPriceModel) GetPreviousCreditBalancePolicyOk() (*GcpPreviousCreditBalancePolicy, bool)`
 
 GetPreviousCreditBalancePolicyOk returns a tuple with the PreviousCreditBalancePolicy field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPreviousCreditBalancePolicy
 
-`func (o *GcpMarketplacePrivateOfferPriceModel) SetPreviousCreditBalancePolicy(v string)`
+`func (o *GcpMarketplacePrivateOfferPriceModel) SetPreviousCreditBalancePolicy(v GcpPreviousCreditBalancePolicy)`
 
 SetPreviousCreditBalancePolicy sets PreviousCreditBalancePolicy field to given value.
 

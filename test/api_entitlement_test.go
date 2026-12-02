@@ -13,8 +13,8 @@ import (
 	"context"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	openapiclient "github.com/sugerio/suger-sdk-go"
 	"testing"
+	openapiclient "github.com/sugerio/suger-sdk-go"
 )
 
 func Test_suger_EntitlementAPIService(t *testing.T) {
@@ -24,7 +24,7 @@ func Test_suger_EntitlementAPIService(t *testing.T) {
 
 	t.Run("Test EntitlementAPIService AddEntitlementCredit", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var entitlementId string
@@ -37,9 +37,24 @@ func Test_suger_EntitlementAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test EntitlementAPIService AdjustEntitlementRenewalUplift", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+		var entitlementId string
+
+		resp, httpRes, err := apiClient.EntitlementAPI.AdjustEntitlementRenewalUplift(context.Background(), orgId, entitlementId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test EntitlementAPIService ApplyAddonToEntitlement", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var entitlementId string
@@ -54,7 +69,7 @@ func Test_suger_EntitlementAPIService(t *testing.T) {
 
 	t.Run("Test EntitlementAPIService ApproveEntitlement", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var entitlementId string
@@ -69,7 +84,7 @@ func Test_suger_EntitlementAPIService(t *testing.T) {
 
 	t.Run("Test EntitlementAPIService CancelEntitlement", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var entitlementId string
@@ -82,9 +97,24 @@ func Test_suger_EntitlementAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test EntitlementAPIService CreateBillingRefundRequests", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+		var entitlementId string
+
+		resp, httpRes, err := apiClient.EntitlementAPI.CreateBillingRefundRequests(context.Background(), orgId, entitlementId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test EntitlementAPIService CreateEntitlement", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 
@@ -98,7 +128,7 @@ func Test_suger_EntitlementAPIService(t *testing.T) {
 
 	t.Run("Test EntitlementAPIService DeleteEntitlementTerm", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var entitlementId string
@@ -114,7 +144,7 @@ func Test_suger_EntitlementAPIService(t *testing.T) {
 
 	t.Run("Test EntitlementAPIService DivideEntitlementCommit", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var entitlementId string
@@ -129,7 +159,7 @@ func Test_suger_EntitlementAPIService(t *testing.T) {
 
 	t.Run("Test EntitlementAPIService GetEntitlement", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var entitlementId string
@@ -142,9 +172,39 @@ func Test_suger_EntitlementAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test EntitlementAPIService GetEntitlementPdf", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+		var entitlementId string
+
+		resp, httpRes, err := apiClient.EntitlementAPI.GetEntitlementPdf(context.Background(), orgId, entitlementId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test EntitlementAPIService GetEntitlementRenewalDraftOffer", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+		var entitlementId string
+
+		resp, httpRes, err := apiClient.EntitlementAPI.GetEntitlementRenewalDraftOffer(context.Background(), orgId, entitlementId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test EntitlementAPIService GetEntitlementTerm", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var entitlementId string
@@ -158,9 +218,54 @@ func Test_suger_EntitlementAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test EntitlementAPIService ListBillingRefundInvoices", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+		var entitlementId string
+
+		resp, httpRes, err := apiClient.EntitlementAPI.ListBillingRefundInvoices(context.Background(), orgId, entitlementId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test EntitlementAPIService ListBillingRefundRequests", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+		var entitlementId string
+
+		resp, httpRes, err := apiClient.EntitlementAPI.ListBillingRefundRequests(context.Background(), orgId, entitlementId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test EntitlementAPIService ListEntitlementCancellationRequests", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+		var entitlementId string
+
+		resp, httpRes, err := apiClient.EntitlementAPI.ListEntitlementCancellationRequests(context.Background(), orgId, entitlementId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test EntitlementAPIService ListEntitlementTerms", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var entitlementId string
@@ -175,7 +280,7 @@ func Test_suger_EntitlementAPIService(t *testing.T) {
 
 	t.Run("Test EntitlementAPIService ListEntitlements", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 
@@ -187,9 +292,38 @@ func Test_suger_EntitlementAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test EntitlementAPIService OptOutEntitlementRenewal", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+		var entitlementId string
+
+		resp, httpRes, err := apiClient.EntitlementAPI.OptOutEntitlementRenewal(context.Background(), orgId, entitlementId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test EntitlementAPIService QueryEntitlements", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+
+		resp, httpRes, err := apiClient.EntitlementAPI.QueryEntitlements(context.Background(), orgId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test EntitlementAPIService ScheduleEntitlementCancellation", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var entitlementId string
@@ -204,7 +338,7 @@ func Test_suger_EntitlementAPIService(t *testing.T) {
 
 	t.Run("Test EntitlementAPIService UnscheduleEntitlementCancellation", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var entitlementId string
@@ -219,7 +353,7 @@ func Test_suger_EntitlementAPIService(t *testing.T) {
 
 	t.Run("Test EntitlementAPIService UpdateEntitlementMetaInfo", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var entitlementId string
@@ -234,7 +368,7 @@ func Test_suger_EntitlementAPIService(t *testing.T) {
 
 	t.Run("Test EntitlementAPIService UpdateEntitlementName", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var entitlementId string
@@ -247,14 +381,44 @@ func Test_suger_EntitlementAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test EntitlementAPIService UpdateEntitlementPriceModel", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+		var entitlementId string
+
+		resp, httpRes, err := apiClient.EntitlementAPI.UpdateEntitlementPriceModel(context.Background(), orgId, entitlementId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test EntitlementAPIService UpdateEntitlementSeat", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var entitlementId string
 
 		resp, httpRes, err := apiClient.EntitlementAPI.UpdateEntitlementSeat(context.Background(), orgId, entitlementId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test EntitlementAPIService WithdrawEntitlementCancellationRequest", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+		var entitlementId string
+
+		resp, httpRes, err := apiClient.EntitlementAPI.WithdrawEntitlementCancellationRequest(context.Background(), orgId, entitlementId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

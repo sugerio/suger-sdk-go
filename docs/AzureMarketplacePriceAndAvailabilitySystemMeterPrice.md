@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Price** | Pointer to **float32** | default 0 | [optional] 
+**Price** | Pointer to **float32** | Monthly USD price per billing unit. Only one of Price or Prices should be set. | [optional] 
 **PriceInputOption** | Pointer to **string** |  | [optional] 
-**Prices** | Pointer to [**[]AzureMarketplacePrice**](AzureMarketplacePrice.md) |  | [optional] 
+**Prices** | Pointer to [**[]AzureMarketplacePrice**](AzureMarketplacePrice.md) | Only set for perMarket pricing. minItems: 1 when present. | [optional] 
 
 ## Methods
 

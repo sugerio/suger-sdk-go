@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**BuyerQuantityConfigurable** | Pointer to **bool** | Whether the buyer must choose the quantity when accepting the offer. | [optional] 
 **Category** | Pointer to **string** |  | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
 **IsUserCreated** | Pointer to **bool** | Whether this commit dimension is newly created by user, when creating AWS Marketplace Contract private offer. | [optional] 
@@ -15,7 +16,7 @@ Name | Type | Description | Notes
 **Quantity** | Pointer to **int32** | The quantity of this commit. | [optional] 
 **Rate** | Pointer to **float32** | The commit amount. For GCP, it is monthly commitment. | [optional] 
 **Term** | Pointer to **string** | The term of the commit amount. It is used for front-end display only. | [optional] 
-**TermEndTime** | Pointer to **string** | The end time of the commit term. | [optional] 
+**TermEndTime** | Pointer to **time.Time** | The end time of the commit term. | [optional] 
 **TimeUnit** | Pointer to [**TimeUnit**](TimeUnit.md) | The term unit for the commit amount. | [optional] 
 **Type** | Pointer to [**CommitDimensionType**](CommitDimensionType.md) | The type of the commit dimension. Applicable only to Azure Marketplace. | [optional] 
 **Types** | Pointer to **[]string** | These indicate whether the dimension covers metering, entitlement, or support for external metering | [optional] 
@@ -38,6 +39,31 @@ will change when the set of required properties is changed
 NewCommitDimensionWithDefaults instantiates a new CommitDimension object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetBuyerQuantityConfigurable
+
+`func (o *CommitDimension) GetBuyerQuantityConfigurable() bool`
+
+GetBuyerQuantityConfigurable returns the BuyerQuantityConfigurable field if non-nil, zero value otherwise.
+
+### GetBuyerQuantityConfigurableOk
+
+`func (o *CommitDimension) GetBuyerQuantityConfigurableOk() (*bool, bool)`
+
+GetBuyerQuantityConfigurableOk returns a tuple with the BuyerQuantityConfigurable field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBuyerQuantityConfigurable
+
+`func (o *CommitDimension) SetBuyerQuantityConfigurable(v bool)`
+
+SetBuyerQuantityConfigurable sets BuyerQuantityConfigurable field to given value.
+
+### HasBuyerQuantityConfigurable
+
+`func (o *CommitDimension) HasBuyerQuantityConfigurable() bool`
+
+HasBuyerQuantityConfigurable returns a boolean if a field has been set.
 
 ### GetCategory
 
@@ -316,20 +342,20 @@ HasTerm returns a boolean if a field has been set.
 
 ### GetTermEndTime
 
-`func (o *CommitDimension) GetTermEndTime() string`
+`func (o *CommitDimension) GetTermEndTime() time.Time`
 
 GetTermEndTime returns the TermEndTime field if non-nil, zero value otherwise.
 
 ### GetTermEndTimeOk
 
-`func (o *CommitDimension) GetTermEndTimeOk() (*string, bool)`
+`func (o *CommitDimension) GetTermEndTimeOk() (*time.Time, bool)`
 
 GetTermEndTimeOk returns a tuple with the TermEndTime field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTermEndTime
 
-`func (o *CommitDimension) SetTermEndTime(v string)`
+`func (o *CommitDimension) SetTermEndTime(v time.Time)`
 
 SetTermEndTime sets TermEndTime field to given value.
 

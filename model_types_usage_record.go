@@ -20,13 +20,17 @@ var _ MappedNullable = &TypesUsageRecord{}
 
 // TypesUsageRecord struct for TypesUsageRecord
 type TypesUsageRecord struct {
-	// The CustomerIdentifier is obtained through the ResolveCustomer operation and represents an individual buyer in your application.  This member is required.
+	// The CustomerAWSAccountId parameter specifies the AWS account ID of the buyer.  For existing integrations, to access your CustomerIdentifier to CustomerAWSAccountId mapping, see [Account Feeds].  [Account Feeds]: https://docs.aws.amazon.com/marketplace/latest/userguide/data-feed-account.html
+	CustomerAWSAccountId *string `json:"customerAWSAccountId,omitempty"`
+	// The CustomerIdentifier is obtained through the ResolveCustomer operation and represents an individual buyer in your application.
 	CustomerIdentifier *string `json:"customerIdentifier,omitempty"`
-	// During the process of registering a product on AWS Marketplace, dimensions are specified. These represent different units of value in your application.  This member is required.
+	// During the process of registering a product on Amazon Web Services Marketplace, dimensions are specified. These represent different units of value in your application.  This member is required.
 	Dimension *string `json:"dimension,omitempty"`
+	// The LicenseArn is a unique identifier for a specific granted license. These are used for software purchased through Amazon Web Services Marketplace.  To access your CustomerAWSAccountId and LicenseArn mapping, visit [Agreements Feeds].  [Agreements Feeds]: https://docs.aws.amazon.com/marketplace/latest/userguide/data-feed-agreements.html
+	LicenseArn *string `json:"licenseArn,omitempty"`
 	// The quantity of usage consumed by the customer for the given dimension and time. Defaults to 0 if not specified.
 	Quantity *int32 `json:"quantity,omitempty"`
-	// Timestamp, in UTC, for which the usage is being reported. Your application can meter usage for up to one hour in the past. Make sure the timestamp value is not before the start of the software usage.  This member is required.
+	// Timestamp, in UTC, for which the usage is being reported.  Your application can meter usage for up to six hours in the past. Make sure the timestamp value is not before the start of the software usage.  This member is required.
 	Timestamp *string `json:"timestamp,omitempty"`
 	// The set of UsageAllocations to submit. The sum of all UsageAllocation quantities must equal the Quantity of the UsageRecord .
 	UsageAllocations []TypesUsageAllocation `json:"usageAllocations,omitempty"`
@@ -47,6 +51,38 @@ func NewTypesUsageRecord() *TypesUsageRecord {
 func NewTypesUsageRecordWithDefaults() *TypesUsageRecord {
 	this := TypesUsageRecord{}
 	return &this
+}
+
+// GetCustomerAWSAccountId returns the CustomerAWSAccountId field value if set, zero value otherwise.
+func (o *TypesUsageRecord) GetCustomerAWSAccountId() string {
+	if o == nil || IsNil(o.CustomerAWSAccountId) {
+		var ret string
+		return ret
+	}
+	return *o.CustomerAWSAccountId
+}
+
+// GetCustomerAWSAccountIdOk returns a tuple with the CustomerAWSAccountId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TypesUsageRecord) GetCustomerAWSAccountIdOk() (*string, bool) {
+	if o == nil || IsNil(o.CustomerAWSAccountId) {
+		return nil, false
+	}
+	return o.CustomerAWSAccountId, true
+}
+
+// HasCustomerAWSAccountId returns a boolean if a field has been set.
+func (o *TypesUsageRecord) HasCustomerAWSAccountId() bool {
+	if o != nil && !IsNil(o.CustomerAWSAccountId) {
+		return true
+	}
+
+	return false
+}
+
+// SetCustomerAWSAccountId gets a reference to the given string and assigns it to the CustomerAWSAccountId field.
+func (o *TypesUsageRecord) SetCustomerAWSAccountId(v string) {
+	o.CustomerAWSAccountId = &v
 }
 
 // GetCustomerIdentifier returns the CustomerIdentifier field value if set, zero value otherwise.
@@ -111,6 +147,38 @@ func (o *TypesUsageRecord) HasDimension() bool {
 // SetDimension gets a reference to the given string and assigns it to the Dimension field.
 func (o *TypesUsageRecord) SetDimension(v string) {
 	o.Dimension = &v
+}
+
+// GetLicenseArn returns the LicenseArn field value if set, zero value otherwise.
+func (o *TypesUsageRecord) GetLicenseArn() string {
+	if o == nil || IsNil(o.LicenseArn) {
+		var ret string
+		return ret
+	}
+	return *o.LicenseArn
+}
+
+// GetLicenseArnOk returns a tuple with the LicenseArn field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TypesUsageRecord) GetLicenseArnOk() (*string, bool) {
+	if o == nil || IsNil(o.LicenseArn) {
+		return nil, false
+	}
+	return o.LicenseArn, true
+}
+
+// HasLicenseArn returns a boolean if a field has been set.
+func (o *TypesUsageRecord) HasLicenseArn() bool {
+	if o != nil && !IsNil(o.LicenseArn) {
+		return true
+	}
+
+	return false
+}
+
+// SetLicenseArn gets a reference to the given string and assigns it to the LicenseArn field.
+func (o *TypesUsageRecord) SetLicenseArn(v string) {
+	o.LicenseArn = &v
 }
 
 // GetQuantity returns the Quantity field value if set, zero value otherwise.
@@ -219,11 +287,17 @@ func (o TypesUsageRecord) MarshalJSON() ([]byte, error) {
 
 func (o TypesUsageRecord) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.CustomerAWSAccountId) {
+		toSerialize["customerAWSAccountId"] = o.CustomerAWSAccountId
+	}
 	if !IsNil(o.CustomerIdentifier) {
 		toSerialize["customerIdentifier"] = o.CustomerIdentifier
 	}
 	if !IsNil(o.Dimension) {
 		toSerialize["dimension"] = o.Dimension
+	}
+	if !IsNil(o.LicenseArn) {
+		toSerialize["licenseArn"] = o.LicenseArn
 	}
 	if !IsNil(o.Quantity) {
 		toSerialize["quantity"] = o.Quantity

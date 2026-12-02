@@ -20,6 +20,7 @@ import (
 	"strings"
 )
 
+
 // APIAPIService APIAPI service
 type APIAPIService service
 
@@ -30,7 +31,7 @@ type ApiGetApiClientRequest struct {
 	apiClientId string
 }
 
-func (r ApiGetApiClientRequest) Execute() (*GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient, *http.Response, error) {
+func (r ApiGetApiClientRequest) Execute() (*LibIdentityApiClient, *http.Response, error) {
 	return r.ApiService.GetApiClientExecute(r)
 }
 
@@ -54,13 +55,13 @@ func (a *APIAPIService) GetApiClient(ctx context.Context, orgId string, apiClien
 }
 
 // Execute executes the request
-//  @return GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient
-func (a *APIAPIService) GetApiClientExecute(r ApiGetApiClientRequest) (*GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient, *http.Response, error) {
+//  @return LibIdentityApiClient
+func (a *APIAPIService) GetApiClientExecute(r ApiGetApiClientRequest) (*LibIdentityApiClient, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient
+		localVarReturnValue  *LibIdentityApiClient
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APIAPIService.GetApiClient")
@@ -171,7 +172,7 @@ type ApiListApiClientsRequest struct {
 	orgId string
 }
 
-func (r ApiListApiClientsRequest) Execute() ([]GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient, *http.Response, error) {
+func (r ApiListApiClientsRequest) Execute() ([]LibIdentityApiClient, *http.Response, error) {
 	return r.ApiService.ListApiClientsExecute(r)
 }
 
@@ -193,13 +194,13 @@ func (a *APIAPIService) ListApiClients(ctx context.Context, orgId string) ApiLis
 }
 
 // Execute executes the request
-//  @return []GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient
-func (a *APIAPIService) ListApiClientsExecute(r ApiListApiClientsRequest) ([]GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient, *http.Response, error) {
+//  @return []LibIdentityApiClient
+func (a *APIAPIService) ListApiClientsExecute(r ApiListApiClientsRequest) ([]LibIdentityApiClient, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  []GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient
+		localVarReturnValue  []LibIdentityApiClient
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APIAPIService.ListApiClients")

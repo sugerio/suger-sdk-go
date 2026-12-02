@@ -13,8 +13,8 @@ import (
 	"context"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	openapiclient "github.com/sugerio/suger-sdk-go"
 	"testing"
+	openapiclient "github.com/sugerio/suger-sdk-go"
 )
 
 func Test_suger_NotificationAPIService(t *testing.T) {
@@ -22,9 +22,23 @@ func Test_suger_NotificationAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
+	t.Run("Test NotificationAPIService GetNotificationConfigInfo", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+
+		resp, httpRes, err := apiClient.NotificationAPI.GetNotificationConfigInfo(context.Background(), orgId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test NotificationAPIService GetNotificationMessage", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var notificationMessageId string
@@ -39,7 +53,7 @@ func Test_suger_NotificationAPIService(t *testing.T) {
 
 	t.Run("Test NotificationAPIService ListNotificationEvents", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 
@@ -53,7 +67,7 @@ func Test_suger_NotificationAPIService(t *testing.T) {
 
 	t.Run("Test NotificationAPIService ListNotificationEventsByEntity", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var entityType string
@@ -69,11 +83,25 @@ func Test_suger_NotificationAPIService(t *testing.T) {
 
 	t.Run("Test NotificationAPIService ListNotificationMessages", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 
 		resp, httpRes, err := apiClient.NotificationAPI.ListNotificationMessages(context.Background(), orgId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NotificationAPIService UpdateNotificationConfigInfo", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+
+		resp, httpRes, err := apiClient.NotificationAPI.UpdateNotificationConfigInfo(context.Background(), orgId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

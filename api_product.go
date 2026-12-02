@@ -44,7 +44,7 @@ func (r ApiCreateOrUpdateDraftProductRequest) Execute() (*WorkloadProduct, *http
 /*
 CreateOrUpdateDraftProduct create or update draft product
 
-Create a new draft product or update the existing draft product. When updating draft product, the product.ID is required.
+Create a new draft product or update the existing draft product. When updating draft product, the product.ID is required. For Azure products, put all product data in info.azureProductResource. Do not send info.azureProduct (legacy format); a payload with only info.azureProduct is rejected with 400.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId Organization ID
@@ -194,7 +194,7 @@ func (r ApiCreateProductRequest) Execute() (*WorkloadProduct, *http.Response, er
 /*
 CreateProduct create product
 
-create a new product in the marketplace
+create a new product in the marketplace. For Azure products, put all product data in info.azureProductResource. Do not send info.azureProduct (legacy format); a payload with only info.azureProduct is rejected with 400.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId Organization ID
@@ -482,6 +482,13 @@ type ApiGetProductRequest struct {
 	ApiService *ProductAPIService
 	orgId string
 	productId string
+	view *string
+}
+
+// Response format: &#39;lite&#39; or &#39;full&#39; (default: full). &#39;lite&#39; drops Info.Dimensions, which can be several MB for an aggregator-shaped product (e.g. a bundle with thousands of GCP metering dimensions). It also skips the optional AWS publish lookup. Full Limited AWS SaaS responses enrich info.pendingSubmission using a 1-minute cache and a 30-second lookup deadline; lookup failures omit this optional metadata.
+func (r ApiGetProductRequest) View(view string) ApiGetProductRequest {
+	r.view = &view
+	return r
 }
 
 func (r ApiGetProductRequest) Execute() (*WorkloadProduct, *http.Response, error) {
@@ -530,6 +537,9 @@ func (a *ProductAPIService) GetProductExecute(r ApiGetProductRequest) (*Workload
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.view != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "view", r.view, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -790,9 +800,16 @@ type ApiListProductsRequest struct {
 	partner *string
 	limit *int32
 	offset *int32
+	view *string
+	forCreateOffer *bool
+	salesforceOpportunityId *string
+	salesforceQuoteId *string
+	hubspotDealId *string
+	dynamics365OpportunityId *string
+	listProductFilterScript *string
 }
 
-// filter by partner
+// Filter by partner
 func (r ApiListProductsRequest) Partner(partner string) ApiListProductsRequest {
 	r.partner = &partner
 	return r
@@ -810,6 +827,48 @@ func (r ApiListProductsRequest) Offset(offset int32) ApiListProductsRequest {
 	return r
 }
 
+// Response format: &#39;lite&#39; or &#39;full&#39; (default: full). &#39;lite&#39; excludes info/metaInfo fields.
+func (r ApiListProductsRequest) View(view string) ApiListProductsRequest {
+	r.view = &view
+	return r
+}
+
+// Enable product filtering for create offer purpose
+func (r ApiListProductsRequest) ForCreateOffer(forCreateOffer bool) ApiListProductsRequest {
+	r.forCreateOffer = &forCreateOffer
+	return r
+}
+
+// Salesforce Opportunity ID for product filtering (used with forCreateOffer&#x3D;true)
+func (r ApiListProductsRequest) SalesforceOpportunityId(salesforceOpportunityId string) ApiListProductsRequest {
+	r.salesforceOpportunityId = &salesforceOpportunityId
+	return r
+}
+
+// Salesforce Quote ID for product filtering (used with forCreateOffer&#x3D;true)
+func (r ApiListProductsRequest) SalesforceQuoteId(salesforceQuoteId string) ApiListProductsRequest {
+	r.salesforceQuoteId = &salesforceQuoteId
+	return r
+}
+
+// HubSpot Deal ID for product filtering (used with forCreateOffer&#x3D;true)
+func (r ApiListProductsRequest) HubspotDealId(hubspotDealId string) ApiListProductsRequest {
+	r.hubspotDealId = &hubspotDealId
+	return r
+}
+
+// Microsoft Dynamics 365 Opportunity GUID for product filtering (used with forCreateOffer&#x3D;true)
+func (r ApiListProductsRequest) Dynamics365OpportunityId(dynamics365OpportunityId string) ApiListProductsRequest {
+	r.dynamics365OpportunityId = &dynamics365OpportunityId
+	return r
+}
+
+// Admin only, with forCreateOffer&#x3D;true: preview this unsaved List Products Filter script; the saved one is not used for this request. Preview does not fall back: a script that matches nothing returns [] and a script that throws or sets a non-string-array productIds returns 400 with the JavaScript error. The URL-encoded script must fit the 16 KB request-line-plus-headers limit.
+func (r ApiListProductsRequest) ListProductFilterScript(listProductFilterScript string) ApiListProductsRequest {
+	r.listProductFilterScript = &listProductFilterScript
+	return r
+}
+
 func (r ApiListProductsRequest) Execute() ([]WorkloadProduct, *http.Response, error) {
 	return r.ApiService.ListProductsExecute(r)
 }
@@ -817,7 +876,7 @@ func (r ApiListProductsRequest) Execute() ([]WorkloadProduct, *http.Response, er
 /*
 ListProducts list products
 
-list all products under the given organization
+List products under the given organization. NOTE: limit defaults to 100 (max 1000) — always pass one, and a single call returns at most one page, never the whole catalogue. Use QueryProducts when you need to select fields, sort, or filter: this endpoint returns whole records in no particular order.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId Organization ID
@@ -861,6 +920,27 @@ func (a *ProductAPIService) ListProductsExecute(r ApiListProductsRequest) ([]Wor
 	}
 	if r.offset != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "offset", r.offset, "form", "")
+	}
+	if r.view != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "view", r.view, "form", "")
+	}
+	if r.forCreateOffer != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "forCreateOffer", r.forCreateOffer, "form", "")
+	}
+	if r.salesforceOpportunityId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "salesforceOpportunityId", r.salesforceOpportunityId, "form", "")
+	}
+	if r.salesforceQuoteId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "salesforceQuoteId", r.salesforceQuoteId, "form", "")
+	}
+	if r.hubspotDealId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hubspotDealId", r.hubspotDealId, "form", "")
+	}
+	if r.dynamics365OpportunityId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "dynamics365OpportunityId", r.dynamics365OpportunityId, "form", "")
+	}
+	if r.listProductFilterScript != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "listProductFilterScript", r.listProductFilterScript, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -926,7 +1006,40 @@ func (a *ProductAPIService) ListProductsExecute(r ApiListProductsRequest) ([]Wor
 					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v string
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v string
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
 		if localVarHTTPResponse.StatusCode == 500 {
+			var v string
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 503 {
 			var v string
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -965,7 +1078,7 @@ func (r ApiListProductsByPartnerRequest) Execute() ([]WorkloadProduct, *http.Res
 /*
 ListProductsByPartner list products by partner
 
-list all products under the given organization and cloud partner
+List all products under the given organization and cloud partner. Returns every matching product with every field and takes NO pagination. Use QueryProducts with q=(= partner "AZURE") and page_size — the partner filter is the only thing this endpoint adds, and q expresses it with a limit.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId Organization ID
@@ -1223,6 +1336,244 @@ func (a *ProductAPIService) PublishProductExecute(r ApiPublishProductRequest) (*
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
+			var v string
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v string
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiQueryProductsRequest struct {
+	ctx context.Context
+	ApiService *ProductAPIService
+	orgId string
+	pageSize *int32
+	pageNumber *int32
+	fields *string
+	q *string
+	s *string
+	forCreateOffer *bool
+	salesforceOpportunityId *string
+	salesforceQuoteId *string
+	hubspotDealId *string
+	dynamics365OpportunityId *string
+}
+
+// Number of items per page (default 100, max 200)
+func (r ApiQueryProductsRequest) PageSize(pageSize int32) ApiQueryProductsRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+// Page number (default 1)
+func (r ApiQueryProductsRequest) PageNumber(pageNumber int32) ApiQueryProductsRequest {
+	r.pageNumber = &pageNumber
+	return r
+}
+
+// Comma-separated fields to return (e.g., &#39;id,name,status&#39;). Dot notation supported. Ignored when forCreateOffer&#x3D;true.
+func (r ApiQueryProductsRequest) Fields(fields string) ApiQueryProductsRequest {
+	r.fields = &fields
+	return r
+}
+
+// LISP-style filter expression (e.g., &#39;(&#x3D; partner \\
+func (r ApiQueryProductsRequest) Q(q string) ApiQueryProductsRequest {
+	r.q = &q
+	return r
+}
+
+// Sort fields: &#39;field:asc,field2:desc&#39; or &#39;-field,field2&#39; format
+func (r ApiQueryProductsRequest) S(s string) ApiQueryProductsRequest {
+	r.s = &s
+	return r
+}
+
+// When true, runs the per-org JS filter (FilterProductsForCreateOffer) on the page. fields&#x3D; is ignored at the DB-SELECT level so the JS sandbox sees complete records.
+func (r ApiQueryProductsRequest) ForCreateOffer(forCreateOffer bool) ApiQueryProductsRequest {
+	r.forCreateOffer = &forCreateOffer
+	return r
+}
+
+// Forwarded to the JS sandbox as $salesforceOpportunityId. Only used when forCreateOffer&#x3D;true.
+func (r ApiQueryProductsRequest) SalesforceOpportunityId(salesforceOpportunityId string) ApiQueryProductsRequest {
+	r.salesforceOpportunityId = &salesforceOpportunityId
+	return r
+}
+
+// Forwarded to the JS sandbox as $salesforceQuoteId. Only used when forCreateOffer&#x3D;true.
+func (r ApiQueryProductsRequest) SalesforceQuoteId(salesforceQuoteId string) ApiQueryProductsRequest {
+	r.salesforceQuoteId = &salesforceQuoteId
+	return r
+}
+
+// Forwarded to the JS sandbox as $hubspotDealId. Only used when forCreateOffer&#x3D;true.
+func (r ApiQueryProductsRequest) HubspotDealId(hubspotDealId string) ApiQueryProductsRequest {
+	r.hubspotDealId = &hubspotDealId
+	return r
+}
+
+// Forwarded to the JS sandbox as $dynamics365OpportunityId (Dataverse opportunity GUID). Only used when forCreateOffer&#x3D;true.
+func (r ApiQueryProductsRequest) Dynamics365OpportunityId(dynamics365OpportunityId string) ApiQueryProductsRequest {
+	r.dynamics365OpportunityId = &dynamics365OpportunityId
+	return r
+}
+
+func (r ApiQueryProductsRequest) Execute() (*CrudListBaseResponseOrmProduct, *http.Response, error) {
+	return r.ApiService.QueryProductsExecute(r)
+}
+
+/*
+QueryProducts query products
+
+Query products with filtering, sorting, and pagination using CRUD query language. Supports complex filters, sorting by multiple fields, and pagination.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId Organization ID
+ @return ApiQueryProductsRequest
+*/
+func (a *ProductAPIService) QueryProducts(ctx context.Context, orgId string) ApiQueryProductsRequest {
+	return ApiQueryProductsRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+	}
+}
+
+// Execute executes the request
+//  @return CrudListBaseResponseOrmProduct
+func (a *ProductAPIService) QueryProductsExecute(r ApiQueryProductsRequest) (*CrudListBaseResponseOrmProduct, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *CrudListBaseResponseOrmProduct
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ProductAPIService.QueryProducts")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/org/{orgId}/product/query"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", r.pageSize, "form", "")
+	}
+	if r.pageNumber != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page_number", r.pageNumber, "form", "")
+	}
+	if r.fields != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "fields", r.fields, "form", "")
+	}
+	if r.q != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "q", r.q, "form", "")
+	}
+	if r.s != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "s", r.s, "form", "")
+	}
+	if r.forCreateOffer != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "forCreateOffer", r.forCreateOffer, "form", "")
+	}
+	if r.salesforceOpportunityId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "salesforceOpportunityId", r.salesforceOpportunityId, "form", "")
+	}
+	if r.salesforceQuoteId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "salesforceQuoteId", r.salesforceQuoteId, "form", "")
+	}
+	if r.hubspotDealId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "hubspotDealId", r.hubspotDealId, "form", "")
+	}
+	if r.dynamics365OpportunityId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "dynamics365OpportunityId", r.dynamics365OpportunityId, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["APIKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
 			var v string
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -1664,6 +2015,490 @@ func (a *ProductAPIService) UpdateProductMetaInfoExecute(r ApiUpdateProductMetaI
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
+			var v string
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v string
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiUpdateProductPriceRequest struct {
+	ctx context.Context
+	ApiService *ProductAPIService
+	orgId string
+	productId string
+	data *UpdateProductPriceRequest
+}
+
+// the unified pricing changes
+func (r ApiUpdateProductPriceRequest) Data(data UpdateProductPriceRequest) ApiUpdateProductPriceRequest {
+	r.data = &data
+	return r
+}
+
+func (r ApiUpdateProductPriceRequest) Execute() (*UpdateProductPriceResponse, *http.Response, error) {
+	return r.ApiService.UpdateProductPriceExecute(r)
+}
+
+/*
+UpdateProductPrice Update product pricing (unified format)
+
+Update AWS or Azure product pricing with one partner-agnostic request (plans[] with commits + dimensions). Azure auto-goes-live. Set skipProductUpdate (without plans) to leave the list price unchanged and instead re-apply each AWS private offer's stored discount to the current list price of the product's usage dimensions; offers priced with committed or upfront terms are not re-priced.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId Organization ID
+ @param productId Product ID
+ @return ApiUpdateProductPriceRequest
+*/
+func (a *ProductAPIService) UpdateProductPrice(ctx context.Context, orgId string, productId string) ApiUpdateProductPriceRequest {
+	return ApiUpdateProductPriceRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+		productId: productId,
+	}
+}
+
+// Execute executes the request
+//  @return UpdateProductPriceResponse
+func (a *ProductAPIService) UpdateProductPriceExecute(r ApiUpdateProductPriceRequest) (*UpdateProductPriceResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPatch
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *UpdateProductPriceResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ProductAPIService.UpdateProductPrice")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/org/{orgId}/product/{productId}/price"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"productId"+"}", url.PathEscape(parameterValueToString(r.productId, "productId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.data == nil {
+		return localVarReturnValue, nil, reportError("data is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.data
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["APIKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v string
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 409 {
+			var v string
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v string
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiUpdateProductPricingRequest struct {
+	ctx context.Context
+	ApiService *ProductAPIService
+	orgId string
+	productId string
+	data *WorkloadProduct
+}
+
+// the product with updated pricing
+func (r ApiUpdateProductPricingRequest) Data(data WorkloadProduct) ApiUpdateProductPricingRequest {
+	r.data = &data
+	return r
+}
+
+func (r ApiUpdateProductPricingRequest) Execute() (*WorkloadProduct, *http.Response, error) {
+	return r.ApiService.UpdateProductPricingExecute(r)
+}
+
+/*
+UpdateProductPricing update product pricing
+
+update product pricing/terms info.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId Organization ID
+ @param productId Product ID
+ @return ApiUpdateProductPricingRequest
+*/
+func (a *ProductAPIService) UpdateProductPricing(ctx context.Context, orgId string, productId string) ApiUpdateProductPricingRequest {
+	return ApiUpdateProductPricingRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+		productId: productId,
+	}
+}
+
+// Execute executes the request
+//  @return WorkloadProduct
+func (a *ProductAPIService) UpdateProductPricingExecute(r ApiUpdateProductPricingRequest) (*WorkloadProduct, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPatch
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *WorkloadProduct
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ProductAPIService.UpdateProductPricing")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/org/{orgId}/product/{productId}/pricing"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"productId"+"}", url.PathEscape(parameterValueToString(r.productId, "productId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.data == nil {
+		return localVarReturnValue, nil, reportError("data is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.data
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["APIKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v string
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v string
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiUpdateProductTargetingRequest struct {
+	ctx context.Context
+	ApiService *ProductAPIService
+	orgId string
+	productId string
+	data *UpdateProductTargetingRequest
+}
+
+// the complete buyer allowlist
+func (r ApiUpdateProductTargetingRequest) Data(data UpdateProductTargetingRequest) ApiUpdateProductTargetingRequest {
+	r.data = &data
+	return r
+}
+
+func (r ApiUpdateProductTargetingRequest) Execute() (*OperationExecutionDetails, *http.Response, error) {
+	return r.ApiService.UpdateProductTargetingExecute(r)
+}
+
+/*
+UpdateProductTargeting update product allowlist
+
+Replace the buyer AWS accounts allowlisted to view and subscribe to a Limited-visibility AWS SaaS listing. buyerAwsAccountIds is required and is the complete allowlist: accounts not in it are removed, and an explicit empty array clears every account the seller added. Supported for AWS SaaS listings only, and only while the listing is still Limited. AWS keeps no allowlist for professional services listings, and AMI, container and machine-learning listings are not supported yet. The change is applied asynchronously; the product is marked PENDING_UPDATE and the workflow writes the terminal status.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId Organization ID
+ @param productId Product ID
+ @return ApiUpdateProductTargetingRequest
+*/
+func (a *ProductAPIService) UpdateProductTargeting(ctx context.Context, orgId string, productId string) ApiUpdateProductTargetingRequest {
+	return ApiUpdateProductTargetingRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+		productId: productId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationExecutionDetails
+func (a *ProductAPIService) UpdateProductTargetingExecute(r ApiUpdateProductTargetingRequest) (*OperationExecutionDetails, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPatch
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationExecutionDetails
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ProductAPIService.UpdateProductTargeting")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/org/{orgId}/product/{productId}/targeting"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"productId"+"}", url.PathEscape(parameterValueToString(r.productId, "productId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.data == nil {
+		return localVarReturnValue, nil, reportError("data is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.data
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["APIKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v string
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 409 {
 			var v string
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {

@@ -4,9 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**ContainerTechnicalConfiguration** | Pointer to [**AzureMarketplaceContainerPlanTechnicalConfiguration**](AzureMarketplaceContainerPlanTechnicalConfiguration.md) |  | [optional] 
 **Plan** | Pointer to [**AzureMarketplacePlan**](AzureMarketplacePlan.md) |  | [optional] 
 **PlanListing** | Pointer to [**AzureMarketplacePlanListing**](AzureMarketplacePlanListing.md) |  | [optional] 
 **PriceAndAvailabilityPlan** | Pointer to [**AzureMarketplacePriceAndAvailabilityPlan**](AzureMarketplacePriceAndAvailabilityPlan.md) |  | [optional] 
+**VmTechnicalConfiguration** | Pointer to [**AzureMarketplaceVMPlanTechnicalConfiguration**](AzureMarketplaceVMPlanTechnicalConfiguration.md) |  | [optional] 
 
 ## Methods
 
@@ -26,6 +28,31 @@ will change when the set of required properties is changed
 NewAzureMarketplacePlanResourceWithDefaults instantiates a new AzureMarketplacePlanResource object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetContainerTechnicalConfiguration
+
+`func (o *AzureMarketplacePlanResource) GetContainerTechnicalConfiguration() AzureMarketplaceContainerPlanTechnicalConfiguration`
+
+GetContainerTechnicalConfiguration returns the ContainerTechnicalConfiguration field if non-nil, zero value otherwise.
+
+### GetContainerTechnicalConfigurationOk
+
+`func (o *AzureMarketplacePlanResource) GetContainerTechnicalConfigurationOk() (*AzureMarketplaceContainerPlanTechnicalConfiguration, bool)`
+
+GetContainerTechnicalConfigurationOk returns a tuple with the ContainerTechnicalConfiguration field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetContainerTechnicalConfiguration
+
+`func (o *AzureMarketplacePlanResource) SetContainerTechnicalConfiguration(v AzureMarketplaceContainerPlanTechnicalConfiguration)`
+
+SetContainerTechnicalConfiguration sets ContainerTechnicalConfiguration field to given value.
+
+### HasContainerTechnicalConfiguration
+
+`func (o *AzureMarketplacePlanResource) HasContainerTechnicalConfiguration() bool`
+
+HasContainerTechnicalConfiguration returns a boolean if a field has been set.
 
 ### GetPlan
 
@@ -101,6 +128,31 @@ SetPriceAndAvailabilityPlan sets PriceAndAvailabilityPlan field to given value.
 `func (o *AzureMarketplacePlanResource) HasPriceAndAvailabilityPlan() bool`
 
 HasPriceAndAvailabilityPlan returns a boolean if a field has been set.
+
+### GetVmTechnicalConfiguration
+
+`func (o *AzureMarketplacePlanResource) GetVmTechnicalConfiguration() AzureMarketplaceVMPlanTechnicalConfiguration`
+
+GetVmTechnicalConfiguration returns the VmTechnicalConfiguration field if non-nil, zero value otherwise.
+
+### GetVmTechnicalConfigurationOk
+
+`func (o *AzureMarketplacePlanResource) GetVmTechnicalConfigurationOk() (*AzureMarketplaceVMPlanTechnicalConfiguration, bool)`
+
+GetVmTechnicalConfigurationOk returns a tuple with the VmTechnicalConfiguration field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetVmTechnicalConfiguration
+
+`func (o *AzureMarketplacePlanResource) SetVmTechnicalConfiguration(v AzureMarketplaceVMPlanTechnicalConfiguration)`
+
+SetVmTechnicalConfiguration sets VmTechnicalConfiguration field to given value.
+
+### HasVmTechnicalConfiguration
+
+`func (o *AzureMarketplacePlanResource) HasVmTechnicalConfiguration() bool`
+
+HasVmTechnicalConfiguration returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

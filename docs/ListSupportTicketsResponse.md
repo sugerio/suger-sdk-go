@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Items** | Pointer to [**[]SupportTicket**](SupportTicket.md) |  | [optional] 
-**TotalCount** | Pointer to **int32** | Only available when the request is made with offset&#x3D;0. | [optional] 
+**TotalCount** | Pointer to **int32** | Total number of tickets matching the request&#39;s filters (ignoring limit/offset). Returned on every page so pagination is accurate on exact page-size boundaries; may be nil when a response does not compute it. | [optional] 
 
 ## Methods
 

@@ -22,12 +22,14 @@ type GcpPeriodDurationUnit string
 // List of GcpPeriodDurationUnit
 const (
 	GcpPeriodDurationUnit_MONTHLY_PERIOD GcpPeriodDurationUnit = "MONTHLY_PERIOD"
+	GcpPeriodDurationUnit_QUARTERLY_PERIOD GcpPeriodDurationUnit = "QUARTERLY_PERIOD"
 	GcpPeriodDurationUnit_YEARLY_PERIOD GcpPeriodDurationUnit = "YEARLY_PERIOD"
 )
 
 // All allowed values of GcpPeriodDurationUnit enum
 var AllowedGcpPeriodDurationUnitEnumValues = []GcpPeriodDurationUnit{
 	"MONTHLY_PERIOD",
+	"QUARTERLY_PERIOD",
 	"YEARLY_PERIOD",
 }
 

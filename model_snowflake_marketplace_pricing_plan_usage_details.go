@@ -23,6 +23,8 @@ type SnowflakeMarketplacePricingPlanUsageDetails struct {
 	FreeUnitKind *string `json:"free_unit_kind,omitempty"`
 	FreeUnits *float32 `json:"free_units,omitempty"`
 	MaxFee *float32 `json:"max_fee,omitempty"`
+	// ProviderUsageCharges is the catalog of billable event types for a Connected App listing, reported via SYSTEM$CREATE_MARKETPLACE_CHARGE. Authored by the provider on the listing pricing plan; Suger reads it (it is never written back).
+	ProviderUsageCharges []SnowflakeProviderUsageCharge `json:"provider_usage_charges,omitempty"`
 	UsageUnitKind *string `json:"usage_unit_kind,omitempty"`
 	UsageUnitPrice *float32 `json:"usage_unit_price,omitempty"`
 }
@@ -140,6 +142,38 @@ func (o *SnowflakeMarketplacePricingPlanUsageDetails) SetMaxFee(v float32) {
 	o.MaxFee = &v
 }
 
+// GetProviderUsageCharges returns the ProviderUsageCharges field value if set, zero value otherwise.
+func (o *SnowflakeMarketplacePricingPlanUsageDetails) GetProviderUsageCharges() []SnowflakeProviderUsageCharge {
+	if o == nil || IsNil(o.ProviderUsageCharges) {
+		var ret []SnowflakeProviderUsageCharge
+		return ret
+	}
+	return o.ProviderUsageCharges
+}
+
+// GetProviderUsageChargesOk returns a tuple with the ProviderUsageCharges field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SnowflakeMarketplacePricingPlanUsageDetails) GetProviderUsageChargesOk() ([]SnowflakeProviderUsageCharge, bool) {
+	if o == nil || IsNil(o.ProviderUsageCharges) {
+		return nil, false
+	}
+	return o.ProviderUsageCharges, true
+}
+
+// HasProviderUsageCharges returns a boolean if a field has been set.
+func (o *SnowflakeMarketplacePricingPlanUsageDetails) HasProviderUsageCharges() bool {
+	if o != nil && !IsNil(o.ProviderUsageCharges) {
+		return true
+	}
+
+	return false
+}
+
+// SetProviderUsageCharges gets a reference to the given []SnowflakeProviderUsageCharge and assigns it to the ProviderUsageCharges field.
+func (o *SnowflakeMarketplacePricingPlanUsageDetails) SetProviderUsageCharges(v []SnowflakeProviderUsageCharge) {
+	o.ProviderUsageCharges = v
+}
+
 // GetUsageUnitKind returns the UsageUnitKind field value if set, zero value otherwise.
 func (o *SnowflakeMarketplacePricingPlanUsageDetails) GetUsageUnitKind() string {
 	if o == nil || IsNil(o.UsageUnitKind) {
@@ -222,6 +256,9 @@ func (o SnowflakeMarketplacePricingPlanUsageDetails) ToMap() (map[string]interfa
 	}
 	if !IsNil(o.MaxFee) {
 		toSerialize["max_fee"] = o.MaxFee
+	}
+	if !IsNil(o.ProviderUsageCharges) {
+		toSerialize["provider_usage_charges"] = o.ProviderUsageCharges
 	}
 	if !IsNil(o.UsageUnitKind) {
 		toSerialize["usage_unit_kind"] = o.UsageUnitKind

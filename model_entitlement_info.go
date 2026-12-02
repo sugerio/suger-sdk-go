@@ -28,14 +28,30 @@ type EntitlementInfo struct {
 	AlibabaEntitlements []ClientDescribeInstanceResponseBody `json:"alibabaEntitlements,omitempty"`
 	// Nullable. Alibaba Orders from Alibaba Marketplace.
 	AlibabaOrders []ClientDescribeOrderResponseBody `json:"alibabaOrders,omitempty"`
+	// AnnualizedAmount is the recurring contract value normalized to one year in Currency. Analytics converts this snapshot to USD before aggregation. A nil value means that the entitlement is usage-based, one-time, or cannot be annualized from authoritative contract terms. It is copied into entitlement-term snapshots so historical SaaS metrics do not depend on invoice frequency or payment timing.
+	AnnualizedAmount *float32 `json:"annualizedAmount,omitempty"`
 	// Is this Entitlement Auto Renew enabled.
 	AutoRenew *bool `json:"autoRenew,omitempty"`
 	// Nullable. AWS agreement from AWS Marketplace.
 	AwsAgreement *AwsMarketplaceAgreementV2 `json:"awsAgreement,omitempty"`
+	// AwsAgreementPdfURL is the S3 URL of the AWS Marketplace Agreement PDF.
+	AwsAgreementPdfURL *string `json:"awsAgreementPdfURL,omitempty"`
+	// AwsBuyerContact is saved through the targeted entitlement writer. Normal full-info updates retain the stored result; its presence means checked, even without a contact.
+	AwsBuyerContact *AwsBuyerContactResult `json:"awsBuyerContact,omitempty"`
 	// The AWS channel partner (reseller), only applicable if this entitlement is based on AWS CPPO offer.
 	AwsChannelPartner *AwsChannelPartner `json:"awsChannelPartner,omitempty"`
 	// Nullable. AWS Entitlements from AWS Marketplace.
 	AwsEntitlements []TypesEntitlement `json:"awsEntitlements,omitempty"`
+	// AwsLicenseArn for AWS concurrent agreement support
+	AwsLicenseArn *string `json:"awsLicenseArn,omitempty"`
+	// AwsNetPaymentTerm is the buyer term for purchase records and the maximum for resale authorizations. Downstream offers store only their buyer term; revenue stores only the accepted buyer term, while the linked authorization retains its maximum.
+	AwsNetPaymentTerm NullableAwsMarketplaceNetPaymentTerm `json:"awsNetPaymentTerm,omitempty"`
+	// AwsOfferSetID is the AWS Marketplace OfferSet Id, available for agreements originated from an offer associated with an offerSet.
+	AwsOfferSetId *string `json:"awsOfferSetId,omitempty"`
+	// Accepted pre-authorized auto-renewal (PAR) terms, projected from GetAgreementTerms (data-model Entity 2b). The runtime truth — carries the buyer's live opt-in and may diverge from the originating offer for amended agreements. Reuses Entity 1's type.
+	AwsRenewalTerm *AwsRenewalTerm `json:"awsRenewalTerm,omitempty"`
+	// AzureAssetID is the Azure CMA AssetId (order identifier) for this entitlement. For VM offers, this differs from Entitlement.ExternalID (which stores ReferenceId for Metered Usage matching). Revenue matching uses this field as a fallback when ExternalID lookup fails.
+	AzureAssetID *string `json:"azureAssetID,omitempty"`
 	// Nullable. Azure Subscriptions from Azure Marketplace.
 	AzureSubscriptions []AzureMarketplaceSubscription `json:"azureSubscriptions,omitempty"`
 	// The dimensions for billable metric usage-based metering. It's for Suger(Stripe, Ayden) metering.
@@ -54,6 +70,8 @@ type EntitlementInfo struct {
 	Commits []CommitDimension `json:"commits,omitempty"`
 	// The default Currency is USD.
 	Currency *string `json:"currency,omitempty"`
+	// The public/private delivery method of the entitlement, derived from the linked offer's OfferType at creation time (see DeriveOfferDeliveryMethod). This is the user-facing rename of OfferVisibility; both carry the same value and OfferVisibility is retained for backwards compatibility.
+	DeliveryMethod *OfferDeliveryMethod `json:"deliveryMethod,omitempty"`
 	// The dimensions for usage-based metering. It's for usage metering in cloud marketplaces. The max size of dimensions is 50. The oversized dimensions won't be saved in the EntitlementInfo. But the dimensions can be accessed from the connected offer info or product info.
 	Dimensions []MeteringDimension `json:"dimensions,omitempty"`
 	// Whether the upper metering dimensions are oversized (exceed the max size 50).
@@ -62,6 +80,8 @@ type EntitlementInfo struct {
 	DisbursedAmount *float32 `json:"disbursedAmount,omitempty"`
 	EulaType *EulaType `json:"eulaType,omitempty"`
 	EulaUrl *string `json:"eulaUrl,omitempty"`
+	// A flag indicates that the current entitlement info is from offer (private or default/public), not awsAgreementTerms from AWS Marketplace.
+	FallbackFromOffer *bool `json:"fallbackFromOffer,omitempty"`
 	// Nullable. GCP Entitlements from GCP Marketplace.
 	GcpEntitlements []GcpMarketplaceEntitlement `json:"gcpEntitlements,omitempty"`
 	// Only applicable for GCP Marketplace Entitlements.
@@ -76,6 +96,10 @@ type EntitlementInfo struct {
 	IsMeteringOverageCommit *bool `json:"isMeteringOverageCommit,omitempty"`
 	// The net terms for the offer. It is same as the TrialConfig in DirectOfferInfo. But can be overridden at the entitlement level.
 	NetTermsInDays *int32 `json:"netTermsInDays,omitempty"`
+	// The public/private origin of the entitlement, derived from the linked offer's OfferType at creation time (see DeriveOfferVisibility): PUBLIC if the entitlement came through a public marketplace listing offer, PRIVATE if through a negotiated private offer.
+	OfferVisibility *OfferVisibility `json:"offerVisibility,omitempty"`
+	// Oracle accepted private-offer info, copied from the offer when it became ACTIVE. Oracle has no separate entitlement object; this is the derived copy.
+	OracleAcceptedOffer *OracleMarketplaceOffer `json:"oracleAcceptedOffer,omitempty"`
 	// For flexible payment schedules
 	PaymentInstallments []PaymentInstallment `json:"paymentInstallments,omitempty"`
 	// The payment schedule for the entitlement. PREPAY means the buyer pays before the service is provided. POSTPAY means the buyer pays after the service is provided.
@@ -88,6 +112,8 @@ type EntitlementInfo struct {
 	SpaUrl *string `json:"spaUrl,omitempty"`
 	// The trial configuration for the offer. It is same as the TrialConfig in DirectOfferInfo. But can be overridden at the entitlement level.
 	TrialConfig *TrialConfig `json:"trialConfig,omitempty"`
+	// VendorName is the name of the vendor/manufacturer of the product. It is populated from the product metadata (e.g., aws_marketplace_manufacturer_name attribute or AwsProduct.Description.Manufacturer).
+	VendorName *string `json:"vendorName,omitempty"`
 }
 
 // NewEntitlementInfo instantiates a new EntitlementInfo object
@@ -235,6 +261,38 @@ func (o *EntitlementInfo) SetAlibabaOrders(v []ClientDescribeOrderResponseBody) 
 	o.AlibabaOrders = v
 }
 
+// GetAnnualizedAmount returns the AnnualizedAmount field value if set, zero value otherwise.
+func (o *EntitlementInfo) GetAnnualizedAmount() float32 {
+	if o == nil || IsNil(o.AnnualizedAmount) {
+		var ret float32
+		return ret
+	}
+	return *o.AnnualizedAmount
+}
+
+// GetAnnualizedAmountOk returns a tuple with the AnnualizedAmount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *EntitlementInfo) GetAnnualizedAmountOk() (*float32, bool) {
+	if o == nil || IsNil(o.AnnualizedAmount) {
+		return nil, false
+	}
+	return o.AnnualizedAmount, true
+}
+
+// HasAnnualizedAmount returns a boolean if a field has been set.
+func (o *EntitlementInfo) HasAnnualizedAmount() bool {
+	if o != nil && !IsNil(o.AnnualizedAmount) {
+		return true
+	}
+
+	return false
+}
+
+// SetAnnualizedAmount gets a reference to the given float32 and assigns it to the AnnualizedAmount field.
+func (o *EntitlementInfo) SetAnnualizedAmount(v float32) {
+	o.AnnualizedAmount = &v
+}
+
 // GetAutoRenew returns the AutoRenew field value if set, zero value otherwise.
 func (o *EntitlementInfo) GetAutoRenew() bool {
 	if o == nil || IsNil(o.AutoRenew) {
@@ -299,6 +357,70 @@ func (o *EntitlementInfo) SetAwsAgreement(v AwsMarketplaceAgreementV2) {
 	o.AwsAgreement = &v
 }
 
+// GetAwsAgreementPdfURL returns the AwsAgreementPdfURL field value if set, zero value otherwise.
+func (o *EntitlementInfo) GetAwsAgreementPdfURL() string {
+	if o == nil || IsNil(o.AwsAgreementPdfURL) {
+		var ret string
+		return ret
+	}
+	return *o.AwsAgreementPdfURL
+}
+
+// GetAwsAgreementPdfURLOk returns a tuple with the AwsAgreementPdfURL field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *EntitlementInfo) GetAwsAgreementPdfURLOk() (*string, bool) {
+	if o == nil || IsNil(o.AwsAgreementPdfURL) {
+		return nil, false
+	}
+	return o.AwsAgreementPdfURL, true
+}
+
+// HasAwsAgreementPdfURL returns a boolean if a field has been set.
+func (o *EntitlementInfo) HasAwsAgreementPdfURL() bool {
+	if o != nil && !IsNil(o.AwsAgreementPdfURL) {
+		return true
+	}
+
+	return false
+}
+
+// SetAwsAgreementPdfURL gets a reference to the given string and assigns it to the AwsAgreementPdfURL field.
+func (o *EntitlementInfo) SetAwsAgreementPdfURL(v string) {
+	o.AwsAgreementPdfURL = &v
+}
+
+// GetAwsBuyerContact returns the AwsBuyerContact field value if set, zero value otherwise.
+func (o *EntitlementInfo) GetAwsBuyerContact() AwsBuyerContactResult {
+	if o == nil || IsNil(o.AwsBuyerContact) {
+		var ret AwsBuyerContactResult
+		return ret
+	}
+	return *o.AwsBuyerContact
+}
+
+// GetAwsBuyerContactOk returns a tuple with the AwsBuyerContact field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *EntitlementInfo) GetAwsBuyerContactOk() (*AwsBuyerContactResult, bool) {
+	if o == nil || IsNil(o.AwsBuyerContact) {
+		return nil, false
+	}
+	return o.AwsBuyerContact, true
+}
+
+// HasAwsBuyerContact returns a boolean if a field has been set.
+func (o *EntitlementInfo) HasAwsBuyerContact() bool {
+	if o != nil && !IsNil(o.AwsBuyerContact) {
+		return true
+	}
+
+	return false
+}
+
+// SetAwsBuyerContact gets a reference to the given AwsBuyerContactResult and assigns it to the AwsBuyerContact field.
+func (o *EntitlementInfo) SetAwsBuyerContact(v AwsBuyerContactResult) {
+	o.AwsBuyerContact = &v
+}
+
 // GetAwsChannelPartner returns the AwsChannelPartner field value if set, zero value otherwise.
 func (o *EntitlementInfo) GetAwsChannelPartner() AwsChannelPartner {
 	if o == nil || IsNil(o.AwsChannelPartner) {
@@ -361,6 +483,176 @@ func (o *EntitlementInfo) HasAwsEntitlements() bool {
 // SetAwsEntitlements gets a reference to the given []TypesEntitlement and assigns it to the AwsEntitlements field.
 func (o *EntitlementInfo) SetAwsEntitlements(v []TypesEntitlement) {
 	o.AwsEntitlements = v
+}
+
+// GetAwsLicenseArn returns the AwsLicenseArn field value if set, zero value otherwise.
+func (o *EntitlementInfo) GetAwsLicenseArn() string {
+	if o == nil || IsNil(o.AwsLicenseArn) {
+		var ret string
+		return ret
+	}
+	return *o.AwsLicenseArn
+}
+
+// GetAwsLicenseArnOk returns a tuple with the AwsLicenseArn field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *EntitlementInfo) GetAwsLicenseArnOk() (*string, bool) {
+	if o == nil || IsNil(o.AwsLicenseArn) {
+		return nil, false
+	}
+	return o.AwsLicenseArn, true
+}
+
+// HasAwsLicenseArn returns a boolean if a field has been set.
+func (o *EntitlementInfo) HasAwsLicenseArn() bool {
+	if o != nil && !IsNil(o.AwsLicenseArn) {
+		return true
+	}
+
+	return false
+}
+
+// SetAwsLicenseArn gets a reference to the given string and assigns it to the AwsLicenseArn field.
+func (o *EntitlementInfo) SetAwsLicenseArn(v string) {
+	o.AwsLicenseArn = &v
+}
+
+// GetAwsNetPaymentTerm returns the AwsNetPaymentTerm field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *EntitlementInfo) GetAwsNetPaymentTerm() AwsMarketplaceNetPaymentTerm {
+	if o == nil || IsNil(o.AwsNetPaymentTerm.Get()) {
+		var ret AwsMarketplaceNetPaymentTerm
+		return ret
+	}
+	return *o.AwsNetPaymentTerm.Get()
+}
+
+// GetAwsNetPaymentTermOk returns a tuple with the AwsNetPaymentTerm field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *EntitlementInfo) GetAwsNetPaymentTermOk() (*AwsMarketplaceNetPaymentTerm, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AwsNetPaymentTerm.Get(), o.AwsNetPaymentTerm.IsSet()
+}
+
+// HasAwsNetPaymentTerm returns a boolean if a field has been set.
+func (o *EntitlementInfo) HasAwsNetPaymentTerm() bool {
+	if o != nil && o.AwsNetPaymentTerm.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAwsNetPaymentTerm gets a reference to the given NullableAwsMarketplaceNetPaymentTerm and assigns it to the AwsNetPaymentTerm field.
+func (o *EntitlementInfo) SetAwsNetPaymentTerm(v AwsMarketplaceNetPaymentTerm) {
+	o.AwsNetPaymentTerm.Set(&v)
+}
+// SetAwsNetPaymentTermNil sets the value for AwsNetPaymentTerm to be an explicit nil
+func (o *EntitlementInfo) SetAwsNetPaymentTermNil() {
+	o.AwsNetPaymentTerm.Set(nil)
+}
+
+// UnsetAwsNetPaymentTerm ensures that no value is present for AwsNetPaymentTerm, not even an explicit nil
+func (o *EntitlementInfo) UnsetAwsNetPaymentTerm() {
+	o.AwsNetPaymentTerm.Unset()
+}
+
+// GetAwsOfferSetId returns the AwsOfferSetId field value if set, zero value otherwise.
+func (o *EntitlementInfo) GetAwsOfferSetId() string {
+	if o == nil || IsNil(o.AwsOfferSetId) {
+		var ret string
+		return ret
+	}
+	return *o.AwsOfferSetId
+}
+
+// GetAwsOfferSetIdOk returns a tuple with the AwsOfferSetId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *EntitlementInfo) GetAwsOfferSetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.AwsOfferSetId) {
+		return nil, false
+	}
+	return o.AwsOfferSetId, true
+}
+
+// HasAwsOfferSetId returns a boolean if a field has been set.
+func (o *EntitlementInfo) HasAwsOfferSetId() bool {
+	if o != nil && !IsNil(o.AwsOfferSetId) {
+		return true
+	}
+
+	return false
+}
+
+// SetAwsOfferSetId gets a reference to the given string and assigns it to the AwsOfferSetId field.
+func (o *EntitlementInfo) SetAwsOfferSetId(v string) {
+	o.AwsOfferSetId = &v
+}
+
+// GetAwsRenewalTerm returns the AwsRenewalTerm field value if set, zero value otherwise.
+func (o *EntitlementInfo) GetAwsRenewalTerm() AwsRenewalTerm {
+	if o == nil || IsNil(o.AwsRenewalTerm) {
+		var ret AwsRenewalTerm
+		return ret
+	}
+	return *o.AwsRenewalTerm
+}
+
+// GetAwsRenewalTermOk returns a tuple with the AwsRenewalTerm field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *EntitlementInfo) GetAwsRenewalTermOk() (*AwsRenewalTerm, bool) {
+	if o == nil || IsNil(o.AwsRenewalTerm) {
+		return nil, false
+	}
+	return o.AwsRenewalTerm, true
+}
+
+// HasAwsRenewalTerm returns a boolean if a field has been set.
+func (o *EntitlementInfo) HasAwsRenewalTerm() bool {
+	if o != nil && !IsNil(o.AwsRenewalTerm) {
+		return true
+	}
+
+	return false
+}
+
+// SetAwsRenewalTerm gets a reference to the given AwsRenewalTerm and assigns it to the AwsRenewalTerm field.
+func (o *EntitlementInfo) SetAwsRenewalTerm(v AwsRenewalTerm) {
+	o.AwsRenewalTerm = &v
+}
+
+// GetAzureAssetID returns the AzureAssetID field value if set, zero value otherwise.
+func (o *EntitlementInfo) GetAzureAssetID() string {
+	if o == nil || IsNil(o.AzureAssetID) {
+		var ret string
+		return ret
+	}
+	return *o.AzureAssetID
+}
+
+// GetAzureAssetIDOk returns a tuple with the AzureAssetID field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *EntitlementInfo) GetAzureAssetIDOk() (*string, bool) {
+	if o == nil || IsNil(o.AzureAssetID) {
+		return nil, false
+	}
+	return o.AzureAssetID, true
+}
+
+// HasAzureAssetID returns a boolean if a field has been set.
+func (o *EntitlementInfo) HasAzureAssetID() bool {
+	if o != nil && !IsNil(o.AzureAssetID) {
+		return true
+	}
+
+	return false
+}
+
+// SetAzureAssetID gets a reference to the given string and assigns it to the AzureAssetID field.
+func (o *EntitlementInfo) SetAzureAssetID(v string) {
+	o.AzureAssetID = &v
 }
 
 // GetAzureSubscriptions returns the AzureSubscriptions field value if set, zero value otherwise.
@@ -651,6 +943,38 @@ func (o *EntitlementInfo) SetCurrency(v string) {
 	o.Currency = &v
 }
 
+// GetDeliveryMethod returns the DeliveryMethod field value if set, zero value otherwise.
+func (o *EntitlementInfo) GetDeliveryMethod() OfferDeliveryMethod {
+	if o == nil || IsNil(o.DeliveryMethod) {
+		var ret OfferDeliveryMethod
+		return ret
+	}
+	return *o.DeliveryMethod
+}
+
+// GetDeliveryMethodOk returns a tuple with the DeliveryMethod field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *EntitlementInfo) GetDeliveryMethodOk() (*OfferDeliveryMethod, bool) {
+	if o == nil || IsNil(o.DeliveryMethod) {
+		return nil, false
+	}
+	return o.DeliveryMethod, true
+}
+
+// HasDeliveryMethod returns a boolean if a field has been set.
+func (o *EntitlementInfo) HasDeliveryMethod() bool {
+	if o != nil && !IsNil(o.DeliveryMethod) {
+		return true
+	}
+
+	return false
+}
+
+// SetDeliveryMethod gets a reference to the given OfferDeliveryMethod and assigns it to the DeliveryMethod field.
+func (o *EntitlementInfo) SetDeliveryMethod(v OfferDeliveryMethod) {
+	o.DeliveryMethod = &v
+}
+
 // GetDimensions returns the Dimensions field value if set, zero value otherwise.
 func (o *EntitlementInfo) GetDimensions() []MeteringDimension {
 	if o == nil || IsNil(o.Dimensions) {
@@ -809,6 +1133,38 @@ func (o *EntitlementInfo) HasEulaUrl() bool {
 // SetEulaUrl gets a reference to the given string and assigns it to the EulaUrl field.
 func (o *EntitlementInfo) SetEulaUrl(v string) {
 	o.EulaUrl = &v
+}
+
+// GetFallbackFromOffer returns the FallbackFromOffer field value if set, zero value otherwise.
+func (o *EntitlementInfo) GetFallbackFromOffer() bool {
+	if o == nil || IsNil(o.FallbackFromOffer) {
+		var ret bool
+		return ret
+	}
+	return *o.FallbackFromOffer
+}
+
+// GetFallbackFromOfferOk returns a tuple with the FallbackFromOffer field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *EntitlementInfo) GetFallbackFromOfferOk() (*bool, bool) {
+	if o == nil || IsNil(o.FallbackFromOffer) {
+		return nil, false
+	}
+	return o.FallbackFromOffer, true
+}
+
+// HasFallbackFromOffer returns a boolean if a field has been set.
+func (o *EntitlementInfo) HasFallbackFromOffer() bool {
+	if o != nil && !IsNil(o.FallbackFromOffer) {
+		return true
+	}
+
+	return false
+}
+
+// SetFallbackFromOffer gets a reference to the given bool and assigns it to the FallbackFromOffer field.
+func (o *EntitlementInfo) SetFallbackFromOffer(v bool) {
+	o.FallbackFromOffer = &v
 }
 
 // GetGcpEntitlements returns the GcpEntitlements field value if set, zero value otherwise.
@@ -1035,6 +1391,70 @@ func (o *EntitlementInfo) SetNetTermsInDays(v int32) {
 	o.NetTermsInDays = &v
 }
 
+// GetOfferVisibility returns the OfferVisibility field value if set, zero value otherwise.
+func (o *EntitlementInfo) GetOfferVisibility() OfferVisibility {
+	if o == nil || IsNil(o.OfferVisibility) {
+		var ret OfferVisibility
+		return ret
+	}
+	return *o.OfferVisibility
+}
+
+// GetOfferVisibilityOk returns a tuple with the OfferVisibility field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *EntitlementInfo) GetOfferVisibilityOk() (*OfferVisibility, bool) {
+	if o == nil || IsNil(o.OfferVisibility) {
+		return nil, false
+	}
+	return o.OfferVisibility, true
+}
+
+// HasOfferVisibility returns a boolean if a field has been set.
+func (o *EntitlementInfo) HasOfferVisibility() bool {
+	if o != nil && !IsNil(o.OfferVisibility) {
+		return true
+	}
+
+	return false
+}
+
+// SetOfferVisibility gets a reference to the given OfferVisibility and assigns it to the OfferVisibility field.
+func (o *EntitlementInfo) SetOfferVisibility(v OfferVisibility) {
+	o.OfferVisibility = &v
+}
+
+// GetOracleAcceptedOffer returns the OracleAcceptedOffer field value if set, zero value otherwise.
+func (o *EntitlementInfo) GetOracleAcceptedOffer() OracleMarketplaceOffer {
+	if o == nil || IsNil(o.OracleAcceptedOffer) {
+		var ret OracleMarketplaceOffer
+		return ret
+	}
+	return *o.OracleAcceptedOffer
+}
+
+// GetOracleAcceptedOfferOk returns a tuple with the OracleAcceptedOffer field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *EntitlementInfo) GetOracleAcceptedOfferOk() (*OracleMarketplaceOffer, bool) {
+	if o == nil || IsNil(o.OracleAcceptedOffer) {
+		return nil, false
+	}
+	return o.OracleAcceptedOffer, true
+}
+
+// HasOracleAcceptedOffer returns a boolean if a field has been set.
+func (o *EntitlementInfo) HasOracleAcceptedOffer() bool {
+	if o != nil && !IsNil(o.OracleAcceptedOffer) {
+		return true
+	}
+
+	return false
+}
+
+// SetOracleAcceptedOffer gets a reference to the given OracleMarketplaceOffer and assigns it to the OracleAcceptedOffer field.
+func (o *EntitlementInfo) SetOracleAcceptedOffer(v OracleMarketplaceOffer) {
+	o.OracleAcceptedOffer = &v
+}
+
 // GetPaymentInstallments returns the PaymentInstallments field value if set, zero value otherwise.
 func (o *EntitlementInfo) GetPaymentInstallments() []PaymentInstallment {
 	if o == nil || IsNil(o.PaymentInstallments) {
@@ -1259,6 +1679,38 @@ func (o *EntitlementInfo) SetTrialConfig(v TrialConfig) {
 	o.TrialConfig = &v
 }
 
+// GetVendorName returns the VendorName field value if set, zero value otherwise.
+func (o *EntitlementInfo) GetVendorName() string {
+	if o == nil || IsNil(o.VendorName) {
+		var ret string
+		return ret
+	}
+	return *o.VendorName
+}
+
+// GetVendorNameOk returns a tuple with the VendorName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *EntitlementInfo) GetVendorNameOk() (*string, bool) {
+	if o == nil || IsNil(o.VendorName) {
+		return nil, false
+	}
+	return o.VendorName, true
+}
+
+// HasVendorName returns a boolean if a field has been set.
+func (o *EntitlementInfo) HasVendorName() bool {
+	if o != nil && !IsNil(o.VendorName) {
+		return true
+	}
+
+	return false
+}
+
+// SetVendorName gets a reference to the given string and assigns it to the VendorName field.
+func (o *EntitlementInfo) SetVendorName(v string) {
+	o.VendorName = &v
+}
+
 func (o EntitlementInfo) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -1281,17 +1733,41 @@ func (o EntitlementInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.AlibabaOrders) {
 		toSerialize["alibabaOrders"] = o.AlibabaOrders
 	}
+	if !IsNil(o.AnnualizedAmount) {
+		toSerialize["annualizedAmount"] = o.AnnualizedAmount
+	}
 	if !IsNil(o.AutoRenew) {
 		toSerialize["autoRenew"] = o.AutoRenew
 	}
 	if !IsNil(o.AwsAgreement) {
 		toSerialize["awsAgreement"] = o.AwsAgreement
 	}
+	if !IsNil(o.AwsAgreementPdfURL) {
+		toSerialize["awsAgreementPdfURL"] = o.AwsAgreementPdfURL
+	}
+	if !IsNil(o.AwsBuyerContact) {
+		toSerialize["awsBuyerContact"] = o.AwsBuyerContact
+	}
 	if !IsNil(o.AwsChannelPartner) {
 		toSerialize["awsChannelPartner"] = o.AwsChannelPartner
 	}
 	if !IsNil(o.AwsEntitlements) {
 		toSerialize["awsEntitlements"] = o.AwsEntitlements
+	}
+	if !IsNil(o.AwsLicenseArn) {
+		toSerialize["awsLicenseArn"] = o.AwsLicenseArn
+	}
+	if o.AwsNetPaymentTerm.IsSet() {
+		toSerialize["awsNetPaymentTerm"] = o.AwsNetPaymentTerm.Get()
+	}
+	if !IsNil(o.AwsOfferSetId) {
+		toSerialize["awsOfferSetId"] = o.AwsOfferSetId
+	}
+	if !IsNil(o.AwsRenewalTerm) {
+		toSerialize["awsRenewalTerm"] = o.AwsRenewalTerm
+	}
+	if !IsNil(o.AzureAssetID) {
+		toSerialize["azureAssetID"] = o.AzureAssetID
 	}
 	if !IsNil(o.AzureSubscriptions) {
 		toSerialize["azureSubscriptions"] = o.AzureSubscriptions
@@ -1320,6 +1796,9 @@ func (o EntitlementInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Currency) {
 		toSerialize["currency"] = o.Currency
 	}
+	if !IsNil(o.DeliveryMethod) {
+		toSerialize["deliveryMethod"] = o.DeliveryMethod
+	}
 	if !IsNil(o.Dimensions) {
 		toSerialize["dimensions"] = o.Dimensions
 	}
@@ -1334,6 +1813,9 @@ func (o EntitlementInfo) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.EulaUrl) {
 		toSerialize["eulaUrl"] = o.EulaUrl
+	}
+	if !IsNil(o.FallbackFromOffer) {
+		toSerialize["fallbackFromOffer"] = o.FallbackFromOffer
 	}
 	if !IsNil(o.GcpEntitlements) {
 		toSerialize["gcpEntitlements"] = o.GcpEntitlements
@@ -1356,6 +1838,12 @@ func (o EntitlementInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.NetTermsInDays) {
 		toSerialize["netTermsInDays"] = o.NetTermsInDays
 	}
+	if !IsNil(o.OfferVisibility) {
+		toSerialize["offerVisibility"] = o.OfferVisibility
+	}
+	if !IsNil(o.OracleAcceptedOffer) {
+		toSerialize["oracleAcceptedOffer"] = o.OracleAcceptedOffer
+	}
 	if !IsNil(o.PaymentInstallments) {
 		toSerialize["paymentInstallments"] = o.PaymentInstallments
 	}
@@ -1376,6 +1864,9 @@ func (o EntitlementInfo) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.TrialConfig) {
 		toSerialize["trialConfig"] = o.TrialConfig
+	}
+	if !IsNil(o.VendorName) {
+		toSerialize["vendorName"] = o.VendorName
 	}
 	return toSerialize, nil
 }

@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Discount** | Pointer to [**GcpMarketplacePrivateOfferPriceModelDiscount**](GcpMarketplacePrivateOfferPriceModelDiscount.md) |  | [optional] 
-**SkuDiscounts** | Pointer to **[]map[string]interface{}** | TODO: need to define the type | [optional] 
+**SkuDiscounts** | Pointer to [**[]GcpPrivateOfferSkuDiscount**](GcpPrivateOfferSkuDiscount.md) |  | [optional] 
 
 ## Methods
 
@@ -53,20 +53,20 @@ HasDiscount returns a boolean if a field has been set.
 
 ### GetSkuDiscounts
 
-`func (o *GcpMarketplacePrivateOfferPriceModelOverage) GetSkuDiscounts() []map[string]interface{}`
+`func (o *GcpMarketplacePrivateOfferPriceModelOverage) GetSkuDiscounts() []GcpPrivateOfferSkuDiscount`
 
 GetSkuDiscounts returns the SkuDiscounts field if non-nil, zero value otherwise.
 
 ### GetSkuDiscountsOk
 
-`func (o *GcpMarketplacePrivateOfferPriceModelOverage) GetSkuDiscountsOk() (*[]map[string]interface{}, bool)`
+`func (o *GcpMarketplacePrivateOfferPriceModelOverage) GetSkuDiscountsOk() (*[]GcpPrivateOfferSkuDiscount, bool)`
 
 GetSkuDiscountsOk returns a tuple with the SkuDiscounts field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSkuDiscounts
 
-`func (o *GcpMarketplacePrivateOfferPriceModelOverage) SetSkuDiscounts(v []map[string]interface{})`
+`func (o *GcpMarketplacePrivateOfferPriceModelOverage) SetSkuDiscounts(v []GcpPrivateOfferSkuDiscount)`
 
 SetSkuDiscounts sets SkuDiscounts field to given value.
 

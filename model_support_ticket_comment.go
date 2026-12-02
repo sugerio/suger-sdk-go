@@ -26,7 +26,11 @@ type SupportTicketComment struct {
 	// who created the comment
 	Creator *SupportTicketUser `json:"creator,omitempty"`
 	Date *string `json:"date,omitempty"`
+	// Edited is set when the comment was changed after it was posted (GitHub's updated_at is after its created_at). Response-only; comments are never stored on our side.
+	Edited *bool `json:"edited,omitempty"`
 	Id *string `json:"id,omitempty"`
+	// Replies holds the threaded replies to this comment, oldest first.
+	Replies []SupportTicketComment `json:"replies,omitempty"`
 }
 
 // NewSupportTicketComment instantiates a new SupportTicketComment object
@@ -174,6 +178,38 @@ func (o *SupportTicketComment) SetDate(v string) {
 	o.Date = &v
 }
 
+// GetEdited returns the Edited field value if set, zero value otherwise.
+func (o *SupportTicketComment) GetEdited() bool {
+	if o == nil || IsNil(o.Edited) {
+		var ret bool
+		return ret
+	}
+	return *o.Edited
+}
+
+// GetEditedOk returns a tuple with the Edited field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SupportTicketComment) GetEditedOk() (*bool, bool) {
+	if o == nil || IsNil(o.Edited) {
+		return nil, false
+	}
+	return o.Edited, true
+}
+
+// HasEdited returns a boolean if a field has been set.
+func (o *SupportTicketComment) HasEdited() bool {
+	if o != nil && !IsNil(o.Edited) {
+		return true
+	}
+
+	return false
+}
+
+// SetEdited gets a reference to the given bool and assigns it to the Edited field.
+func (o *SupportTicketComment) SetEdited(v bool) {
+	o.Edited = &v
+}
+
 // GetId returns the Id field value if set, zero value otherwise.
 func (o *SupportTicketComment) GetId() string {
 	if o == nil || IsNil(o.Id) {
@@ -206,6 +242,38 @@ func (o *SupportTicketComment) SetId(v string) {
 	o.Id = &v
 }
 
+// GetReplies returns the Replies field value if set, zero value otherwise.
+func (o *SupportTicketComment) GetReplies() []SupportTicketComment {
+	if o == nil || IsNil(o.Replies) {
+		var ret []SupportTicketComment
+		return ret
+	}
+	return o.Replies
+}
+
+// GetRepliesOk returns a tuple with the Replies field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SupportTicketComment) GetRepliesOk() ([]SupportTicketComment, bool) {
+	if o == nil || IsNil(o.Replies) {
+		return nil, false
+	}
+	return o.Replies, true
+}
+
+// HasReplies returns a boolean if a field has been set.
+func (o *SupportTicketComment) HasReplies() bool {
+	if o != nil && !IsNil(o.Replies) {
+		return true
+	}
+
+	return false
+}
+
+// SetReplies gets a reference to the given []SupportTicketComment and assigns it to the Replies field.
+func (o *SupportTicketComment) SetReplies(v []SupportTicketComment) {
+	o.Replies = v
+}
+
 func (o SupportTicketComment) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -228,8 +296,14 @@ func (o SupportTicketComment) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Date) {
 		toSerialize["date"] = o.Date
 	}
+	if !IsNil(o.Edited) {
+		toSerialize["edited"] = o.Edited
+	}
 	if !IsNil(o.Id) {
 		toSerialize["id"] = o.Id
+	}
+	if !IsNil(o.Replies) {
+		toSerialize["replies"] = o.Replies
 	}
 	return toSerialize, nil
 }

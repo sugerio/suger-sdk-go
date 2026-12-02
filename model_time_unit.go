@@ -22,14 +22,18 @@ type TimeUnit string
 // List of TimeUnit
 const (
 	TimeUnit_DAY TimeUnit = "DAY"
+	TimeUnit_WEEK TimeUnit = "WEEK"
 	TimeUnit_MONTH TimeUnit = "MONTH"
+	TimeUnit_QUARTER TimeUnit = "QUARTER"
 	TimeUnit_YEAR TimeUnit = "YEAR"
 )
 
 // All allowed values of TimeUnit enum
 var AllowedTimeUnitEnumValues = []TimeUnit{
 	"DAY",
+	"WEEK",
 	"MONTH",
+	"QUARTER",
 	"YEAR",
 }
 

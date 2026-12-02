@@ -24,7 +24,7 @@ type NotificationEvent struct {
 	Action *NotificationEventAction `json:"action,omitempty"`
 	// Cc contactIds that will receive this notification
 	CcContactIds []string `json:"ccContactIds,omitempty"`
-	// The list of channels this event will be sent to, e.g., [\"SLACK\", \"EMAIL\"]
+	// Channels lists where this event is delivered, e.g., [\"SLACK\", \"EMAIL\"]. Empty + RequireAudit=true means audit-only: the event reaches the Activity timeline but no outbound channel. Delivery handlers MUST gate their Match on Channels for that contract to hold.
 	Channels []NotificationChannel `json:"channels,omitempty"`
 	// Contact emails that will receive this notification
 	ContactEmails []string `json:"contactEmails,omitempty"`
@@ -32,6 +32,8 @@ type NotificationEvent struct {
 	ContactIds []string `json:"contactIds,omitempty"`
 	// Who originally created or triggered this notification event. It can be user or API client.
 	CreatedBy *LastModifiedBy `json:"createdBy,omitempty"`
+	// CreatedBySource is the channel the operation came through — one of the six event-side values (USER, SALESFORCE, HUBSPOT, API, SUGER_AI, SUGER_BACKEND), fixed at recording time. Empty only on rows persisted before source tracking existed or on payloads that crossed a deployment window; readers render empty as \"no source\", never coerce it (docs/design/api-user-tracking).
+	CreatedBySource *CreatedBySource `json:"createdBySource,omitempty"`
 	// Custom fields of the notification event.
 	CustomFields map[string]interface{} `json:"customFields,omitempty"`
 	EntityID *string `json:"entityID,omitempty"`
@@ -65,6 +67,8 @@ type NotificationEvent struct {
 	Title *string `json:"title,omitempty"`
 	// The track events of the notification event.
 	TrackEvents []TrackEvent `json:"trackEvents,omitempty"`
+	// Version identifies the schema version of this envelope. Consumers reject unknown versions (leave for redelivery to DLQ) so a future shape change doesn't silently poison old consumers. Missing/0 → v1 (default).
+	Version *int32 `json:"version,omitempty"`
 }
 
 // NewNotificationEvent instantiates a new NotificationEvent object
@@ -274,6 +278,38 @@ func (o *NotificationEvent) HasCreatedBy() bool {
 // SetCreatedBy gets a reference to the given LastModifiedBy and assigns it to the CreatedBy field.
 func (o *NotificationEvent) SetCreatedBy(v LastModifiedBy) {
 	o.CreatedBy = &v
+}
+
+// GetCreatedBySource returns the CreatedBySource field value if set, zero value otherwise.
+func (o *NotificationEvent) GetCreatedBySource() CreatedBySource {
+	if o == nil || IsNil(o.CreatedBySource) {
+		var ret CreatedBySource
+		return ret
+	}
+	return *o.CreatedBySource
+}
+
+// GetCreatedBySourceOk returns a tuple with the CreatedBySource field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *NotificationEvent) GetCreatedBySourceOk() (*CreatedBySource, bool) {
+	if o == nil || IsNil(o.CreatedBySource) {
+		return nil, false
+	}
+	return o.CreatedBySource, true
+}
+
+// HasCreatedBySource returns a boolean if a field has been set.
+func (o *NotificationEvent) HasCreatedBySource() bool {
+	if o != nil && !IsNil(o.CreatedBySource) {
+		return true
+	}
+
+	return false
+}
+
+// SetCreatedBySource gets a reference to the given CreatedBySource and assigns it to the CreatedBySource field.
+func (o *NotificationEvent) SetCreatedBySource(v CreatedBySource) {
+	o.CreatedBySource = &v
 }
 
 // GetCustomFields returns the CustomFields field value if set, zero value otherwise.
@@ -852,6 +888,38 @@ func (o *NotificationEvent) SetTrackEvents(v []TrackEvent) {
 	o.TrackEvents = v
 }
 
+// GetVersion returns the Version field value if set, zero value otherwise.
+func (o *NotificationEvent) GetVersion() int32 {
+	if o == nil || IsNil(o.Version) {
+		var ret int32
+		return ret
+	}
+	return *o.Version
+}
+
+// GetVersionOk returns a tuple with the Version field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *NotificationEvent) GetVersionOk() (*int32, bool) {
+	if o == nil || IsNil(o.Version) {
+		return nil, false
+	}
+	return o.Version, true
+}
+
+// HasVersion returns a boolean if a field has been set.
+func (o *NotificationEvent) HasVersion() bool {
+	if o != nil && !IsNil(o.Version) {
+		return true
+	}
+
+	return false
+}
+
+// SetVersion gets a reference to the given int32 and assigns it to the Version field.
+func (o *NotificationEvent) SetVersion(v int32) {
+	o.Version = &v
+}
+
 func (o NotificationEvent) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -879,6 +947,9 @@ func (o NotificationEvent) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.CreatedBy) {
 		toSerialize["createdBy"] = o.CreatedBy
+	}
+	if !IsNil(o.CreatedBySource) {
+		toSerialize["createdBySource"] = o.CreatedBySource
 	}
 	if !IsNil(o.CustomFields) {
 		toSerialize["customFields"] = o.CustomFields
@@ -933,6 +1004,9 @@ func (o NotificationEvent) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.TrackEvents) {
 		toSerialize["trackEvents"] = o.TrackEvents
+	}
+	if !IsNil(o.Version) {
+		toSerialize["version"] = o.Version
 	}
 	return toSerialize, nil
 }

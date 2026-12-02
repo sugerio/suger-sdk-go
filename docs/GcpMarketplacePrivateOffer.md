@@ -29,6 +29,7 @@ Name | Type | Description | Notes
 **PriceModel** | Pointer to [**GcpMarketplacePrivateOfferPriceModel**](GcpMarketplacePrivateOfferPriceModel.md) | Nill if the offer has payment installments. | [optional] 
 **PriceModelType** | Pointer to [**GcpMarketplacePrivateOfferPriceModelType**](GcpMarketplacePrivateOfferPriceModelType.md) |  | [optional] 
 **PrivateOfferRevenueShare** | Pointer to [**GcpMarketplacePrivateOfferRevenueShare**](GcpMarketplacePrivateOfferRevenueShare.md) | Revenue share information for this private offer | [optional] 
+**Proration** | Pointer to [**GcpMarketplaceOfferProration**](GcpMarketplaceOfferProration.md) | Proration controls whether GCP prorates the first installment on monthly-billed offers. When absent from the outbound payload GCP falls back to a plan-specific default, which for some commitment-discount plans is PRORATED and can surprise sellers (see CS-86474).  Send it explicitly on monthly, non-USAGE_DISCOUNT_ONLY offers. It is deliberately left unset — and dropped from the wire by omitempty — for non-monthly cadences and for USAGE_DISCOUNT_ONLY, where GCP has no prorated variant to ask for, and on an amendment that carries no policy of its own. resolveOutboundProration decides. | [optional] 
 **ProviderCancellationInternalNote** | Pointer to **string** |  | [optional] 
 **ProviderInfo** | Pointer to [**GcpMarketplacePrivateOfferProviderInfo**](GcpMarketplacePrivateOfferProviderInfo.md) |  | [optional] 
 **ProviderInternalNote** | Pointer to **string** |  | [optional] 
@@ -40,7 +41,7 @@ Name | Type | Description | Notes
 **ServiceLevel** | Pointer to **string** | The Plan of the offer. | [optional] 
 **UpdateTime** | Pointer to **time.Time** |  | [optional] 
 **UseLegacyPartnerEula** | Pointer to **bool** |  | [optional] 
-**UserLabels** | Pointer to **[]string** |  | [optional] 
+**UserLabels** | Pointer to [**[]GcpMarketplaceUserLabel**](GcpMarketplaceUserLabel.md) | UserLabels are the key/value labels GCP attaches to the offer. Archiving an offer in the Producer Portal adds \&quot;cloudmarketplace.googleapis.com/archive\&quot;: \&quot;true\&quot;. This must stay an array of objects: it was typed []string, which made every archived offer&#39;s payload fail to unmarshal and silently stop syncing (PE-12366). | [optional] 
 
 ## Methods
 
@@ -686,6 +687,31 @@ SetPrivateOfferRevenueShare sets PrivateOfferRevenueShare field to given value.
 
 HasPrivateOfferRevenueShare returns a boolean if a field has been set.
 
+### GetProration
+
+`func (o *GcpMarketplacePrivateOffer) GetProration() GcpMarketplaceOfferProration`
+
+GetProration returns the Proration field if non-nil, zero value otherwise.
+
+### GetProrationOk
+
+`func (o *GcpMarketplacePrivateOffer) GetProrationOk() (*GcpMarketplaceOfferProration, bool)`
+
+GetProrationOk returns a tuple with the Proration field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetProration
+
+`func (o *GcpMarketplacePrivateOffer) SetProration(v GcpMarketplaceOfferProration)`
+
+SetProration sets Proration field to given value.
+
+### HasProration
+
+`func (o *GcpMarketplacePrivateOffer) HasProration() bool`
+
+HasProration returns a boolean if a field has been set.
+
 ### GetProviderCancellationInternalNote
 
 `func (o *GcpMarketplacePrivateOffer) GetProviderCancellationInternalNote() string`
@@ -963,20 +989,20 @@ HasUseLegacyPartnerEula returns a boolean if a field has been set.
 
 ### GetUserLabels
 
-`func (o *GcpMarketplacePrivateOffer) GetUserLabels() []string`
+`func (o *GcpMarketplacePrivateOffer) GetUserLabels() []GcpMarketplaceUserLabel`
 
 GetUserLabels returns the UserLabels field if non-nil, zero value otherwise.
 
 ### GetUserLabelsOk
 
-`func (o *GcpMarketplacePrivateOffer) GetUserLabelsOk() (*[]string, bool)`
+`func (o *GcpMarketplacePrivateOffer) GetUserLabelsOk() (*[]GcpMarketplaceUserLabel, bool)`
 
 GetUserLabelsOk returns a tuple with the UserLabels field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUserLabels
 
-`func (o *GcpMarketplacePrivateOffer) SetUserLabels(v []string)`
+`func (o *GcpMarketplacePrivateOffer) SetUserLabels(v []GcpMarketplaceUserLabel)`
 
 SetUserLabels sets UserLabels field to given value.
 

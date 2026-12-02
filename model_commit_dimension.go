@@ -13,6 +13,7 @@ package suger
 
 import (
 	"encoding/json"
+	"time"
 )
 
 // checks if the CommitDimension type satisfies the MappedNullable interface at compile time
@@ -20,6 +21,8 @@ var _ MappedNullable = &CommitDimension{}
 
 // CommitDimension The commit dimension. There may be one or more commit dimensions defined in single product, offer or entitlement.
 type CommitDimension struct {
+	// Whether the buyer must choose the quantity when accepting the offer.
+	BuyerQuantityConfigurable *bool `json:"buyerQuantityConfigurable,omitempty"`
 	Category *string `json:"category,omitempty"`
 	Description *string `json:"description,omitempty"`
 	// Whether this commit dimension is newly created by user, when creating AWS Marketplace Contract private offer.
@@ -41,7 +44,7 @@ type CommitDimension struct {
 	// The term of the commit amount. It is used for front-end display only.
 	Term *string `json:"term,omitempty"`
 	// The end time of the commit term.
-	TermEndTime *string `json:"termEndTime,omitempty"`
+	TermEndTime *time.Time `json:"termEndTime,omitempty"`
 	// The term unit for the commit amount.
 	TimeUnit *TimeUnit `json:"timeUnit,omitempty"`
 	// The type of the commit dimension. Applicable only to Azure Marketplace.
@@ -65,6 +68,38 @@ func NewCommitDimension() *CommitDimension {
 func NewCommitDimensionWithDefaults() *CommitDimension {
 	this := CommitDimension{}
 	return &this
+}
+
+// GetBuyerQuantityConfigurable returns the BuyerQuantityConfigurable field value if set, zero value otherwise.
+func (o *CommitDimension) GetBuyerQuantityConfigurable() bool {
+	if o == nil || IsNil(o.BuyerQuantityConfigurable) {
+		var ret bool
+		return ret
+	}
+	return *o.BuyerQuantityConfigurable
+}
+
+// GetBuyerQuantityConfigurableOk returns a tuple with the BuyerQuantityConfigurable field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CommitDimension) GetBuyerQuantityConfigurableOk() (*bool, bool) {
+	if o == nil || IsNil(o.BuyerQuantityConfigurable) {
+		return nil, false
+	}
+	return o.BuyerQuantityConfigurable, true
+}
+
+// HasBuyerQuantityConfigurable returns a boolean if a field has been set.
+func (o *CommitDimension) HasBuyerQuantityConfigurable() bool {
+	if o != nil && !IsNil(o.BuyerQuantityConfigurable) {
+		return true
+	}
+
+	return false
+}
+
+// SetBuyerQuantityConfigurable gets a reference to the given bool and assigns it to the BuyerQuantityConfigurable field.
+func (o *CommitDimension) SetBuyerQuantityConfigurable(v bool) {
+	o.BuyerQuantityConfigurable = &v
 }
 
 // GetCategory returns the Category field value if set, zero value otherwise.
@@ -420,9 +455,9 @@ func (o *CommitDimension) SetTerm(v string) {
 }
 
 // GetTermEndTime returns the TermEndTime field value if set, zero value otherwise.
-func (o *CommitDimension) GetTermEndTime() string {
+func (o *CommitDimension) GetTermEndTime() time.Time {
 	if o == nil || IsNil(o.TermEndTime) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.TermEndTime
@@ -430,7 +465,7 @@ func (o *CommitDimension) GetTermEndTime() string {
 
 // GetTermEndTimeOk returns a tuple with the TermEndTime field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CommitDimension) GetTermEndTimeOk() (*string, bool) {
+func (o *CommitDimension) GetTermEndTimeOk() (*time.Time, bool) {
 	if o == nil || IsNil(o.TermEndTime) {
 		return nil, false
 	}
@@ -446,8 +481,8 @@ func (o *CommitDimension) HasTermEndTime() bool {
 	return false
 }
 
-// SetTermEndTime gets a reference to the given string and assigns it to the TermEndTime field.
-func (o *CommitDimension) SetTermEndTime(v string) {
+// SetTermEndTime gets a reference to the given time.Time and assigns it to the TermEndTime field.
+func (o *CommitDimension) SetTermEndTime(v time.Time) {
 	o.TermEndTime = &v
 }
 
@@ -557,6 +592,9 @@ func (o CommitDimension) MarshalJSON() ([]byte, error) {
 
 func (o CommitDimension) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.BuyerQuantityConfigurable) {
+		toSerialize["buyerQuantityConfigurable"] = o.BuyerQuantityConfigurable
+	}
 	if !IsNil(o.Category) {
 		toSerialize["category"] = o.Category
 	}

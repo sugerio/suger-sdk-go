@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CancelDate** | Pointer to **string** | The cancellation date of the entitlement. It is required when the type is SpecificDate. | [optional] 
-**CreationDate** | Pointer to **string** | When this cancellation schedule is created. | [optional] 
+**CancelDate** | Pointer to **time.Time** | The cancellation date of the entitlement. It is required when the type is SpecificDate. | [optional] 
+**CreationDate** | Pointer to **time.Time** | When this cancellation schedule is created. | [optional] 
 **Note** | Pointer to **string** | The cancellation note. Max 500 characters. | [optional] 
 **Type** | Pointer to [**CancellationScheduleType**](CancellationScheduleType.md) | Cancellation type | [optional] 
 
@@ -30,20 +30,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetCancelDate
 
-`func (o *CancellationSchedule) GetCancelDate() string`
+`func (o *CancellationSchedule) GetCancelDate() time.Time`
 
 GetCancelDate returns the CancelDate field if non-nil, zero value otherwise.
 
 ### GetCancelDateOk
 
-`func (o *CancellationSchedule) GetCancelDateOk() (*string, bool)`
+`func (o *CancellationSchedule) GetCancelDateOk() (*time.Time, bool)`
 
 GetCancelDateOk returns a tuple with the CancelDate field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCancelDate
 
-`func (o *CancellationSchedule) SetCancelDate(v string)`
+`func (o *CancellationSchedule) SetCancelDate(v time.Time)`
 
 SetCancelDate sets CancelDate field to given value.
 
@@ -55,20 +55,20 @@ HasCancelDate returns a boolean if a field has been set.
 
 ### GetCreationDate
 
-`func (o *CancellationSchedule) GetCreationDate() string`
+`func (o *CancellationSchedule) GetCreationDate() time.Time`
 
 GetCreationDate returns the CreationDate field if non-nil, zero value otherwise.
 
 ### GetCreationDateOk
 
-`func (o *CancellationSchedule) GetCreationDateOk() (*string, bool)`
+`func (o *CancellationSchedule) GetCreationDateOk() (*time.Time, bool)`
 
 GetCreationDateOk returns a tuple with the CreationDate field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCreationDate
 
-`func (o *CancellationSchedule) SetCreationDate(v string)`
+`func (o *CancellationSchedule) SetCreationDate(v time.Time)`
 
 SetCreationDate sets CreationDate field to given value.
 

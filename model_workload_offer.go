@@ -22,6 +22,7 @@ var _ MappedNullable = &WorkloadOffer{}
 // WorkloadOffer struct for WorkloadOffer
 type WorkloadOffer struct {
 	BuyerID *string `json:"buyerID,omitempty"`
+	ChannelType *ChannelType `json:"channelType,omitempty"`
 	ContactIds []string `json:"contactIds,omitempty"`
 	CreatedBy *string `json:"createdBy,omitempty"`
 	CreationTime *time.Time `json:"creationTime,omitempty"`
@@ -30,6 +31,8 @@ type WorkloadOffer struct {
 	// nullable
 	ExpireTime *time.Time `json:"expireTime,omitempty"`
 	ExternalID *string `json:"externalID,omitempty"`
+	// ExternalStatus is the raw status/state AWS reports on the offer entity (e.g. \"Draft\", \"Released\"), stored verbatim -- distinct from Status, which Suger derives for its own business logic. Mirrors WorkloadEntitlement.ExternalStatus.
+	ExternalStatus *string `json:"externalStatus,omitempty"`
 	Id *string `json:"id,omitempty"`
 	Info *OfferInfo `json:"info,omitempty"`
 	LastUpdateTime *time.Time `json:"lastUpdateTime,omitempty"`
@@ -40,9 +43,12 @@ type WorkloadOffer struct {
 	OrganizationID *string `json:"organizationID,omitempty"`
 	Partner *Partner `json:"partner,omitempty"`
 	PartnerID *string `json:"partnerID,omitempty"`
+	PricingType *PricingType `json:"pricingType,omitempty"`
 	ProductID *string `json:"productID,omitempty"`
+	ProductType *ProductType `json:"productType,omitempty"`
 	Service *PartnerService `json:"service,omitempty"`
 	Status *OfferStatus `json:"status,omitempty"`
+	SubStatus *OfferSubStatus `json:"subStatus,omitempty"`
 }
 
 // NewWorkloadOffer instantiates a new WorkloadOffer object
@@ -92,6 +98,38 @@ func (o *WorkloadOffer) HasBuyerID() bool {
 // SetBuyerID gets a reference to the given string and assigns it to the BuyerID field.
 func (o *WorkloadOffer) SetBuyerID(v string) {
 	o.BuyerID = &v
+}
+
+// GetChannelType returns the ChannelType field value if set, zero value otherwise.
+func (o *WorkloadOffer) GetChannelType() ChannelType {
+	if o == nil || IsNil(o.ChannelType) {
+		var ret ChannelType
+		return ret
+	}
+	return *o.ChannelType
+}
+
+// GetChannelTypeOk returns a tuple with the ChannelType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkloadOffer) GetChannelTypeOk() (*ChannelType, bool) {
+	if o == nil || IsNil(o.ChannelType) {
+		return nil, false
+	}
+	return o.ChannelType, true
+}
+
+// HasChannelType returns a boolean if a field has been set.
+func (o *WorkloadOffer) HasChannelType() bool {
+	if o != nil && !IsNil(o.ChannelType) {
+		return true
+	}
+
+	return false
+}
+
+// SetChannelType gets a reference to the given ChannelType and assigns it to the ChannelType field.
+func (o *WorkloadOffer) SetChannelType(v ChannelType) {
+	o.ChannelType = &v
 }
 
 // GetContactIds returns the ContactIds field value if set, zero value otherwise.
@@ -284,6 +322,38 @@ func (o *WorkloadOffer) HasExternalID() bool {
 // SetExternalID gets a reference to the given string and assigns it to the ExternalID field.
 func (o *WorkloadOffer) SetExternalID(v string) {
 	o.ExternalID = &v
+}
+
+// GetExternalStatus returns the ExternalStatus field value if set, zero value otherwise.
+func (o *WorkloadOffer) GetExternalStatus() string {
+	if o == nil || IsNil(o.ExternalStatus) {
+		var ret string
+		return ret
+	}
+	return *o.ExternalStatus
+}
+
+// GetExternalStatusOk returns a tuple with the ExternalStatus field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkloadOffer) GetExternalStatusOk() (*string, bool) {
+	if o == nil || IsNil(o.ExternalStatus) {
+		return nil, false
+	}
+	return o.ExternalStatus, true
+}
+
+// HasExternalStatus returns a boolean if a field has been set.
+func (o *WorkloadOffer) HasExternalStatus() bool {
+	if o != nil && !IsNil(o.ExternalStatus) {
+		return true
+	}
+
+	return false
+}
+
+// SetExternalStatus gets a reference to the given string and assigns it to the ExternalStatus field.
+func (o *WorkloadOffer) SetExternalStatus(v string) {
+	o.ExternalStatus = &v
 }
 
 // GetId returns the Id field value if set, zero value otherwise.
@@ -606,6 +676,38 @@ func (o *WorkloadOffer) SetPartnerID(v string) {
 	o.PartnerID = &v
 }
 
+// GetPricingType returns the PricingType field value if set, zero value otherwise.
+func (o *WorkloadOffer) GetPricingType() PricingType {
+	if o == nil || IsNil(o.PricingType) {
+		var ret PricingType
+		return ret
+	}
+	return *o.PricingType
+}
+
+// GetPricingTypeOk returns a tuple with the PricingType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkloadOffer) GetPricingTypeOk() (*PricingType, bool) {
+	if o == nil || IsNil(o.PricingType) {
+		return nil, false
+	}
+	return o.PricingType, true
+}
+
+// HasPricingType returns a boolean if a field has been set.
+func (o *WorkloadOffer) HasPricingType() bool {
+	if o != nil && !IsNil(o.PricingType) {
+		return true
+	}
+
+	return false
+}
+
+// SetPricingType gets a reference to the given PricingType and assigns it to the PricingType field.
+func (o *WorkloadOffer) SetPricingType(v PricingType) {
+	o.PricingType = &v
+}
+
 // GetProductID returns the ProductID field value if set, zero value otherwise.
 func (o *WorkloadOffer) GetProductID() string {
 	if o == nil || IsNil(o.ProductID) {
@@ -636,6 +738,38 @@ func (o *WorkloadOffer) HasProductID() bool {
 // SetProductID gets a reference to the given string and assigns it to the ProductID field.
 func (o *WorkloadOffer) SetProductID(v string) {
 	o.ProductID = &v
+}
+
+// GetProductType returns the ProductType field value if set, zero value otherwise.
+func (o *WorkloadOffer) GetProductType() ProductType {
+	if o == nil || IsNil(o.ProductType) {
+		var ret ProductType
+		return ret
+	}
+	return *o.ProductType
+}
+
+// GetProductTypeOk returns a tuple with the ProductType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkloadOffer) GetProductTypeOk() (*ProductType, bool) {
+	if o == nil || IsNil(o.ProductType) {
+		return nil, false
+	}
+	return o.ProductType, true
+}
+
+// HasProductType returns a boolean if a field has been set.
+func (o *WorkloadOffer) HasProductType() bool {
+	if o != nil && !IsNil(o.ProductType) {
+		return true
+	}
+
+	return false
+}
+
+// SetProductType gets a reference to the given ProductType and assigns it to the ProductType field.
+func (o *WorkloadOffer) SetProductType(v ProductType) {
+	o.ProductType = &v
 }
 
 // GetService returns the Service field value if set, zero value otherwise.
@@ -702,6 +836,38 @@ func (o *WorkloadOffer) SetStatus(v OfferStatus) {
 	o.Status = &v
 }
 
+// GetSubStatus returns the SubStatus field value if set, zero value otherwise.
+func (o *WorkloadOffer) GetSubStatus() OfferSubStatus {
+	if o == nil || IsNil(o.SubStatus) {
+		var ret OfferSubStatus
+		return ret
+	}
+	return *o.SubStatus
+}
+
+// GetSubStatusOk returns a tuple with the SubStatus field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkloadOffer) GetSubStatusOk() (*OfferSubStatus, bool) {
+	if o == nil || IsNil(o.SubStatus) {
+		return nil, false
+	}
+	return o.SubStatus, true
+}
+
+// HasSubStatus returns a boolean if a field has been set.
+func (o *WorkloadOffer) HasSubStatus() bool {
+	if o != nil && !IsNil(o.SubStatus) {
+		return true
+	}
+
+	return false
+}
+
+// SetSubStatus gets a reference to the given OfferSubStatus and assigns it to the SubStatus field.
+func (o *WorkloadOffer) SetSubStatus(v OfferSubStatus) {
+	o.SubStatus = &v
+}
+
 func (o WorkloadOffer) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -714,6 +880,9 @@ func (o WorkloadOffer) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.BuyerID) {
 		toSerialize["buyerID"] = o.BuyerID
+	}
+	if !IsNil(o.ChannelType) {
+		toSerialize["channelType"] = o.ChannelType
 	}
 	if !IsNil(o.ContactIds) {
 		toSerialize["contactIds"] = o.ContactIds
@@ -732,6 +901,9 @@ func (o WorkloadOffer) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ExternalID) {
 		toSerialize["externalID"] = o.ExternalID
+	}
+	if !IsNil(o.ExternalStatus) {
+		toSerialize["externalStatus"] = o.ExternalStatus
 	}
 	if !IsNil(o.Id) {
 		toSerialize["id"] = o.Id
@@ -763,14 +935,23 @@ func (o WorkloadOffer) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.PartnerID) {
 		toSerialize["partnerID"] = o.PartnerID
 	}
+	if !IsNil(o.PricingType) {
+		toSerialize["pricingType"] = o.PricingType
+	}
 	if !IsNil(o.ProductID) {
 		toSerialize["productID"] = o.ProductID
+	}
+	if !IsNil(o.ProductType) {
+		toSerialize["productType"] = o.ProductType
 	}
 	if !IsNil(o.Service) {
 		toSerialize["service"] = o.Service
 	}
 	if !IsNil(o.Status) {
 		toSerialize["status"] = o.Status
+	}
+	if !IsNil(o.SubStatus) {
+		toSerialize["subStatus"] = o.SubStatus
 	}
 	return toSerialize, nil
 }

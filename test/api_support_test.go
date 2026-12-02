@@ -13,8 +13,8 @@ import (
 	"context"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	openapiclient "github.com/sugerio/suger-sdk-go"
 	"testing"
+	openapiclient "github.com/sugerio/suger-sdk-go"
 )
 
 func Test_suger_SupportAPIService(t *testing.T) {
@@ -24,7 +24,7 @@ func Test_suger_SupportAPIService(t *testing.T) {
 
 	t.Run("Test SupportAPIService CloseSupportTicket", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var ticketId string
@@ -37,9 +37,23 @@ func Test_suger_SupportAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test SupportAPIService CreateOrgSupportAttachment", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+
+		resp, httpRes, err := apiClient.SupportAPI.CreateOrgSupportAttachment(context.Background(), orgId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test SupportAPIService CreateSupportTicket", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 
@@ -53,7 +67,7 @@ func Test_suger_SupportAPIService(t *testing.T) {
 
 	t.Run("Test SupportAPIService CreateSupportTicketAttachment", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var ticketId string
@@ -68,7 +82,7 @@ func Test_suger_SupportAPIService(t *testing.T) {
 
 	t.Run("Test SupportAPIService CreateSupportTicketComment", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var ticketId string
@@ -81,9 +95,41 @@ func Test_suger_SupportAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test SupportAPIService DownloadSupportTicketAttachment", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+		var ticketId string
+		var attachmentId string
+
+		resp, httpRes, err := apiClient.SupportAPI.DownloadSupportTicketAttachment(context.Background(), orgId, ticketId, attachmentId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test SupportAPIService DownloadSupportTicketFile", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+		var ticketId string
+		var attachmentId string
+
+		resp, httpRes, err := apiClient.SupportAPI.DownloadSupportTicketFile(context.Background(), orgId, ticketId, attachmentId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test SupportAPIService GetSupportTicket", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var ticketId string
@@ -98,7 +144,7 @@ func Test_suger_SupportAPIService(t *testing.T) {
 
 	t.Run("Test SupportAPIService ListSupportTickets", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 
@@ -112,7 +158,7 @@ func Test_suger_SupportAPIService(t *testing.T) {
 
 	t.Run("Test SupportAPIService ReopenSupportTicket", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var ticketId string
@@ -127,7 +173,7 @@ func Test_suger_SupportAPIService(t *testing.T) {
 
 	t.Run("Test SupportAPIService UpdateSupportTicket", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var ticketId string

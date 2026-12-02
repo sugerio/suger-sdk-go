@@ -29,6 +29,7 @@ type WorkloadEntitlement struct {
 	ExternalBuyerID *string `json:"externalBuyerID,omitempty"`
 	ExternalID *string `json:"externalID,omitempty"`
 	ExternalProductID *string `json:"externalProductID,omitempty"`
+	ExternalStatus *string `json:"externalStatus,omitempty"`
 	Id *string `json:"id,omitempty"`
 	Info *EntitlementInfo `json:"info,omitempty"`
 	LastUpdateTime *time.Time `json:"lastUpdateTime,omitempty"`
@@ -284,6 +285,38 @@ func (o *WorkloadEntitlement) HasExternalProductID() bool {
 // SetExternalProductID gets a reference to the given string and assigns it to the ExternalProductID field.
 func (o *WorkloadEntitlement) SetExternalProductID(v string) {
 	o.ExternalProductID = &v
+}
+
+// GetExternalStatus returns the ExternalStatus field value if set, zero value otherwise.
+func (o *WorkloadEntitlement) GetExternalStatus() string {
+	if o == nil || IsNil(o.ExternalStatus) {
+		var ret string
+		return ret
+	}
+	return *o.ExternalStatus
+}
+
+// GetExternalStatusOk returns a tuple with the ExternalStatus field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkloadEntitlement) GetExternalStatusOk() (*string, bool) {
+	if o == nil || IsNil(o.ExternalStatus) {
+		return nil, false
+	}
+	return o.ExternalStatus, true
+}
+
+// HasExternalStatus returns a boolean if a field has been set.
+func (o *WorkloadEntitlement) HasExternalStatus() bool {
+	if o != nil && !IsNil(o.ExternalStatus) {
+		return true
+	}
+
+	return false
+}
+
+// SetExternalStatus gets a reference to the given string and assigns it to the ExternalStatus field.
+func (o *WorkloadEntitlement) SetExternalStatus(v string) {
+	o.ExternalStatus = &v
 }
 
 // GetId returns the Id field value if set, zero value otherwise.
@@ -764,6 +797,9 @@ func (o WorkloadEntitlement) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ExternalProductID) {
 		toSerialize["externalProductID"] = o.ExternalProductID
+	}
+	if !IsNil(o.ExternalStatus) {
+		toSerialize["externalStatus"] = o.ExternalStatus
 	}
 	if !IsNil(o.Id) {
 		toSerialize["id"] = o.Id

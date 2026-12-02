@@ -24,28 +24,56 @@ const (
 	Partner_UNKNOWN Partner = ""
 	Partner_ADYEN Partner = "ADYEN"
 	Partner_ALIBABA Partner = "ALIBABA"
+	Partner_ANTIGRAVITY Partner = "ANTIGRAVITY"
+	Partner_ANTHROPIC Partner = "ANTHROPIC"
+	Partner_ASANA Partner = "ASANA"
+	Partner_ATLASSIAN Partner = "ATLASSIAN"
+	Partner_AVALARA Partner = "AVALARA"
 	Partner_AWS Partner = "AWS"
 	Partner_AWS_CHINA Partner = "AWS_CHINA"
 	Partner_AZURE Partner = "AZURE"
 	Partner_CHARGEBEE Partner = "CHARGEBEE"
+	Partner_CLICKUP Partner = "CLICKUP"
+	Partner_CLOUDFLARE Partner = "CLOUDFLARE"
 	Partner_DATABRICKS Partner = "DATABRICKS"
+	Partner_DATADOG Partner = "DATADOG"
+	Partner_DEEPINFRA Partner = "DEEPINFRA"
+	Partner_DEEPSEEK Partner = "DEEPSEEK"
+	Partner_DIGITALOCEAN Partner = "DIGITALOCEAN"
 	Partner_DOCUSIGN Partner = "DOCUSIGN"
+	Partner_DNS Partner = "DNS"
+	Partner_DROPBOX Partner = "DROPBOX"
+	Partner_DYNAMICS365 Partner = "DYNAMICS365"
 	Partner_GCP Partner = "GCP"
+	Partner_GITHUB Partner = "GITHUB"
+	Partner_GITLAB Partner = "GITLAB"
+	Partner_GONG Partner = "GONG"
 	Partner_GOOGLE Partner = "GOOGLE"
 	Partner_HUBSPOT Partner = "HUBSPOT"
 	Partner_INTUIT Partner = "INTUIT"
+	Partner_KIMCHI Partner = "KIMCHI"
+	Partner_KIMI Partner = "KIMI"
 	Partner_LAGO Partner = "LAGO"
+	Partner_MAILCHIMP Partner = "MAILCHIMP"
 	Partner_MARKETO Partner = "MARKETO"
 	Partner_METRONOME Partner = "METRONOME"
+	Partner_MONDAY Partner = "MONDAY"
 	Partner_MICROSOFT Partner = "MICROSOFT"
+	Partner_MINIMAX Partner = "MINIMAX"
+	Partner_NOTION Partner = "NOTION"
+	Partner_OPENAI Partner = "OPENAI"
 	Partner_ORACLE Partner = "ORACLE"
 	Partner_ORB Partner = "ORB"
+	Partner_POSTHOG Partner = "POSTHOG"
 	Partner_REDHAT Partner = "REDHAT"
 	Partner_SALESFORCE Partner = "SALESFORCE"
 	Partner_SLACK Partner = "SLACK"
+	Partner_SUGER Partner = "SUGER"
 	Partner_SNOWFLAKE Partner = "SNOWFLAKE"
 	Partner_STRIPE Partner = "STRIPE"
 	Partner_ZOHO Partner = "ZOHO"
+	Partner_ZUORA Partner = "ZUORA"
+	Partner_OAUTH2 Partner = "OAUTH2"
 )
 
 // All allowed values of Partner enum
@@ -53,28 +81,56 @@ var AllowedPartnerEnumValues = []Partner{
 	"",
 	"ADYEN",
 	"ALIBABA",
+	"ANTIGRAVITY",
+	"ANTHROPIC",
+	"ASANA",
+	"ATLASSIAN",
+	"AVALARA",
 	"AWS",
 	"AWS_CHINA",
 	"AZURE",
 	"CHARGEBEE",
+	"CLICKUP",
+	"CLOUDFLARE",
 	"DATABRICKS",
+	"DATADOG",
+	"DEEPINFRA",
+	"DEEPSEEK",
+	"DIGITALOCEAN",
 	"DOCUSIGN",
+	"DNS",
+	"DROPBOX",
+	"DYNAMICS365",
 	"GCP",
+	"GITHUB",
+	"GITLAB",
+	"GONG",
 	"GOOGLE",
 	"HUBSPOT",
 	"INTUIT",
+	"KIMCHI",
+	"KIMI",
 	"LAGO",
+	"MAILCHIMP",
 	"MARKETO",
 	"METRONOME",
+	"MONDAY",
 	"MICROSOFT",
+	"MINIMAX",
+	"NOTION",
+	"OPENAI",
 	"ORACLE",
 	"ORB",
+	"POSTHOG",
 	"REDHAT",
 	"SALESFORCE",
 	"SLACK",
+	"SUGER",
 	"SNOWFLAKE",
 	"STRIPE",
 	"ZOHO",
+	"ZUORA",
+	"OAUTH2",
 }
 
 func (v *Partner) UnmarshalJSON(src []byte) error {

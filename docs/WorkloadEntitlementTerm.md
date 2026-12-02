@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **BuyerID** | Pointer to **string** |  | [optional] 
 **CommitAmount** | Pointer to **float32** |  | [optional] 
-**CreationTime** | Pointer to **string** |  | [optional] 
+**CreationTime** | Pointer to **time.Time** |  | [optional] 
 **CreditAmount** | Pointer to **float32** |  | [optional] 
 **EndTime** | Pointer to **time.Time** | nullable | [optional] 
 **EntitlementID** | Pointer to **string** |  | [optional] 
@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **ExternalEntitlementID** | Pointer to **string** |  | [optional] 
 **Id** | Pointer to **string** |  | [optional] 
 **Info** | Pointer to [**EntitlementTermInfo**](EntitlementTermInfo.md) |  | [optional] 
-**LastUpdateTime** | Pointer to **string** |  | [optional] 
+**LastUpdateTime** | Pointer to **time.Time** |  | [optional] 
 **OfferID** | Pointer to **string** |  | [optional] 
 **OrganizationID** | Pointer to **string** |  | [optional] 
 **Partner** | Pointer to [**Partner**](Partner.md) |  | [optional] 
@@ -96,20 +96,20 @@ HasCommitAmount returns a boolean if a field has been set.
 
 ### GetCreationTime
 
-`func (o *WorkloadEntitlementTerm) GetCreationTime() string`
+`func (o *WorkloadEntitlementTerm) GetCreationTime() time.Time`
 
 GetCreationTime returns the CreationTime field if non-nil, zero value otherwise.
 
 ### GetCreationTimeOk
 
-`func (o *WorkloadEntitlementTerm) GetCreationTimeOk() (*string, bool)`
+`func (o *WorkloadEntitlementTerm) GetCreationTimeOk() (*time.Time, bool)`
 
 GetCreationTimeOk returns a tuple with the CreationTime field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCreationTime
 
-`func (o *WorkloadEntitlementTerm) SetCreationTime(v string)`
+`func (o *WorkloadEntitlementTerm) SetCreationTime(v time.Time)`
 
 SetCreationTime sets CreationTime field to given value.
 
@@ -296,20 +296,20 @@ HasInfo returns a boolean if a field has been set.
 
 ### GetLastUpdateTime
 
-`func (o *WorkloadEntitlementTerm) GetLastUpdateTime() string`
+`func (o *WorkloadEntitlementTerm) GetLastUpdateTime() time.Time`
 
 GetLastUpdateTime returns the LastUpdateTime field if non-nil, zero value otherwise.
 
 ### GetLastUpdateTimeOk
 
-`func (o *WorkloadEntitlementTerm) GetLastUpdateTimeOk() (*string, bool)`
+`func (o *WorkloadEntitlementTerm) GetLastUpdateTimeOk() (*time.Time, bool)`
 
 GetLastUpdateTimeOk returns a tuple with the LastUpdateTime field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLastUpdateTime
 
-`func (o *WorkloadEntitlementTerm) SetLastUpdateTime(v string)`
+`func (o *WorkloadEntitlementTerm) SetLastUpdateTime(v time.Time)`
 
 SetLastUpdateTime sets LastUpdateTime field to given value.
 

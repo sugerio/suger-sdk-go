@@ -10,8 +10,10 @@ Name | Type | Description | Notes
 **Repositories** | Pointer to [**[]AwsProductRepository**](AwsProductRepository.md) |  | [optional] 
 **SignatureVerificationKeys** | Pointer to [**[]AwsProductSignatureVerificationKey**](AwsProductSignatureVerificationKey.md) |  | [optional] 
 **SupportInformation** | Pointer to [**AwsProductSupportInformation**](AwsProductSupportInformation.md) |  | [optional] 
+**Targeting** | Pointer to [**AwsProductTargeting**](AwsProductTargeting.md) | Targeting is the allowlist of a Limited-visibility product: the buyer AWS accounts that can view and subscribe to it before it goes Public. Read from DescribeEntity; written with UpdateTargeting. | [optional] 
 **Versions** | Pointer to [**[]AwsProductVersion**](AwsProductVersion.md) |  | [optional] 
 **DataFeedProductId** | Pointer to **string** | The product Id in AWS Marketplace Data Feed Service. | [optional] 
+**ListingId** | Pointer to **string** | The listing ID in AWS Marketplace. | [optional] 
 **ProductId** | Pointer to **string** | AWS Product ID | [optional] 
 
 ## Methods
@@ -183,6 +185,31 @@ SetSupportInformation sets SupportInformation field to given value.
 
 HasSupportInformation returns a boolean if a field has been set.
 
+### GetTargeting
+
+`func (o *AwsProduct) GetTargeting() AwsProductTargeting`
+
+GetTargeting returns the Targeting field if non-nil, zero value otherwise.
+
+### GetTargetingOk
+
+`func (o *AwsProduct) GetTargetingOk() (*AwsProductTargeting, bool)`
+
+GetTargetingOk returns a tuple with the Targeting field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTargeting
+
+`func (o *AwsProduct) SetTargeting(v AwsProductTargeting)`
+
+SetTargeting sets Targeting field to given value.
+
+### HasTargeting
+
+`func (o *AwsProduct) HasTargeting() bool`
+
+HasTargeting returns a boolean if a field has been set.
+
 ### GetVersions
 
 `func (o *AwsProduct) GetVersions() []AwsProductVersion`
@@ -232,6 +259,31 @@ SetDataFeedProductId sets DataFeedProductId field to given value.
 `func (o *AwsProduct) HasDataFeedProductId() bool`
 
 HasDataFeedProductId returns a boolean if a field has been set.
+
+### GetListingId
+
+`func (o *AwsProduct) GetListingId() string`
+
+GetListingId returns the ListingId field if non-nil, zero value otherwise.
+
+### GetListingIdOk
+
+`func (o *AwsProduct) GetListingIdOk() (*string, bool)`
+
+GetListingIdOk returns a tuple with the ListingId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetListingId
+
+`func (o *AwsProduct) SetListingId(v string)`
+
+SetListingId sets ListingId field to given value.
+
+### HasListingId
+
+`func (o *AwsProduct) HasListingId() bool`
+
+HasListingId returns a boolean if a field has been set.
 
 ### GetProductId
 

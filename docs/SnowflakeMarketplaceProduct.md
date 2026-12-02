@@ -9,39 +9,41 @@ Name | Type | Description | Notes
 **AttachedShare** | Pointer to **string** |  | [optional] 
 **Autofulfillment** | Pointer to **bool** |  | [optional] 
 **Comment** | Pointer to **string** |  | [optional] 
-**CreatedOn** | Pointer to **string** |  | [optional] 
+**CreatedOn** | Pointer to **time.Time** |  | [optional] 
 **CustomizedContactInfo** | Pointer to **string** |  | [optional] 
 **DefaultPricingPlan** | Pointer to [**SnowflakeMarketplaceProductDefaultPricingPlan**](SnowflakeMarketplaceProductDefaultPricingPlan.md) |  | [optional] 
 **DetailedTargetAccounts** | Pointer to [**[]SnowflakeMarketplaceProductDetailedTargetAccount**](SnowflakeMarketplaceProductDetailedTargetAccount.md) |  | [optional] 
 **Distribution** | Pointer to **string** |  | [optional] 
 **EvaluationPlan** | Pointer to **string** |  | [optional] 
-**FirstPublishedOn** | Pointer to **string** |  | [optional] 
+**FirstPublishedOn** | Pointer to **time.Time** |  | [optional] 
 **Flags** | Pointer to **string** |  | [optional] 
 **FulfillmentType** | Pointer to **string** |  | [optional] 
 **GlobalName** | Pointer to **string** |  | [optional] 
 **IsMountlessQueryable** | Pointer to **bool** |  | [optional] 
-**LastApprovedOn** | Pointer to **string** |  | [optional] 
-**LastPublishedOn** | Pointer to **string** |  | [optional] 
-**LastSubmittedOn** | Pointer to **string** |  | [optional] 
+**LastApprovedOn** | Pointer to **time.Time** |  | [optional] 
+**LastPublishedOn** | Pointer to **time.Time** |  | [optional] 
+**LastSubmittedOn** | Pointer to **time.Time** |  | [optional] 
 **ListingType** | Pointer to **string** |  | [optional] 
 **Metadata** | Pointer to [**SnowflakeMarketplaceProductMetadata**](SnowflakeMarketplaceProductMetadata.md) |  | [optional] 
+**MonetizationVersion** | Pointer to **string** |  | [optional] 
 **Name** | Pointer to **string** |  | [optional] 
 **PricingPlans** | Pointer to [**[]SnowflakeMarketplaceProductPricingPlan**](SnowflakeMarketplaceProductPricingPlan.md) |  | [optional] 
 **Private** | Pointer to **bool** |  | [optional] 
+**ProductTypes** | Pointer to [**[]SnowflakeMarketplaceProductType**](SnowflakeMarketplaceProductType.md) |  | [optional] 
 **ProfileName** | Pointer to **string** |  | [optional] 
 **PublishOnApproval** | Pointer to **bool** |  | [optional] 
 **Regions** | Pointer to **string** |  | [optional] 
-**RejectedOn** | Pointer to **string** |  | [optional] 
+**RejectedOn** | Pointer to **time.Time** |  | [optional] 
 **RejectedReason** | Pointer to **string** |  | [optional] 
 **ReplicationSchedule** | Pointer to **string** |  | [optional] 
-**RetiredOn** | Pointer to **string** |  | [optional] 
-**ScheduledDropTime** | Pointer to **string** |  | [optional] 
+**RetiredOn** | Pointer to **time.Time** |  | [optional] 
+**ScheduledDropTime** | Pointer to **time.Time** |  | [optional] 
 **ShareType** | Pointer to **string** |  | [optional] 
 **State** | Pointer to **string** |  | [optional] 
 **TargetAccounts** | Pointer to **string** |  | [optional] 
 **TrialDetails** | Pointer to [**SnowflakeMarketplaceTrialDetails**](SnowflakeMarketplaceTrialDetails.md) |  | [optional] 
 **UnpublishedByAdminReason** | Pointer to **string** |  | [optional] 
-**UpdatedOn** | Pointer to **string** |  | [optional] 
+**UpdatedOn** | Pointer to **time.Time** |  | [optional] 
 
 ## Methods
 
@@ -189,20 +191,20 @@ HasComment returns a boolean if a field has been set.
 
 ### GetCreatedOn
 
-`func (o *SnowflakeMarketplaceProduct) GetCreatedOn() string`
+`func (o *SnowflakeMarketplaceProduct) GetCreatedOn() time.Time`
 
 GetCreatedOn returns the CreatedOn field if non-nil, zero value otherwise.
 
 ### GetCreatedOnOk
 
-`func (o *SnowflakeMarketplaceProduct) GetCreatedOnOk() (*string, bool)`
+`func (o *SnowflakeMarketplaceProduct) GetCreatedOnOk() (*time.Time, bool)`
 
 GetCreatedOnOk returns a tuple with the CreatedOn field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCreatedOn
 
-`func (o *SnowflakeMarketplaceProduct) SetCreatedOn(v string)`
+`func (o *SnowflakeMarketplaceProduct) SetCreatedOn(v time.Time)`
 
 SetCreatedOn sets CreatedOn field to given value.
 
@@ -339,20 +341,20 @@ HasEvaluationPlan returns a boolean if a field has been set.
 
 ### GetFirstPublishedOn
 
-`func (o *SnowflakeMarketplaceProduct) GetFirstPublishedOn() string`
+`func (o *SnowflakeMarketplaceProduct) GetFirstPublishedOn() time.Time`
 
 GetFirstPublishedOn returns the FirstPublishedOn field if non-nil, zero value otherwise.
 
 ### GetFirstPublishedOnOk
 
-`func (o *SnowflakeMarketplaceProduct) GetFirstPublishedOnOk() (*string, bool)`
+`func (o *SnowflakeMarketplaceProduct) GetFirstPublishedOnOk() (*time.Time, bool)`
 
 GetFirstPublishedOnOk returns a tuple with the FirstPublishedOn field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFirstPublishedOn
 
-`func (o *SnowflakeMarketplaceProduct) SetFirstPublishedOn(v string)`
+`func (o *SnowflakeMarketplaceProduct) SetFirstPublishedOn(v time.Time)`
 
 SetFirstPublishedOn sets FirstPublishedOn field to given value.
 
@@ -464,20 +466,20 @@ HasIsMountlessQueryable returns a boolean if a field has been set.
 
 ### GetLastApprovedOn
 
-`func (o *SnowflakeMarketplaceProduct) GetLastApprovedOn() string`
+`func (o *SnowflakeMarketplaceProduct) GetLastApprovedOn() time.Time`
 
 GetLastApprovedOn returns the LastApprovedOn field if non-nil, zero value otherwise.
 
 ### GetLastApprovedOnOk
 
-`func (o *SnowflakeMarketplaceProduct) GetLastApprovedOnOk() (*string, bool)`
+`func (o *SnowflakeMarketplaceProduct) GetLastApprovedOnOk() (*time.Time, bool)`
 
 GetLastApprovedOnOk returns a tuple with the LastApprovedOn field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLastApprovedOn
 
-`func (o *SnowflakeMarketplaceProduct) SetLastApprovedOn(v string)`
+`func (o *SnowflakeMarketplaceProduct) SetLastApprovedOn(v time.Time)`
 
 SetLastApprovedOn sets LastApprovedOn field to given value.
 
@@ -489,20 +491,20 @@ HasLastApprovedOn returns a boolean if a field has been set.
 
 ### GetLastPublishedOn
 
-`func (o *SnowflakeMarketplaceProduct) GetLastPublishedOn() string`
+`func (o *SnowflakeMarketplaceProduct) GetLastPublishedOn() time.Time`
 
 GetLastPublishedOn returns the LastPublishedOn field if non-nil, zero value otherwise.
 
 ### GetLastPublishedOnOk
 
-`func (o *SnowflakeMarketplaceProduct) GetLastPublishedOnOk() (*string, bool)`
+`func (o *SnowflakeMarketplaceProduct) GetLastPublishedOnOk() (*time.Time, bool)`
 
 GetLastPublishedOnOk returns a tuple with the LastPublishedOn field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLastPublishedOn
 
-`func (o *SnowflakeMarketplaceProduct) SetLastPublishedOn(v string)`
+`func (o *SnowflakeMarketplaceProduct) SetLastPublishedOn(v time.Time)`
 
 SetLastPublishedOn sets LastPublishedOn field to given value.
 
@@ -514,20 +516,20 @@ HasLastPublishedOn returns a boolean if a field has been set.
 
 ### GetLastSubmittedOn
 
-`func (o *SnowflakeMarketplaceProduct) GetLastSubmittedOn() string`
+`func (o *SnowflakeMarketplaceProduct) GetLastSubmittedOn() time.Time`
 
 GetLastSubmittedOn returns the LastSubmittedOn field if non-nil, zero value otherwise.
 
 ### GetLastSubmittedOnOk
 
-`func (o *SnowflakeMarketplaceProduct) GetLastSubmittedOnOk() (*string, bool)`
+`func (o *SnowflakeMarketplaceProduct) GetLastSubmittedOnOk() (*time.Time, bool)`
 
 GetLastSubmittedOnOk returns a tuple with the LastSubmittedOn field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLastSubmittedOn
 
-`func (o *SnowflakeMarketplaceProduct) SetLastSubmittedOn(v string)`
+`func (o *SnowflakeMarketplaceProduct) SetLastSubmittedOn(v time.Time)`
 
 SetLastSubmittedOn sets LastSubmittedOn field to given value.
 
@@ -586,6 +588,31 @@ SetMetadata sets Metadata field to given value.
 `func (o *SnowflakeMarketplaceProduct) HasMetadata() bool`
 
 HasMetadata returns a boolean if a field has been set.
+
+### GetMonetizationVersion
+
+`func (o *SnowflakeMarketplaceProduct) GetMonetizationVersion() string`
+
+GetMonetizationVersion returns the MonetizationVersion field if non-nil, zero value otherwise.
+
+### GetMonetizationVersionOk
+
+`func (o *SnowflakeMarketplaceProduct) GetMonetizationVersionOk() (*string, bool)`
+
+GetMonetizationVersionOk returns a tuple with the MonetizationVersion field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMonetizationVersion
+
+`func (o *SnowflakeMarketplaceProduct) SetMonetizationVersion(v string)`
+
+SetMonetizationVersion sets MonetizationVersion field to given value.
+
+### HasMonetizationVersion
+
+`func (o *SnowflakeMarketplaceProduct) HasMonetizationVersion() bool`
+
+HasMonetizationVersion returns a boolean if a field has been set.
 
 ### GetName
 
@@ -661,6 +688,31 @@ SetPrivate sets Private field to given value.
 `func (o *SnowflakeMarketplaceProduct) HasPrivate() bool`
 
 HasPrivate returns a boolean if a field has been set.
+
+### GetProductTypes
+
+`func (o *SnowflakeMarketplaceProduct) GetProductTypes() []SnowflakeMarketplaceProductType`
+
+GetProductTypes returns the ProductTypes field if non-nil, zero value otherwise.
+
+### GetProductTypesOk
+
+`func (o *SnowflakeMarketplaceProduct) GetProductTypesOk() (*[]SnowflakeMarketplaceProductType, bool)`
+
+GetProductTypesOk returns a tuple with the ProductTypes field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetProductTypes
+
+`func (o *SnowflakeMarketplaceProduct) SetProductTypes(v []SnowflakeMarketplaceProductType)`
+
+SetProductTypes sets ProductTypes field to given value.
+
+### HasProductTypes
+
+`func (o *SnowflakeMarketplaceProduct) HasProductTypes() bool`
+
+HasProductTypes returns a boolean if a field has been set.
 
 ### GetProfileName
 
@@ -739,20 +791,20 @@ HasRegions returns a boolean if a field has been set.
 
 ### GetRejectedOn
 
-`func (o *SnowflakeMarketplaceProduct) GetRejectedOn() string`
+`func (o *SnowflakeMarketplaceProduct) GetRejectedOn() time.Time`
 
 GetRejectedOn returns the RejectedOn field if non-nil, zero value otherwise.
 
 ### GetRejectedOnOk
 
-`func (o *SnowflakeMarketplaceProduct) GetRejectedOnOk() (*string, bool)`
+`func (o *SnowflakeMarketplaceProduct) GetRejectedOnOk() (*time.Time, bool)`
 
 GetRejectedOnOk returns a tuple with the RejectedOn field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRejectedOn
 
-`func (o *SnowflakeMarketplaceProduct) SetRejectedOn(v string)`
+`func (o *SnowflakeMarketplaceProduct) SetRejectedOn(v time.Time)`
 
 SetRejectedOn sets RejectedOn field to given value.
 
@@ -814,20 +866,20 @@ HasReplicationSchedule returns a boolean if a field has been set.
 
 ### GetRetiredOn
 
-`func (o *SnowflakeMarketplaceProduct) GetRetiredOn() string`
+`func (o *SnowflakeMarketplaceProduct) GetRetiredOn() time.Time`
 
 GetRetiredOn returns the RetiredOn field if non-nil, zero value otherwise.
 
 ### GetRetiredOnOk
 
-`func (o *SnowflakeMarketplaceProduct) GetRetiredOnOk() (*string, bool)`
+`func (o *SnowflakeMarketplaceProduct) GetRetiredOnOk() (*time.Time, bool)`
 
 GetRetiredOnOk returns a tuple with the RetiredOn field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRetiredOn
 
-`func (o *SnowflakeMarketplaceProduct) SetRetiredOn(v string)`
+`func (o *SnowflakeMarketplaceProduct) SetRetiredOn(v time.Time)`
 
 SetRetiredOn sets RetiredOn field to given value.
 
@@ -839,20 +891,20 @@ HasRetiredOn returns a boolean if a field has been set.
 
 ### GetScheduledDropTime
 
-`func (o *SnowflakeMarketplaceProduct) GetScheduledDropTime() string`
+`func (o *SnowflakeMarketplaceProduct) GetScheduledDropTime() time.Time`
 
 GetScheduledDropTime returns the ScheduledDropTime field if non-nil, zero value otherwise.
 
 ### GetScheduledDropTimeOk
 
-`func (o *SnowflakeMarketplaceProduct) GetScheduledDropTimeOk() (*string, bool)`
+`func (o *SnowflakeMarketplaceProduct) GetScheduledDropTimeOk() (*time.Time, bool)`
 
 GetScheduledDropTimeOk returns a tuple with the ScheduledDropTime field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetScheduledDropTime
 
-`func (o *SnowflakeMarketplaceProduct) SetScheduledDropTime(v string)`
+`func (o *SnowflakeMarketplaceProduct) SetScheduledDropTime(v time.Time)`
 
 SetScheduledDropTime sets ScheduledDropTime field to given value.
 
@@ -989,20 +1041,20 @@ HasUnpublishedByAdminReason returns a boolean if a field has been set.
 
 ### GetUpdatedOn
 
-`func (o *SnowflakeMarketplaceProduct) GetUpdatedOn() string`
+`func (o *SnowflakeMarketplaceProduct) GetUpdatedOn() time.Time`
 
 GetUpdatedOn returns the UpdatedOn field if non-nil, zero value otherwise.
 
 ### GetUpdatedOnOk
 
-`func (o *SnowflakeMarketplaceProduct) GetUpdatedOnOk() (*string, bool)`
+`func (o *SnowflakeMarketplaceProduct) GetUpdatedOnOk() (*time.Time, bool)`
 
 GetUpdatedOnOk returns a tuple with the UpdatedOn field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUpdatedOn
 
-`func (o *SnowflakeMarketplaceProduct) SetUpdatedOn(v string)`
+`func (o *SnowflakeMarketplaceProduct) SetUpdatedOn(v time.Time)`
 
 SetUpdatedOn sets UpdatedOn field to given value.
 

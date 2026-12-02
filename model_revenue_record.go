@@ -23,9 +23,15 @@ var _ MappedNullable = &RevenueRecord{}
 type RevenueRecord struct {
 	// The revenue amount for the revenue report
 	Amount *float32 `json:"amount,omitempty"`
+	// AwsTaxAmount is buyer tax collected and remitted by AWS. AWS classifies an AWS_TAX_SHARE row as buyer tax when buyer_transaction_reference_id equals transaction_reference_id. It is informational to the seller and does not affect the seller balance; tax on AWS's listing-fee seller invoice is stored separately in Info.AwsListingFeeTaxAmount.
+	AwsTaxAmount *float32 `json:"awsTaxAmount,omitempty"`
 	BuyerID *string `json:"buyerID,omitempty"`
+	// ChannelFeeAmount is the marketplace commission/fee for this record per F16 / data-model.md. Nullable pointer so partner handlers can leave it unset (post-sync normalization respects nil and skips the URR write, preserving any previous value). Azure derives = RevenueUsd − EarningUsd; AWS derives = -SUM(AWS_REV_SHARE rows) per invoice relationship; listing-fee tax is stored separately in Info.AwsListingFeeTaxAmount and buyer tax in TaxAmount. GCP derives = charges − prepay credits − due vendor.
+	ChannelFeeAmount *float32 `json:"channelFeeAmount,omitempty"`
 	// The revenue amount that the seller/ISV can collect.
 	CollectableAmount *float32 `json:"collectableAmount,omitempty"`
+	CollectedAmount *float32 `json:"collectedAmount,omitempty"`
+	CollectedDate *time.Time `json:"collectedDate,omitempty"`
 	// The currency of the revenue in ISO 4217 format, such as \"USD\".
 	Currency *string `json:"currency,omitempty"`
 	// The date for the revenue report
@@ -41,11 +47,15 @@ type RevenueRecord struct {
 	// The value is from type Partner string
 	Partner *string `json:"partner,omitempty"`
 	PaymentDueDate *time.Time `json:"paymentDueDate,omitempty"`
+	PaymentStatus *string `json:"paymentStatus,omitempty"`
 	ProductID *string `json:"productID,omitempty"`
 	RefundDisburseAmount *float32 `json:"refundDisburseAmount,omitempty"`
 	RefundDisburseDate *time.Time `json:"refundDisburseDate,omitempty"`
 	RefundInvoiceAmount *float32 `json:"refundInvoiceAmount,omitempty"`
 	RefundInvoiceDate *time.Time `json:"refundInvoiceDate,omitempty"`
+	RefundStatus *string `json:"refundStatus,omitempty"`
+	// SellerTaxAmount is tax collected by the marketplace and disbursed to the seller, who is responsible for remitting it.
+	SellerTaxAmount *float32 `json:"sellerTaxAmount,omitempty"`
 	TaxAmount *float32 `json:"taxAmount,omitempty"`
 }
 
@@ -98,6 +108,38 @@ func (o *RevenueRecord) SetAmount(v float32) {
 	o.Amount = &v
 }
 
+// GetAwsTaxAmount returns the AwsTaxAmount field value if set, zero value otherwise.
+func (o *RevenueRecord) GetAwsTaxAmount() float32 {
+	if o == nil || IsNil(o.AwsTaxAmount) {
+		var ret float32
+		return ret
+	}
+	return *o.AwsTaxAmount
+}
+
+// GetAwsTaxAmountOk returns a tuple with the AwsTaxAmount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RevenueRecord) GetAwsTaxAmountOk() (*float32, bool) {
+	if o == nil || IsNil(o.AwsTaxAmount) {
+		return nil, false
+	}
+	return o.AwsTaxAmount, true
+}
+
+// HasAwsTaxAmount returns a boolean if a field has been set.
+func (o *RevenueRecord) HasAwsTaxAmount() bool {
+	if o != nil && !IsNil(o.AwsTaxAmount) {
+		return true
+	}
+
+	return false
+}
+
+// SetAwsTaxAmount gets a reference to the given float32 and assigns it to the AwsTaxAmount field.
+func (o *RevenueRecord) SetAwsTaxAmount(v float32) {
+	o.AwsTaxAmount = &v
+}
+
 // GetBuyerID returns the BuyerID field value if set, zero value otherwise.
 func (o *RevenueRecord) GetBuyerID() string {
 	if o == nil || IsNil(o.BuyerID) {
@@ -130,6 +172,38 @@ func (o *RevenueRecord) SetBuyerID(v string) {
 	o.BuyerID = &v
 }
 
+// GetChannelFeeAmount returns the ChannelFeeAmount field value if set, zero value otherwise.
+func (o *RevenueRecord) GetChannelFeeAmount() float32 {
+	if o == nil || IsNil(o.ChannelFeeAmount) {
+		var ret float32
+		return ret
+	}
+	return *o.ChannelFeeAmount
+}
+
+// GetChannelFeeAmountOk returns a tuple with the ChannelFeeAmount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RevenueRecord) GetChannelFeeAmountOk() (*float32, bool) {
+	if o == nil || IsNil(o.ChannelFeeAmount) {
+		return nil, false
+	}
+	return o.ChannelFeeAmount, true
+}
+
+// HasChannelFeeAmount returns a boolean if a field has been set.
+func (o *RevenueRecord) HasChannelFeeAmount() bool {
+	if o != nil && !IsNil(o.ChannelFeeAmount) {
+		return true
+	}
+
+	return false
+}
+
+// SetChannelFeeAmount gets a reference to the given float32 and assigns it to the ChannelFeeAmount field.
+func (o *RevenueRecord) SetChannelFeeAmount(v float32) {
+	o.ChannelFeeAmount = &v
+}
+
 // GetCollectableAmount returns the CollectableAmount field value if set, zero value otherwise.
 func (o *RevenueRecord) GetCollectableAmount() float32 {
 	if o == nil || IsNil(o.CollectableAmount) {
@@ -160,6 +234,70 @@ func (o *RevenueRecord) HasCollectableAmount() bool {
 // SetCollectableAmount gets a reference to the given float32 and assigns it to the CollectableAmount field.
 func (o *RevenueRecord) SetCollectableAmount(v float32) {
 	o.CollectableAmount = &v
+}
+
+// GetCollectedAmount returns the CollectedAmount field value if set, zero value otherwise.
+func (o *RevenueRecord) GetCollectedAmount() float32 {
+	if o == nil || IsNil(o.CollectedAmount) {
+		var ret float32
+		return ret
+	}
+	return *o.CollectedAmount
+}
+
+// GetCollectedAmountOk returns a tuple with the CollectedAmount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RevenueRecord) GetCollectedAmountOk() (*float32, bool) {
+	if o == nil || IsNil(o.CollectedAmount) {
+		return nil, false
+	}
+	return o.CollectedAmount, true
+}
+
+// HasCollectedAmount returns a boolean if a field has been set.
+func (o *RevenueRecord) HasCollectedAmount() bool {
+	if o != nil && !IsNil(o.CollectedAmount) {
+		return true
+	}
+
+	return false
+}
+
+// SetCollectedAmount gets a reference to the given float32 and assigns it to the CollectedAmount field.
+func (o *RevenueRecord) SetCollectedAmount(v float32) {
+	o.CollectedAmount = &v
+}
+
+// GetCollectedDate returns the CollectedDate field value if set, zero value otherwise.
+func (o *RevenueRecord) GetCollectedDate() time.Time {
+	if o == nil || IsNil(o.CollectedDate) {
+		var ret time.Time
+		return ret
+	}
+	return *o.CollectedDate
+}
+
+// GetCollectedDateOk returns a tuple with the CollectedDate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RevenueRecord) GetCollectedDateOk() (*time.Time, bool) {
+	if o == nil || IsNil(o.CollectedDate) {
+		return nil, false
+	}
+	return o.CollectedDate, true
+}
+
+// HasCollectedDate returns a boolean if a field has been set.
+func (o *RevenueRecord) HasCollectedDate() bool {
+	if o != nil && !IsNil(o.CollectedDate) {
+		return true
+	}
+
+	return false
+}
+
+// SetCollectedDate gets a reference to the given time.Time and assigns it to the CollectedDate field.
+func (o *RevenueRecord) SetCollectedDate(v time.Time) {
+	o.CollectedDate = &v
 }
 
 // GetCurrency returns the Currency field value if set, zero value otherwise.
@@ -546,6 +684,38 @@ func (o *RevenueRecord) SetPaymentDueDate(v time.Time) {
 	o.PaymentDueDate = &v
 }
 
+// GetPaymentStatus returns the PaymentStatus field value if set, zero value otherwise.
+func (o *RevenueRecord) GetPaymentStatus() string {
+	if o == nil || IsNil(o.PaymentStatus) {
+		var ret string
+		return ret
+	}
+	return *o.PaymentStatus
+}
+
+// GetPaymentStatusOk returns a tuple with the PaymentStatus field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RevenueRecord) GetPaymentStatusOk() (*string, bool) {
+	if o == nil || IsNil(o.PaymentStatus) {
+		return nil, false
+	}
+	return o.PaymentStatus, true
+}
+
+// HasPaymentStatus returns a boolean if a field has been set.
+func (o *RevenueRecord) HasPaymentStatus() bool {
+	if o != nil && !IsNil(o.PaymentStatus) {
+		return true
+	}
+
+	return false
+}
+
+// SetPaymentStatus gets a reference to the given string and assigns it to the PaymentStatus field.
+func (o *RevenueRecord) SetPaymentStatus(v string) {
+	o.PaymentStatus = &v
+}
+
 // GetProductID returns the ProductID field value if set, zero value otherwise.
 func (o *RevenueRecord) GetProductID() string {
 	if o == nil || IsNil(o.ProductID) {
@@ -706,6 +876,70 @@ func (o *RevenueRecord) SetRefundInvoiceDate(v time.Time) {
 	o.RefundInvoiceDate = &v
 }
 
+// GetRefundStatus returns the RefundStatus field value if set, zero value otherwise.
+func (o *RevenueRecord) GetRefundStatus() string {
+	if o == nil || IsNil(o.RefundStatus) {
+		var ret string
+		return ret
+	}
+	return *o.RefundStatus
+}
+
+// GetRefundStatusOk returns a tuple with the RefundStatus field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RevenueRecord) GetRefundStatusOk() (*string, bool) {
+	if o == nil || IsNil(o.RefundStatus) {
+		return nil, false
+	}
+	return o.RefundStatus, true
+}
+
+// HasRefundStatus returns a boolean if a field has been set.
+func (o *RevenueRecord) HasRefundStatus() bool {
+	if o != nil && !IsNil(o.RefundStatus) {
+		return true
+	}
+
+	return false
+}
+
+// SetRefundStatus gets a reference to the given string and assigns it to the RefundStatus field.
+func (o *RevenueRecord) SetRefundStatus(v string) {
+	o.RefundStatus = &v
+}
+
+// GetSellerTaxAmount returns the SellerTaxAmount field value if set, zero value otherwise.
+func (o *RevenueRecord) GetSellerTaxAmount() float32 {
+	if o == nil || IsNil(o.SellerTaxAmount) {
+		var ret float32
+		return ret
+	}
+	return *o.SellerTaxAmount
+}
+
+// GetSellerTaxAmountOk returns a tuple with the SellerTaxAmount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RevenueRecord) GetSellerTaxAmountOk() (*float32, bool) {
+	if o == nil || IsNil(o.SellerTaxAmount) {
+		return nil, false
+	}
+	return o.SellerTaxAmount, true
+}
+
+// HasSellerTaxAmount returns a boolean if a field has been set.
+func (o *RevenueRecord) HasSellerTaxAmount() bool {
+	if o != nil && !IsNil(o.SellerTaxAmount) {
+		return true
+	}
+
+	return false
+}
+
+// SetSellerTaxAmount gets a reference to the given float32 and assigns it to the SellerTaxAmount field.
+func (o *RevenueRecord) SetSellerTaxAmount(v float32) {
+	o.SellerTaxAmount = &v
+}
+
 // GetTaxAmount returns the TaxAmount field value if set, zero value otherwise.
 func (o *RevenueRecord) GetTaxAmount() float32 {
 	if o == nil || IsNil(o.TaxAmount) {
@@ -751,11 +985,23 @@ func (o RevenueRecord) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Amount) {
 		toSerialize["amount"] = o.Amount
 	}
+	if !IsNil(o.AwsTaxAmount) {
+		toSerialize["awsTaxAmount"] = o.AwsTaxAmount
+	}
 	if !IsNil(o.BuyerID) {
 		toSerialize["buyerID"] = o.BuyerID
 	}
+	if !IsNil(o.ChannelFeeAmount) {
+		toSerialize["channelFeeAmount"] = o.ChannelFeeAmount
+	}
 	if !IsNil(o.CollectableAmount) {
 		toSerialize["collectableAmount"] = o.CollectableAmount
+	}
+	if !IsNil(o.CollectedAmount) {
+		toSerialize["collectedAmount"] = o.CollectedAmount
+	}
+	if !IsNil(o.CollectedDate) {
+		toSerialize["collectedDate"] = o.CollectedDate
 	}
 	if !IsNil(o.Currency) {
 		toSerialize["currency"] = o.Currency
@@ -793,6 +1039,9 @@ func (o RevenueRecord) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.PaymentDueDate) {
 		toSerialize["paymentDueDate"] = o.PaymentDueDate
 	}
+	if !IsNil(o.PaymentStatus) {
+		toSerialize["paymentStatus"] = o.PaymentStatus
+	}
 	if !IsNil(o.ProductID) {
 		toSerialize["productID"] = o.ProductID
 	}
@@ -807,6 +1056,12 @@ func (o RevenueRecord) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.RefundInvoiceDate) {
 		toSerialize["refundInvoiceDate"] = o.RefundInvoiceDate
+	}
+	if !IsNil(o.RefundStatus) {
+		toSerialize["refundStatus"] = o.RefundStatus
+	}
+	if !IsNil(o.SellerTaxAmount) {
+		toSerialize["sellerTaxAmount"] = o.SellerTaxAmount
 	}
 	if !IsNil(o.TaxAmount) {
 		toSerialize["taxAmount"] = o.TaxAmount

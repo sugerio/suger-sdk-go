@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 **PricingModel** | Pointer to **string** | pricing model: USAGE_BASED, FLAT_FEE | [optional] 
 **SalesMotion** | Pointer to **string** | SELF_SERVE, PROACTIVE | [optional] 
 **State** | Pointer to **string** | state of pricing plan | [optional] 
-**UpdatedOn** | Pointer to **string** |  | [optional] 
+**UpdatedOn** | Pointer to **time.Time** |  | [optional] 
 **UsageDetails** | Pointer to [**SnowflakeMarketplacePricingPlanUsageDetails**](SnowflakeMarketplacePricingPlanUsageDetails.md) |  | [optional] 
 **Visibility** | Pointer to **string** |  | [optional] 
 
@@ -341,20 +341,20 @@ HasState returns a boolean if a field has been set.
 
 ### GetUpdatedOn
 
-`func (o *SnowflakeMarketplaceProductPricingPlan) GetUpdatedOn() string`
+`func (o *SnowflakeMarketplaceProductPricingPlan) GetUpdatedOn() time.Time`
 
 GetUpdatedOn returns the UpdatedOn field if non-nil, zero value otherwise.
 
 ### GetUpdatedOnOk
 
-`func (o *SnowflakeMarketplaceProductPricingPlan) GetUpdatedOnOk() (*string, bool)`
+`func (o *SnowflakeMarketplaceProductPricingPlan) GetUpdatedOnOk() (*time.Time, bool)`
 
 GetUpdatedOnOk returns a tuple with the UpdatedOn field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUpdatedOn
 
-`func (o *SnowflakeMarketplaceProductPricingPlan) SetUpdatedOn(v string)`
+`func (o *SnowflakeMarketplaceProductPricingPlan) SetUpdatedOn(v time.Time)`
 
 SetUpdatedOn sets UpdatedOn field to given value.
 

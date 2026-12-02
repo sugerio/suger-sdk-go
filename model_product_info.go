@@ -26,11 +26,13 @@ type ProductInfo struct {
 	AwsContainerProduct *AwsProduct `json:"awsContainerProduct,omitempty"`
 	AwsMachineLearningProduct *AwsProduct `json:"awsMachineLearningProduct,omitempty"`
 	AwsProfessionalServicesProduct *AwsProduct `json:"awsProfessionalServicesProduct,omitempty"`
+	AwsPurchaseConstraints *AwsMarketplacePurchaseConstraints `json:"awsPurchaseConstraints,omitempty"`
 	AwsSaasProduct *AwsProduct `json:"awsSaasProduct,omitempty"`
 	AwsSnsSubscriptions []AwsSnsSubscription `json:"awsSnsSubscriptions,omitempty"`
 	AzureProduct *AzureProduct `json:"azureProduct,omitempty"`
 	AzureProductResource *AzureMarketplaceProductResource `json:"azureProductResource,omitempty"`
 	Commits []CommitDimension `json:"commits,omitempty"`
+	CompanyID *string `json:"companyID,omitempty"`
 	Currency *string `json:"currency,omitempty"`
 	Dimensions []MeteringDimension `json:"dimensions,omitempty"`
 	// The public offer's EULA type.
@@ -38,6 +40,9 @@ type ProductInfo struct {
 	// The public offer's EULA URL.
 	EulaUrl *string `json:"eulaUrl,omitempty"`
 	GcpProduct *GcpMarketplaceProduct `json:"gcpProduct,omitempty"`
+	OracleProduct *OracleMarketplaceProduct `json:"oracleProduct,omitempty"`
+	// PendingSubmission reflects whether the product currently has an in-review or staged-but-not-live pricing/listing update. Azure sync persists this; full AWS SaaS GetProduct reads enrich it from open publish change sets without persisting it. Nil when no pending update is found or the optional lookup fails; omission does not establish publication or completion.
+	PendingSubmission *PendingSubmission `json:"pendingSubmission,omitempty"`
 	RefundCancellationPolicy *string `json:"refundCancellationPolicy,omitempty"`
 	SellerNotes *string `json:"sellerNotes,omitempty"`
 	SnowflakeProduct *SnowflakeMarketplaceProduct `json:"snowflakeProduct,omitempty"`
@@ -253,6 +258,38 @@ func (o *ProductInfo) SetAwsProfessionalServicesProduct(v AwsProduct) {
 	o.AwsProfessionalServicesProduct = &v
 }
 
+// GetAwsPurchaseConstraints returns the AwsPurchaseConstraints field value if set, zero value otherwise.
+func (o *ProductInfo) GetAwsPurchaseConstraints() AwsMarketplacePurchaseConstraints {
+	if o == nil || IsNil(o.AwsPurchaseConstraints) {
+		var ret AwsMarketplacePurchaseConstraints
+		return ret
+	}
+	return *o.AwsPurchaseConstraints
+}
+
+// GetAwsPurchaseConstraintsOk returns a tuple with the AwsPurchaseConstraints field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ProductInfo) GetAwsPurchaseConstraintsOk() (*AwsMarketplacePurchaseConstraints, bool) {
+	if o == nil || IsNil(o.AwsPurchaseConstraints) {
+		return nil, false
+	}
+	return o.AwsPurchaseConstraints, true
+}
+
+// HasAwsPurchaseConstraints returns a boolean if a field has been set.
+func (o *ProductInfo) HasAwsPurchaseConstraints() bool {
+	if o != nil && !IsNil(o.AwsPurchaseConstraints) {
+		return true
+	}
+
+	return false
+}
+
+// SetAwsPurchaseConstraints gets a reference to the given AwsMarketplacePurchaseConstraints and assigns it to the AwsPurchaseConstraints field.
+func (o *ProductInfo) SetAwsPurchaseConstraints(v AwsMarketplacePurchaseConstraints) {
+	o.AwsPurchaseConstraints = &v
+}
+
 // GetAwsSaasProduct returns the AwsSaasProduct field value if set, zero value otherwise.
 func (o *ProductInfo) GetAwsSaasProduct() AwsProduct {
 	if o == nil || IsNil(o.AwsSaasProduct) {
@@ -411,6 +448,38 @@ func (o *ProductInfo) HasCommits() bool {
 // SetCommits gets a reference to the given []CommitDimension and assigns it to the Commits field.
 func (o *ProductInfo) SetCommits(v []CommitDimension) {
 	o.Commits = v
+}
+
+// GetCompanyID returns the CompanyID field value if set, zero value otherwise.
+func (o *ProductInfo) GetCompanyID() string {
+	if o == nil || IsNil(o.CompanyID) {
+		var ret string
+		return ret
+	}
+	return *o.CompanyID
+}
+
+// GetCompanyIDOk returns a tuple with the CompanyID field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ProductInfo) GetCompanyIDOk() (*string, bool) {
+	if o == nil || IsNil(o.CompanyID) {
+		return nil, false
+	}
+	return o.CompanyID, true
+}
+
+// HasCompanyID returns a boolean if a field has been set.
+func (o *ProductInfo) HasCompanyID() bool {
+	if o != nil && !IsNil(o.CompanyID) {
+		return true
+	}
+
+	return false
+}
+
+// SetCompanyID gets a reference to the given string and assigns it to the CompanyID field.
+func (o *ProductInfo) SetCompanyID(v string) {
+	o.CompanyID = &v
 }
 
 // GetCurrency returns the Currency field value if set, zero value otherwise.
@@ -573,6 +642,70 @@ func (o *ProductInfo) SetGcpProduct(v GcpMarketplaceProduct) {
 	o.GcpProduct = &v
 }
 
+// GetOracleProduct returns the OracleProduct field value if set, zero value otherwise.
+func (o *ProductInfo) GetOracleProduct() OracleMarketplaceProduct {
+	if o == nil || IsNil(o.OracleProduct) {
+		var ret OracleMarketplaceProduct
+		return ret
+	}
+	return *o.OracleProduct
+}
+
+// GetOracleProductOk returns a tuple with the OracleProduct field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ProductInfo) GetOracleProductOk() (*OracleMarketplaceProduct, bool) {
+	if o == nil || IsNil(o.OracleProduct) {
+		return nil, false
+	}
+	return o.OracleProduct, true
+}
+
+// HasOracleProduct returns a boolean if a field has been set.
+func (o *ProductInfo) HasOracleProduct() bool {
+	if o != nil && !IsNil(o.OracleProduct) {
+		return true
+	}
+
+	return false
+}
+
+// SetOracleProduct gets a reference to the given OracleMarketplaceProduct and assigns it to the OracleProduct field.
+func (o *ProductInfo) SetOracleProduct(v OracleMarketplaceProduct) {
+	o.OracleProduct = &v
+}
+
+// GetPendingSubmission returns the PendingSubmission field value if set, zero value otherwise.
+func (o *ProductInfo) GetPendingSubmission() PendingSubmission {
+	if o == nil || IsNil(o.PendingSubmission) {
+		var ret PendingSubmission
+		return ret
+	}
+	return *o.PendingSubmission
+}
+
+// GetPendingSubmissionOk returns a tuple with the PendingSubmission field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ProductInfo) GetPendingSubmissionOk() (*PendingSubmission, bool) {
+	if o == nil || IsNil(o.PendingSubmission) {
+		return nil, false
+	}
+	return o.PendingSubmission, true
+}
+
+// HasPendingSubmission returns a boolean if a field has been set.
+func (o *ProductInfo) HasPendingSubmission() bool {
+	if o != nil && !IsNil(o.PendingSubmission) {
+		return true
+	}
+
+	return false
+}
+
+// SetPendingSubmission gets a reference to the given PendingSubmission and assigns it to the PendingSubmission field.
+func (o *ProductInfo) SetPendingSubmission(v PendingSubmission) {
+	o.PendingSubmission = &v
+}
+
 // GetRefundCancellationPolicy returns the RefundCancellationPolicy field value if set, zero value otherwise.
 func (o *ProductInfo) GetRefundCancellationPolicy() string {
 	if o == nil || IsNil(o.RefundCancellationPolicy) {
@@ -729,6 +862,9 @@ func (o ProductInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.AwsProfessionalServicesProduct) {
 		toSerialize["awsProfessionalServicesProduct"] = o.AwsProfessionalServicesProduct
 	}
+	if !IsNil(o.AwsPurchaseConstraints) {
+		toSerialize["awsPurchaseConstraints"] = o.AwsPurchaseConstraints
+	}
 	if !IsNil(o.AwsSaasProduct) {
 		toSerialize["awsSaasProduct"] = o.AwsSaasProduct
 	}
@@ -744,6 +880,9 @@ func (o ProductInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Commits) {
 		toSerialize["commits"] = o.Commits
 	}
+	if !IsNil(o.CompanyID) {
+		toSerialize["companyID"] = o.CompanyID
+	}
 	if !IsNil(o.Currency) {
 		toSerialize["currency"] = o.Currency
 	}
@@ -758,6 +897,12 @@ func (o ProductInfo) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.GcpProduct) {
 		toSerialize["gcpProduct"] = o.GcpProduct
+	}
+	if !IsNil(o.OracleProduct) {
+		toSerialize["oracleProduct"] = o.OracleProduct
+	}
+	if !IsNil(o.PendingSubmission) {
+		toSerialize["pendingSubmission"] = o.PendingSubmission
 	}
 	if !IsNil(o.RefundCancellationPolicy) {
 		toSerialize["refundCancellationPolicy"] = o.RefundCancellationPolicy

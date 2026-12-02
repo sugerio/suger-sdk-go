@@ -6,10 +6,11 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Action** | Pointer to [**NotificationEventAction**](NotificationEventAction.md) |  | [optional] 
 **CcContactIds** | Pointer to **[]string** | Cc contactIds that will receive this notification | [optional] 
-**Channels** | Pointer to [**[]NotificationChannel**](NotificationChannel.md) | The list of channels this event will be sent to, e.g., [\&quot;SLACK\&quot;, \&quot;EMAIL\&quot;] | [optional] 
+**Channels** | Pointer to [**[]NotificationChannel**](NotificationChannel.md) | Channels lists where this event is delivered, e.g., [\&quot;SLACK\&quot;, \&quot;EMAIL\&quot;]. Empty + RequireAudit&#x3D;true means audit-only: the event reaches the Activity timeline but no outbound channel. Delivery handlers MUST gate their Match on Channels for that contract to hold. | [optional] 
 **ContactEmails** | Pointer to **[]string** | Contact emails that will receive this notification | [optional] 
 **ContactIds** | Pointer to **[]string** | ContactIds that will receive this notification | [optional] 
 **CreatedBy** | Pointer to [**LastModifiedBy**](LastModifiedBy.md) | Who originally created or triggered this notification event. It can be user or API client. | [optional] 
+**CreatedBySource** | Pointer to [**CreatedBySource**](CreatedBySource.md) | CreatedBySource is the channel the operation came through — one of the six event-side values (USER, SALESFORCE, HUBSPOT, API, SUGER_AI, SUGER_BACKEND), fixed at recording time. Empty only on rows persisted before source tracking existed or on payloads that crossed a deployment window; readers render empty as \&quot;no source\&quot;, never coerce it (docs/design/api-user-tracking). | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** | Custom fields of the notification event. | [optional] 
 **EntityID** | Pointer to **string** |  | [optional] 
 **EntityName** | Pointer to **string** | The name of the entity. | [optional] 
@@ -28,6 +29,7 @@ Name | Type | Description | Notes
 **Timestamp** | Pointer to **time.Time** | timestamp of the event when it is scheduled or created. | [optional] 
 **Title** | Pointer to **string** | The title of the notification event such as email subject, action item title. | [optional] 
 **TrackEvents** | Pointer to [**[]TrackEvent**](TrackEvent.md) | The track events of the notification event. | [optional] 
+**Version** | Pointer to **int32** | Version identifies the schema version of this envelope. Consumers reject unknown versions (leave for redelivery to DLQ) so a future shape change doesn&#39;t silently poison old consumers. Missing/0 → v1 (default). | [optional] 
 
 ## Methods
 
@@ -197,6 +199,31 @@ SetCreatedBy sets CreatedBy field to given value.
 `func (o *NotificationEvent) HasCreatedBy() bool`
 
 HasCreatedBy returns a boolean if a field has been set.
+
+### GetCreatedBySource
+
+`func (o *NotificationEvent) GetCreatedBySource() CreatedBySource`
+
+GetCreatedBySource returns the CreatedBySource field if non-nil, zero value otherwise.
+
+### GetCreatedBySourceOk
+
+`func (o *NotificationEvent) GetCreatedBySourceOk() (*CreatedBySource, bool)`
+
+GetCreatedBySourceOk returns a tuple with the CreatedBySource field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCreatedBySource
+
+`func (o *NotificationEvent) SetCreatedBySource(v CreatedBySource)`
+
+SetCreatedBySource sets CreatedBySource field to given value.
+
+### HasCreatedBySource
+
+`func (o *NotificationEvent) HasCreatedBySource() bool`
+
+HasCreatedBySource returns a boolean if a field has been set.
 
 ### GetCustomFields
 
@@ -647,6 +674,31 @@ SetTrackEvents sets TrackEvents field to given value.
 `func (o *NotificationEvent) HasTrackEvents() bool`
 
 HasTrackEvents returns a boolean if a field has been set.
+
+### GetVersion
+
+`func (o *NotificationEvent) GetVersion() int32`
+
+GetVersion returns the Version field if non-nil, zero value otherwise.
+
+### GetVersionOk
+
+`func (o *NotificationEvent) GetVersionOk() (*int32, bool)`
+
+GetVersionOk returns a tuple with the Version field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetVersion
+
+`func (o *NotificationEvent) SetVersion(v int32)`
+
+SetVersion sets Version field to given value.
+
+### HasVersion
+
+`func (o *NotificationEvent) HasVersion() bool`
+
+HasVersion returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

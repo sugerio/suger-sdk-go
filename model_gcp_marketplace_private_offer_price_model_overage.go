@@ -21,8 +21,7 @@ var _ MappedNullable = &GcpMarketplacePrivateOfferPriceModelOverage{}
 // GcpMarketplacePrivateOfferPriceModelOverage struct for GcpMarketplacePrivateOfferPriceModelOverage
 type GcpMarketplacePrivateOfferPriceModelOverage struct {
 	Discount *GcpMarketplacePrivateOfferPriceModelDiscount `json:"discount,omitempty"`
-	// TODO: need to define the type
-	SkuDiscounts []map[string]interface{} `json:"skuDiscounts,omitempty"`
+	SkuDiscounts []GcpPrivateOfferSkuDiscount `json:"skuDiscounts,omitempty"`
 }
 
 // NewGcpMarketplacePrivateOfferPriceModelOverage instantiates a new GcpMarketplacePrivateOfferPriceModelOverage object
@@ -75,9 +74,9 @@ func (o *GcpMarketplacePrivateOfferPriceModelOverage) SetDiscount(v GcpMarketpla
 }
 
 // GetSkuDiscounts returns the SkuDiscounts field value if set, zero value otherwise.
-func (o *GcpMarketplacePrivateOfferPriceModelOverage) GetSkuDiscounts() []map[string]interface{} {
+func (o *GcpMarketplacePrivateOfferPriceModelOverage) GetSkuDiscounts() []GcpPrivateOfferSkuDiscount {
 	if o == nil || IsNil(o.SkuDiscounts) {
-		var ret []map[string]interface{}
+		var ret []GcpPrivateOfferSkuDiscount
 		return ret
 	}
 	return o.SkuDiscounts
@@ -85,7 +84,7 @@ func (o *GcpMarketplacePrivateOfferPriceModelOverage) GetSkuDiscounts() []map[st
 
 // GetSkuDiscountsOk returns a tuple with the SkuDiscounts field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GcpMarketplacePrivateOfferPriceModelOverage) GetSkuDiscountsOk() ([]map[string]interface{}, bool) {
+func (o *GcpMarketplacePrivateOfferPriceModelOverage) GetSkuDiscountsOk() ([]GcpPrivateOfferSkuDiscount, bool) {
 	if o == nil || IsNil(o.SkuDiscounts) {
 		return nil, false
 	}
@@ -101,8 +100,8 @@ func (o *GcpMarketplacePrivateOfferPriceModelOverage) HasSkuDiscounts() bool {
 	return false
 }
 
-// SetSkuDiscounts gets a reference to the given []map[string]interface{} and assigns it to the SkuDiscounts field.
-func (o *GcpMarketplacePrivateOfferPriceModelOverage) SetSkuDiscounts(v []map[string]interface{}) {
+// SetSkuDiscounts gets a reference to the given []GcpPrivateOfferSkuDiscount and assigns it to the SkuDiscounts field.
+func (o *GcpMarketplacePrivateOfferPriceModelOverage) SetSkuDiscounts(v []GcpPrivateOfferSkuDiscount) {
 	o.SkuDiscounts = v
 }
 

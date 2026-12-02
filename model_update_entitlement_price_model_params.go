@@ -13,6 +13,7 @@ package suger
 
 import (
 	"encoding/json"
+	"time"
 )
 
 // checks if the UpdateEntitlementPriceModelParams type satisfies the MappedNullable interface at compile time
@@ -20,7 +21,7 @@ var _ MappedNullable = &UpdateEntitlementPriceModelParams{}
 
 // UpdateEntitlementPriceModelParams struct for UpdateEntitlementPriceModelParams
 type UpdateEntitlementPriceModelParams struct {
-	ApplyTime *string `json:"applyTime,omitempty"`
+	ApplyTime *time.Time `json:"applyTime,omitempty"`
 	BillableDimensions []BillableDimension `json:"billableDimensions,omitempty"`
 	Commits []CommitDimension `json:"commits,omitempty"`
 }
@@ -43,9 +44,9 @@ func NewUpdateEntitlementPriceModelParamsWithDefaults() *UpdateEntitlementPriceM
 }
 
 // GetApplyTime returns the ApplyTime field value if set, zero value otherwise.
-func (o *UpdateEntitlementPriceModelParams) GetApplyTime() string {
+func (o *UpdateEntitlementPriceModelParams) GetApplyTime() time.Time {
 	if o == nil || IsNil(o.ApplyTime) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.ApplyTime
@@ -53,7 +54,7 @@ func (o *UpdateEntitlementPriceModelParams) GetApplyTime() string {
 
 // GetApplyTimeOk returns a tuple with the ApplyTime field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *UpdateEntitlementPriceModelParams) GetApplyTimeOk() (*string, bool) {
+func (o *UpdateEntitlementPriceModelParams) GetApplyTimeOk() (*time.Time, bool) {
 	if o == nil || IsNil(o.ApplyTime) {
 		return nil, false
 	}
@@ -69,8 +70,8 @@ func (o *UpdateEntitlementPriceModelParams) HasApplyTime() bool {
 	return false
 }
 
-// SetApplyTime gets a reference to the given string and assigns it to the ApplyTime field.
-func (o *UpdateEntitlementPriceModelParams) SetApplyTime(v string) {
+// SetApplyTime gets a reference to the given time.Time and assigns it to the ApplyTime field.
+func (o *UpdateEntitlementPriceModelParams) SetApplyTime(v time.Time) {
 	o.ApplyTime = &v
 }
 

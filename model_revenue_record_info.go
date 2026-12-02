@@ -13,6 +13,7 @@ package suger
 
 import (
 	"encoding/json"
+	"time"
 )
 
 // checks if the RevenueRecordInfo type satisfies the MappedNullable interface at compile time
@@ -20,36 +21,98 @@ var _ MappedNullable = &RevenueRecordInfo{}
 
 // RevenueRecordInfo struct for RevenueRecordInfo
 type RevenueRecordInfo struct {
+	// AwsListingFeeTaxAmount is the net VAT AWS charges the seller on its listing fee. It is stored separately from ChannelFeeAmount and added only when a tax-inclusive marketplace charge is needed.
+	AwsListingFeeTaxAmount *float32 `json:"awsListingFeeTaxAmount,omitempty"`
+	// AwsNetPaymentTerm is the buyer term for purchase records and the maximum for resale authorizations. Downstream offers store only their buyer term; revenue stores only the accepted buyer term, while the linked authorization retains its maximum.
+	AwsNetPaymentTerm NullableAwsMarketplaceNetPaymentTerm `json:"awsNetPaymentTerm,omitempty"`
+	// AWS original seller invoice including seller tax, before credits; nil means unavailable.
+	AwsOriginalInvoiceAmount NullableFloat32 `json:"awsOriginalInvoiceAmount,omitempty"`
 	// For raw revenue records in AWS Marketplace
-	AwsRevenueRecords []GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAwsBillingEvent `json:"awsRevenueRecords,omitempty"`
+	AwsRevenueRecords []LibBillingAwsBillingEvent `json:"awsRevenueRecords,omitempty"`
 	// For raw revenue records in Azure Marketplace
-	AzureRevenueRecords []GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAzureCmaRevenue `json:"azureRevenueRecords,omitempty"`
+	AzureRevenueRecords []LibBillingAzureCmaRevenue `json:"azureRevenueRecords,omitempty"`
 	// The bank trace ID of the revenue record if applicable
 	BankTraceId *string `json:"bankTraceId,omitempty"`
 	// The billing model of the revenue record if applicable The value is one of the following: - SubscriptionBased: The revenue record is from a subscription or recurring commitment. - UsageBased: The revenue record is from a usage-based metering.
-	BillingModel *string `json:"billingModel,omitempty"`
+	BillingModel *RevenueBillingModel `json:"billingModel,omitempty"`
+	// CancellationEffectiveDate is the date a subscription was actually terminated (ISO 8601 date or date-time string). Used by the analytics waterfall churn rule (F30) to distinguish records that were active at a measurement date but later canceled — those still count toward starting ARR and contribute to churn. Empty string means no explicit cancellation date; downstream code falls back to recognition_trigger_date when payment_status=CANCELED.
+	CancellationEffectiveDate *string `json:"cancellationEffectiveDate,omitempty"`
 	// The channel of revenue record.
 	Channel *RevenueChannel `json:"channel,omitempty"`
+	// The Chargebee invoice ID for this revenue record if synced to Chargebee
+	ChargebeeInvoiceId *string `json:"chargebeeInvoiceId,omitempty"`
+	// The Chargebee payment transaction ID for this revenue record if a payment was recorded in Chargebee
+	ChargebeePaymentTransactionId *string `json:"chargebeePaymentTransactionId,omitempty"`
+	// The Chargebee refund transaction ID for this revenue record if a refund was recorded in Chargebee
+	ChargebeeRefundTransactionId *string `json:"chargebeeRefundTransactionId,omitempty"`
+	// Stable audited identity for the CREATE digest batch. It survives activity retries so a successful enqueue followed by an acknowledgement failure is deduplicated on replay.
+	CreateNotificationDigestId *string `json:"createNotificationDigestId,omitempty"`
+	// Whether this record still needs to be included in the human-channel CREATE digest after its invoice projection has completed successfully.
+	CreateNotificationDigestPending *bool `json:"createNotificationDigestPending,omitempty"`
+	// Whether the per-record CREATE notification still needs to be delivered. Persisting this with the revenue row makes notification delivery retryable after a partially-completed sync.
+	CreateNotificationPending *bool `json:"createNotificationPending,omitempty"`
 	// The credit amount used in the revenue record.
 	CreditAmount *float32 `json:"creditAmount,omitempty"`
+	// Human-readable CRM deal/opportunity name for unbilled queue display.
+	CrmDealName *string `json:"crmDealName,omitempty"`
+	// Native CRM opportunity/deal identifier used for idempotent booking upsert and later cancellation/invoice matching.
+	CrmOpportunityId *string `json:"crmOpportunityId,omitempty"`
+	// CRM source that produced a booking-stage revenue record. V1 CRM inbound stores booking facts here because billing.revenue_record remains the canonical lifecycle record and no separate CRM booking table exists.
+	CrmPartner *string `json:"crmPartner,omitempty"`
+	// Native CRM stage at the time Suger last polled the deal.
+	CrmStage *string `json:"crmStage,omitempty"`
+	// DealNotInvoicedAlertedAt is the RFC3339 timestamp of the last fired DEAL_NOT_INVOICED alert for this record (D07 durable dedup). Prevents the alert from re-firing daily for the same long-unbilled deal — the alert fires once, then suppressed until manually cleared.
+	DealNotInvoicedAlertedAt *string `json:"dealNotInvoicedAlertedAt,omitempty"`
 	// The disbursement ID of the revenue record if applicable
 	DisbursementBillingEventId *string `json:"disbursementBillingEventId,omitempty"`
 	// Whether the disbursement notification has been sent to the seller/ISV.
 	DisbursementNotificationSent *bool `json:"disbursementNotificationSent,omitempty"`
+	// The disbursement reference number generated by AWS upon creating each disbursement request. It can be used to correlate seller bank-provided deposit notifications and reports to invoices in AWS Marketplace reports.
+	DisbursementReferenceNumber *string `json:"disbursementReferenceNumber,omitempty"`
+	// DismissReason is the free-text reason recorded on manual dismiss (D03).
+	DismissReason *string `json:"dismissReason,omitempty"`
+	// DismissedBy is the user ID that performed the manual dismiss (D03 audit).
+	DismissedBy *string `json:"dismissedBy,omitempty"`
+	// DismissedFromQueueAt is the RFC3339 timestamp at which a CRM booking record was manually removed from the unbilled queue (D03). Only valid for direct/Stripe deals with no linked marketplace offer in ACCEPTED state; the dismiss handler rejects marketplace-accepted deals because those can only exit via auto-removal on entitlement provisioning (F27).
+	DismissedFromQueueAt *string `json:"dismissedFromQueueAt,omitempty"`
 	// The earning ID of the revenue record if applicable
 	EarningId *string `json:"earningId,omitempty"`
+	GcpAbandonedAmount *float32 `json:"gcpAbandonedAmount,omitempty"`
+	GcpFeeBase *float32 `json:"gcpFeeBase,omitempty"`
+	GcpFeeSource *string `json:"gcpFeeSource,omitempty"`
+	GcpPayouts []StructsGcpRevenuePayout `json:"gcpPayouts,omitempty"`
+	GcpReleasedAmount *float32 `json:"gcpReleasedAmount,omitempty"`
 	// For raw revenue records in GCP Marketplace
-	GcpRevenueRecords []GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingGcpChargeUsage `json:"gcpRevenueRecords,omitempty"`
+	GcpRevenueRecords []LibBillingGcpChargeUsage `json:"gcpRevenueRecords,omitempty"`
+	// GCP payout adjustments are separate from the marketplace fee and do not create new invoices.
+	GcpWithheldAmount *float32 `json:"gcpWithheldAmount,omitempty"`
 	// Source of the revenue record ID.
 	IdSource *string `json:"idSource,omitempty"`
+	// The invoice ID of the revenue record if applicable
+	InvoiceId *string `json:"invoiceId,omitempty"`
 	// The payment  ID of the revenue record if applicable
 	PaymentId *string `json:"paymentId,omitempty"`
+	// The prepay credit amount drawn down on this revenue record. Applicable only to GCP Marketplace. Sourced from the \"Prepay Credits\" column of the GCP Charges and Usage V2 report.
+	PrepayCreditAmount *float32 `json:"prepayCreditAmount,omitempty"`
+	// QueueAutoRemovedAt is the RFC3339 timestamp at which the unbilled queue reconciliation removed a marketplace CRM booking because its linked offer was provisioned into an active entitlement (F27 auto-removal). Distinct from DismissedFromQueueAt so the audit trail differentiates manual finance action from automatic system reconciliation.
+	QueueAutoRemovedAt *string `json:"queueAutoRemovedAt,omitempty"`
+	// RelatedEntitlementIDs is populated on aggregated invoice projections when one provider invoice contains revenue relationships for multiple contracts.
+	RelatedEntitlementIDs []string `json:"relatedEntitlementIDs,omitempty"`
 	// The reseller ID of the revenue record if applicable
 	ResellerId *string `json:"resellerId,omitempty"`
 	// The reseller name of the revenue record if application
 	ResellerName *string `json:"resellerName,omitempty"`
 	// Resource name for the revenue record. Applicable only to GCP Marketplace.
 	Resource *string `json:"resource,omitempty"`
+	StripeAmountPaid *float32 `json:"stripeAmountPaid,omitempty"`
+	// Stripe's authoritative remaining invoice balance; nil identifies historical snapshots without this evidence.
+	StripeAmountRemaining *float32 `json:"stripeAmountRemaining,omitempty"`
+	// Tax is the receipt the tax audit stamps onto info->'tax' after a successful provider write-back (PE-11062 T134). It is a RECEIPT only — tax matching stays list-transactions-driven and never reads it.  The AI service owns writing it, out of band; no provider mapper here ever populates this field. TWO revenue-record upsert paths in pkg/rds_db/billing_revenue_record.go can otherwise overwrite it, and each preserves it a DIFFERENT, deliberate way — do not \"simplify\" one to match the other:   - CreateOrUpdateBillingRevenueRecord needs no Go-side carry: it routes     through the UpdateRevenueRecordInfo query, whose own UPDATE preserves     the whole info->'tax' subtree atomically (PE-11062 T140/D28) — a     Go-side read-modify-write here WOULD reintroduce a race (a read that     goes stale before this transaction's later write).   - CreateOrUpdateBillingRevenueRecordWithProjection writes a raw     `info = EXCLUDED.info` upsert with no such SQL-side preservation, so it     DOES carry `persistedInfo.Tax` forward in Go — safely, because it reads     the existing row under `SELECT ... FOR UPDATE` in the same transaction,     which closes the race the other path avoids by not reading at all     (PE-11062 review-pr Round 3 — this path was missed when T140/D28 landed     and silently wiped the receipt on the next ordinary revenue sync).  The JSON tags below are snake_case, unlike the rest of this struct. That is deliberate and load-bearing: the AI service writes those exact keys (services/ai/src/tax/store.ts), so renaming them silently orphans every receipt already in the column.
+	Tax *RevenueRecordTaxReceipt `json:"tax,omitempty"`
+	// The end of the usage period covered by this revenue record, if applicable.
+	UsagePeriodEndDate *time.Time `json:"usagePeriodEndDate,omitempty"`
+	// The start of the usage period covered by this revenue record, if applicable.
+	UsagePeriodStartDate *time.Time `json:"usagePeriodStartDate,omitempty"`
 }
 
 // NewRevenueRecordInfo instantiates a new RevenueRecordInfo object
@@ -69,10 +132,126 @@ func NewRevenueRecordInfoWithDefaults() *RevenueRecordInfo {
 	return &this
 }
 
+// GetAwsListingFeeTaxAmount returns the AwsListingFeeTaxAmount field value if set, zero value otherwise.
+func (o *RevenueRecordInfo) GetAwsListingFeeTaxAmount() float32 {
+	if o == nil || IsNil(o.AwsListingFeeTaxAmount) {
+		var ret float32
+		return ret
+	}
+	return *o.AwsListingFeeTaxAmount
+}
+
+// GetAwsListingFeeTaxAmountOk returns a tuple with the AwsListingFeeTaxAmount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RevenueRecordInfo) GetAwsListingFeeTaxAmountOk() (*float32, bool) {
+	if o == nil || IsNil(o.AwsListingFeeTaxAmount) {
+		return nil, false
+	}
+	return o.AwsListingFeeTaxAmount, true
+}
+
+// HasAwsListingFeeTaxAmount returns a boolean if a field has been set.
+func (o *RevenueRecordInfo) HasAwsListingFeeTaxAmount() bool {
+	if o != nil && !IsNil(o.AwsListingFeeTaxAmount) {
+		return true
+	}
+
+	return false
+}
+
+// SetAwsListingFeeTaxAmount gets a reference to the given float32 and assigns it to the AwsListingFeeTaxAmount field.
+func (o *RevenueRecordInfo) SetAwsListingFeeTaxAmount(v float32) {
+	o.AwsListingFeeTaxAmount = &v
+}
+
+// GetAwsNetPaymentTerm returns the AwsNetPaymentTerm field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RevenueRecordInfo) GetAwsNetPaymentTerm() AwsMarketplaceNetPaymentTerm {
+	if o == nil || IsNil(o.AwsNetPaymentTerm.Get()) {
+		var ret AwsMarketplaceNetPaymentTerm
+		return ret
+	}
+	return *o.AwsNetPaymentTerm.Get()
+}
+
+// GetAwsNetPaymentTermOk returns a tuple with the AwsNetPaymentTerm field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RevenueRecordInfo) GetAwsNetPaymentTermOk() (*AwsMarketplaceNetPaymentTerm, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AwsNetPaymentTerm.Get(), o.AwsNetPaymentTerm.IsSet()
+}
+
+// HasAwsNetPaymentTerm returns a boolean if a field has been set.
+func (o *RevenueRecordInfo) HasAwsNetPaymentTerm() bool {
+	if o != nil && o.AwsNetPaymentTerm.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAwsNetPaymentTerm gets a reference to the given NullableAwsMarketplaceNetPaymentTerm and assigns it to the AwsNetPaymentTerm field.
+func (o *RevenueRecordInfo) SetAwsNetPaymentTerm(v AwsMarketplaceNetPaymentTerm) {
+	o.AwsNetPaymentTerm.Set(&v)
+}
+// SetAwsNetPaymentTermNil sets the value for AwsNetPaymentTerm to be an explicit nil
+func (o *RevenueRecordInfo) SetAwsNetPaymentTermNil() {
+	o.AwsNetPaymentTerm.Set(nil)
+}
+
+// UnsetAwsNetPaymentTerm ensures that no value is present for AwsNetPaymentTerm, not even an explicit nil
+func (o *RevenueRecordInfo) UnsetAwsNetPaymentTerm() {
+	o.AwsNetPaymentTerm.Unset()
+}
+
+// GetAwsOriginalInvoiceAmount returns the AwsOriginalInvoiceAmount field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RevenueRecordInfo) GetAwsOriginalInvoiceAmount() float32 {
+	if o == nil || IsNil(o.AwsOriginalInvoiceAmount.Get()) {
+		var ret float32
+		return ret
+	}
+	return *o.AwsOriginalInvoiceAmount.Get()
+}
+
+// GetAwsOriginalInvoiceAmountOk returns a tuple with the AwsOriginalInvoiceAmount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RevenueRecordInfo) GetAwsOriginalInvoiceAmountOk() (*float32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AwsOriginalInvoiceAmount.Get(), o.AwsOriginalInvoiceAmount.IsSet()
+}
+
+// HasAwsOriginalInvoiceAmount returns a boolean if a field has been set.
+func (o *RevenueRecordInfo) HasAwsOriginalInvoiceAmount() bool {
+	if o != nil && o.AwsOriginalInvoiceAmount.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAwsOriginalInvoiceAmount gets a reference to the given NullableFloat32 and assigns it to the AwsOriginalInvoiceAmount field.
+func (o *RevenueRecordInfo) SetAwsOriginalInvoiceAmount(v float32) {
+	o.AwsOriginalInvoiceAmount.Set(&v)
+}
+// SetAwsOriginalInvoiceAmountNil sets the value for AwsOriginalInvoiceAmount to be an explicit nil
+func (o *RevenueRecordInfo) SetAwsOriginalInvoiceAmountNil() {
+	o.AwsOriginalInvoiceAmount.Set(nil)
+}
+
+// UnsetAwsOriginalInvoiceAmount ensures that no value is present for AwsOriginalInvoiceAmount, not even an explicit nil
+func (o *RevenueRecordInfo) UnsetAwsOriginalInvoiceAmount() {
+	o.AwsOriginalInvoiceAmount.Unset()
+}
+
 // GetAwsRevenueRecords returns the AwsRevenueRecords field value if set, zero value otherwise.
-func (o *RevenueRecordInfo) GetAwsRevenueRecords() []GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAwsBillingEvent {
+func (o *RevenueRecordInfo) GetAwsRevenueRecords() []LibBillingAwsBillingEvent {
 	if o == nil || IsNil(o.AwsRevenueRecords) {
-		var ret []GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAwsBillingEvent
+		var ret []LibBillingAwsBillingEvent
 		return ret
 	}
 	return o.AwsRevenueRecords
@@ -80,7 +259,7 @@ func (o *RevenueRecordInfo) GetAwsRevenueRecords() []GithubComSugerioMarketplace
 
 // GetAwsRevenueRecordsOk returns a tuple with the AwsRevenueRecords field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *RevenueRecordInfo) GetAwsRevenueRecordsOk() ([]GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAwsBillingEvent, bool) {
+func (o *RevenueRecordInfo) GetAwsRevenueRecordsOk() ([]LibBillingAwsBillingEvent, bool) {
 	if o == nil || IsNil(o.AwsRevenueRecords) {
 		return nil, false
 	}
@@ -96,15 +275,15 @@ func (o *RevenueRecordInfo) HasAwsRevenueRecords() bool {
 	return false
 }
 
-// SetAwsRevenueRecords gets a reference to the given []GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAwsBillingEvent and assigns it to the AwsRevenueRecords field.
-func (o *RevenueRecordInfo) SetAwsRevenueRecords(v []GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAwsBillingEvent) {
+// SetAwsRevenueRecords gets a reference to the given []LibBillingAwsBillingEvent and assigns it to the AwsRevenueRecords field.
+func (o *RevenueRecordInfo) SetAwsRevenueRecords(v []LibBillingAwsBillingEvent) {
 	o.AwsRevenueRecords = v
 }
 
 // GetAzureRevenueRecords returns the AzureRevenueRecords field value if set, zero value otherwise.
-func (o *RevenueRecordInfo) GetAzureRevenueRecords() []GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAzureCmaRevenue {
+func (o *RevenueRecordInfo) GetAzureRevenueRecords() []LibBillingAzureCmaRevenue {
 	if o == nil || IsNil(o.AzureRevenueRecords) {
-		var ret []GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAzureCmaRevenue
+		var ret []LibBillingAzureCmaRevenue
 		return ret
 	}
 	return o.AzureRevenueRecords
@@ -112,7 +291,7 @@ func (o *RevenueRecordInfo) GetAzureRevenueRecords() []GithubComSugerioMarketpla
 
 // GetAzureRevenueRecordsOk returns a tuple with the AzureRevenueRecords field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *RevenueRecordInfo) GetAzureRevenueRecordsOk() ([]GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAzureCmaRevenue, bool) {
+func (o *RevenueRecordInfo) GetAzureRevenueRecordsOk() ([]LibBillingAzureCmaRevenue, bool) {
 	if o == nil || IsNil(o.AzureRevenueRecords) {
 		return nil, false
 	}
@@ -128,8 +307,8 @@ func (o *RevenueRecordInfo) HasAzureRevenueRecords() bool {
 	return false
 }
 
-// SetAzureRevenueRecords gets a reference to the given []GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAzureCmaRevenue and assigns it to the AzureRevenueRecords field.
-func (o *RevenueRecordInfo) SetAzureRevenueRecords(v []GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingAzureCmaRevenue) {
+// SetAzureRevenueRecords gets a reference to the given []LibBillingAzureCmaRevenue and assigns it to the AzureRevenueRecords field.
+func (o *RevenueRecordInfo) SetAzureRevenueRecords(v []LibBillingAzureCmaRevenue) {
 	o.AzureRevenueRecords = v
 }
 
@@ -166,9 +345,9 @@ func (o *RevenueRecordInfo) SetBankTraceId(v string) {
 }
 
 // GetBillingModel returns the BillingModel field value if set, zero value otherwise.
-func (o *RevenueRecordInfo) GetBillingModel() string {
+func (o *RevenueRecordInfo) GetBillingModel() RevenueBillingModel {
 	if o == nil || IsNil(o.BillingModel) {
-		var ret string
+		var ret RevenueBillingModel
 		return ret
 	}
 	return *o.BillingModel
@@ -176,7 +355,7 @@ func (o *RevenueRecordInfo) GetBillingModel() string {
 
 // GetBillingModelOk returns a tuple with the BillingModel field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *RevenueRecordInfo) GetBillingModelOk() (*string, bool) {
+func (o *RevenueRecordInfo) GetBillingModelOk() (*RevenueBillingModel, bool) {
 	if o == nil || IsNil(o.BillingModel) {
 		return nil, false
 	}
@@ -192,9 +371,41 @@ func (o *RevenueRecordInfo) HasBillingModel() bool {
 	return false
 }
 
-// SetBillingModel gets a reference to the given string and assigns it to the BillingModel field.
-func (o *RevenueRecordInfo) SetBillingModel(v string) {
+// SetBillingModel gets a reference to the given RevenueBillingModel and assigns it to the BillingModel field.
+func (o *RevenueRecordInfo) SetBillingModel(v RevenueBillingModel) {
 	o.BillingModel = &v
+}
+
+// GetCancellationEffectiveDate returns the CancellationEffectiveDate field value if set, zero value otherwise.
+func (o *RevenueRecordInfo) GetCancellationEffectiveDate() string {
+	if o == nil || IsNil(o.CancellationEffectiveDate) {
+		var ret string
+		return ret
+	}
+	return *o.CancellationEffectiveDate
+}
+
+// GetCancellationEffectiveDateOk returns a tuple with the CancellationEffectiveDate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RevenueRecordInfo) GetCancellationEffectiveDateOk() (*string, bool) {
+	if o == nil || IsNil(o.CancellationEffectiveDate) {
+		return nil, false
+	}
+	return o.CancellationEffectiveDate, true
+}
+
+// HasCancellationEffectiveDate returns a boolean if a field has been set.
+func (o *RevenueRecordInfo) HasCancellationEffectiveDate() bool {
+	if o != nil && !IsNil(o.CancellationEffectiveDate) {
+		return true
+	}
+
+	return false
+}
+
+// SetCancellationEffectiveDate gets a reference to the given string and assigns it to the CancellationEffectiveDate field.
+func (o *RevenueRecordInfo) SetCancellationEffectiveDate(v string) {
+	o.CancellationEffectiveDate = &v
 }
 
 // GetChannel returns the Channel field value if set, zero value otherwise.
@@ -229,6 +440,198 @@ func (o *RevenueRecordInfo) SetChannel(v RevenueChannel) {
 	o.Channel = &v
 }
 
+// GetChargebeeInvoiceId returns the ChargebeeInvoiceId field value if set, zero value otherwise.
+func (o *RevenueRecordInfo) GetChargebeeInvoiceId() string {
+	if o == nil || IsNil(o.ChargebeeInvoiceId) {
+		var ret string
+		return ret
+	}
+	return *o.ChargebeeInvoiceId
+}
+
+// GetChargebeeInvoiceIdOk returns a tuple with the ChargebeeInvoiceId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RevenueRecordInfo) GetChargebeeInvoiceIdOk() (*string, bool) {
+	if o == nil || IsNil(o.ChargebeeInvoiceId) {
+		return nil, false
+	}
+	return o.ChargebeeInvoiceId, true
+}
+
+// HasChargebeeInvoiceId returns a boolean if a field has been set.
+func (o *RevenueRecordInfo) HasChargebeeInvoiceId() bool {
+	if o != nil && !IsNil(o.ChargebeeInvoiceId) {
+		return true
+	}
+
+	return false
+}
+
+// SetChargebeeInvoiceId gets a reference to the given string and assigns it to the ChargebeeInvoiceId field.
+func (o *RevenueRecordInfo) SetChargebeeInvoiceId(v string) {
+	o.ChargebeeInvoiceId = &v
+}
+
+// GetChargebeePaymentTransactionId returns the ChargebeePaymentTransactionId field value if set, zero value otherwise.
+func (o *RevenueRecordInfo) GetChargebeePaymentTransactionId() string {
+	if o == nil || IsNil(o.ChargebeePaymentTransactionId) {
+		var ret string
+		return ret
+	}
+	return *o.ChargebeePaymentTransactionId
+}
+
+// GetChargebeePaymentTransactionIdOk returns a tuple with the ChargebeePaymentTransactionId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RevenueRecordInfo) GetChargebeePaymentTransactionIdOk() (*string, bool) {
+	if o == nil || IsNil(o.ChargebeePaymentTransactionId) {
+		return nil, false
+	}
+	return o.ChargebeePaymentTransactionId, true
+}
+
+// HasChargebeePaymentTransactionId returns a boolean if a field has been set.
+func (o *RevenueRecordInfo) HasChargebeePaymentTransactionId() bool {
+	if o != nil && !IsNil(o.ChargebeePaymentTransactionId) {
+		return true
+	}
+
+	return false
+}
+
+// SetChargebeePaymentTransactionId gets a reference to the given string and assigns it to the ChargebeePaymentTransactionId field.
+func (o *RevenueRecordInfo) SetChargebeePaymentTransactionId(v string) {
+	o.ChargebeePaymentTransactionId = &v
+}
+
+// GetChargebeeRefundTransactionId returns the ChargebeeRefundTransactionId field value if set, zero value otherwise.
+func (o *RevenueRecordInfo) GetChargebeeRefundTransactionId() string {
+	if o == nil || IsNil(o.ChargebeeRefundTransactionId) {
+		var ret string
+		return ret
+	}
+	return *o.ChargebeeRefundTransactionId
+}
+
+// GetChargebeeRefundTransactionIdOk returns a tuple with the ChargebeeRefundTransactionId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RevenueRecordInfo) GetChargebeeRefundTransactionIdOk() (*string, bool) {
+	if o == nil || IsNil(o.ChargebeeRefundTransactionId) {
+		return nil, false
+	}
+	return o.ChargebeeRefundTransactionId, true
+}
+
+// HasChargebeeRefundTransactionId returns a boolean if a field has been set.
+func (o *RevenueRecordInfo) HasChargebeeRefundTransactionId() bool {
+	if o != nil && !IsNil(o.ChargebeeRefundTransactionId) {
+		return true
+	}
+
+	return false
+}
+
+// SetChargebeeRefundTransactionId gets a reference to the given string and assigns it to the ChargebeeRefundTransactionId field.
+func (o *RevenueRecordInfo) SetChargebeeRefundTransactionId(v string) {
+	o.ChargebeeRefundTransactionId = &v
+}
+
+// GetCreateNotificationDigestId returns the CreateNotificationDigestId field value if set, zero value otherwise.
+func (o *RevenueRecordInfo) GetCreateNotificationDigestId() string {
+	if o == nil || IsNil(o.CreateNotificationDigestId) {
+		var ret string
+		return ret
+	}
+	return *o.CreateNotificationDigestId
+}
+
+// GetCreateNotificationDigestIdOk returns a tuple with the CreateNotificationDigestId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RevenueRecordInfo) GetCreateNotificationDigestIdOk() (*string, bool) {
+	if o == nil || IsNil(o.CreateNotificationDigestId) {
+		return nil, false
+	}
+	return o.CreateNotificationDigestId, true
+}
+
+// HasCreateNotificationDigestId returns a boolean if a field has been set.
+func (o *RevenueRecordInfo) HasCreateNotificationDigestId() bool {
+	if o != nil && !IsNil(o.CreateNotificationDigestId) {
+		return true
+	}
+
+	return false
+}
+
+// SetCreateNotificationDigestId gets a reference to the given string and assigns it to the CreateNotificationDigestId field.
+func (o *RevenueRecordInfo) SetCreateNotificationDigestId(v string) {
+	o.CreateNotificationDigestId = &v
+}
+
+// GetCreateNotificationDigestPending returns the CreateNotificationDigestPending field value if set, zero value otherwise.
+func (o *RevenueRecordInfo) GetCreateNotificationDigestPending() bool {
+	if o == nil || IsNil(o.CreateNotificationDigestPending) {
+		var ret bool
+		return ret
+	}
+	return *o.CreateNotificationDigestPending
+}
+
+// GetCreateNotificationDigestPendingOk returns a tuple with the CreateNotificationDigestPending field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RevenueRecordInfo) GetCreateNotificationDigestPendingOk() (*bool, bool) {
+	if o == nil || IsNil(o.CreateNotificationDigestPending) {
+		return nil, false
+	}
+	return o.CreateNotificationDigestPending, true
+}
+
+// HasCreateNotificationDigestPending returns a boolean if a field has been set.
+func (o *RevenueRecordInfo) HasCreateNotificationDigestPending() bool {
+	if o != nil && !IsNil(o.CreateNotificationDigestPending) {
+		return true
+	}
+
+	return false
+}
+
+// SetCreateNotificationDigestPending gets a reference to the given bool and assigns it to the CreateNotificationDigestPending field.
+func (o *RevenueRecordInfo) SetCreateNotificationDigestPending(v bool) {
+	o.CreateNotificationDigestPending = &v
+}
+
+// GetCreateNotificationPending returns the CreateNotificationPending field value if set, zero value otherwise.
+func (o *RevenueRecordInfo) GetCreateNotificationPending() bool {
+	if o == nil || IsNil(o.CreateNotificationPending) {
+		var ret bool
+		return ret
+	}
+	return *o.CreateNotificationPending
+}
+
+// GetCreateNotificationPendingOk returns a tuple with the CreateNotificationPending field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RevenueRecordInfo) GetCreateNotificationPendingOk() (*bool, bool) {
+	if o == nil || IsNil(o.CreateNotificationPending) {
+		return nil, false
+	}
+	return o.CreateNotificationPending, true
+}
+
+// HasCreateNotificationPending returns a boolean if a field has been set.
+func (o *RevenueRecordInfo) HasCreateNotificationPending() bool {
+	if o != nil && !IsNil(o.CreateNotificationPending) {
+		return true
+	}
+
+	return false
+}
+
+// SetCreateNotificationPending gets a reference to the given bool and assigns it to the CreateNotificationPending field.
+func (o *RevenueRecordInfo) SetCreateNotificationPending(v bool) {
+	o.CreateNotificationPending = &v
+}
+
 // GetCreditAmount returns the CreditAmount field value if set, zero value otherwise.
 func (o *RevenueRecordInfo) GetCreditAmount() float32 {
 	if o == nil || IsNil(o.CreditAmount) {
@@ -259,6 +662,166 @@ func (o *RevenueRecordInfo) HasCreditAmount() bool {
 // SetCreditAmount gets a reference to the given float32 and assigns it to the CreditAmount field.
 func (o *RevenueRecordInfo) SetCreditAmount(v float32) {
 	o.CreditAmount = &v
+}
+
+// GetCrmDealName returns the CrmDealName field value if set, zero value otherwise.
+func (o *RevenueRecordInfo) GetCrmDealName() string {
+	if o == nil || IsNil(o.CrmDealName) {
+		var ret string
+		return ret
+	}
+	return *o.CrmDealName
+}
+
+// GetCrmDealNameOk returns a tuple with the CrmDealName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RevenueRecordInfo) GetCrmDealNameOk() (*string, bool) {
+	if o == nil || IsNil(o.CrmDealName) {
+		return nil, false
+	}
+	return o.CrmDealName, true
+}
+
+// HasCrmDealName returns a boolean if a field has been set.
+func (o *RevenueRecordInfo) HasCrmDealName() bool {
+	if o != nil && !IsNil(o.CrmDealName) {
+		return true
+	}
+
+	return false
+}
+
+// SetCrmDealName gets a reference to the given string and assigns it to the CrmDealName field.
+func (o *RevenueRecordInfo) SetCrmDealName(v string) {
+	o.CrmDealName = &v
+}
+
+// GetCrmOpportunityId returns the CrmOpportunityId field value if set, zero value otherwise.
+func (o *RevenueRecordInfo) GetCrmOpportunityId() string {
+	if o == nil || IsNil(o.CrmOpportunityId) {
+		var ret string
+		return ret
+	}
+	return *o.CrmOpportunityId
+}
+
+// GetCrmOpportunityIdOk returns a tuple with the CrmOpportunityId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RevenueRecordInfo) GetCrmOpportunityIdOk() (*string, bool) {
+	if o == nil || IsNil(o.CrmOpportunityId) {
+		return nil, false
+	}
+	return o.CrmOpportunityId, true
+}
+
+// HasCrmOpportunityId returns a boolean if a field has been set.
+func (o *RevenueRecordInfo) HasCrmOpportunityId() bool {
+	if o != nil && !IsNil(o.CrmOpportunityId) {
+		return true
+	}
+
+	return false
+}
+
+// SetCrmOpportunityId gets a reference to the given string and assigns it to the CrmOpportunityId field.
+func (o *RevenueRecordInfo) SetCrmOpportunityId(v string) {
+	o.CrmOpportunityId = &v
+}
+
+// GetCrmPartner returns the CrmPartner field value if set, zero value otherwise.
+func (o *RevenueRecordInfo) GetCrmPartner() string {
+	if o == nil || IsNil(o.CrmPartner) {
+		var ret string
+		return ret
+	}
+	return *o.CrmPartner
+}
+
+// GetCrmPartnerOk returns a tuple with the CrmPartner field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RevenueRecordInfo) GetCrmPartnerOk() (*string, bool) {
+	if o == nil || IsNil(o.CrmPartner) {
+		return nil, false
+	}
+	return o.CrmPartner, true
+}
+
+// HasCrmPartner returns a boolean if a field has been set.
+func (o *RevenueRecordInfo) HasCrmPartner() bool {
+	if o != nil && !IsNil(o.CrmPartner) {
+		return true
+	}
+
+	return false
+}
+
+// SetCrmPartner gets a reference to the given string and assigns it to the CrmPartner field.
+func (o *RevenueRecordInfo) SetCrmPartner(v string) {
+	o.CrmPartner = &v
+}
+
+// GetCrmStage returns the CrmStage field value if set, zero value otherwise.
+func (o *RevenueRecordInfo) GetCrmStage() string {
+	if o == nil || IsNil(o.CrmStage) {
+		var ret string
+		return ret
+	}
+	return *o.CrmStage
+}
+
+// GetCrmStageOk returns a tuple with the CrmStage field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RevenueRecordInfo) GetCrmStageOk() (*string, bool) {
+	if o == nil || IsNil(o.CrmStage) {
+		return nil, false
+	}
+	return o.CrmStage, true
+}
+
+// HasCrmStage returns a boolean if a field has been set.
+func (o *RevenueRecordInfo) HasCrmStage() bool {
+	if o != nil && !IsNil(o.CrmStage) {
+		return true
+	}
+
+	return false
+}
+
+// SetCrmStage gets a reference to the given string and assigns it to the CrmStage field.
+func (o *RevenueRecordInfo) SetCrmStage(v string) {
+	o.CrmStage = &v
+}
+
+// GetDealNotInvoicedAlertedAt returns the DealNotInvoicedAlertedAt field value if set, zero value otherwise.
+func (o *RevenueRecordInfo) GetDealNotInvoicedAlertedAt() string {
+	if o == nil || IsNil(o.DealNotInvoicedAlertedAt) {
+		var ret string
+		return ret
+	}
+	return *o.DealNotInvoicedAlertedAt
+}
+
+// GetDealNotInvoicedAlertedAtOk returns a tuple with the DealNotInvoicedAlertedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RevenueRecordInfo) GetDealNotInvoicedAlertedAtOk() (*string, bool) {
+	if o == nil || IsNil(o.DealNotInvoicedAlertedAt) {
+		return nil, false
+	}
+	return o.DealNotInvoicedAlertedAt, true
+}
+
+// HasDealNotInvoicedAlertedAt returns a boolean if a field has been set.
+func (o *RevenueRecordInfo) HasDealNotInvoicedAlertedAt() bool {
+	if o != nil && !IsNil(o.DealNotInvoicedAlertedAt) {
+		return true
+	}
+
+	return false
+}
+
+// SetDealNotInvoicedAlertedAt gets a reference to the given string and assigns it to the DealNotInvoicedAlertedAt field.
+func (o *RevenueRecordInfo) SetDealNotInvoicedAlertedAt(v string) {
+	o.DealNotInvoicedAlertedAt = &v
 }
 
 // GetDisbursementBillingEventId returns the DisbursementBillingEventId field value if set, zero value otherwise.
@@ -325,6 +888,134 @@ func (o *RevenueRecordInfo) SetDisbursementNotificationSent(v bool) {
 	o.DisbursementNotificationSent = &v
 }
 
+// GetDisbursementReferenceNumber returns the DisbursementReferenceNumber field value if set, zero value otherwise.
+func (o *RevenueRecordInfo) GetDisbursementReferenceNumber() string {
+	if o == nil || IsNil(o.DisbursementReferenceNumber) {
+		var ret string
+		return ret
+	}
+	return *o.DisbursementReferenceNumber
+}
+
+// GetDisbursementReferenceNumberOk returns a tuple with the DisbursementReferenceNumber field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RevenueRecordInfo) GetDisbursementReferenceNumberOk() (*string, bool) {
+	if o == nil || IsNil(o.DisbursementReferenceNumber) {
+		return nil, false
+	}
+	return o.DisbursementReferenceNumber, true
+}
+
+// HasDisbursementReferenceNumber returns a boolean if a field has been set.
+func (o *RevenueRecordInfo) HasDisbursementReferenceNumber() bool {
+	if o != nil && !IsNil(o.DisbursementReferenceNumber) {
+		return true
+	}
+
+	return false
+}
+
+// SetDisbursementReferenceNumber gets a reference to the given string and assigns it to the DisbursementReferenceNumber field.
+func (o *RevenueRecordInfo) SetDisbursementReferenceNumber(v string) {
+	o.DisbursementReferenceNumber = &v
+}
+
+// GetDismissReason returns the DismissReason field value if set, zero value otherwise.
+func (o *RevenueRecordInfo) GetDismissReason() string {
+	if o == nil || IsNil(o.DismissReason) {
+		var ret string
+		return ret
+	}
+	return *o.DismissReason
+}
+
+// GetDismissReasonOk returns a tuple with the DismissReason field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RevenueRecordInfo) GetDismissReasonOk() (*string, bool) {
+	if o == nil || IsNil(o.DismissReason) {
+		return nil, false
+	}
+	return o.DismissReason, true
+}
+
+// HasDismissReason returns a boolean if a field has been set.
+func (o *RevenueRecordInfo) HasDismissReason() bool {
+	if o != nil && !IsNil(o.DismissReason) {
+		return true
+	}
+
+	return false
+}
+
+// SetDismissReason gets a reference to the given string and assigns it to the DismissReason field.
+func (o *RevenueRecordInfo) SetDismissReason(v string) {
+	o.DismissReason = &v
+}
+
+// GetDismissedBy returns the DismissedBy field value if set, zero value otherwise.
+func (o *RevenueRecordInfo) GetDismissedBy() string {
+	if o == nil || IsNil(o.DismissedBy) {
+		var ret string
+		return ret
+	}
+	return *o.DismissedBy
+}
+
+// GetDismissedByOk returns a tuple with the DismissedBy field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RevenueRecordInfo) GetDismissedByOk() (*string, bool) {
+	if o == nil || IsNil(o.DismissedBy) {
+		return nil, false
+	}
+	return o.DismissedBy, true
+}
+
+// HasDismissedBy returns a boolean if a field has been set.
+func (o *RevenueRecordInfo) HasDismissedBy() bool {
+	if o != nil && !IsNil(o.DismissedBy) {
+		return true
+	}
+
+	return false
+}
+
+// SetDismissedBy gets a reference to the given string and assigns it to the DismissedBy field.
+func (o *RevenueRecordInfo) SetDismissedBy(v string) {
+	o.DismissedBy = &v
+}
+
+// GetDismissedFromQueueAt returns the DismissedFromQueueAt field value if set, zero value otherwise.
+func (o *RevenueRecordInfo) GetDismissedFromQueueAt() string {
+	if o == nil || IsNil(o.DismissedFromQueueAt) {
+		var ret string
+		return ret
+	}
+	return *o.DismissedFromQueueAt
+}
+
+// GetDismissedFromQueueAtOk returns a tuple with the DismissedFromQueueAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RevenueRecordInfo) GetDismissedFromQueueAtOk() (*string, bool) {
+	if o == nil || IsNil(o.DismissedFromQueueAt) {
+		return nil, false
+	}
+	return o.DismissedFromQueueAt, true
+}
+
+// HasDismissedFromQueueAt returns a boolean if a field has been set.
+func (o *RevenueRecordInfo) HasDismissedFromQueueAt() bool {
+	if o != nil && !IsNil(o.DismissedFromQueueAt) {
+		return true
+	}
+
+	return false
+}
+
+// SetDismissedFromQueueAt gets a reference to the given string and assigns it to the DismissedFromQueueAt field.
+func (o *RevenueRecordInfo) SetDismissedFromQueueAt(v string) {
+	o.DismissedFromQueueAt = &v
+}
+
 // GetEarningId returns the EarningId field value if set, zero value otherwise.
 func (o *RevenueRecordInfo) GetEarningId() string {
 	if o == nil || IsNil(o.EarningId) {
@@ -357,10 +1048,170 @@ func (o *RevenueRecordInfo) SetEarningId(v string) {
 	o.EarningId = &v
 }
 
+// GetGcpAbandonedAmount returns the GcpAbandonedAmount field value if set, zero value otherwise.
+func (o *RevenueRecordInfo) GetGcpAbandonedAmount() float32 {
+	if o == nil || IsNil(o.GcpAbandonedAmount) {
+		var ret float32
+		return ret
+	}
+	return *o.GcpAbandonedAmount
+}
+
+// GetGcpAbandonedAmountOk returns a tuple with the GcpAbandonedAmount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RevenueRecordInfo) GetGcpAbandonedAmountOk() (*float32, bool) {
+	if o == nil || IsNil(o.GcpAbandonedAmount) {
+		return nil, false
+	}
+	return o.GcpAbandonedAmount, true
+}
+
+// HasGcpAbandonedAmount returns a boolean if a field has been set.
+func (o *RevenueRecordInfo) HasGcpAbandonedAmount() bool {
+	if o != nil && !IsNil(o.GcpAbandonedAmount) {
+		return true
+	}
+
+	return false
+}
+
+// SetGcpAbandonedAmount gets a reference to the given float32 and assigns it to the GcpAbandonedAmount field.
+func (o *RevenueRecordInfo) SetGcpAbandonedAmount(v float32) {
+	o.GcpAbandonedAmount = &v
+}
+
+// GetGcpFeeBase returns the GcpFeeBase field value if set, zero value otherwise.
+func (o *RevenueRecordInfo) GetGcpFeeBase() float32 {
+	if o == nil || IsNil(o.GcpFeeBase) {
+		var ret float32
+		return ret
+	}
+	return *o.GcpFeeBase
+}
+
+// GetGcpFeeBaseOk returns a tuple with the GcpFeeBase field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RevenueRecordInfo) GetGcpFeeBaseOk() (*float32, bool) {
+	if o == nil || IsNil(o.GcpFeeBase) {
+		return nil, false
+	}
+	return o.GcpFeeBase, true
+}
+
+// HasGcpFeeBase returns a boolean if a field has been set.
+func (o *RevenueRecordInfo) HasGcpFeeBase() bool {
+	if o != nil && !IsNil(o.GcpFeeBase) {
+		return true
+	}
+
+	return false
+}
+
+// SetGcpFeeBase gets a reference to the given float32 and assigns it to the GcpFeeBase field.
+func (o *RevenueRecordInfo) SetGcpFeeBase(v float32) {
+	o.GcpFeeBase = &v
+}
+
+// GetGcpFeeSource returns the GcpFeeSource field value if set, zero value otherwise.
+func (o *RevenueRecordInfo) GetGcpFeeSource() string {
+	if o == nil || IsNil(o.GcpFeeSource) {
+		var ret string
+		return ret
+	}
+	return *o.GcpFeeSource
+}
+
+// GetGcpFeeSourceOk returns a tuple with the GcpFeeSource field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RevenueRecordInfo) GetGcpFeeSourceOk() (*string, bool) {
+	if o == nil || IsNil(o.GcpFeeSource) {
+		return nil, false
+	}
+	return o.GcpFeeSource, true
+}
+
+// HasGcpFeeSource returns a boolean if a field has been set.
+func (o *RevenueRecordInfo) HasGcpFeeSource() bool {
+	if o != nil && !IsNil(o.GcpFeeSource) {
+		return true
+	}
+
+	return false
+}
+
+// SetGcpFeeSource gets a reference to the given string and assigns it to the GcpFeeSource field.
+func (o *RevenueRecordInfo) SetGcpFeeSource(v string) {
+	o.GcpFeeSource = &v
+}
+
+// GetGcpPayouts returns the GcpPayouts field value if set, zero value otherwise.
+func (o *RevenueRecordInfo) GetGcpPayouts() []StructsGcpRevenuePayout {
+	if o == nil || IsNil(o.GcpPayouts) {
+		var ret []StructsGcpRevenuePayout
+		return ret
+	}
+	return o.GcpPayouts
+}
+
+// GetGcpPayoutsOk returns a tuple with the GcpPayouts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RevenueRecordInfo) GetGcpPayoutsOk() ([]StructsGcpRevenuePayout, bool) {
+	if o == nil || IsNil(o.GcpPayouts) {
+		return nil, false
+	}
+	return o.GcpPayouts, true
+}
+
+// HasGcpPayouts returns a boolean if a field has been set.
+func (o *RevenueRecordInfo) HasGcpPayouts() bool {
+	if o != nil && !IsNil(o.GcpPayouts) {
+		return true
+	}
+
+	return false
+}
+
+// SetGcpPayouts gets a reference to the given []StructsGcpRevenuePayout and assigns it to the GcpPayouts field.
+func (o *RevenueRecordInfo) SetGcpPayouts(v []StructsGcpRevenuePayout) {
+	o.GcpPayouts = v
+}
+
+// GetGcpReleasedAmount returns the GcpReleasedAmount field value if set, zero value otherwise.
+func (o *RevenueRecordInfo) GetGcpReleasedAmount() float32 {
+	if o == nil || IsNil(o.GcpReleasedAmount) {
+		var ret float32
+		return ret
+	}
+	return *o.GcpReleasedAmount
+}
+
+// GetGcpReleasedAmountOk returns a tuple with the GcpReleasedAmount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RevenueRecordInfo) GetGcpReleasedAmountOk() (*float32, bool) {
+	if o == nil || IsNil(o.GcpReleasedAmount) {
+		return nil, false
+	}
+	return o.GcpReleasedAmount, true
+}
+
+// HasGcpReleasedAmount returns a boolean if a field has been set.
+func (o *RevenueRecordInfo) HasGcpReleasedAmount() bool {
+	if o != nil && !IsNil(o.GcpReleasedAmount) {
+		return true
+	}
+
+	return false
+}
+
+// SetGcpReleasedAmount gets a reference to the given float32 and assigns it to the GcpReleasedAmount field.
+func (o *RevenueRecordInfo) SetGcpReleasedAmount(v float32) {
+	o.GcpReleasedAmount = &v
+}
+
 // GetGcpRevenueRecords returns the GcpRevenueRecords field value if set, zero value otherwise.
-func (o *RevenueRecordInfo) GetGcpRevenueRecords() []GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingGcpChargeUsage {
+func (o *RevenueRecordInfo) GetGcpRevenueRecords() []LibBillingGcpChargeUsage {
 	if o == nil || IsNil(o.GcpRevenueRecords) {
-		var ret []GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingGcpChargeUsage
+		var ret []LibBillingGcpChargeUsage
 		return ret
 	}
 	return o.GcpRevenueRecords
@@ -368,7 +1219,7 @@ func (o *RevenueRecordInfo) GetGcpRevenueRecords() []GithubComSugerioMarketplace
 
 // GetGcpRevenueRecordsOk returns a tuple with the GcpRevenueRecords field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *RevenueRecordInfo) GetGcpRevenueRecordsOk() ([]GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingGcpChargeUsage, bool) {
+func (o *RevenueRecordInfo) GetGcpRevenueRecordsOk() ([]LibBillingGcpChargeUsage, bool) {
 	if o == nil || IsNil(o.GcpRevenueRecords) {
 		return nil, false
 	}
@@ -384,9 +1235,41 @@ func (o *RevenueRecordInfo) HasGcpRevenueRecords() bool {
 	return false
 }
 
-// SetGcpRevenueRecords gets a reference to the given []GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingGcpChargeUsage and assigns it to the GcpRevenueRecords field.
-func (o *RevenueRecordInfo) SetGcpRevenueRecords(v []GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibBillingGcpChargeUsage) {
+// SetGcpRevenueRecords gets a reference to the given []LibBillingGcpChargeUsage and assigns it to the GcpRevenueRecords field.
+func (o *RevenueRecordInfo) SetGcpRevenueRecords(v []LibBillingGcpChargeUsage) {
 	o.GcpRevenueRecords = v
+}
+
+// GetGcpWithheldAmount returns the GcpWithheldAmount field value if set, zero value otherwise.
+func (o *RevenueRecordInfo) GetGcpWithheldAmount() float32 {
+	if o == nil || IsNil(o.GcpWithheldAmount) {
+		var ret float32
+		return ret
+	}
+	return *o.GcpWithheldAmount
+}
+
+// GetGcpWithheldAmountOk returns a tuple with the GcpWithheldAmount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RevenueRecordInfo) GetGcpWithheldAmountOk() (*float32, bool) {
+	if o == nil || IsNil(o.GcpWithheldAmount) {
+		return nil, false
+	}
+	return o.GcpWithheldAmount, true
+}
+
+// HasGcpWithheldAmount returns a boolean if a field has been set.
+func (o *RevenueRecordInfo) HasGcpWithheldAmount() bool {
+	if o != nil && !IsNil(o.GcpWithheldAmount) {
+		return true
+	}
+
+	return false
+}
+
+// SetGcpWithheldAmount gets a reference to the given float32 and assigns it to the GcpWithheldAmount field.
+func (o *RevenueRecordInfo) SetGcpWithheldAmount(v float32) {
+	o.GcpWithheldAmount = &v
 }
 
 // GetIdSource returns the IdSource field value if set, zero value otherwise.
@@ -421,6 +1304,38 @@ func (o *RevenueRecordInfo) SetIdSource(v string) {
 	o.IdSource = &v
 }
 
+// GetInvoiceId returns the InvoiceId field value if set, zero value otherwise.
+func (o *RevenueRecordInfo) GetInvoiceId() string {
+	if o == nil || IsNil(o.InvoiceId) {
+		var ret string
+		return ret
+	}
+	return *o.InvoiceId
+}
+
+// GetInvoiceIdOk returns a tuple with the InvoiceId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RevenueRecordInfo) GetInvoiceIdOk() (*string, bool) {
+	if o == nil || IsNil(o.InvoiceId) {
+		return nil, false
+	}
+	return o.InvoiceId, true
+}
+
+// HasInvoiceId returns a boolean if a field has been set.
+func (o *RevenueRecordInfo) HasInvoiceId() bool {
+	if o != nil && !IsNil(o.InvoiceId) {
+		return true
+	}
+
+	return false
+}
+
+// SetInvoiceId gets a reference to the given string and assigns it to the InvoiceId field.
+func (o *RevenueRecordInfo) SetInvoiceId(v string) {
+	o.InvoiceId = &v
+}
+
 // GetPaymentId returns the PaymentId field value if set, zero value otherwise.
 func (o *RevenueRecordInfo) GetPaymentId() string {
 	if o == nil || IsNil(o.PaymentId) {
@@ -451,6 +1366,102 @@ func (o *RevenueRecordInfo) HasPaymentId() bool {
 // SetPaymentId gets a reference to the given string and assigns it to the PaymentId field.
 func (o *RevenueRecordInfo) SetPaymentId(v string) {
 	o.PaymentId = &v
+}
+
+// GetPrepayCreditAmount returns the PrepayCreditAmount field value if set, zero value otherwise.
+func (o *RevenueRecordInfo) GetPrepayCreditAmount() float32 {
+	if o == nil || IsNil(o.PrepayCreditAmount) {
+		var ret float32
+		return ret
+	}
+	return *o.PrepayCreditAmount
+}
+
+// GetPrepayCreditAmountOk returns a tuple with the PrepayCreditAmount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RevenueRecordInfo) GetPrepayCreditAmountOk() (*float32, bool) {
+	if o == nil || IsNil(o.PrepayCreditAmount) {
+		return nil, false
+	}
+	return o.PrepayCreditAmount, true
+}
+
+// HasPrepayCreditAmount returns a boolean if a field has been set.
+func (o *RevenueRecordInfo) HasPrepayCreditAmount() bool {
+	if o != nil && !IsNil(o.PrepayCreditAmount) {
+		return true
+	}
+
+	return false
+}
+
+// SetPrepayCreditAmount gets a reference to the given float32 and assigns it to the PrepayCreditAmount field.
+func (o *RevenueRecordInfo) SetPrepayCreditAmount(v float32) {
+	o.PrepayCreditAmount = &v
+}
+
+// GetQueueAutoRemovedAt returns the QueueAutoRemovedAt field value if set, zero value otherwise.
+func (o *RevenueRecordInfo) GetQueueAutoRemovedAt() string {
+	if o == nil || IsNil(o.QueueAutoRemovedAt) {
+		var ret string
+		return ret
+	}
+	return *o.QueueAutoRemovedAt
+}
+
+// GetQueueAutoRemovedAtOk returns a tuple with the QueueAutoRemovedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RevenueRecordInfo) GetQueueAutoRemovedAtOk() (*string, bool) {
+	if o == nil || IsNil(o.QueueAutoRemovedAt) {
+		return nil, false
+	}
+	return o.QueueAutoRemovedAt, true
+}
+
+// HasQueueAutoRemovedAt returns a boolean if a field has been set.
+func (o *RevenueRecordInfo) HasQueueAutoRemovedAt() bool {
+	if o != nil && !IsNil(o.QueueAutoRemovedAt) {
+		return true
+	}
+
+	return false
+}
+
+// SetQueueAutoRemovedAt gets a reference to the given string and assigns it to the QueueAutoRemovedAt field.
+func (o *RevenueRecordInfo) SetQueueAutoRemovedAt(v string) {
+	o.QueueAutoRemovedAt = &v
+}
+
+// GetRelatedEntitlementIDs returns the RelatedEntitlementIDs field value if set, zero value otherwise.
+func (o *RevenueRecordInfo) GetRelatedEntitlementIDs() []string {
+	if o == nil || IsNil(o.RelatedEntitlementIDs) {
+		var ret []string
+		return ret
+	}
+	return o.RelatedEntitlementIDs
+}
+
+// GetRelatedEntitlementIDsOk returns a tuple with the RelatedEntitlementIDs field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RevenueRecordInfo) GetRelatedEntitlementIDsOk() ([]string, bool) {
+	if o == nil || IsNil(o.RelatedEntitlementIDs) {
+		return nil, false
+	}
+	return o.RelatedEntitlementIDs, true
+}
+
+// HasRelatedEntitlementIDs returns a boolean if a field has been set.
+func (o *RevenueRecordInfo) HasRelatedEntitlementIDs() bool {
+	if o != nil && !IsNil(o.RelatedEntitlementIDs) {
+		return true
+	}
+
+	return false
+}
+
+// SetRelatedEntitlementIDs gets a reference to the given []string and assigns it to the RelatedEntitlementIDs field.
+func (o *RevenueRecordInfo) SetRelatedEntitlementIDs(v []string) {
+	o.RelatedEntitlementIDs = v
 }
 
 // GetResellerId returns the ResellerId field value if set, zero value otherwise.
@@ -549,6 +1560,166 @@ func (o *RevenueRecordInfo) SetResource(v string) {
 	o.Resource = &v
 }
 
+// GetStripeAmountPaid returns the StripeAmountPaid field value if set, zero value otherwise.
+func (o *RevenueRecordInfo) GetStripeAmountPaid() float32 {
+	if o == nil || IsNil(o.StripeAmountPaid) {
+		var ret float32
+		return ret
+	}
+	return *o.StripeAmountPaid
+}
+
+// GetStripeAmountPaidOk returns a tuple with the StripeAmountPaid field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RevenueRecordInfo) GetStripeAmountPaidOk() (*float32, bool) {
+	if o == nil || IsNil(o.StripeAmountPaid) {
+		return nil, false
+	}
+	return o.StripeAmountPaid, true
+}
+
+// HasStripeAmountPaid returns a boolean if a field has been set.
+func (o *RevenueRecordInfo) HasStripeAmountPaid() bool {
+	if o != nil && !IsNil(o.StripeAmountPaid) {
+		return true
+	}
+
+	return false
+}
+
+// SetStripeAmountPaid gets a reference to the given float32 and assigns it to the StripeAmountPaid field.
+func (o *RevenueRecordInfo) SetStripeAmountPaid(v float32) {
+	o.StripeAmountPaid = &v
+}
+
+// GetStripeAmountRemaining returns the StripeAmountRemaining field value if set, zero value otherwise.
+func (o *RevenueRecordInfo) GetStripeAmountRemaining() float32 {
+	if o == nil || IsNil(o.StripeAmountRemaining) {
+		var ret float32
+		return ret
+	}
+	return *o.StripeAmountRemaining
+}
+
+// GetStripeAmountRemainingOk returns a tuple with the StripeAmountRemaining field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RevenueRecordInfo) GetStripeAmountRemainingOk() (*float32, bool) {
+	if o == nil || IsNil(o.StripeAmountRemaining) {
+		return nil, false
+	}
+	return o.StripeAmountRemaining, true
+}
+
+// HasStripeAmountRemaining returns a boolean if a field has been set.
+func (o *RevenueRecordInfo) HasStripeAmountRemaining() bool {
+	if o != nil && !IsNil(o.StripeAmountRemaining) {
+		return true
+	}
+
+	return false
+}
+
+// SetStripeAmountRemaining gets a reference to the given float32 and assigns it to the StripeAmountRemaining field.
+func (o *RevenueRecordInfo) SetStripeAmountRemaining(v float32) {
+	o.StripeAmountRemaining = &v
+}
+
+// GetTax returns the Tax field value if set, zero value otherwise.
+func (o *RevenueRecordInfo) GetTax() RevenueRecordTaxReceipt {
+	if o == nil || IsNil(o.Tax) {
+		var ret RevenueRecordTaxReceipt
+		return ret
+	}
+	return *o.Tax
+}
+
+// GetTaxOk returns a tuple with the Tax field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RevenueRecordInfo) GetTaxOk() (*RevenueRecordTaxReceipt, bool) {
+	if o == nil || IsNil(o.Tax) {
+		return nil, false
+	}
+	return o.Tax, true
+}
+
+// HasTax returns a boolean if a field has been set.
+func (o *RevenueRecordInfo) HasTax() bool {
+	if o != nil && !IsNil(o.Tax) {
+		return true
+	}
+
+	return false
+}
+
+// SetTax gets a reference to the given RevenueRecordTaxReceipt and assigns it to the Tax field.
+func (o *RevenueRecordInfo) SetTax(v RevenueRecordTaxReceipt) {
+	o.Tax = &v
+}
+
+// GetUsagePeriodEndDate returns the UsagePeriodEndDate field value if set, zero value otherwise.
+func (o *RevenueRecordInfo) GetUsagePeriodEndDate() time.Time {
+	if o == nil || IsNil(o.UsagePeriodEndDate) {
+		var ret time.Time
+		return ret
+	}
+	return *o.UsagePeriodEndDate
+}
+
+// GetUsagePeriodEndDateOk returns a tuple with the UsagePeriodEndDate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RevenueRecordInfo) GetUsagePeriodEndDateOk() (*time.Time, bool) {
+	if o == nil || IsNil(o.UsagePeriodEndDate) {
+		return nil, false
+	}
+	return o.UsagePeriodEndDate, true
+}
+
+// HasUsagePeriodEndDate returns a boolean if a field has been set.
+func (o *RevenueRecordInfo) HasUsagePeriodEndDate() bool {
+	if o != nil && !IsNil(o.UsagePeriodEndDate) {
+		return true
+	}
+
+	return false
+}
+
+// SetUsagePeriodEndDate gets a reference to the given time.Time and assigns it to the UsagePeriodEndDate field.
+func (o *RevenueRecordInfo) SetUsagePeriodEndDate(v time.Time) {
+	o.UsagePeriodEndDate = &v
+}
+
+// GetUsagePeriodStartDate returns the UsagePeriodStartDate field value if set, zero value otherwise.
+func (o *RevenueRecordInfo) GetUsagePeriodStartDate() time.Time {
+	if o == nil || IsNil(o.UsagePeriodStartDate) {
+		var ret time.Time
+		return ret
+	}
+	return *o.UsagePeriodStartDate
+}
+
+// GetUsagePeriodStartDateOk returns a tuple with the UsagePeriodStartDate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RevenueRecordInfo) GetUsagePeriodStartDateOk() (*time.Time, bool) {
+	if o == nil || IsNil(o.UsagePeriodStartDate) {
+		return nil, false
+	}
+	return o.UsagePeriodStartDate, true
+}
+
+// HasUsagePeriodStartDate returns a boolean if a field has been set.
+func (o *RevenueRecordInfo) HasUsagePeriodStartDate() bool {
+	if o != nil && !IsNil(o.UsagePeriodStartDate) {
+		return true
+	}
+
+	return false
+}
+
+// SetUsagePeriodStartDate gets a reference to the given time.Time and assigns it to the UsagePeriodStartDate field.
+func (o *RevenueRecordInfo) SetUsagePeriodStartDate(v time.Time) {
+	o.UsagePeriodStartDate = &v
+}
+
 func (o RevenueRecordInfo) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -559,6 +1730,15 @@ func (o RevenueRecordInfo) MarshalJSON() ([]byte, error) {
 
 func (o RevenueRecordInfo) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.AwsListingFeeTaxAmount) {
+		toSerialize["awsListingFeeTaxAmount"] = o.AwsListingFeeTaxAmount
+	}
+	if o.AwsNetPaymentTerm.IsSet() {
+		toSerialize["awsNetPaymentTerm"] = o.AwsNetPaymentTerm.Get()
+	}
+	if o.AwsOriginalInvoiceAmount.IsSet() {
+		toSerialize["awsOriginalInvoiceAmount"] = o.AwsOriginalInvoiceAmount.Get()
+	}
 	if !IsNil(o.AwsRevenueRecords) {
 		toSerialize["awsRevenueRecords"] = o.AwsRevenueRecords
 	}
@@ -571,11 +1751,47 @@ func (o RevenueRecordInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.BillingModel) {
 		toSerialize["billingModel"] = o.BillingModel
 	}
+	if !IsNil(o.CancellationEffectiveDate) {
+		toSerialize["cancellationEffectiveDate"] = o.CancellationEffectiveDate
+	}
 	if !IsNil(o.Channel) {
 		toSerialize["channel"] = o.Channel
 	}
+	if !IsNil(o.ChargebeeInvoiceId) {
+		toSerialize["chargebeeInvoiceId"] = o.ChargebeeInvoiceId
+	}
+	if !IsNil(o.ChargebeePaymentTransactionId) {
+		toSerialize["chargebeePaymentTransactionId"] = o.ChargebeePaymentTransactionId
+	}
+	if !IsNil(o.ChargebeeRefundTransactionId) {
+		toSerialize["chargebeeRefundTransactionId"] = o.ChargebeeRefundTransactionId
+	}
+	if !IsNil(o.CreateNotificationDigestId) {
+		toSerialize["createNotificationDigestId"] = o.CreateNotificationDigestId
+	}
+	if !IsNil(o.CreateNotificationDigestPending) {
+		toSerialize["createNotificationDigestPending"] = o.CreateNotificationDigestPending
+	}
+	if !IsNil(o.CreateNotificationPending) {
+		toSerialize["createNotificationPending"] = o.CreateNotificationPending
+	}
 	if !IsNil(o.CreditAmount) {
 		toSerialize["creditAmount"] = o.CreditAmount
+	}
+	if !IsNil(o.CrmDealName) {
+		toSerialize["crmDealName"] = o.CrmDealName
+	}
+	if !IsNil(o.CrmOpportunityId) {
+		toSerialize["crmOpportunityId"] = o.CrmOpportunityId
+	}
+	if !IsNil(o.CrmPartner) {
+		toSerialize["crmPartner"] = o.CrmPartner
+	}
+	if !IsNil(o.CrmStage) {
+		toSerialize["crmStage"] = o.CrmStage
+	}
+	if !IsNil(o.DealNotInvoicedAlertedAt) {
+		toSerialize["dealNotInvoicedAlertedAt"] = o.DealNotInvoicedAlertedAt
 	}
 	if !IsNil(o.DisbursementBillingEventId) {
 		toSerialize["disbursementBillingEventId"] = o.DisbursementBillingEventId
@@ -583,17 +1799,59 @@ func (o RevenueRecordInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.DisbursementNotificationSent) {
 		toSerialize["disbursementNotificationSent"] = o.DisbursementNotificationSent
 	}
+	if !IsNil(o.DisbursementReferenceNumber) {
+		toSerialize["disbursementReferenceNumber"] = o.DisbursementReferenceNumber
+	}
+	if !IsNil(o.DismissReason) {
+		toSerialize["dismissReason"] = o.DismissReason
+	}
+	if !IsNil(o.DismissedBy) {
+		toSerialize["dismissedBy"] = o.DismissedBy
+	}
+	if !IsNil(o.DismissedFromQueueAt) {
+		toSerialize["dismissedFromQueueAt"] = o.DismissedFromQueueAt
+	}
 	if !IsNil(o.EarningId) {
 		toSerialize["earningId"] = o.EarningId
+	}
+	if !IsNil(o.GcpAbandonedAmount) {
+		toSerialize["gcpAbandonedAmount"] = o.GcpAbandonedAmount
+	}
+	if !IsNil(o.GcpFeeBase) {
+		toSerialize["gcpFeeBase"] = o.GcpFeeBase
+	}
+	if !IsNil(o.GcpFeeSource) {
+		toSerialize["gcpFeeSource"] = o.GcpFeeSource
+	}
+	if !IsNil(o.GcpPayouts) {
+		toSerialize["gcpPayouts"] = o.GcpPayouts
+	}
+	if !IsNil(o.GcpReleasedAmount) {
+		toSerialize["gcpReleasedAmount"] = o.GcpReleasedAmount
 	}
 	if !IsNil(o.GcpRevenueRecords) {
 		toSerialize["gcpRevenueRecords"] = o.GcpRevenueRecords
 	}
+	if !IsNil(o.GcpWithheldAmount) {
+		toSerialize["gcpWithheldAmount"] = o.GcpWithheldAmount
+	}
 	if !IsNil(o.IdSource) {
 		toSerialize["idSource"] = o.IdSource
 	}
+	if !IsNil(o.InvoiceId) {
+		toSerialize["invoiceId"] = o.InvoiceId
+	}
 	if !IsNil(o.PaymentId) {
 		toSerialize["paymentId"] = o.PaymentId
+	}
+	if !IsNil(o.PrepayCreditAmount) {
+		toSerialize["prepayCreditAmount"] = o.PrepayCreditAmount
+	}
+	if !IsNil(o.QueueAutoRemovedAt) {
+		toSerialize["queueAutoRemovedAt"] = o.QueueAutoRemovedAt
+	}
+	if !IsNil(o.RelatedEntitlementIDs) {
+		toSerialize["relatedEntitlementIDs"] = o.RelatedEntitlementIDs
 	}
 	if !IsNil(o.ResellerId) {
 		toSerialize["resellerId"] = o.ResellerId
@@ -603,6 +1861,21 @@ func (o RevenueRecordInfo) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Resource) {
 		toSerialize["resource"] = o.Resource
+	}
+	if !IsNil(o.StripeAmountPaid) {
+		toSerialize["stripeAmountPaid"] = o.StripeAmountPaid
+	}
+	if !IsNil(o.StripeAmountRemaining) {
+		toSerialize["stripeAmountRemaining"] = o.StripeAmountRemaining
+	}
+	if !IsNil(o.Tax) {
+		toSerialize["tax"] = o.Tax
+	}
+	if !IsNil(o.UsagePeriodEndDate) {
+		toSerialize["usagePeriodEndDate"] = o.UsagePeriodEndDate
+	}
+	if !IsNil(o.UsagePeriodStartDate) {
+		toSerialize["usagePeriodStartDate"] = o.UsagePeriodStartDate
 	}
 	return toSerialize, nil
 }

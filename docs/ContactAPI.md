@@ -1,6 +1,6 @@
 # \ContactAPI
 
-All URIs are relative to *http://https://api.suger.cloud*
+All URIs are relative to *https://api.suger.cloud*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -9,10 +9,12 @@ Method | HTTP request | Description
 [**BatchCreateContacts**](ContactAPI.md#BatchCreateContacts) | **Post** /org/{orgId}/contact/batch | batch create contacts
 [**CreateContact**](ContactAPI.md#CreateContact) | **Post** /org/{orgId}/contact | create contact
 [**GetContact**](ContactAPI.md#GetContact) | **Get** /org/{orgId}/contact/{contactId} | get contact
-[**ListContactsByOrganization**](ContactAPI.md#ListContactsByOrganization) | **Get** /org/{orgId}/contact | list contacts by organization
+[**ListContacts**](ContactAPI.md#ListContacts) | **Get** /org/{orgId}/contact | list contacts
+[**QueryContacts**](ContactAPI.md#QueryContacts) | **Get** /org/{orgId}/contact/query | query contacts
 [**RemoveContactFromBuyer**](ContactAPI.md#RemoveContactFromBuyer) | **Delete** /org/{orgId}/contact/{contactId}/buyer/{buyerId} | remove contact from buyer
 [**RemoveContactFromOffer**](ContactAPI.md#RemoveContactFromOffer) | **Delete** /org/{orgId}/contact/{contactId}/offer/{offerId} | remove contact from offer
 [**UpdateContact**](ContactAPI.md#UpdateContact) | **Patch** /org/{orgId}/contact/{contactId} | update contact
+[**UpdateContactTags**](ContactAPI.md#UpdateContactTags) | **Patch** /org/{orgId}/contact/{contactId}/tag | update contact tags
 
 
 
@@ -385,11 +387,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## ListContactsByOrganization
+## ListContacts
 
-> []IdentityContact ListContactsByOrganization(ctx, orgId).Limit(limit).Offset(offset).Execute()
+> []IdentityContact ListContacts(ctx, orgId).ContactIds(contactIds).EmailDomain(emailDomain).Keyword(keyword).Limit(limit).Offset(offset).Execute()
 
-list contacts by organization
+list contacts
 
 
 
@@ -407,18 +409,21 @@ import (
 
 func main() {
 	orgId := "orgId_example" // string | Organization ID
-	limit := int32(56) // int32 | List pagination size, default 1000, max value is 1000 (optional)
-	offset := int32(56) // int32 | List pagination offset, default 0 (optional)
+	contactIds := "contactIds_example" // string | Comma-separated list of contact IDs to fetch specific contacts, up to 100 IDs (optional)
+	emailDomain := "emailDomain_example" // string | Email domain to filter contacts (optional)
+	keyword := "keyword_example" // string | keyword to search contacts by name or email (optional)
+	limit := int32(56) // int32 | List pagination size, default 1000, max value is 1000 (ignored when contactIds is provided) (optional)
+	offset := int32(56) // int32 | List pagination offset, default 0 (ignored when contactIds is provided) (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ContactAPI.ListContactsByOrganization(context.Background(), orgId).Limit(limit).Offset(offset).Execute()
+	resp, r, err := apiClient.ContactAPI.ListContacts(context.Background(), orgId).ContactIds(contactIds).EmailDomain(emailDomain).Keyword(keyword).Limit(limit).Offset(offset).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ContactAPI.ListContactsByOrganization``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `ContactAPI.ListContacts``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ListContactsByOrganization`: []IdentityContact
-	fmt.Fprintf(os.Stdout, "Response from `ContactAPI.ListContactsByOrganization`: %v\n", resp)
+	// response from `ListContacts`: []IdentityContact
+	fmt.Fprintf(os.Stdout, "Response from `ContactAPI.ListContacts`: %v\n", resp)
 }
 ```
 
@@ -432,18 +437,103 @@ Name | Type | Description  | Notes
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiListContactsByOrganizationRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiListContactsRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **limit** | **int32** | List pagination size, default 1000, max value is 1000 | 
- **offset** | **int32** | List pagination offset, default 0 | 
+ **contactIds** | **string** | Comma-separated list of contact IDs to fetch specific contacts, up to 100 IDs | 
+ **emailDomain** | **string** | Email domain to filter contacts | 
+ **keyword** | **string** | keyword to search contacts by name or email | 
+ **limit** | **int32** | List pagination size, default 1000, max value is 1000 (ignored when contactIds is provided) | 
+ **offset** | **int32** | List pagination offset, default 0 (ignored when contactIds is provided) | 
 
 ### Return type
 
 [**[]IdentityContact**](IdentityContact.md)
+
+### Authorization
+
+[APIKeyAuth](../README.md#APIKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## QueryContacts
+
+> CrudListBaseResponseOrmIdentityContact QueryContacts(ctx, orgId).PageSize(pageSize).PageNumber(pageNumber).Qs(qs).Q(q).Ss(ss).S(s).Execute()
+
+query contacts
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/sugerio/suger-sdk-go"
+)
+
+func main() {
+	orgId := "orgId_example" // string | Organization ID
+	pageSize := int32(56) // int32 | Number of items per page (default 20, max 1000) (optional)
+	pageNumber := int32(56) // int32 | Page number (default 1) (optional)
+	qs := "qs_example" // string | Query style: 'json' or 'lisp' (default 'lisp') (optional)
+	q := "q_example" // string | Filter expression in the format specified by qs param. Numeric comparisons (>, >=, <, <=, between) on a numeric field are compared as numbers whether the value is sent as a JSON number or as a string. (optional)
+	ss := "ss_example" // string | Sort style: 'json' or 'simple' (default 'simple'). Use 'json' to set type=numeric and nullsLast, which the 'simple' style cannot express. (optional)
+	s := "s_example" // string | Sort expression in the format specified by ss param. With ss=json this is a list of objects carrying field, direction (ASC or DESC), type (numeric, timestamp or text) and nullsLast; see this operation's description for a worked example. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ContactAPI.QueryContacts(context.Background(), orgId).PageSize(pageSize).PageNumber(pageNumber).Qs(qs).Q(q).Ss(ss).S(s).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ContactAPI.QueryContacts``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `QueryContacts`: CrudListBaseResponseOrmIdentityContact
+	fmt.Fprintf(os.Stdout, "Response from `ContactAPI.QueryContacts`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** | Organization ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiQueryContactsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **pageSize** | **int32** | Number of items per page (default 20, max 1000) | 
+ **pageNumber** | **int32** | Page number (default 1) | 
+ **qs** | **string** | Query style: &#39;json&#39; or &#39;lisp&#39; (default &#39;lisp&#39;) | 
+ **q** | **string** | Filter expression in the format specified by qs param. Numeric comparisons (&gt;, &gt;&#x3D;, &lt;, &lt;&#x3D;, between) on a numeric field are compared as numbers whether the value is sent as a JSON number or as a string. | 
+ **ss** | **string** | Sort style: &#39;json&#39; or &#39;simple&#39; (default &#39;simple&#39;). Use &#39;json&#39; to set type&#x3D;numeric and nullsLast, which the &#39;simple&#39; style cannot express. | 
+ **s** | **string** | Sort expression in the format specified by ss param. With ss&#x3D;json this is a list of objects carrying field, direction (ASC or DESC), type (numeric, timestamp or text) and nullsLast; see this operation&#39;s description for a worked example. | 
+
+### Return type
+
+[**CrudListBaseResponseOrmIdentityContact**](CrudListBaseResponseOrmIdentityContact.md)
 
 ### Authorization
 
@@ -671,6 +761,81 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**IdentityContact**](IdentityContact.md)
+
+### Authorization
+
+[APIKeyAuth](../README.md#APIKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## UpdateContactTags
+
+> []string UpdateContactTags(ctx, orgId, contactId).Data(data).Execute()
+
+update contact tags
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/sugerio/suger-sdk-go"
+)
+
+func main() {
+	orgId := "orgId_example" // string | Organization ID
+	contactId := "contactId_example" // string | Contact ID
+	data := *openapiclient.NewUpdateContactTagsRequest() // UpdateContactTagsRequest | Request Body
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ContactAPI.UpdateContactTags(context.Background(), orgId, contactId).Data(data).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ContactAPI.UpdateContactTags``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `UpdateContactTags`: []string
+	fmt.Fprintf(os.Stdout, "Response from `ContactAPI.UpdateContactTags`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** | Organization ID | 
+**contactId** | **string** | Contact ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateContactTagsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **data** | [**UpdateContactTagsRequest**](UpdateContactTagsRequest.md) | Request Body | 
+
+### Return type
+
+**[]string**
 
 ### Authorization
 

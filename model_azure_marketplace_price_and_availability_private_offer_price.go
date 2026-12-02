@@ -21,7 +21,9 @@ var _ MappedNullable = &AzureMarketplacePriceAndAvailabilityPrivateOfferPrice{}
 // AzureMarketplacePriceAndAvailabilityPrivateOfferPrice struct for AzureMarketplacePriceAndAvailabilityPrivateOfferPrice
 type AzureMarketplacePriceAndAvailabilityPrivateOfferPrice struct {
 	CustomMeters *AzureMarketplacePriceAndAvailabilityPrivateOfferCustomMeters `json:"customMeters,omitempty"`
+	LicenseModel *string `json:"licenseModel,omitempty"`
 	RecurrentPrice *AzureMarketplacePriceAndAvailabilityRecurrentPrice `json:"recurrentPrice,omitempty"`
+	SystemMeterPricing *AzureMarketplacePriceAndAvailabilitySystemMeterPrice `json:"systemMeterPricing,omitempty"`
 }
 
 // NewAzureMarketplacePriceAndAvailabilityPrivateOfferPrice instantiates a new AzureMarketplacePriceAndAvailabilityPrivateOfferPrice object
@@ -73,6 +75,38 @@ func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPrice) SetCustomMeters(
 	o.CustomMeters = &v
 }
 
+// GetLicenseModel returns the LicenseModel field value if set, zero value otherwise.
+func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPrice) GetLicenseModel() string {
+	if o == nil || IsNil(o.LicenseModel) {
+		var ret string
+		return ret
+	}
+	return *o.LicenseModel
+}
+
+// GetLicenseModelOk returns a tuple with the LicenseModel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPrice) GetLicenseModelOk() (*string, bool) {
+	if o == nil || IsNil(o.LicenseModel) {
+		return nil, false
+	}
+	return o.LicenseModel, true
+}
+
+// HasLicenseModel returns a boolean if a field has been set.
+func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPrice) HasLicenseModel() bool {
+	if o != nil && !IsNil(o.LicenseModel) {
+		return true
+	}
+
+	return false
+}
+
+// SetLicenseModel gets a reference to the given string and assigns it to the LicenseModel field.
+func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPrice) SetLicenseModel(v string) {
+	o.LicenseModel = &v
+}
+
 // GetRecurrentPrice returns the RecurrentPrice field value if set, zero value otherwise.
 func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPrice) GetRecurrentPrice() AzureMarketplacePriceAndAvailabilityRecurrentPrice {
 	if o == nil || IsNil(o.RecurrentPrice) {
@@ -105,6 +139,38 @@ func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPrice) SetRecurrentPric
 	o.RecurrentPrice = &v
 }
 
+// GetSystemMeterPricing returns the SystemMeterPricing field value if set, zero value otherwise.
+func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPrice) GetSystemMeterPricing() AzureMarketplacePriceAndAvailabilitySystemMeterPrice {
+	if o == nil || IsNil(o.SystemMeterPricing) {
+		var ret AzureMarketplacePriceAndAvailabilitySystemMeterPrice
+		return ret
+	}
+	return *o.SystemMeterPricing
+}
+
+// GetSystemMeterPricingOk returns a tuple with the SystemMeterPricing field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPrice) GetSystemMeterPricingOk() (*AzureMarketplacePriceAndAvailabilitySystemMeterPrice, bool) {
+	if o == nil || IsNil(o.SystemMeterPricing) {
+		return nil, false
+	}
+	return o.SystemMeterPricing, true
+}
+
+// HasSystemMeterPricing returns a boolean if a field has been set.
+func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPrice) HasSystemMeterPricing() bool {
+	if o != nil && !IsNil(o.SystemMeterPricing) {
+		return true
+	}
+
+	return false
+}
+
+// SetSystemMeterPricing gets a reference to the given AzureMarketplacePriceAndAvailabilitySystemMeterPrice and assigns it to the SystemMeterPricing field.
+func (o *AzureMarketplacePriceAndAvailabilityPrivateOfferPrice) SetSystemMeterPricing(v AzureMarketplacePriceAndAvailabilitySystemMeterPrice) {
+	o.SystemMeterPricing = &v
+}
+
 func (o AzureMarketplacePriceAndAvailabilityPrivateOfferPrice) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -118,8 +184,14 @@ func (o AzureMarketplacePriceAndAvailabilityPrivateOfferPrice) ToMap() (map[stri
 	if !IsNil(o.CustomMeters) {
 		toSerialize["customMeters"] = o.CustomMeters
 	}
+	if !IsNil(o.LicenseModel) {
+		toSerialize["licenseModel"] = o.LicenseModel
+	}
 	if !IsNil(o.RecurrentPrice) {
 		toSerialize["recurrentPrice"] = o.RecurrentPrice
+	}
+	if !IsNil(o.SystemMeterPricing) {
+		toSerialize["systemMeterPricing"] = o.SystemMeterPricing
 	}
 	return toSerialize, nil
 }

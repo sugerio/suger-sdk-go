@@ -13,6 +13,7 @@ package suger
 
 import (
 	"encoding/json"
+	"time"
 )
 
 // checks if the SnowflakeMarketplaceOffer type satisfies the MappedNullable interface at compile time
@@ -20,30 +21,38 @@ var _ MappedNullable = &SnowflakeMarketplaceOffer{}
 
 // SnowflakeMarketplaceOffer struct for SnowflakeMarketplaceOffer
 type SnowflakeMarketplaceOffer struct {
-	AccessEndTime *string `json:"access_end_time,omitempty"`
+	AccessEndTime *time.Time `json:"access_end_time,omitempty"`
 	AccessStartDatePreference *string `json:"access_start_date_preference,omitempty"`
-	AccessStartTime *string `json:"access_start_time,omitempty"`
+	AccessStartTime *time.Time `json:"access_start_time,omitempty"`
 	AdditionalInformation *string `json:"additional_information,omitempty"`
+	// Attachments are the PDF files the consumer can download while viewing the private offer (offer manifest `attachments`). Snowflake allows up to 5 per offer, 5 MB each; they are uploaded to the listing stage under offers/<offer_name>/attachments/.
+	Attachments []SnowflakeMarketplaceOfferAttachment `json:"attachments,omitempty"`
 	Comment *string `json:"comment,omitempty"`
 	ContractDurationMonths *int32 `json:"contract_duration_months,omitempty"`
 	ContractType *string `json:"contract_type,omitempty"`
 	ContractValue *string `json:"contract_value,omitempty"`
 	Discount *float32 `json:"discount,omitempty"`
 	DisplayName *string `json:"display_name,omitempty"`
-	ExpirationTime *string `json:"expiration_time,omitempty"`
+	ExpirationTime *time.Time `json:"expiration_time,omitempty"`
 	// invoice start date preference: FIRST_DAY_NEXT_MONTH, OFFER_ACCEPTED_DATE
 	InvoiceStartDatePreference *string `json:"invoice_start_date_preference,omitempty"`
-	InvoiceStartTime *string `json:"invoice_start_time,omitempty"`
+	InvoiceStartTime *time.Time `json:"invoice_start_time,omitempty"`
 	IsDefault *bool `json:"is_default,omitempty"`
 	Name *string `json:"name,omitempty"`
 	PaymentTerms *SnowflakeMarketplaceOfferPaymentTerms `json:"payment_terms,omitempty"`
+	// The overrides for the one time offer. It doesn't have pricing plan name
+	PricingPlanDetails *SnowflakeMarketplaceOfferPricingPlanDetails `json:"pricing_plan_details,omitempty"`
 	PricingPlanName *string `json:"pricing_plan_name,omitempty"`
+	// ProviderUsageCharges is the Connected App billable-event catalog, snapshotted from the referenced pricing plan at offer build time so the metering reporter can map usage dimensions to event names. Not part of the offer manifest.
+	ProviderUsageCharges []SnowflakeProviderUsageCharge `json:"provider_usage_charges,omitempty"`
+	SalesMotion *string `json:"sales_motion,omitempty"`
 	State *string `json:"state,omitempty"`
-	StateUpdatedOn *string `json:"state_updated_on,omitempty"`
+	StateUpdatedOn *time.Time `json:"state_updated_on,omitempty"`
 	TargetConsumer *string `json:"target_consumer,omitempty"`
 	// terms of service: {\"type\":\"DEFAULT\"}
 	TermsOfService *SnowflakeMarketplaceOfferTermsOfService `json:"terms_of_service,omitempty"`
-	UpdatedOn *string `json:"updated_on,omitempty"`
+	UpdatedOn *time.Time `json:"updated_on,omitempty"`
+	Version *string `json:"version,omitempty"`
 }
 
 // NewSnowflakeMarketplaceOffer instantiates a new SnowflakeMarketplaceOffer object
@@ -64,9 +73,9 @@ func NewSnowflakeMarketplaceOfferWithDefaults() *SnowflakeMarketplaceOffer {
 }
 
 // GetAccessEndTime returns the AccessEndTime field value if set, zero value otherwise.
-func (o *SnowflakeMarketplaceOffer) GetAccessEndTime() string {
+func (o *SnowflakeMarketplaceOffer) GetAccessEndTime() time.Time {
 	if o == nil || IsNil(o.AccessEndTime) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.AccessEndTime
@@ -74,7 +83,7 @@ func (o *SnowflakeMarketplaceOffer) GetAccessEndTime() string {
 
 // GetAccessEndTimeOk returns a tuple with the AccessEndTime field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SnowflakeMarketplaceOffer) GetAccessEndTimeOk() (*string, bool) {
+func (o *SnowflakeMarketplaceOffer) GetAccessEndTimeOk() (*time.Time, bool) {
 	if o == nil || IsNil(o.AccessEndTime) {
 		return nil, false
 	}
@@ -90,8 +99,8 @@ func (o *SnowflakeMarketplaceOffer) HasAccessEndTime() bool {
 	return false
 }
 
-// SetAccessEndTime gets a reference to the given string and assigns it to the AccessEndTime field.
-func (o *SnowflakeMarketplaceOffer) SetAccessEndTime(v string) {
+// SetAccessEndTime gets a reference to the given time.Time and assigns it to the AccessEndTime field.
+func (o *SnowflakeMarketplaceOffer) SetAccessEndTime(v time.Time) {
 	o.AccessEndTime = &v
 }
 
@@ -128,9 +137,9 @@ func (o *SnowflakeMarketplaceOffer) SetAccessStartDatePreference(v string) {
 }
 
 // GetAccessStartTime returns the AccessStartTime field value if set, zero value otherwise.
-func (o *SnowflakeMarketplaceOffer) GetAccessStartTime() string {
+func (o *SnowflakeMarketplaceOffer) GetAccessStartTime() time.Time {
 	if o == nil || IsNil(o.AccessStartTime) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.AccessStartTime
@@ -138,7 +147,7 @@ func (o *SnowflakeMarketplaceOffer) GetAccessStartTime() string {
 
 // GetAccessStartTimeOk returns a tuple with the AccessStartTime field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SnowflakeMarketplaceOffer) GetAccessStartTimeOk() (*string, bool) {
+func (o *SnowflakeMarketplaceOffer) GetAccessStartTimeOk() (*time.Time, bool) {
 	if o == nil || IsNil(o.AccessStartTime) {
 		return nil, false
 	}
@@ -154,8 +163,8 @@ func (o *SnowflakeMarketplaceOffer) HasAccessStartTime() bool {
 	return false
 }
 
-// SetAccessStartTime gets a reference to the given string and assigns it to the AccessStartTime field.
-func (o *SnowflakeMarketplaceOffer) SetAccessStartTime(v string) {
+// SetAccessStartTime gets a reference to the given time.Time and assigns it to the AccessStartTime field.
+func (o *SnowflakeMarketplaceOffer) SetAccessStartTime(v time.Time) {
 	o.AccessStartTime = &v
 }
 
@@ -189,6 +198,38 @@ func (o *SnowflakeMarketplaceOffer) HasAdditionalInformation() bool {
 // SetAdditionalInformation gets a reference to the given string and assigns it to the AdditionalInformation field.
 func (o *SnowflakeMarketplaceOffer) SetAdditionalInformation(v string) {
 	o.AdditionalInformation = &v
+}
+
+// GetAttachments returns the Attachments field value if set, zero value otherwise.
+func (o *SnowflakeMarketplaceOffer) GetAttachments() []SnowflakeMarketplaceOfferAttachment {
+	if o == nil || IsNil(o.Attachments) {
+		var ret []SnowflakeMarketplaceOfferAttachment
+		return ret
+	}
+	return o.Attachments
+}
+
+// GetAttachmentsOk returns a tuple with the Attachments field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SnowflakeMarketplaceOffer) GetAttachmentsOk() ([]SnowflakeMarketplaceOfferAttachment, bool) {
+	if o == nil || IsNil(o.Attachments) {
+		return nil, false
+	}
+	return o.Attachments, true
+}
+
+// HasAttachments returns a boolean if a field has been set.
+func (o *SnowflakeMarketplaceOffer) HasAttachments() bool {
+	if o != nil && !IsNil(o.Attachments) {
+		return true
+	}
+
+	return false
+}
+
+// SetAttachments gets a reference to the given []SnowflakeMarketplaceOfferAttachment and assigns it to the Attachments field.
+func (o *SnowflakeMarketplaceOffer) SetAttachments(v []SnowflakeMarketplaceOfferAttachment) {
+	o.Attachments = v
 }
 
 // GetComment returns the Comment field value if set, zero value otherwise.
@@ -384,9 +425,9 @@ func (o *SnowflakeMarketplaceOffer) SetDisplayName(v string) {
 }
 
 // GetExpirationTime returns the ExpirationTime field value if set, zero value otherwise.
-func (o *SnowflakeMarketplaceOffer) GetExpirationTime() string {
+func (o *SnowflakeMarketplaceOffer) GetExpirationTime() time.Time {
 	if o == nil || IsNil(o.ExpirationTime) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.ExpirationTime
@@ -394,7 +435,7 @@ func (o *SnowflakeMarketplaceOffer) GetExpirationTime() string {
 
 // GetExpirationTimeOk returns a tuple with the ExpirationTime field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SnowflakeMarketplaceOffer) GetExpirationTimeOk() (*string, bool) {
+func (o *SnowflakeMarketplaceOffer) GetExpirationTimeOk() (*time.Time, bool) {
 	if o == nil || IsNil(o.ExpirationTime) {
 		return nil, false
 	}
@@ -410,8 +451,8 @@ func (o *SnowflakeMarketplaceOffer) HasExpirationTime() bool {
 	return false
 }
 
-// SetExpirationTime gets a reference to the given string and assigns it to the ExpirationTime field.
-func (o *SnowflakeMarketplaceOffer) SetExpirationTime(v string) {
+// SetExpirationTime gets a reference to the given time.Time and assigns it to the ExpirationTime field.
+func (o *SnowflakeMarketplaceOffer) SetExpirationTime(v time.Time) {
 	o.ExpirationTime = &v
 }
 
@@ -448,9 +489,9 @@ func (o *SnowflakeMarketplaceOffer) SetInvoiceStartDatePreference(v string) {
 }
 
 // GetInvoiceStartTime returns the InvoiceStartTime field value if set, zero value otherwise.
-func (o *SnowflakeMarketplaceOffer) GetInvoiceStartTime() string {
+func (o *SnowflakeMarketplaceOffer) GetInvoiceStartTime() time.Time {
 	if o == nil || IsNil(o.InvoiceStartTime) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.InvoiceStartTime
@@ -458,7 +499,7 @@ func (o *SnowflakeMarketplaceOffer) GetInvoiceStartTime() string {
 
 // GetInvoiceStartTimeOk returns a tuple with the InvoiceStartTime field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SnowflakeMarketplaceOffer) GetInvoiceStartTimeOk() (*string, bool) {
+func (o *SnowflakeMarketplaceOffer) GetInvoiceStartTimeOk() (*time.Time, bool) {
 	if o == nil || IsNil(o.InvoiceStartTime) {
 		return nil, false
 	}
@@ -474,8 +515,8 @@ func (o *SnowflakeMarketplaceOffer) HasInvoiceStartTime() bool {
 	return false
 }
 
-// SetInvoiceStartTime gets a reference to the given string and assigns it to the InvoiceStartTime field.
-func (o *SnowflakeMarketplaceOffer) SetInvoiceStartTime(v string) {
+// SetInvoiceStartTime gets a reference to the given time.Time and assigns it to the InvoiceStartTime field.
+func (o *SnowflakeMarketplaceOffer) SetInvoiceStartTime(v time.Time) {
 	o.InvoiceStartTime = &v
 }
 
@@ -575,6 +616,38 @@ func (o *SnowflakeMarketplaceOffer) SetPaymentTerms(v SnowflakeMarketplaceOfferP
 	o.PaymentTerms = &v
 }
 
+// GetPricingPlanDetails returns the PricingPlanDetails field value if set, zero value otherwise.
+func (o *SnowflakeMarketplaceOffer) GetPricingPlanDetails() SnowflakeMarketplaceOfferPricingPlanDetails {
+	if o == nil || IsNil(o.PricingPlanDetails) {
+		var ret SnowflakeMarketplaceOfferPricingPlanDetails
+		return ret
+	}
+	return *o.PricingPlanDetails
+}
+
+// GetPricingPlanDetailsOk returns a tuple with the PricingPlanDetails field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SnowflakeMarketplaceOffer) GetPricingPlanDetailsOk() (*SnowflakeMarketplaceOfferPricingPlanDetails, bool) {
+	if o == nil || IsNil(o.PricingPlanDetails) {
+		return nil, false
+	}
+	return o.PricingPlanDetails, true
+}
+
+// HasPricingPlanDetails returns a boolean if a field has been set.
+func (o *SnowflakeMarketplaceOffer) HasPricingPlanDetails() bool {
+	if o != nil && !IsNil(o.PricingPlanDetails) {
+		return true
+	}
+
+	return false
+}
+
+// SetPricingPlanDetails gets a reference to the given SnowflakeMarketplaceOfferPricingPlanDetails and assigns it to the PricingPlanDetails field.
+func (o *SnowflakeMarketplaceOffer) SetPricingPlanDetails(v SnowflakeMarketplaceOfferPricingPlanDetails) {
+	o.PricingPlanDetails = &v
+}
+
 // GetPricingPlanName returns the PricingPlanName field value if set, zero value otherwise.
 func (o *SnowflakeMarketplaceOffer) GetPricingPlanName() string {
 	if o == nil || IsNil(o.PricingPlanName) {
@@ -605,6 +678,70 @@ func (o *SnowflakeMarketplaceOffer) HasPricingPlanName() bool {
 // SetPricingPlanName gets a reference to the given string and assigns it to the PricingPlanName field.
 func (o *SnowflakeMarketplaceOffer) SetPricingPlanName(v string) {
 	o.PricingPlanName = &v
+}
+
+// GetProviderUsageCharges returns the ProviderUsageCharges field value if set, zero value otherwise.
+func (o *SnowflakeMarketplaceOffer) GetProviderUsageCharges() []SnowflakeProviderUsageCharge {
+	if o == nil || IsNil(o.ProviderUsageCharges) {
+		var ret []SnowflakeProviderUsageCharge
+		return ret
+	}
+	return o.ProviderUsageCharges
+}
+
+// GetProviderUsageChargesOk returns a tuple with the ProviderUsageCharges field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SnowflakeMarketplaceOffer) GetProviderUsageChargesOk() ([]SnowflakeProviderUsageCharge, bool) {
+	if o == nil || IsNil(o.ProviderUsageCharges) {
+		return nil, false
+	}
+	return o.ProviderUsageCharges, true
+}
+
+// HasProviderUsageCharges returns a boolean if a field has been set.
+func (o *SnowflakeMarketplaceOffer) HasProviderUsageCharges() bool {
+	if o != nil && !IsNil(o.ProviderUsageCharges) {
+		return true
+	}
+
+	return false
+}
+
+// SetProviderUsageCharges gets a reference to the given []SnowflakeProviderUsageCharge and assigns it to the ProviderUsageCharges field.
+func (o *SnowflakeMarketplaceOffer) SetProviderUsageCharges(v []SnowflakeProviderUsageCharge) {
+	o.ProviderUsageCharges = v
+}
+
+// GetSalesMotion returns the SalesMotion field value if set, zero value otherwise.
+func (o *SnowflakeMarketplaceOffer) GetSalesMotion() string {
+	if o == nil || IsNil(o.SalesMotion) {
+		var ret string
+		return ret
+	}
+	return *o.SalesMotion
+}
+
+// GetSalesMotionOk returns a tuple with the SalesMotion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SnowflakeMarketplaceOffer) GetSalesMotionOk() (*string, bool) {
+	if o == nil || IsNil(o.SalesMotion) {
+		return nil, false
+	}
+	return o.SalesMotion, true
+}
+
+// HasSalesMotion returns a boolean if a field has been set.
+func (o *SnowflakeMarketplaceOffer) HasSalesMotion() bool {
+	if o != nil && !IsNil(o.SalesMotion) {
+		return true
+	}
+
+	return false
+}
+
+// SetSalesMotion gets a reference to the given string and assigns it to the SalesMotion field.
+func (o *SnowflakeMarketplaceOffer) SetSalesMotion(v string) {
+	o.SalesMotion = &v
 }
 
 // GetState returns the State field value if set, zero value otherwise.
@@ -640,9 +777,9 @@ func (o *SnowflakeMarketplaceOffer) SetState(v string) {
 }
 
 // GetStateUpdatedOn returns the StateUpdatedOn field value if set, zero value otherwise.
-func (o *SnowflakeMarketplaceOffer) GetStateUpdatedOn() string {
+func (o *SnowflakeMarketplaceOffer) GetStateUpdatedOn() time.Time {
 	if o == nil || IsNil(o.StateUpdatedOn) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.StateUpdatedOn
@@ -650,7 +787,7 @@ func (o *SnowflakeMarketplaceOffer) GetStateUpdatedOn() string {
 
 // GetStateUpdatedOnOk returns a tuple with the StateUpdatedOn field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SnowflakeMarketplaceOffer) GetStateUpdatedOnOk() (*string, bool) {
+func (o *SnowflakeMarketplaceOffer) GetStateUpdatedOnOk() (*time.Time, bool) {
 	if o == nil || IsNil(o.StateUpdatedOn) {
 		return nil, false
 	}
@@ -666,8 +803,8 @@ func (o *SnowflakeMarketplaceOffer) HasStateUpdatedOn() bool {
 	return false
 }
 
-// SetStateUpdatedOn gets a reference to the given string and assigns it to the StateUpdatedOn field.
-func (o *SnowflakeMarketplaceOffer) SetStateUpdatedOn(v string) {
+// SetStateUpdatedOn gets a reference to the given time.Time and assigns it to the StateUpdatedOn field.
+func (o *SnowflakeMarketplaceOffer) SetStateUpdatedOn(v time.Time) {
 	o.StateUpdatedOn = &v
 }
 
@@ -736,9 +873,9 @@ func (o *SnowflakeMarketplaceOffer) SetTermsOfService(v SnowflakeMarketplaceOffe
 }
 
 // GetUpdatedOn returns the UpdatedOn field value if set, zero value otherwise.
-func (o *SnowflakeMarketplaceOffer) GetUpdatedOn() string {
+func (o *SnowflakeMarketplaceOffer) GetUpdatedOn() time.Time {
 	if o == nil || IsNil(o.UpdatedOn) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.UpdatedOn
@@ -746,7 +883,7 @@ func (o *SnowflakeMarketplaceOffer) GetUpdatedOn() string {
 
 // GetUpdatedOnOk returns a tuple with the UpdatedOn field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SnowflakeMarketplaceOffer) GetUpdatedOnOk() (*string, bool) {
+func (o *SnowflakeMarketplaceOffer) GetUpdatedOnOk() (*time.Time, bool) {
 	if o == nil || IsNil(o.UpdatedOn) {
 		return nil, false
 	}
@@ -762,9 +899,41 @@ func (o *SnowflakeMarketplaceOffer) HasUpdatedOn() bool {
 	return false
 }
 
-// SetUpdatedOn gets a reference to the given string and assigns it to the UpdatedOn field.
-func (o *SnowflakeMarketplaceOffer) SetUpdatedOn(v string) {
+// SetUpdatedOn gets a reference to the given time.Time and assigns it to the UpdatedOn field.
+func (o *SnowflakeMarketplaceOffer) SetUpdatedOn(v time.Time) {
 	o.UpdatedOn = &v
+}
+
+// GetVersion returns the Version field value if set, zero value otherwise.
+func (o *SnowflakeMarketplaceOffer) GetVersion() string {
+	if o == nil || IsNil(o.Version) {
+		var ret string
+		return ret
+	}
+	return *o.Version
+}
+
+// GetVersionOk returns a tuple with the Version field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SnowflakeMarketplaceOffer) GetVersionOk() (*string, bool) {
+	if o == nil || IsNil(o.Version) {
+		return nil, false
+	}
+	return o.Version, true
+}
+
+// HasVersion returns a boolean if a field has been set.
+func (o *SnowflakeMarketplaceOffer) HasVersion() bool {
+	if o != nil && !IsNil(o.Version) {
+		return true
+	}
+
+	return false
+}
+
+// SetVersion gets a reference to the given string and assigns it to the Version field.
+func (o *SnowflakeMarketplaceOffer) SetVersion(v string) {
+	o.Version = &v
 }
 
 func (o SnowflakeMarketplaceOffer) MarshalJSON() ([]byte, error) {
@@ -788,6 +957,9 @@ func (o SnowflakeMarketplaceOffer) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.AdditionalInformation) {
 		toSerialize["additional_information"] = o.AdditionalInformation
+	}
+	if !IsNil(o.Attachments) {
+		toSerialize["attachments"] = o.Attachments
 	}
 	if !IsNil(o.Comment) {
 		toSerialize["comment"] = o.Comment
@@ -825,8 +997,17 @@ func (o SnowflakeMarketplaceOffer) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.PaymentTerms) {
 		toSerialize["payment_terms"] = o.PaymentTerms
 	}
+	if !IsNil(o.PricingPlanDetails) {
+		toSerialize["pricing_plan_details"] = o.PricingPlanDetails
+	}
 	if !IsNil(o.PricingPlanName) {
 		toSerialize["pricing_plan_name"] = o.PricingPlanName
+	}
+	if !IsNil(o.ProviderUsageCharges) {
+		toSerialize["provider_usage_charges"] = o.ProviderUsageCharges
+	}
+	if !IsNil(o.SalesMotion) {
+		toSerialize["sales_motion"] = o.SalesMotion
 	}
 	if !IsNil(o.State) {
 		toSerialize["state"] = o.State
@@ -842,6 +1023,9 @@ func (o SnowflakeMarketplaceOffer) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.UpdatedOn) {
 		toSerialize["updated_on"] = o.UpdatedOn
+	}
+	if !IsNil(o.Version) {
+		toSerialize["version"] = o.Version
 	}
 	return toSerialize, nil
 }

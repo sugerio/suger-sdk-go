@@ -1,6 +1,6 @@
 # \APIAPI
 
-All URIs are relative to *http://https://api.suger.cloud*
+All URIs are relative to *https://api.suger.cloud*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 ## GetApiClient
 
-> GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient GetApiClient(ctx, orgId, apiClientId).Execute()
+> LibIdentityApiClient GetApiClient(ctx, orgId, apiClientId).Execute()
 
 get api client
 
@@ -40,7 +40,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `APIAPI.GetApiClient``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetApiClient`: GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient
+	// response from `GetApiClient`: LibIdentityApiClient
 	fmt.Fprintf(os.Stdout, "Response from `APIAPI.GetApiClient`: %v\n", resp)
 }
 ```
@@ -66,7 +66,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient**](GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient.md)
+[**LibIdentityApiClient**](LibIdentityApiClient.md)
 
 ### Authorization
 
@@ -84,7 +84,7 @@ Name | Type | Description  | Notes
 
 ## ListApiClients
 
-> []GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient ListApiClients(ctx, orgId).Execute()
+> []LibIdentityApiClient ListApiClients(ctx, orgId).Execute()
 
 list api clients
 
@@ -112,7 +112,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `APIAPI.ListApiClients``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ListApiClients`: []GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient
+	// response from `ListApiClients`: []LibIdentityApiClient
 	fmt.Fprintf(os.Stdout, "Response from `APIAPI.ListApiClients`: %v\n", resp)
 }
 ```
@@ -136,7 +136,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**[]GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient**](GithubComSugerioMarketplaceServicePkgLegacyRdsDbLibIdentityApiClient.md)
+[**[]LibIdentityApiClient**](LibIdentityApiClient.md)
 
 ### Authorization
 

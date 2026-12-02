@@ -26,6 +26,8 @@ type AwsMarketplaceCatalogPricingTermRateCardItem struct {
 	DisplayName *string `json:"DisplayName,omitempty"`
 	Price *string `json:"Price,omitempty"`
 	Quantity *string `json:"Quantity,omitempty"`
+	// RegionalPrices overrides Price for specific regions. AWS charges Price in every region unless a region appears here, in which case that region is charged the override. Omitted by AWS when the dimension is priced the same in all regions.
+	RegionalPrices []AwsMarketplaceCatalogRegionalPrice `json:"RegionalPrices,omitempty"`
 	Unit *string `json:"Unit,omitempty"`
 }
 
@@ -206,6 +208,38 @@ func (o *AwsMarketplaceCatalogPricingTermRateCardItem) SetQuantity(v string) {
 	o.Quantity = &v
 }
 
+// GetRegionalPrices returns the RegionalPrices field value if set, zero value otherwise.
+func (o *AwsMarketplaceCatalogPricingTermRateCardItem) GetRegionalPrices() []AwsMarketplaceCatalogRegionalPrice {
+	if o == nil || IsNil(o.RegionalPrices) {
+		var ret []AwsMarketplaceCatalogRegionalPrice
+		return ret
+	}
+	return o.RegionalPrices
+}
+
+// GetRegionalPricesOk returns a tuple with the RegionalPrices field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AwsMarketplaceCatalogPricingTermRateCardItem) GetRegionalPricesOk() ([]AwsMarketplaceCatalogRegionalPrice, bool) {
+	if o == nil || IsNil(o.RegionalPrices) {
+		return nil, false
+	}
+	return o.RegionalPrices, true
+}
+
+// HasRegionalPrices returns a boolean if a field has been set.
+func (o *AwsMarketplaceCatalogPricingTermRateCardItem) HasRegionalPrices() bool {
+	if o != nil && !IsNil(o.RegionalPrices) {
+		return true
+	}
+
+	return false
+}
+
+// SetRegionalPrices gets a reference to the given []AwsMarketplaceCatalogRegionalPrice and assigns it to the RegionalPrices field.
+func (o *AwsMarketplaceCatalogPricingTermRateCardItem) SetRegionalPrices(v []AwsMarketplaceCatalogRegionalPrice) {
+	o.RegionalPrices = v
+}
+
 // GetUnit returns the Unit field value if set, zero value otherwise.
 func (o *AwsMarketplaceCatalogPricingTermRateCardItem) GetUnit() string {
 	if o == nil || IsNil(o.Unit) {
@@ -262,6 +296,9 @@ func (o AwsMarketplaceCatalogPricingTermRateCardItem) ToMap() (map[string]interf
 	}
 	if !IsNil(o.Quantity) {
 		toSerialize["Quantity"] = o.Quantity
+	}
+	if !IsNil(o.RegionalPrices) {
+		toSerialize["RegionalPrices"] = o.RegionalPrices
 	}
 	if !IsNil(o.Unit) {
 		toSerialize["Unit"] = o.Unit

@@ -13,8 +13,8 @@ import (
 	"context"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	openapiclient "github.com/sugerio/suger-sdk-go"
 	"testing"
+	openapiclient "github.com/sugerio/suger-sdk-go"
 )
 
 func Test_suger_MeteringAPIService(t *testing.T) {
@@ -22,9 +22,37 @@ func Test_suger_MeteringAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
+	t.Run("Test MeteringAPIService AggregateUsageRecordGroups", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+
+		resp, httpRes, err := apiClient.MeteringAPI.AggregateUsageRecordGroups(context.Background(), orgId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test MeteringAPIService AggregateUsageRecordReports", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+
+		resp, httpRes, err := apiClient.MeteringAPI.AggregateUsageRecordReports(context.Background(), orgId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test MeteringAPIService BatchReportUsageRecordGroups", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 
@@ -38,7 +66,7 @@ func Test_suger_MeteringAPIService(t *testing.T) {
 
 	t.Run("Test MeteringAPIService BatchValidateUsageRecordGroups", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 
@@ -52,7 +80,7 @@ func Test_suger_MeteringAPIService(t *testing.T) {
 
 	t.Run("Test MeteringAPIService CreateBillableMetric", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 
@@ -66,7 +94,7 @@ func Test_suger_MeteringAPIService(t *testing.T) {
 
 	t.Run("Test MeteringAPIService DeleteUsageRecordGroup", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var usageRecordGroupId string
@@ -81,7 +109,7 @@ func Test_suger_MeteringAPIService(t *testing.T) {
 
 	t.Run("Test MeteringAPIService GetBillableMetric", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var billableMetricId string
@@ -96,7 +124,7 @@ func Test_suger_MeteringAPIService(t *testing.T) {
 
 	t.Run("Test MeteringAPIService GetUsageMeteringConfigInfo", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 
@@ -110,7 +138,7 @@ func Test_suger_MeteringAPIService(t *testing.T) {
 
 	t.Run("Test MeteringAPIService ListBillableMetrics", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 
@@ -124,7 +152,7 @@ func Test_suger_MeteringAPIService(t *testing.T) {
 
 	t.Run("Test MeteringAPIService ListUsageRecordGroups", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 
@@ -138,7 +166,7 @@ func Test_suger_MeteringAPIService(t *testing.T) {
 
 	t.Run("Test MeteringAPIService ListUsageRecordReports", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 
@@ -152,7 +180,7 @@ func Test_suger_MeteringAPIService(t *testing.T) {
 
 	t.Run("Test MeteringAPIService ReportUsageRecordGroup", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var entitlementId string
@@ -167,7 +195,7 @@ func Test_suger_MeteringAPIService(t *testing.T) {
 
 	t.Run("Test MeteringAPIService RetryUsageRecordGroup", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var usageRecordGroupId string
@@ -182,7 +210,7 @@ func Test_suger_MeteringAPIService(t *testing.T) {
 
 	t.Run("Test MeteringAPIService UpdateBillableMetric", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 		var billableMetricId string
@@ -197,7 +225,7 @@ func Test_suger_MeteringAPIService(t *testing.T) {
 
 	t.Run("Test MeteringAPIService UpdateUsageMeteringConfigInfo", func(t *testing.T) {
 
-		t.Skip("skip test") // remove to run test
+		t.Skip("skip test")  // remove to run test
 
 		var orgId string
 

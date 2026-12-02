@@ -13,6 +13,7 @@ package suger
 
 import (
 	"encoding/json"
+	"time"
 )
 
 // checks if the CancellationSchedule type satisfies the MappedNullable interface at compile time
@@ -21,9 +22,9 @@ var _ MappedNullable = &CancellationSchedule{}
 // CancellationSchedule struct for CancellationSchedule
 type CancellationSchedule struct {
 	// The cancellation date of the entitlement. It is required when the type is SpecificDate.
-	CancelDate *string `json:"cancelDate,omitempty"`
+	CancelDate *time.Time `json:"cancelDate,omitempty"`
 	// When this cancellation schedule is created.
-	CreationDate *string `json:"creationDate,omitempty"`
+	CreationDate *time.Time `json:"creationDate,omitempty"`
 	// The cancellation note. Max 500 characters.
 	Note *string `json:"note,omitempty"`
 	// Cancellation type
@@ -48,9 +49,9 @@ func NewCancellationScheduleWithDefaults() *CancellationSchedule {
 }
 
 // GetCancelDate returns the CancelDate field value if set, zero value otherwise.
-func (o *CancellationSchedule) GetCancelDate() string {
+func (o *CancellationSchedule) GetCancelDate() time.Time {
 	if o == nil || IsNil(o.CancelDate) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.CancelDate
@@ -58,7 +59,7 @@ func (o *CancellationSchedule) GetCancelDate() string {
 
 // GetCancelDateOk returns a tuple with the CancelDate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CancellationSchedule) GetCancelDateOk() (*string, bool) {
+func (o *CancellationSchedule) GetCancelDateOk() (*time.Time, bool) {
 	if o == nil || IsNil(o.CancelDate) {
 		return nil, false
 	}
@@ -74,15 +75,15 @@ func (o *CancellationSchedule) HasCancelDate() bool {
 	return false
 }
 
-// SetCancelDate gets a reference to the given string and assigns it to the CancelDate field.
-func (o *CancellationSchedule) SetCancelDate(v string) {
+// SetCancelDate gets a reference to the given time.Time and assigns it to the CancelDate field.
+func (o *CancellationSchedule) SetCancelDate(v time.Time) {
 	o.CancelDate = &v
 }
 
 // GetCreationDate returns the CreationDate field value if set, zero value otherwise.
-func (o *CancellationSchedule) GetCreationDate() string {
+func (o *CancellationSchedule) GetCreationDate() time.Time {
 	if o == nil || IsNil(o.CreationDate) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.CreationDate
@@ -90,7 +91,7 @@ func (o *CancellationSchedule) GetCreationDate() string {
 
 // GetCreationDateOk returns a tuple with the CreationDate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CancellationSchedule) GetCreationDateOk() (*string, bool) {
+func (o *CancellationSchedule) GetCreationDateOk() (*time.Time, bool) {
 	if o == nil || IsNil(o.CreationDate) {
 		return nil, false
 	}
@@ -106,8 +107,8 @@ func (o *CancellationSchedule) HasCreationDate() bool {
 	return false
 }
 
-// SetCreationDate gets a reference to the given string and assigns it to the CreationDate field.
-func (o *CancellationSchedule) SetCreationDate(v string) {
+// SetCreationDate gets a reference to the given time.Time and assigns it to the CreationDate field.
+func (o *CancellationSchedule) SetCreationDate(v time.Time) {
 	o.CreationDate = &v
 }
 

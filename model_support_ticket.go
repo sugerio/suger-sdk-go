@@ -13,6 +13,7 @@ package suger
 
 import (
 	"encoding/json"
+	"time"
 )
 
 // checks if the SupportTicket type satisfies the MappedNullable interface at compile time
@@ -20,18 +21,40 @@ var _ MappedNullable = &SupportTicket{}
 
 // SupportTicket struct for SupportTicket
 type SupportTicket struct {
+	// Assignee is the Suger identity.user id assigned by staff (cs-github-issues US4). Additive to the response; empty when unassigned.
+	Assignee *string `json:"assignee,omitempty"`
+	// AssigneeName is Assignee resolved to a person — \"First Last\", else the email, else the raw id. Read-only, filled by the staff list/detail handlers: the cockpit lists tickets across every org, and an assignee is a SUGER staffer who is frequently not a member of the org whose ticket they hold, so the console cannot resolve the id from any one org's directory.
+	AssigneeName *string `json:"assigneeName,omitempty"`
 	Attachments []SupportTicketAttachment `json:"attachments,omitempty"`
-	CloseTime *string `json:"closeTime,omitempty"`
+	CloseTime *time.Time `json:"closeTime,omitempty"`
 	Comments []SupportTicketComment `json:"comments,omitempty"`
-	CreationTime *string `json:"creationTime,omitempty"`
+	ContentErrorCode *string `json:"contentErrorCode,omitempty"`
+	ContentOperation *StructsSupportContentOperation `json:"contentOperation,omitempty"`
+	ContentState *string `json:"contentState,omitempty"`
+	CreationTime *time.Time `json:"creationTime,omitempty"`
 	Creator *string `json:"creator,omitempty"`
+	// CreatorName is Creator resolved to a person — \"First Last\", else the email, else the raw id. Read-only, filled by the staff list/detail handlers so the cockpit shows who opened the ticket rather than an opaque identity.user id.
+	CreatorName *string `json:"creatorName,omitempty"`
 	Description *string `json:"description,omitempty"`
-	DueTime *string `json:"dueTime,omitempty"`
+	DueTime *time.Time `json:"dueTime,omitempty"`
+	// GithubIssueNumber is the number of the GitHub issue behind the ticket, which the internal console shows in place of the ticket's UUID. Staff responses only; absent until the issue exists.
+	GithubIssueNumber *int32 `json:"githubIssueNumber,omitempty"`
 	Id *string `json:"id,omitempty"`
 	Name *string `json:"name,omitempty"`
 	OrganizationId *string `json:"organizationId,omitempty"`
+	// OrganizationName is OrganizationID resolved to the customer's name, for the same reason: the cross-org cockpit would otherwise render an opaque id per row.
+	OrganizationName *string `json:"organizationName,omitempty"`
 	Priority *SupportTicketPriority `json:"priority,omitempty"`
+	ProductManagerId NullableString `json:"productManagerId,omitempty"`
+	ProductManagerName NullableString `json:"productManagerName,omitempty"`
+	SprintNumber NullableInt32 `json:"sprintNumber,omitempty"`
 	Status *SupportTicketStatus `json:"status,omitempty"`
+	SyncState *string `json:"syncState,omitempty"`
+	// Tags are the ticket's lowercase labels ([a-z0-9-]), mirrored from/to the GitHub issue's labels and cached on the index for filtering. Nil/empty when the ticket has no tags.
+	Tags []string `json:"tags,omitempty"`
+	TaskType *SupportTicketTaskType `json:"taskType,omitempty"`
+	// WatcherNames is Watchers resolved to people, positionally aligned with Watchers — each entry is \"First Last\", else the email, else the raw id when it resolves to nobody. Read-only, filled by the same staff list/detail name batch as AssigneeName so the cockpit's Watcher column renders people rather than opaque user ids. Nil/empty when the ticket has no watchers.
+	WatcherNames []string `json:"watcherNames,omitempty"`
 	Watchers []string `json:"watchers,omitempty"`
 }
 
@@ -50,6 +73,70 @@ func NewSupportTicket() *SupportTicket {
 func NewSupportTicketWithDefaults() *SupportTicket {
 	this := SupportTicket{}
 	return &this
+}
+
+// GetAssignee returns the Assignee field value if set, zero value otherwise.
+func (o *SupportTicket) GetAssignee() string {
+	if o == nil || IsNil(o.Assignee) {
+		var ret string
+		return ret
+	}
+	return *o.Assignee
+}
+
+// GetAssigneeOk returns a tuple with the Assignee field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SupportTicket) GetAssigneeOk() (*string, bool) {
+	if o == nil || IsNil(o.Assignee) {
+		return nil, false
+	}
+	return o.Assignee, true
+}
+
+// HasAssignee returns a boolean if a field has been set.
+func (o *SupportTicket) HasAssignee() bool {
+	if o != nil && !IsNil(o.Assignee) {
+		return true
+	}
+
+	return false
+}
+
+// SetAssignee gets a reference to the given string and assigns it to the Assignee field.
+func (o *SupportTicket) SetAssignee(v string) {
+	o.Assignee = &v
+}
+
+// GetAssigneeName returns the AssigneeName field value if set, zero value otherwise.
+func (o *SupportTicket) GetAssigneeName() string {
+	if o == nil || IsNil(o.AssigneeName) {
+		var ret string
+		return ret
+	}
+	return *o.AssigneeName
+}
+
+// GetAssigneeNameOk returns a tuple with the AssigneeName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SupportTicket) GetAssigneeNameOk() (*string, bool) {
+	if o == nil || IsNil(o.AssigneeName) {
+		return nil, false
+	}
+	return o.AssigneeName, true
+}
+
+// HasAssigneeName returns a boolean if a field has been set.
+func (o *SupportTicket) HasAssigneeName() bool {
+	if o != nil && !IsNil(o.AssigneeName) {
+		return true
+	}
+
+	return false
+}
+
+// SetAssigneeName gets a reference to the given string and assigns it to the AssigneeName field.
+func (o *SupportTicket) SetAssigneeName(v string) {
+	o.AssigneeName = &v
 }
 
 // GetAttachments returns the Attachments field value if set, zero value otherwise.
@@ -85,9 +172,9 @@ func (o *SupportTicket) SetAttachments(v []SupportTicketAttachment) {
 }
 
 // GetCloseTime returns the CloseTime field value if set, zero value otherwise.
-func (o *SupportTicket) GetCloseTime() string {
+func (o *SupportTicket) GetCloseTime() time.Time {
 	if o == nil || IsNil(o.CloseTime) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.CloseTime
@@ -95,7 +182,7 @@ func (o *SupportTicket) GetCloseTime() string {
 
 // GetCloseTimeOk returns a tuple with the CloseTime field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SupportTicket) GetCloseTimeOk() (*string, bool) {
+func (o *SupportTicket) GetCloseTimeOk() (*time.Time, bool) {
 	if o == nil || IsNil(o.CloseTime) {
 		return nil, false
 	}
@@ -111,8 +198,8 @@ func (o *SupportTicket) HasCloseTime() bool {
 	return false
 }
 
-// SetCloseTime gets a reference to the given string and assigns it to the CloseTime field.
-func (o *SupportTicket) SetCloseTime(v string) {
+// SetCloseTime gets a reference to the given time.Time and assigns it to the CloseTime field.
+func (o *SupportTicket) SetCloseTime(v time.Time) {
 	o.CloseTime = &v
 }
 
@@ -148,10 +235,106 @@ func (o *SupportTicket) SetComments(v []SupportTicketComment) {
 	o.Comments = v
 }
 
-// GetCreationTime returns the CreationTime field value if set, zero value otherwise.
-func (o *SupportTicket) GetCreationTime() string {
-	if o == nil || IsNil(o.CreationTime) {
+// GetContentErrorCode returns the ContentErrorCode field value if set, zero value otherwise.
+func (o *SupportTicket) GetContentErrorCode() string {
+	if o == nil || IsNil(o.ContentErrorCode) {
 		var ret string
+		return ret
+	}
+	return *o.ContentErrorCode
+}
+
+// GetContentErrorCodeOk returns a tuple with the ContentErrorCode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SupportTicket) GetContentErrorCodeOk() (*string, bool) {
+	if o == nil || IsNil(o.ContentErrorCode) {
+		return nil, false
+	}
+	return o.ContentErrorCode, true
+}
+
+// HasContentErrorCode returns a boolean if a field has been set.
+func (o *SupportTicket) HasContentErrorCode() bool {
+	if o != nil && !IsNil(o.ContentErrorCode) {
+		return true
+	}
+
+	return false
+}
+
+// SetContentErrorCode gets a reference to the given string and assigns it to the ContentErrorCode field.
+func (o *SupportTicket) SetContentErrorCode(v string) {
+	o.ContentErrorCode = &v
+}
+
+// GetContentOperation returns the ContentOperation field value if set, zero value otherwise.
+func (o *SupportTicket) GetContentOperation() StructsSupportContentOperation {
+	if o == nil || IsNil(o.ContentOperation) {
+		var ret StructsSupportContentOperation
+		return ret
+	}
+	return *o.ContentOperation
+}
+
+// GetContentOperationOk returns a tuple with the ContentOperation field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SupportTicket) GetContentOperationOk() (*StructsSupportContentOperation, bool) {
+	if o == nil || IsNil(o.ContentOperation) {
+		return nil, false
+	}
+	return o.ContentOperation, true
+}
+
+// HasContentOperation returns a boolean if a field has been set.
+func (o *SupportTicket) HasContentOperation() bool {
+	if o != nil && !IsNil(o.ContentOperation) {
+		return true
+	}
+
+	return false
+}
+
+// SetContentOperation gets a reference to the given StructsSupportContentOperation and assigns it to the ContentOperation field.
+func (o *SupportTicket) SetContentOperation(v StructsSupportContentOperation) {
+	o.ContentOperation = &v
+}
+
+// GetContentState returns the ContentState field value if set, zero value otherwise.
+func (o *SupportTicket) GetContentState() string {
+	if o == nil || IsNil(o.ContentState) {
+		var ret string
+		return ret
+	}
+	return *o.ContentState
+}
+
+// GetContentStateOk returns a tuple with the ContentState field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SupportTicket) GetContentStateOk() (*string, bool) {
+	if o == nil || IsNil(o.ContentState) {
+		return nil, false
+	}
+	return o.ContentState, true
+}
+
+// HasContentState returns a boolean if a field has been set.
+func (o *SupportTicket) HasContentState() bool {
+	if o != nil && !IsNil(o.ContentState) {
+		return true
+	}
+
+	return false
+}
+
+// SetContentState gets a reference to the given string and assigns it to the ContentState field.
+func (o *SupportTicket) SetContentState(v string) {
+	o.ContentState = &v
+}
+
+// GetCreationTime returns the CreationTime field value if set, zero value otherwise.
+func (o *SupportTicket) GetCreationTime() time.Time {
+	if o == nil || IsNil(o.CreationTime) {
+		var ret time.Time
 		return ret
 	}
 	return *o.CreationTime
@@ -159,7 +342,7 @@ func (o *SupportTicket) GetCreationTime() string {
 
 // GetCreationTimeOk returns a tuple with the CreationTime field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SupportTicket) GetCreationTimeOk() (*string, bool) {
+func (o *SupportTicket) GetCreationTimeOk() (*time.Time, bool) {
 	if o == nil || IsNil(o.CreationTime) {
 		return nil, false
 	}
@@ -175,8 +358,8 @@ func (o *SupportTicket) HasCreationTime() bool {
 	return false
 }
 
-// SetCreationTime gets a reference to the given string and assigns it to the CreationTime field.
-func (o *SupportTicket) SetCreationTime(v string) {
+// SetCreationTime gets a reference to the given time.Time and assigns it to the CreationTime field.
+func (o *SupportTicket) SetCreationTime(v time.Time) {
 	o.CreationTime = &v
 }
 
@@ -212,6 +395,38 @@ func (o *SupportTicket) SetCreator(v string) {
 	o.Creator = &v
 }
 
+// GetCreatorName returns the CreatorName field value if set, zero value otherwise.
+func (o *SupportTicket) GetCreatorName() string {
+	if o == nil || IsNil(o.CreatorName) {
+		var ret string
+		return ret
+	}
+	return *o.CreatorName
+}
+
+// GetCreatorNameOk returns a tuple with the CreatorName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SupportTicket) GetCreatorNameOk() (*string, bool) {
+	if o == nil || IsNil(o.CreatorName) {
+		return nil, false
+	}
+	return o.CreatorName, true
+}
+
+// HasCreatorName returns a boolean if a field has been set.
+func (o *SupportTicket) HasCreatorName() bool {
+	if o != nil && !IsNil(o.CreatorName) {
+		return true
+	}
+
+	return false
+}
+
+// SetCreatorName gets a reference to the given string and assigns it to the CreatorName field.
+func (o *SupportTicket) SetCreatorName(v string) {
+	o.CreatorName = &v
+}
+
 // GetDescription returns the Description field value if set, zero value otherwise.
 func (o *SupportTicket) GetDescription() string {
 	if o == nil || IsNil(o.Description) {
@@ -245,9 +460,9 @@ func (o *SupportTicket) SetDescription(v string) {
 }
 
 // GetDueTime returns the DueTime field value if set, zero value otherwise.
-func (o *SupportTicket) GetDueTime() string {
+func (o *SupportTicket) GetDueTime() time.Time {
 	if o == nil || IsNil(o.DueTime) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.DueTime
@@ -255,7 +470,7 @@ func (o *SupportTicket) GetDueTime() string {
 
 // GetDueTimeOk returns a tuple with the DueTime field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SupportTicket) GetDueTimeOk() (*string, bool) {
+func (o *SupportTicket) GetDueTimeOk() (*time.Time, bool) {
 	if o == nil || IsNil(o.DueTime) {
 		return nil, false
 	}
@@ -271,9 +486,41 @@ func (o *SupportTicket) HasDueTime() bool {
 	return false
 }
 
-// SetDueTime gets a reference to the given string and assigns it to the DueTime field.
-func (o *SupportTicket) SetDueTime(v string) {
+// SetDueTime gets a reference to the given time.Time and assigns it to the DueTime field.
+func (o *SupportTicket) SetDueTime(v time.Time) {
 	o.DueTime = &v
+}
+
+// GetGithubIssueNumber returns the GithubIssueNumber field value if set, zero value otherwise.
+func (o *SupportTicket) GetGithubIssueNumber() int32 {
+	if o == nil || IsNil(o.GithubIssueNumber) {
+		var ret int32
+		return ret
+	}
+	return *o.GithubIssueNumber
+}
+
+// GetGithubIssueNumberOk returns a tuple with the GithubIssueNumber field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SupportTicket) GetGithubIssueNumberOk() (*int32, bool) {
+	if o == nil || IsNil(o.GithubIssueNumber) {
+		return nil, false
+	}
+	return o.GithubIssueNumber, true
+}
+
+// HasGithubIssueNumber returns a boolean if a field has been set.
+func (o *SupportTicket) HasGithubIssueNumber() bool {
+	if o != nil && !IsNil(o.GithubIssueNumber) {
+		return true
+	}
+
+	return false
+}
+
+// SetGithubIssueNumber gets a reference to the given int32 and assigns it to the GithubIssueNumber field.
+func (o *SupportTicket) SetGithubIssueNumber(v int32) {
+	o.GithubIssueNumber = &v
 }
 
 // GetId returns the Id field value if set, zero value otherwise.
@@ -372,6 +619,38 @@ func (o *SupportTicket) SetOrganizationId(v string) {
 	o.OrganizationId = &v
 }
 
+// GetOrganizationName returns the OrganizationName field value if set, zero value otherwise.
+func (o *SupportTicket) GetOrganizationName() string {
+	if o == nil || IsNil(o.OrganizationName) {
+		var ret string
+		return ret
+	}
+	return *o.OrganizationName
+}
+
+// GetOrganizationNameOk returns a tuple with the OrganizationName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SupportTicket) GetOrganizationNameOk() (*string, bool) {
+	if o == nil || IsNil(o.OrganizationName) {
+		return nil, false
+	}
+	return o.OrganizationName, true
+}
+
+// HasOrganizationName returns a boolean if a field has been set.
+func (o *SupportTicket) HasOrganizationName() bool {
+	if o != nil && !IsNil(o.OrganizationName) {
+		return true
+	}
+
+	return false
+}
+
+// SetOrganizationName gets a reference to the given string and assigns it to the OrganizationName field.
+func (o *SupportTicket) SetOrganizationName(v string) {
+	o.OrganizationName = &v
+}
+
 // GetPriority returns the Priority field value if set, zero value otherwise.
 func (o *SupportTicket) GetPriority() SupportTicketPriority {
 	if o == nil || IsNil(o.Priority) {
@@ -404,6 +683,132 @@ func (o *SupportTicket) SetPriority(v SupportTicketPriority) {
 	o.Priority = &v
 }
 
+// GetProductManagerId returns the ProductManagerId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *SupportTicket) GetProductManagerId() string {
+	if o == nil || IsNil(o.ProductManagerId.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ProductManagerId.Get()
+}
+
+// GetProductManagerIdOk returns a tuple with the ProductManagerId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *SupportTicket) GetProductManagerIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ProductManagerId.Get(), o.ProductManagerId.IsSet()
+}
+
+// HasProductManagerId returns a boolean if a field has been set.
+func (o *SupportTicket) HasProductManagerId() bool {
+	if o != nil && o.ProductManagerId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetProductManagerId gets a reference to the given NullableString and assigns it to the ProductManagerId field.
+func (o *SupportTicket) SetProductManagerId(v string) {
+	o.ProductManagerId.Set(&v)
+}
+// SetProductManagerIdNil sets the value for ProductManagerId to be an explicit nil
+func (o *SupportTicket) SetProductManagerIdNil() {
+	o.ProductManagerId.Set(nil)
+}
+
+// UnsetProductManagerId ensures that no value is present for ProductManagerId, not even an explicit nil
+func (o *SupportTicket) UnsetProductManagerId() {
+	o.ProductManagerId.Unset()
+}
+
+// GetProductManagerName returns the ProductManagerName field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *SupportTicket) GetProductManagerName() string {
+	if o == nil || IsNil(o.ProductManagerName.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ProductManagerName.Get()
+}
+
+// GetProductManagerNameOk returns a tuple with the ProductManagerName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *SupportTicket) GetProductManagerNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ProductManagerName.Get(), o.ProductManagerName.IsSet()
+}
+
+// HasProductManagerName returns a boolean if a field has been set.
+func (o *SupportTicket) HasProductManagerName() bool {
+	if o != nil && o.ProductManagerName.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetProductManagerName gets a reference to the given NullableString and assigns it to the ProductManagerName field.
+func (o *SupportTicket) SetProductManagerName(v string) {
+	o.ProductManagerName.Set(&v)
+}
+// SetProductManagerNameNil sets the value for ProductManagerName to be an explicit nil
+func (o *SupportTicket) SetProductManagerNameNil() {
+	o.ProductManagerName.Set(nil)
+}
+
+// UnsetProductManagerName ensures that no value is present for ProductManagerName, not even an explicit nil
+func (o *SupportTicket) UnsetProductManagerName() {
+	o.ProductManagerName.Unset()
+}
+
+// GetSprintNumber returns the SprintNumber field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *SupportTicket) GetSprintNumber() int32 {
+	if o == nil || IsNil(o.SprintNumber.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.SprintNumber.Get()
+}
+
+// GetSprintNumberOk returns a tuple with the SprintNumber field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *SupportTicket) GetSprintNumberOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SprintNumber.Get(), o.SprintNumber.IsSet()
+}
+
+// HasSprintNumber returns a boolean if a field has been set.
+func (o *SupportTicket) HasSprintNumber() bool {
+	if o != nil && o.SprintNumber.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSprintNumber gets a reference to the given NullableInt32 and assigns it to the SprintNumber field.
+func (o *SupportTicket) SetSprintNumber(v int32) {
+	o.SprintNumber.Set(&v)
+}
+// SetSprintNumberNil sets the value for SprintNumber to be an explicit nil
+func (o *SupportTicket) SetSprintNumberNil() {
+	o.SprintNumber.Set(nil)
+}
+
+// UnsetSprintNumber ensures that no value is present for SprintNumber, not even an explicit nil
+func (o *SupportTicket) UnsetSprintNumber() {
+	o.SprintNumber.Unset()
+}
+
 // GetStatus returns the Status field value if set, zero value otherwise.
 func (o *SupportTicket) GetStatus() SupportTicketStatus {
 	if o == nil || IsNil(o.Status) {
@@ -434,6 +839,134 @@ func (o *SupportTicket) HasStatus() bool {
 // SetStatus gets a reference to the given SupportTicketStatus and assigns it to the Status field.
 func (o *SupportTicket) SetStatus(v SupportTicketStatus) {
 	o.Status = &v
+}
+
+// GetSyncState returns the SyncState field value if set, zero value otherwise.
+func (o *SupportTicket) GetSyncState() string {
+	if o == nil || IsNil(o.SyncState) {
+		var ret string
+		return ret
+	}
+	return *o.SyncState
+}
+
+// GetSyncStateOk returns a tuple with the SyncState field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SupportTicket) GetSyncStateOk() (*string, bool) {
+	if o == nil || IsNil(o.SyncState) {
+		return nil, false
+	}
+	return o.SyncState, true
+}
+
+// HasSyncState returns a boolean if a field has been set.
+func (o *SupportTicket) HasSyncState() bool {
+	if o != nil && !IsNil(o.SyncState) {
+		return true
+	}
+
+	return false
+}
+
+// SetSyncState gets a reference to the given string and assigns it to the SyncState field.
+func (o *SupportTicket) SetSyncState(v string) {
+	o.SyncState = &v
+}
+
+// GetTags returns the Tags field value if set, zero value otherwise.
+func (o *SupportTicket) GetTags() []string {
+	if o == nil || IsNil(o.Tags) {
+		var ret []string
+		return ret
+	}
+	return o.Tags
+}
+
+// GetTagsOk returns a tuple with the Tags field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SupportTicket) GetTagsOk() ([]string, bool) {
+	if o == nil || IsNil(o.Tags) {
+		return nil, false
+	}
+	return o.Tags, true
+}
+
+// HasTags returns a boolean if a field has been set.
+func (o *SupportTicket) HasTags() bool {
+	if o != nil && !IsNil(o.Tags) {
+		return true
+	}
+
+	return false
+}
+
+// SetTags gets a reference to the given []string and assigns it to the Tags field.
+func (o *SupportTicket) SetTags(v []string) {
+	o.Tags = v
+}
+
+// GetTaskType returns the TaskType field value if set, zero value otherwise.
+func (o *SupportTicket) GetTaskType() SupportTicketTaskType {
+	if o == nil || IsNil(o.TaskType) {
+		var ret SupportTicketTaskType
+		return ret
+	}
+	return *o.TaskType
+}
+
+// GetTaskTypeOk returns a tuple with the TaskType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SupportTicket) GetTaskTypeOk() (*SupportTicketTaskType, bool) {
+	if o == nil || IsNil(o.TaskType) {
+		return nil, false
+	}
+	return o.TaskType, true
+}
+
+// HasTaskType returns a boolean if a field has been set.
+func (o *SupportTicket) HasTaskType() bool {
+	if o != nil && !IsNil(o.TaskType) {
+		return true
+	}
+
+	return false
+}
+
+// SetTaskType gets a reference to the given SupportTicketTaskType and assigns it to the TaskType field.
+func (o *SupportTicket) SetTaskType(v SupportTicketTaskType) {
+	o.TaskType = &v
+}
+
+// GetWatcherNames returns the WatcherNames field value if set, zero value otherwise.
+func (o *SupportTicket) GetWatcherNames() []string {
+	if o == nil || IsNil(o.WatcherNames) {
+		var ret []string
+		return ret
+	}
+	return o.WatcherNames
+}
+
+// GetWatcherNamesOk returns a tuple with the WatcherNames field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SupportTicket) GetWatcherNamesOk() ([]string, bool) {
+	if o == nil || IsNil(o.WatcherNames) {
+		return nil, false
+	}
+	return o.WatcherNames, true
+}
+
+// HasWatcherNames returns a boolean if a field has been set.
+func (o *SupportTicket) HasWatcherNames() bool {
+	if o != nil && !IsNil(o.WatcherNames) {
+		return true
+	}
+
+	return false
+}
+
+// SetWatcherNames gets a reference to the given []string and assigns it to the WatcherNames field.
+func (o *SupportTicket) SetWatcherNames(v []string) {
+	o.WatcherNames = v
 }
 
 // GetWatchers returns the Watchers field value if set, zero value otherwise.
@@ -478,6 +1011,12 @@ func (o SupportTicket) MarshalJSON() ([]byte, error) {
 
 func (o SupportTicket) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Assignee) {
+		toSerialize["assignee"] = o.Assignee
+	}
+	if !IsNil(o.AssigneeName) {
+		toSerialize["assigneeName"] = o.AssigneeName
+	}
 	if !IsNil(o.Attachments) {
 		toSerialize["attachments"] = o.Attachments
 	}
@@ -487,17 +1026,32 @@ func (o SupportTicket) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Comments) {
 		toSerialize["comments"] = o.Comments
 	}
+	if !IsNil(o.ContentErrorCode) {
+		toSerialize["contentErrorCode"] = o.ContentErrorCode
+	}
+	if !IsNil(o.ContentOperation) {
+		toSerialize["contentOperation"] = o.ContentOperation
+	}
+	if !IsNil(o.ContentState) {
+		toSerialize["contentState"] = o.ContentState
+	}
 	if !IsNil(o.CreationTime) {
 		toSerialize["creationTime"] = o.CreationTime
 	}
 	if !IsNil(o.Creator) {
 		toSerialize["creator"] = o.Creator
 	}
+	if !IsNil(o.CreatorName) {
+		toSerialize["creatorName"] = o.CreatorName
+	}
 	if !IsNil(o.Description) {
 		toSerialize["description"] = o.Description
 	}
 	if !IsNil(o.DueTime) {
 		toSerialize["dueTime"] = o.DueTime
+	}
+	if !IsNil(o.GithubIssueNumber) {
+		toSerialize["githubIssueNumber"] = o.GithubIssueNumber
 	}
 	if !IsNil(o.Id) {
 		toSerialize["id"] = o.Id
@@ -508,11 +1062,35 @@ func (o SupportTicket) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.OrganizationId) {
 		toSerialize["organizationId"] = o.OrganizationId
 	}
+	if !IsNil(o.OrganizationName) {
+		toSerialize["organizationName"] = o.OrganizationName
+	}
 	if !IsNil(o.Priority) {
 		toSerialize["priority"] = o.Priority
 	}
+	if o.ProductManagerId.IsSet() {
+		toSerialize["productManagerId"] = o.ProductManagerId.Get()
+	}
+	if o.ProductManagerName.IsSet() {
+		toSerialize["productManagerName"] = o.ProductManagerName.Get()
+	}
+	if o.SprintNumber.IsSet() {
+		toSerialize["sprintNumber"] = o.SprintNumber.Get()
+	}
 	if !IsNil(o.Status) {
 		toSerialize["status"] = o.Status
+	}
+	if !IsNil(o.SyncState) {
+		toSerialize["syncState"] = o.SyncState
+	}
+	if !IsNil(o.Tags) {
+		toSerialize["tags"] = o.Tags
+	}
+	if !IsNil(o.TaskType) {
+		toSerialize["taskType"] = o.TaskType
+	}
+	if !IsNil(o.WatcherNames) {
+		toSerialize["watcherNames"] = o.WatcherNames
 	}
 	if !IsNil(o.Watchers) {
 		toSerialize["watchers"] = o.Watchers
