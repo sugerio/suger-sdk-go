@@ -1543,29 +1543,12 @@ paths:
         schema:
           type: integer
         style: form
-      - description: "Query style: 'json' or 'lisp' (default 'lisp')"
-        explode: true
-        in: query
-        name: qs
-        required: false
-        schema:
-          type: string
-        style: form
       - description: "Filter expression in the format specified by qs param. Numeric\
           \ comparisons (>, >=, <, <=, between) on a numeric field are compared as\
           \ numbers whether the value is sent as a JSON number or as a string."
         explode: true
         in: query
         name: q
-        required: false
-        schema:
-          type: string
-        style: form
-      - description: "Sort style: 'json' or 'simple' (default 'simple'). Use 'json'\
-          \ to set type=numeric and nullsLast, which the 'simple' style cannot express."
-        explode: true
-        in: query
-        name: ss
         required: false
         schema:
           type: string
@@ -1577,6 +1560,23 @@ paths:
         explode: true
         in: query
         name: s
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "Query style: 'json' or 'lisp' (default 'lisp')"
+        explode: true
+        in: query
+        name: qs
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "Sort style: 'json' or 'simple' (default 'simple'). Use 'json'\
+          \ to set type=numeric and nullsLast, which the 'simple' style cannot express."
+        explode: true
+        in: query
+        name: ss
         required: false
         schema:
           type: string
@@ -3524,14 +3524,6 @@ paths:
         schema:
           type: string
         style: form
-      - description: Filter by ISO 4217 currency code; ALL includes every currency
-        explode: true
-        in: query
-        name: currency
-        required: false
-        schema:
-          type: string
-        style: form
       - description: "start date (UTC) in YYYY-MM-DD format, default is 30 days before\
           \ the endDate"
         explode: true
@@ -3545,6 +3537,14 @@ paths:
         explode: true
         in: query
         name: endDate
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: Filter by ISO 4217 currency code; ALL includes every currency
+        explode: true
+        in: query
+        name: currency
         required: false
         schema:
           type: string
@@ -3786,15 +3786,6 @@ paths:
         schema:
           type: string
         style: form
-      - description: "filter by Microsoft Dynamics 365 Opportunity ID (lowercased\
-          \ GUID, no braces)"
-        explode: true
-        in: query
-        name: dynamics365OpportunityId
-        required: false
-        schema:
-          type: string
-        style: form
       - description: "List pagination size, default 1000, max value is 1000"
         explode: true
         in: query
@@ -3810,6 +3801,15 @@ paths:
         required: false
         schema:
           type: integer
+        style: form
+      - description: "filter by Microsoft Dynamics 365 Opportunity ID (lowercased\
+          \ GUID, no braces)"
+        explode: true
+        in: query
+        name: dynamics365OpportunityId
+        required: false
+        schema:
+          type: string
         style: form
       responses:
         "200":
@@ -6552,6 +6552,14 @@ paths:
         schema:
           type: string
         style: form
+      - description: "Filter by event message containing the specified string, case-insensitive."
+        explode: true
+        in: query
+        name: message
+        required: false
+        schema:
+          type: string
+        style: form
       - description: "Filter by entity type, case-insensitive, such as OFFER, ENTITLEMENT,\
           \ PRODUCT or INTEGRATION. Applies to the total count as well as the page.\
           \ Omitted or empty means every entity type."
@@ -6568,14 +6576,6 @@ paths:
         explode: true
         in: query
         name: action
-        required: false
-        schema:
-          type: string
-        style: form
-      - description: "Filter by event message containing the specified string, case-insensitive."
-        explode: true
-        in: query
-        name: message
         required: false
         schema:
           type: string
@@ -6855,19 +6855,35 @@ paths:
         schema:
           type: string
         style: form
+      - description: filter by contactId
+        explode: true
+        in: query
+        name: contactId
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "List pagination size, default 1000, max value is 1000"
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          type: integer
+        style: form
+      - description: "List pagination offset, default 0"
+        explode: true
+        in: query
+        name: offset
+        required: false
+        schema:
+          type: integer
+        style: form
       - description: "filter by Microsoft Dynamics 365 Opportunity ID (lowercased\
           \ GUID, no braces)"
         explode: true
         in: query
         name: dynamics365OpportunityId
-        required: false
-        schema:
-          type: string
-        style: form
-      - description: filter by contactId
-        explode: true
-        in: query
-        name: contactId
         required: false
         schema:
           type: string
@@ -6895,22 +6911,6 @@ paths:
         required: false
         schema:
           type: string
-        style: form
-      - description: "List pagination size, default 1000, max value is 1000"
-        explode: true
-        in: query
-        name: limit
-        required: false
-        schema:
-          type: integer
-        style: form
-      - description: "List pagination offset, default 0"
-        explode: true
-        in: query
-        name: offset
-        required: false
-        schema:
-          type: integer
         style: form
       responses:
         "200":
@@ -7039,15 +7039,6 @@ paths:
         schema:
           type: integer
         style: form
-      - description: "Comma-separated fields to return (e.g., 'id,name,status'). Dot\
-          \ notation supported for JSONB paths (e.g., 'info.awsResaleAuthorizationId')."
-        explode: true
-        in: query
-        name: fields
-        required: false
-        schema:
-          type: string
-        style: form
       - description: "LISP-style filter expression (e.g., '(= status \\"
         explode: true
         in: query
@@ -7061,6 +7052,15 @@ paths:
         explode: true
         in: query
         name: s
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "Comma-separated fields to return (e.g., 'id,name,status'). Dot\
+          \ notation supported for JSONB paths (e.g., 'info.awsResaleAuthorizationId')."
+        explode: true
+        in: query
+        name: fields
         required: false
         schema:
           type: string
@@ -10393,16 +10393,6 @@ paths:
           - STRIPE
           type: string
         style: form
-      - description: "comma-separated search terms, at most 20; case-insensitive substring\
-          \ match on the usage record group ID or its external invoice ID (Metronome,\
-          \ Orb, Stripe, Chargebee, ERP) or Lago subscription ID"
-        explode: true
-        in: query
-        name: ids
-        required: false
-        schema:
-          type: string
-        style: form
       - description: metaInfo filter
         explode: true
         in: query
@@ -10443,6 +10433,16 @@ paths:
         required: false
         schema:
           type: integer
+        style: form
+      - description: "comma-separated search terms, at most 20; case-insensitive substring\
+          \ match on the usage record group ID or its external invoice ID (Metronome,\
+          \ Orb, Stripe, Chargebee, ERP) or Lago subscription ID"
+        explode: true
+        in: query
+        name: ids
+        required: false
+        schema:
+          type: string
         style: form
       responses:
         "200":

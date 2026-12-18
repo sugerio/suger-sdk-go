@@ -182,9 +182,9 @@ type ApiListDailyRevenueRecordsRequest struct {
 	productId *string
 	buyerId *string
 	entitlementId *string
-	currency *string
 	startDate *string
 	endDate *string
+	currency *string
 }
 
 // Cloud Partner
@@ -211,12 +211,6 @@ func (r ApiListDailyRevenueRecordsRequest) EntitlementId(entitlementId string) A
 	return r
 }
 
-// Filter by ISO 4217 currency code; ALL includes every currency
-func (r ApiListDailyRevenueRecordsRequest) Currency(currency string) ApiListDailyRevenueRecordsRequest {
-	r.currency = &currency
-	return r
-}
-
 // start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate
 func (r ApiListDailyRevenueRecordsRequest) StartDate(startDate string) ApiListDailyRevenueRecordsRequest {
 	r.startDate = &startDate
@@ -226,6 +220,12 @@ func (r ApiListDailyRevenueRecordsRequest) StartDate(startDate string) ApiListDa
 // end date (UTC) in YYYY-MM-DD format, default is today
 func (r ApiListDailyRevenueRecordsRequest) EndDate(endDate string) ApiListDailyRevenueRecordsRequest {
 	r.endDate = &endDate
+	return r
+}
+
+// Filter by ISO 4217 currency code; ALL includes every currency
+func (r ApiListDailyRevenueRecordsRequest) Currency(currency string) ApiListDailyRevenueRecordsRequest {
+	r.currency = &currency
 	return r
 }
 
@@ -284,14 +284,14 @@ func (a *ReportAPIService) ListDailyRevenueRecordsExecute(r ApiListDailyRevenueR
 	if r.entitlementId != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "entitlementId", r.entitlementId, "form", "")
 	}
-	if r.currency != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "currency", r.currency, "form", "")
-	}
 	if r.startDate != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "startDate", r.startDate, "form", "")
 	}
 	if r.endDate != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "endDate", r.endDate, "form", "")
+	}
+	if r.currency != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "currency", r.currency, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}

@@ -158,7 +158,7 @@ Name | Type | Description  | Notes
 
 ## ListNotificationEvents
 
-> ListNotificationEventsResponse ListNotificationEvents(ctx, orgId).StartDate(startDate).EndDate(endDate).Limit(limit).Offset(offset).Priorities(priorities).EntityType(entityType).Action(action).Message(message).Execute()
+> ListNotificationEventsResponse ListNotificationEvents(ctx, orgId).StartDate(startDate).EndDate(endDate).Limit(limit).Offset(offset).Priorities(priorities).Message(message).EntityType(entityType).Action(action).Execute()
 
 list notification events
 
@@ -183,13 +183,13 @@ func main() {
 	limit := int32(56) // int32 | List pagination size, default 1000, max value is 1000 (optional)
 	offset := int32(56) // int32 | List pagination offset, default 0 (optional)
 	priorities := "priorities_example" // string | Filter by priorities, separated by comma. Valid values are: LOW, MEDIUM, HIGH, CRITICAL. Omitted or empty means HIGH and CRITICAL only, so LOW events are returned only when LOW is listed explicitly. (optional)
+	message := "message_example" // string | Filter by event message containing the specified string, case-insensitive. (optional)
 	entityType := "entityType_example" // string | Filter by entity type, case-insensitive, such as OFFER, ENTITLEMENT, PRODUCT or INTEGRATION. Applies to the total count as well as the page. Omitted or empty means every entity type. (optional)
 	action := "action_example" // string | Filter by event action, case-insensitive, such as ACCEPT, CREATE or NEW_CLIENT_SIGNUP. Applies to the total count as well as the page. Omitted or empty means every action. (optional)
-	message := "message_example" // string | Filter by event message containing the specified string, case-insensitive. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.NotificationAPI.ListNotificationEvents(context.Background(), orgId).StartDate(startDate).EndDate(endDate).Limit(limit).Offset(offset).Priorities(priorities).EntityType(entityType).Action(action).Message(message).Execute()
+	resp, r, err := apiClient.NotificationAPI.ListNotificationEvents(context.Background(), orgId).StartDate(startDate).EndDate(endDate).Limit(limit).Offset(offset).Priorities(priorities).Message(message).EntityType(entityType).Action(action).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `NotificationAPI.ListNotificationEvents``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -220,9 +220,9 @@ Name | Type | Description  | Notes
  **limit** | **int32** | List pagination size, default 1000, max value is 1000 | 
  **offset** | **int32** | List pagination offset, default 0 | 
  **priorities** | **string** | Filter by priorities, separated by comma. Valid values are: LOW, MEDIUM, HIGH, CRITICAL. Omitted or empty means HIGH and CRITICAL only, so LOW events are returned only when LOW is listed explicitly. | 
+ **message** | **string** | Filter by event message containing the specified string, case-insensitive. | 
  **entityType** | **string** | Filter by entity type, case-insensitive, such as OFFER, ENTITLEMENT, PRODUCT or INTEGRATION. Applies to the total count as well as the page. Omitted or empty means every entity type. | 
  **action** | **string** | Filter by event action, case-insensitive, such as ACCEPT, CREATE or NEW_CLIENT_SIGNUP. Applies to the total count as well as the page. Omitted or empty means every action. | 
- **message** | **string** | Filter by event message containing the specified string, case-insensitive. | 
 
 ### Return type
 

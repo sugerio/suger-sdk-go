@@ -86,7 +86,7 @@ Name | Type | Description  | Notes
 
 ## ListDailyRevenueRecords
 
-> []RevenueRecord ListDailyRevenueRecords(ctx, orgId).Partner(partner).ProductId(productId).BuyerId(buyerId).EntitlementId(entitlementId).Currency(currency).StartDate(startDate).EndDate(endDate).Execute()
+> []RevenueRecord ListDailyRevenueRecords(ctx, orgId).Partner(partner).ProductId(productId).BuyerId(buyerId).EntitlementId(entitlementId).StartDate(startDate).EndDate(endDate).Currency(currency).Execute()
 
 list daily revenue records
 
@@ -110,13 +110,13 @@ func main() {
 	productId := "productId_example" // string | Filter daily revenue records by the given product ID (optional)
 	buyerId := "buyerId_example" // string | Filter daily revenue records by the given buyer ID (optional)
 	entitlementId := "entitlementId_example" // string | Filter daily revenue records by the given entitlement ID (optional)
-	currency := "currency_example" // string | Filter by ISO 4217 currency code; ALL includes every currency (optional)
 	startDate := "startDate_example" // string | start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate (optional)
 	endDate := "endDate_example" // string | end date (UTC) in YYYY-MM-DD format, default is today (optional)
+	currency := "currency_example" // string | Filter by ISO 4217 currency code; ALL includes every currency (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ReportAPI.ListDailyRevenueRecords(context.Background(), orgId).Partner(partner).ProductId(productId).BuyerId(buyerId).EntitlementId(entitlementId).Currency(currency).StartDate(startDate).EndDate(endDate).Execute()
+	resp, r, err := apiClient.ReportAPI.ListDailyRevenueRecords(context.Background(), orgId).Partner(partner).ProductId(productId).BuyerId(buyerId).EntitlementId(entitlementId).StartDate(startDate).EndDate(endDate).Currency(currency).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ReportAPI.ListDailyRevenueRecords``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -146,9 +146,9 @@ Name | Type | Description  | Notes
  **productId** | **string** | Filter daily revenue records by the given product ID | 
  **buyerId** | **string** | Filter daily revenue records by the given buyer ID | 
  **entitlementId** | **string** | Filter daily revenue records by the given entitlement ID | 
- **currency** | **string** | Filter by ISO 4217 currency code; ALL includes every currency | 
  **startDate** | **string** | start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate | 
  **endDate** | **string** | end date (UTC) in YYYY-MM-DD format, default is today | 
+ **currency** | **string** | Filter by ISO 4217 currency code; ALL includes every currency | 
 
 ### Return type
 

@@ -767,7 +767,7 @@ Name | Type | Description  | Notes
 
 ## ListOffers
 
-> []WorkloadOffer ListOffers(ctx, orgId).Status(status).Partner(partner).OfferType(offerType).ProductId(productId).BuyerId(buyerId).HubspotDealId(hubspotDealId).SalesforceOpportunityId(salesforceOpportunityId).Dynamics365OpportunityId(dynamics365OpportunityId).ContactId(contactId).ChannelType(channelType).PricingType(pricingType).ProductType(productType).Limit(limit).Offset(offset).Execute()
+> []WorkloadOffer ListOffers(ctx, orgId).Status(status).Partner(partner).OfferType(offerType).ProductId(productId).BuyerId(buyerId).HubspotDealId(hubspotDealId).SalesforceOpportunityId(salesforceOpportunityId).ContactId(contactId).Limit(limit).Offset(offset).Dynamics365OpportunityId(dynamics365OpportunityId).ChannelType(channelType).PricingType(pricingType).ProductType(productType).Execute()
 
 list offers
 
@@ -794,17 +794,17 @@ func main() {
 	buyerId := "buyerId_example" // string | filter by buyerId (optional)
 	hubspotDealId := "hubspotDealId_example" // string | filter by hubspot Deal ID (optional)
 	salesforceOpportunityId := "salesforceOpportunityId_example" // string | filter by salesforce Opportunity ID (optional)
-	dynamics365OpportunityId := "dynamics365OpportunityId_example" // string | filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces) (optional)
 	contactId := "contactId_example" // string | filter by contactId (optional)
+	limit := int32(56) // int32 | List pagination size, default 1000, max value is 1000 (optional)
+	offset := int32(56) // int32 | List pagination offset, default 0 (optional)
+	dynamics365OpportunityId := "dynamics365OpportunityId_example" // string | filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces) (optional)
 	channelType := "channelType_example" // string | filter by channelType (DIRECT, RESALE) (optional)
 	pricingType := "pricingType_example" // string | filter by pricingType (CONTRACT, CUD, FIXED_FEE, etc.) (optional)
 	productType := "productType_example" // string | filter by productType (AMI, SAAS, CONTAINER, etc.) (optional)
-	limit := int32(56) // int32 | List pagination size, default 1000, max value is 1000 (optional)
-	offset := int32(56) // int32 | List pagination offset, default 0 (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.OfferAPI.ListOffers(context.Background(), orgId).Status(status).Partner(partner).OfferType(offerType).ProductId(productId).BuyerId(buyerId).HubspotDealId(hubspotDealId).SalesforceOpportunityId(salesforceOpportunityId).Dynamics365OpportunityId(dynamics365OpportunityId).ContactId(contactId).ChannelType(channelType).PricingType(pricingType).ProductType(productType).Limit(limit).Offset(offset).Execute()
+	resp, r, err := apiClient.OfferAPI.ListOffers(context.Background(), orgId).Status(status).Partner(partner).OfferType(offerType).ProductId(productId).BuyerId(buyerId).HubspotDealId(hubspotDealId).SalesforceOpportunityId(salesforceOpportunityId).ContactId(contactId).Limit(limit).Offset(offset).Dynamics365OpportunityId(dynamics365OpportunityId).ChannelType(channelType).PricingType(pricingType).ProductType(productType).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `OfferAPI.ListOffers``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -837,13 +837,13 @@ Name | Type | Description  | Notes
  **buyerId** | **string** | filter by buyerId | 
  **hubspotDealId** | **string** | filter by hubspot Deal ID | 
  **salesforceOpportunityId** | **string** | filter by salesforce Opportunity ID | 
- **dynamics365OpportunityId** | **string** | filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces) | 
  **contactId** | **string** | filter by contactId | 
+ **limit** | **int32** | List pagination size, default 1000, max value is 1000 | 
+ **offset** | **int32** | List pagination offset, default 0 | 
+ **dynamics365OpportunityId** | **string** | filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces) | 
  **channelType** | **string** | filter by channelType (DIRECT, RESALE) | 
  **pricingType** | **string** | filter by pricingType (CONTRACT, CUD, FIXED_FEE, etc.) | 
  **productType** | **string** | filter by productType (AMI, SAAS, CONTAINER, etc.) | 
- **limit** | **int32** | List pagination size, default 1000, max value is 1000 | 
- **offset** | **int32** | List pagination offset, default 0 | 
 
 ### Return type
 
@@ -865,7 +865,7 @@ Name | Type | Description  | Notes
 
 ## QueryOffers
 
-> CrudListBaseResponseOrmWorkloadOffer QueryOffers(ctx, orgId).PageSize(pageSize).PageNumber(pageNumber).Fields(fields).Q(q).S(s).Search(search).Execute()
+> CrudListBaseResponseOrmWorkloadOffer QueryOffers(ctx, orgId).PageSize(pageSize).PageNumber(pageNumber).Q(q).S(s).Fields(fields).Search(search).Execute()
 
 query offers
 
@@ -887,14 +887,14 @@ func main() {
 	orgId := "orgId_example" // string | Organization ID
 	pageSize := int32(56) // int32 | Number of items per page (default 10, max 1000) (optional)
 	pageNumber := int32(56) // int32 | Page number (default 1) (optional)
-	fields := "fields_example" // string | Comma-separated fields to return (e.g., 'id,name,status'). Dot notation supported for JSONB paths (e.g., 'info.awsResaleAuthorizationId'). (optional)
 	q := "q_example" // string | LISP-style filter expression (e.g., '(= status \\ (optional)
 	s := "s_example" // string | Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,name:asc' or '-creation_time,name') (optional)
+	fields := "fields_example" // string | Comma-separated fields to return (e.g., 'id,name,status'). Dot notation supported for JSONB paths (e.g., 'info.awsResaleAuthorizationId'). (optional)
 	search := "search_example" // string | Free-text substring search (case-insensitive, max 256 chars) over name, buyer name, product name, external_id, product_id, buyer_id, partner, service, offer_type, status, sub_status, currency, commit amount, expiry date, CRM opportunity/deal IDs, billing accounts, and AWS/Azure/GCP account IDs. Comma-separated terms are AND-combined (max 8 terms; more returns 400). Combines with q filters and s sort. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.OfferAPI.QueryOffers(context.Background(), orgId).PageSize(pageSize).PageNumber(pageNumber).Fields(fields).Q(q).S(s).Search(search).Execute()
+	resp, r, err := apiClient.OfferAPI.QueryOffers(context.Background(), orgId).PageSize(pageSize).PageNumber(pageNumber).Q(q).S(s).Fields(fields).Search(search).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `OfferAPI.QueryOffers``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -922,9 +922,9 @@ Name | Type | Description  | Notes
 
  **pageSize** | **int32** | Number of items per page (default 10, max 1000) | 
  **pageNumber** | **int32** | Page number (default 1) | 
- **fields** | **string** | Comma-separated fields to return (e.g., &#39;id,name,status&#39;). Dot notation supported for JSONB paths (e.g., &#39;info.awsResaleAuthorizationId&#39;). | 
  **q** | **string** | LISP-style filter expression (e.g., &#39;(&#x3D; status \\ | 
  **s** | **string** | Sort fields: &#39;field:asc,field2:desc&#39; or &#39;-field,field2&#39; format (e.g., &#39;creation_time:desc,name:asc&#39; or &#39;-creation_time,name&#39;) | 
+ **fields** | **string** | Comma-separated fields to return (e.g., &#39;id,name,status&#39;). Dot notation supported for JSONB paths (e.g., &#39;info.awsResaleAuthorizationId&#39;). | 
  **search** | **string** | Free-text substring search (case-insensitive, max 256 chars) over name, buyer name, product name, external_id, product_id, buyer_id, partner, service, offer_type, status, sub_status, currency, commit amount, expiry date, CRM opportunity/deal IDs, billing accounts, and AWS/Azure/GCP account IDs. Comma-separated terms are AND-combined (max 8 terms; more returns 400). Combines with q filters and s sort. | 
 
 ### Return type

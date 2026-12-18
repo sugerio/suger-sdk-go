@@ -1312,7 +1312,7 @@ Name | Type | Description  | Notes
 
 ## ListEntitlements
 
-> []WorkloadEntitlement ListEntitlements(ctx, orgId).Partner(partner).ProductId(productId).OfferId(offerId).BuyerId(buyerId).ExternalId(externalId).AwsAccountId(awsAccountId).HubspotDealId(hubspotDealId).SalesforceOpportunityId(salesforceOpportunityId).Dynamics365OpportunityId(dynamics365OpportunityId).Limit(limit).Offset(offset).Execute()
+> []WorkloadEntitlement ListEntitlements(ctx, orgId).Partner(partner).ProductId(productId).OfferId(offerId).BuyerId(buyerId).ExternalId(externalId).AwsAccountId(awsAccountId).HubspotDealId(hubspotDealId).SalesforceOpportunityId(salesforceOpportunityId).Limit(limit).Offset(offset).Dynamics365OpportunityId(dynamics365OpportunityId).Execute()
 
 list entitlements
 
@@ -1340,13 +1340,13 @@ func main() {
 	awsAccountId := "awsAccountId_example" // string | filter by awsAccountId of the entitlement buyer (optional)
 	hubspotDealId := "hubspotDealId_example" // string | filter by hubspotDealId (optional)
 	salesforceOpportunityId := "salesforceOpportunityId_example" // string | filter by salesforceOpportunityId (optional)
-	dynamics365OpportunityId := "dynamics365OpportunityId_example" // string | filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces) (optional)
 	limit := int32(56) // int32 | List pagination size, default 1000, max value is 1000 (optional)
 	offset := int32(56) // int32 | List pagination offset, default 0 (optional)
+	dynamics365OpportunityId := "dynamics365OpportunityId_example" // string | filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces) (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.EntitlementAPI.ListEntitlements(context.Background(), orgId).Partner(partner).ProductId(productId).OfferId(offerId).BuyerId(buyerId).ExternalId(externalId).AwsAccountId(awsAccountId).HubspotDealId(hubspotDealId).SalesforceOpportunityId(salesforceOpportunityId).Dynamics365OpportunityId(dynamics365OpportunityId).Limit(limit).Offset(offset).Execute()
+	resp, r, err := apiClient.EntitlementAPI.ListEntitlements(context.Background(), orgId).Partner(partner).ProductId(productId).OfferId(offerId).BuyerId(buyerId).ExternalId(externalId).AwsAccountId(awsAccountId).HubspotDealId(hubspotDealId).SalesforceOpportunityId(salesforceOpportunityId).Limit(limit).Offset(offset).Dynamics365OpportunityId(dynamics365OpportunityId).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `EntitlementAPI.ListEntitlements``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1380,9 +1380,9 @@ Name | Type | Description  | Notes
  **awsAccountId** | **string** | filter by awsAccountId of the entitlement buyer | 
  **hubspotDealId** | **string** | filter by hubspotDealId | 
  **salesforceOpportunityId** | **string** | filter by salesforceOpportunityId | 
- **dynamics365OpportunityId** | **string** | filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces) | 
  **limit** | **int32** | List pagination size, default 1000, max value is 1000 | 
  **offset** | **int32** | List pagination offset, default 0 | 
+ **dynamics365OpportunityId** | **string** | filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces) | 
 
 ### Return type
 

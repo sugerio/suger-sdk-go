@@ -952,10 +952,10 @@ type ApiQueryContactsRequest struct {
 	orgId string
 	pageSize *int32
 	pageNumber *int32
-	qs *string
 	q *string
-	ss *string
 	s *string
+	qs *string
+	ss *string
 }
 
 // Number of items per page (default 10, max 1000)
@@ -970,27 +970,27 @@ func (r ApiQueryContactsRequest) PageNumber(pageNumber int32) ApiQueryContactsRe
 	return r
 }
 
-// Query style: &#39;json&#39; or &#39;lisp&#39; (default &#39;lisp&#39;)
-func (r ApiQueryContactsRequest) Qs(qs string) ApiQueryContactsRequest {
-	r.qs = &qs
-	return r
-}
-
 // Filter expression in the format specified by qs param. Numeric comparisons (&gt;, &gt;&#x3D;, &lt;, &lt;&#x3D;, between) on a numeric field are compared as numbers whether the value is sent as a JSON number or as a string.
 func (r ApiQueryContactsRequest) Q(q string) ApiQueryContactsRequest {
 	r.q = &q
 	return r
 }
 
-// Sort style: &#39;json&#39; or &#39;simple&#39; (default &#39;simple&#39;). Use &#39;json&#39; to set type&#x3D;numeric and nullsLast, which the &#39;simple&#39; style cannot express.
-func (r ApiQueryContactsRequest) Ss(ss string) ApiQueryContactsRequest {
-	r.ss = &ss
-	return r
-}
-
 // Sort expression in the format specified by ss param. With ss&#x3D;json this is a list of objects carrying field, direction (ASC or DESC), type (numeric, timestamp or text) and nullsLast; see this operation&#39;s description for a worked example.
 func (r ApiQueryContactsRequest) S(s string) ApiQueryContactsRequest {
 	r.s = &s
+	return r
+}
+
+// Query style: &#39;json&#39; or &#39;lisp&#39; (default &#39;lisp&#39;)
+func (r ApiQueryContactsRequest) Qs(qs string) ApiQueryContactsRequest {
+	r.qs = &qs
+	return r
+}
+
+// Sort style: &#39;json&#39; or &#39;simple&#39; (default &#39;simple&#39;). Use &#39;json&#39; to set type&#x3D;numeric and nullsLast, which the &#39;simple&#39; style cannot express.
+func (r ApiQueryContactsRequest) Ss(ss string) ApiQueryContactsRequest {
+	r.ss = &ss
 	return r
 }
 
@@ -1043,17 +1043,17 @@ func (a *ContactAPIService) QueryContactsExecute(r ApiQueryContactsRequest) (*Cr
 	if r.pageNumber != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page_number", r.pageNumber, "form", "")
 	}
-	if r.qs != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "qs", r.qs, "form", "")
-	}
 	if r.q != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "q", r.q, "form", "")
 	}
-	if r.ss != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "ss", r.ss, "form", "")
-	}
 	if r.s != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "s", r.s, "form", "")
+	}
+	if r.qs != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "qs", r.qs, "form", "")
+	}
+	if r.ss != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "ss", r.ss, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}

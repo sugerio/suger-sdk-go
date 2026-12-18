@@ -2613,9 +2613,9 @@ type ApiListEntitlementsRequest struct {
 	awsAccountId *string
 	hubspotDealId *string
 	salesforceOpportunityId *string
-	dynamics365OpportunityId *string
 	limit *int32
 	offset *int32
+	dynamics365OpportunityId *string
 }
 
 // filter by partner
@@ -2666,12 +2666,6 @@ func (r ApiListEntitlementsRequest) SalesforceOpportunityId(salesforceOpportunit
 	return r
 }
 
-// filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
-func (r ApiListEntitlementsRequest) Dynamics365OpportunityId(dynamics365OpportunityId string) ApiListEntitlementsRequest {
-	r.dynamics365OpportunityId = &dynamics365OpportunityId
-	return r
-}
-
 // List pagination size, default 1000, max value is 1000
 func (r ApiListEntitlementsRequest) Limit(limit int32) ApiListEntitlementsRequest {
 	r.limit = &limit
@@ -2681,6 +2675,12 @@ func (r ApiListEntitlementsRequest) Limit(limit int32) ApiListEntitlementsReques
 // List pagination offset, default 0
 func (r ApiListEntitlementsRequest) Offset(offset int32) ApiListEntitlementsRequest {
 	r.offset = &offset
+	return r
+}
+
+// filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
+func (r ApiListEntitlementsRequest) Dynamics365OpportunityId(dynamics365OpportunityId string) ApiListEntitlementsRequest {
+	r.dynamics365OpportunityId = &dynamics365OpportunityId
 	return r
 }
 
@@ -2751,14 +2751,14 @@ func (a *EntitlementAPIService) ListEntitlementsExecute(r ApiListEntitlementsReq
 	if r.salesforceOpportunityId != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "salesforceOpportunityId", r.salesforceOpportunityId, "form", "")
 	}
-	if r.dynamics365OpportunityId != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "dynamics365OpportunityId", r.dynamics365OpportunityId, "form", "")
-	}
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	}
 	if r.offset != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "offset", r.offset, "form", "")
+	}
+	if r.dynamics365OpportunityId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "dynamics365OpportunityId", r.dynamics365OpportunityId, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}

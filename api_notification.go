@@ -313,9 +313,9 @@ type ApiListNotificationEventsRequest struct {
 	limit *int32
 	offset *int32
 	priorities *string
+	message *string
 	entityType *string
 	action *string
-	message *string
 }
 
 // start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate
@@ -348,6 +348,12 @@ func (r ApiListNotificationEventsRequest) Priorities(priorities string) ApiListN
 	return r
 }
 
+// Filter by event message containing the specified string, case-insensitive.
+func (r ApiListNotificationEventsRequest) Message(message string) ApiListNotificationEventsRequest {
+	r.message = &message
+	return r
+}
+
 // Filter by entity type, case-insensitive, such as OFFER, ENTITLEMENT, PRODUCT or INTEGRATION. Applies to the total count as well as the page. Omitted or empty means every entity type.
 func (r ApiListNotificationEventsRequest) EntityType(entityType string) ApiListNotificationEventsRequest {
 	r.entityType = &entityType
@@ -357,12 +363,6 @@ func (r ApiListNotificationEventsRequest) EntityType(entityType string) ApiListN
 // Filter by event action, case-insensitive, such as ACCEPT, CREATE or NEW_CLIENT_SIGNUP. Applies to the total count as well as the page. Omitted or empty means every action.
 func (r ApiListNotificationEventsRequest) Action(action string) ApiListNotificationEventsRequest {
 	r.action = &action
-	return r
-}
-
-// Filter by event message containing the specified string, case-insensitive.
-func (r ApiListNotificationEventsRequest) Message(message string) ApiListNotificationEventsRequest {
-	r.message = &message
 	return r
 }
 
@@ -424,14 +424,14 @@ func (a *NotificationAPIService) ListNotificationEventsExecute(r ApiListNotifica
 	if r.priorities != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "priorities", r.priorities, "form", "")
 	}
+	if r.message != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "message", r.message, "form", "")
+	}
 	if r.entityType != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "entityType", r.entityType, "form", "")
 	}
 	if r.action != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "action", r.action, "form", "")
-	}
-	if r.message != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "message", r.message, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
