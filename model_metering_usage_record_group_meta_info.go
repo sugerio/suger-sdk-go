@@ -49,6 +49,10 @@ type MeteringUsageRecordGroupMetaInfo struct {
 	LagoSubscriptionID *string `json:"lagoSubscriptionID,omitempty"`
 	// The lago usage start time of the customer usage.
 	LagoUsageStartTime *time.Time `json:"lagoUsageStartTime,omitempty"`
+	// The Metronome contracts whose usage this quantity record holds; several can go to one entitlement in one hour.
+	MetronomeContractIDs []string `json:"metronomeContractIDs,omitempty"`
+	// The Metronome customer plan whose usage this quantity record holds.
+	MetronomeCustomerPlanID *string `json:"metronomeCustomerPlanID,omitempty"`
 	// The metronome daily cost amount (in dollars) of the customer.
 	MetronomeDailyCostAmount *float32 `json:"metronomeDailyCostAmount,omitempty"`
 	// Whether the metronome invoice has been credited back.
@@ -69,9 +73,9 @@ type MeteringUsageRecordGroupMetaInfo struct {
 	OrbInvoiceID *string `json:"orbInvoiceID,omitempty"`
 	// The Orb subscriptions whose usage this record holds. Set on records with source ORB.
 	OrbSubscriptionIDs []string `json:"orbSubscriptionIDs,omitempty"`
-	// The original records reported by the customer before convertion. If no dimension mapping is applied, this field is the same as the records field.
+	// The original records reported by the customer before conversion. If no dimension mapping is applied, this field is the same as the records field.
 	OriginRecords *map[string]float32 `json:"originRecords,omitempty"`
-	// The marketplace error from the hourly report that last failed for this group. Set when the group becomes REPORT_FAILED and cleared on the next status change.
+	// The marketplace error from the hourly report that last failed for this group, or the reason Snowflake rejected its charge. Set when the group becomes REPORT_FAILED or REJECTED and cleared on the next status change.
 	ReportErrorMessage *string `json:"reportErrorMessage,omitempty"`
 	// The source of the usage record group. Can be from Suger API or other third party services, such as Metronome.
 	Source *UsageRecordGroupSource `json:"source,omitempty"`
@@ -83,7 +87,7 @@ type MeteringUsageRecordGroupMetaInfo struct {
 	StripeSubscriptionItemID *string `json:"stripeSubscriptionItemID,omitempty"`
 	StripeUsageRecordSummaryID *string `json:"stripeUsageRecordSummaryID,omitempty"`
 	StripeUsageRecordSummaryTotalUsage *int32 `json:"stripeUsageRecordSummaryTotalUsage,omitempty"`
-	// The timestamp (UTC)) of when the usage records were generated. Optional, if not provided, the current report timestamp will be used.
+	// The timestamp (UTC) of when the usage records were generated. Optional, if not provided, the current report timestamp will be used.
 	Timestamp *time.Time `json:"timestamp,omitempty"`
 	// usage allocation information, dimension key -> UsageAllocation array. Only supported for AWS marketplace usage metering at this moment.
 	UsageAllocations *map[string][]UsageAllocation `json:"usageAllocations,omitempty"`
@@ -552,6 +556,70 @@ func (o *MeteringUsageRecordGroupMetaInfo) HasLagoUsageStartTime() bool {
 // SetLagoUsageStartTime gets a reference to the given time.Time and assigns it to the LagoUsageStartTime field.
 func (o *MeteringUsageRecordGroupMetaInfo) SetLagoUsageStartTime(v time.Time) {
 	o.LagoUsageStartTime = &v
+}
+
+// GetMetronomeContractIDs returns the MetronomeContractIDs field value if set, zero value otherwise.
+func (o *MeteringUsageRecordGroupMetaInfo) GetMetronomeContractIDs() []string {
+	if o == nil || IsNil(o.MetronomeContractIDs) {
+		var ret []string
+		return ret
+	}
+	return o.MetronomeContractIDs
+}
+
+// GetMetronomeContractIDsOk returns a tuple with the MetronomeContractIDs field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *MeteringUsageRecordGroupMetaInfo) GetMetronomeContractIDsOk() ([]string, bool) {
+	if o == nil || IsNil(o.MetronomeContractIDs) {
+		return nil, false
+	}
+	return o.MetronomeContractIDs, true
+}
+
+// HasMetronomeContractIDs returns a boolean if a field has been set.
+func (o *MeteringUsageRecordGroupMetaInfo) HasMetronomeContractIDs() bool {
+	if o != nil && !IsNil(o.MetronomeContractIDs) {
+		return true
+	}
+
+	return false
+}
+
+// SetMetronomeContractIDs gets a reference to the given []string and assigns it to the MetronomeContractIDs field.
+func (o *MeteringUsageRecordGroupMetaInfo) SetMetronomeContractIDs(v []string) {
+	o.MetronomeContractIDs = v
+}
+
+// GetMetronomeCustomerPlanID returns the MetronomeCustomerPlanID field value if set, zero value otherwise.
+func (o *MeteringUsageRecordGroupMetaInfo) GetMetronomeCustomerPlanID() string {
+	if o == nil || IsNil(o.MetronomeCustomerPlanID) {
+		var ret string
+		return ret
+	}
+	return *o.MetronomeCustomerPlanID
+}
+
+// GetMetronomeCustomerPlanIDOk returns a tuple with the MetronomeCustomerPlanID field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *MeteringUsageRecordGroupMetaInfo) GetMetronomeCustomerPlanIDOk() (*string, bool) {
+	if o == nil || IsNil(o.MetronomeCustomerPlanID) {
+		return nil, false
+	}
+	return o.MetronomeCustomerPlanID, true
+}
+
+// HasMetronomeCustomerPlanID returns a boolean if a field has been set.
+func (o *MeteringUsageRecordGroupMetaInfo) HasMetronomeCustomerPlanID() bool {
+	if o != nil && !IsNil(o.MetronomeCustomerPlanID) {
+		return true
+	}
+
+	return false
+}
+
+// SetMetronomeCustomerPlanID gets a reference to the given string and assigns it to the MetronomeCustomerPlanID field.
+func (o *MeteringUsageRecordGroupMetaInfo) SetMetronomeCustomerPlanID(v string) {
+	o.MetronomeCustomerPlanID = &v
 }
 
 // GetMetronomeDailyCostAmount returns the MetronomeDailyCostAmount field value if set, zero value otherwise.
@@ -1277,6 +1345,12 @@ func (o MeteringUsageRecordGroupMetaInfo) ToMap() (map[string]interface{}, error
 	}
 	if !IsNil(o.LagoUsageStartTime) {
 		toSerialize["lagoUsageStartTime"] = o.LagoUsageStartTime
+	}
+	if !IsNil(o.MetronomeContractIDs) {
+		toSerialize["metronomeContractIDs"] = o.MetronomeContractIDs
+	}
+	if !IsNil(o.MetronomeCustomerPlanID) {
+		toSerialize["metronomeCustomerPlanID"] = o.MetronomeCustomerPlanID
 	}
 	if !IsNil(o.MetronomeDailyCostAmount) {
 		toSerialize["metronomeDailyCostAmount"] = o.MetronomeDailyCostAmount

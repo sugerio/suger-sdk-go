@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CloudPartnerDefaultValue** | Pointer to **map[string]interface{}** | TODO remove this. | [optional] 
+**CloudPartnerDefaultValue** | Pointer to **map[string]interface{}** | Not read by the server. | [optional] 
 **CloudPartnerField** | Pointer to **string** |  | [optional] 
 **CrmPartnerDefaultValue** | Pointer to **map[string]interface{}** |  | [optional] 
 **CrmPartnerField** | Pointer to **string** |  | [optional] 

@@ -49,6 +49,7 @@ Name | Type | Description | Notes
 **PaymentSchedule** | Pointer to [**PaymentScheduleType**](PaymentScheduleType.md) | The payment schedule for the entitlement. PREPAY means the buyer pays before the service is provided. POSTPAY means the buyer pays after the service is provided. | [optional] 
 **RefundCancellationPolicy** | Pointer to **string** |  | [optional] 
 **SellerNotes** | Pointer to **string** |  | [optional] 
+**SnowflakeListingAccess** | Pointer to [**SnowflakeListingAccess**](SnowflakeListingAccess.md) | Snowflake paid listing access (the consumer&#39;s purchase state of a public offer), set only on entitlements synced from the paid listing access change log. | [optional] 
 **SnowflakeOffer** | Pointer to [**SnowflakeMarketplaceOffer**](SnowflakeMarketplaceOffer.md) | Snowfalke offer info | [optional] 
 **SpaUrl** | Pointer to **string** | The URL with JWT as auth method for the entitlement SPA. It can be shared with the buyer to access the SPA without login. | [optional] 
 **TrialConfig** | Pointer to [**TrialConfig**](TrialConfig.md) | The trial configuration for the offer. It is same as the TrialConfig in DirectOfferInfo. But can be overridden at the entitlement level. | [optional] 
@@ -1207,6 +1208,31 @@ SetSellerNotes sets SellerNotes field to given value.
 `func (o *EntitlementInfo) HasSellerNotes() bool`
 
 HasSellerNotes returns a boolean if a field has been set.
+
+### GetSnowflakeListingAccess
+
+`func (o *EntitlementInfo) GetSnowflakeListingAccess() SnowflakeListingAccess`
+
+GetSnowflakeListingAccess returns the SnowflakeListingAccess field if non-nil, zero value otherwise.
+
+### GetSnowflakeListingAccessOk
+
+`func (o *EntitlementInfo) GetSnowflakeListingAccessOk() (*SnowflakeListingAccess, bool)`
+
+GetSnowflakeListingAccessOk returns a tuple with the SnowflakeListingAccess field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSnowflakeListingAccess
+
+`func (o *EntitlementInfo) SetSnowflakeListingAccess(v SnowflakeListingAccess)`
+
+SetSnowflakeListingAccess sets SnowflakeListingAccess field to given value.
+
+### HasSnowflakeListingAccess
+
+`func (o *EntitlementInfo) HasSnowflakeListingAccess() bool`
+
+HasSnowflakeListingAccess returns a boolean if a field has been set.
 
 ### GetSnowflakeOffer
 

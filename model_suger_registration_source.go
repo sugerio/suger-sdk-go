@@ -25,6 +25,7 @@ const (
 	SugerRegistrationSourceAPI SugerRegistrationSource = "API"
 	SugerRegistrationSourceEmail SugerRegistrationSource = "EMAIL"
 	SugerRegistrationSourceSlack SugerRegistrationSource = "SLACK"
+	SugerRegistrationSourceAutoShare SugerRegistrationSource = "AUTO_SHARE"
 )
 
 // All allowed values of SugerRegistrationSource enum
@@ -33,6 +34,7 @@ var AllowedSugerRegistrationSourceEnumValues = []SugerRegistrationSource{
 	"API",
 	"EMAIL",
 	"SLACK",
+	"AUTO_SHARE",
 }
 
 func (v *SugerRegistrationSource) UnmarshalJSON(src []byte) error {

@@ -21,9 +21,9 @@ var _ MappedNullable = &SupportTicket{}
 
 // SupportTicket struct for SupportTicket
 type SupportTicket struct {
-	// Assignee is the Suger identity.user id assigned by staff (cs-github-issues US4). Additive to the response; empty when unassigned.
+	// Assignee is the ID of the Suger user assigned by staff. Empty when unassigned.
 	Assignee *string `json:"assignee,omitempty"`
-	// AssigneeName is Assignee resolved to a person — \"First Last\", else the email, else the raw id. Read-only, filled by the staff list/detail handlers: the cockpit lists tickets across every org, and an assignee is a SUGER staffer who is frequently not a member of the org whose ticket they hold, so the console cannot resolve the id from any one org's directory.
+	// AssigneeName is assignee resolved to a person — \"First Last\", else the email, else the raw id. Read-only; set only in staff list and detail responses.
 	AssigneeName *string `json:"assigneeName,omitempty"`
 	Attachments []SupportTicketAttachment `json:"attachments,omitempty"`
 	CloseTime *time.Time `json:"closeTime,omitempty"`
@@ -33,16 +33,16 @@ type SupportTicket struct {
 	ContentState *string `json:"contentState,omitempty"`
 	CreationTime *time.Time `json:"creationTime,omitempty"`
 	Creator *string `json:"creator,omitempty"`
-	// CreatorName is Creator resolved to a person — \"First Last\", else the email, else the raw id. Read-only, filled by the staff list/detail handlers so the cockpit shows who opened the ticket rather than an opaque identity.user id.
+	// CreatorName is creator resolved to a person — \"First Last\", else the email, else the raw id. Read-only; set only in staff list and detail responses.
 	CreatorName *string `json:"creatorName,omitempty"`
 	Description *string `json:"description,omitempty"`
 	DueTime *time.Time `json:"dueTime,omitempty"`
-	// GithubIssueNumber is the number of the GitHub issue behind the ticket, which the internal console shows in place of the ticket's UUID. Staff responses only; absent until the issue exists.
+	// GithubIssueNumber is the number of the GitHub issue behind the ticket. Staff responses only; absent until the issue exists.
 	GithubIssueNumber *int32 `json:"githubIssueNumber,omitempty"`
 	Id *string `json:"id,omitempty"`
 	Name *string `json:"name,omitempty"`
 	OrganizationId *string `json:"organizationId,omitempty"`
-	// OrganizationName is OrganizationID resolved to the customer's name, for the same reason: the cross-org cockpit would otherwise render an opaque id per row.
+	// OrganizationName is organizationId resolved to the organization's name.
 	OrganizationName *string `json:"organizationName,omitempty"`
 	Priority *SupportTicketPriority `json:"priority,omitempty"`
 	ProductManagerId NullableString `json:"productManagerId,omitempty"`
@@ -50,10 +50,10 @@ type SupportTicket struct {
 	SprintNumber NullableInt32 `json:"sprintNumber,omitempty"`
 	Status *SupportTicketStatus `json:"status,omitempty"`
 	SyncState *string `json:"syncState,omitempty"`
-	// Tags are the ticket's lowercase labels ([a-z0-9-]), mirrored from/to the GitHub issue's labels and cached on the index for filtering. Nil/empty when the ticket has no tags.
+	// Tags are the ticket's lowercase labels ([a-z0-9-]), mirrored from/to the GitHub issue's labels. Nil/empty when the ticket has no tags.
 	Tags []string `json:"tags,omitempty"`
 	TaskType *SupportTicketTaskType `json:"taskType,omitempty"`
-	// WatcherNames is Watchers resolved to people, positionally aligned with Watchers — each entry is \"First Last\", else the email, else the raw id when it resolves to nobody. Read-only, filled by the same staff list/detail name batch as AssigneeName so the cockpit's Watcher column renders people rather than opaque user ids. Nil/empty when the ticket has no watchers.
+	// WatcherNames is watchers resolved to people, positionally aligned with watchers — each entry is \"First Last\", else the email, else the raw id when it resolves to nobody. Read-only; set only in staff list and detail responses. Nil/empty when the ticket has no watchers.
 	WatcherNames []string `json:"watcherNames,omitempty"`
 	Watchers []string `json:"watchers,omitempty"`
 }

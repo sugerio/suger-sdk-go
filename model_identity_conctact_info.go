@@ -24,6 +24,8 @@ type IdentityConctactInfo struct {
 	CompanyName *string `json:"companyName,omitempty"`
 	// CosellPartnerMetrics holds computed metrics for partner contacts (AWS PDMs, Azure PMs, GCP contacts). Only populated for contacts with tags containing \"partner\".
 	CosellPartnerMetrics *CosellPartnerContactMetrics `json:"cosellPartnerMetrics,omitempty"`
+	// Country is the contact's direct country. AWS checkout supplies an ISO alpha-3 code.
+	Country *string `json:"country,omitempty"`
 	// Enriched contact information from enrichment service
 	EnrichedContactInfo *CompanyContact `json:"enrichedContactInfo,omitempty"`
 	LastModifiedBy *string `json:"lastModifiedBy,omitempty"`
@@ -148,6 +150,38 @@ func (o *IdentityConctactInfo) HasCosellPartnerMetrics() bool {
 // SetCosellPartnerMetrics gets a reference to the given CosellPartnerContactMetrics and assigns it to the CosellPartnerMetrics field.
 func (o *IdentityConctactInfo) SetCosellPartnerMetrics(v CosellPartnerContactMetrics) {
 	o.CosellPartnerMetrics = &v
+}
+
+// GetCountry returns the Country field value if set, zero value otherwise.
+func (o *IdentityConctactInfo) GetCountry() string {
+	if o == nil || IsNil(o.Country) {
+		var ret string
+		return ret
+	}
+	return *o.Country
+}
+
+// GetCountryOk returns a tuple with the Country field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *IdentityConctactInfo) GetCountryOk() (*string, bool) {
+	if o == nil || IsNil(o.Country) {
+		return nil, false
+	}
+	return o.Country, true
+}
+
+// HasCountry returns a boolean if a field has been set.
+func (o *IdentityConctactInfo) HasCountry() bool {
+	if o != nil && !IsNil(o.Country) {
+		return true
+	}
+
+	return false
+}
+
+// SetCountry gets a reference to the given string and assigns it to the Country field.
+func (o *IdentityConctactInfo) SetCountry(v string) {
+	o.Country = &v
 }
 
 // GetEnrichedContactInfo returns the EnrichedContactInfo field value if set, zero value otherwise.
@@ -424,6 +458,9 @@ func (o IdentityConctactInfo) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.CosellPartnerMetrics) {
 		toSerialize["cosellPartnerMetrics"] = o.CosellPartnerMetrics
+	}
+	if !IsNil(o.Country) {
+		toSerialize["country"] = o.Country
 	}
 	if !IsNil(o.EnrichedContactInfo) {
 		toSerialize["enrichedContactInfo"] = o.EnrichedContactInfo

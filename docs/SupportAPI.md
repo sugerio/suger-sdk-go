@@ -335,7 +335,7 @@ import (
 func main() {
 	orgId := "orgId_example" // string | Organization ID
 	ticketId := "ticketId_example" // string | Ticket ID
-	body := *openapiclient.NewSupportTicketComment() // SupportTicketComment | Ticket create request
+	body := *openapiclient.NewSupportTicketComment() // SupportTicketComment | Comment to add
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -367,7 +367,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **body** | [**SupportTicketComment**](SupportTicketComment.md) | Ticket create request | 
+ **body** | [**SupportTicketComment**](SupportTicketComment.md) | Comment to add | 
 
 ### Return type
 
@@ -784,7 +784,7 @@ import (
 func main() {
 	orgId := "orgId_example" // string | Organization ID
 	ticketId := "ticketId_example" // string | Ticket ID
-	body := *openapiclient.NewUpdateSupportTicketRequest(openapiclient.SupportTicketPriority("LOW"), []string{"Watchers_example"}) // UpdateSupportTicketRequest | Ticket create request
+	body := *openapiclient.NewUpdateSupportTicketRequest(openapiclient.SupportTicketPriority("LOW"), []string{"Watchers_example"}) // UpdateSupportTicketRequest | Ticket update request
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -816,7 +816,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **body** | [**UpdateSupportTicketRequest**](UpdateSupportTicketRequest.md) | Ticket create request | 
+ **body** | [**UpdateSupportTicketRequest**](UpdateSupportTicketRequest.md) | Ticket update request | 
 
 ### Return type
 

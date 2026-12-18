@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **AwsProfessionalServicesProduct** | Pointer to [**AwsProduct**](AwsProduct.md) |  | [optional] 
 **AwsPurchaseConstraints** | Pointer to [**AwsMarketplacePurchaseConstraints**](AwsMarketplacePurchaseConstraints.md) |  | [optional] 
 **AwsSaasProduct** | Pointer to [**AwsProduct**](AwsProduct.md) |  | [optional] 
+**AwsServiceIntegratedProduct** | Pointer to [**AwsProduct**](AwsProduct.md) | AwsServiceIntegratedProduct holds a listing of the AWS Marketplace Product@1.0 entity (\&quot;products integrated with AWS services\&quot;: ECR Public, RTB Fabric, SSE Connect, DaaS). Only ECR Public listings get ProductType_SERVICE_INTEGRATED; the other delivery kinds are stored with ProductType_UNKNOWN. | [optional] 
 **AwsSnsSubscriptions** | Pointer to [**[]AwsSnsSubscription**](AwsSnsSubscription.md) |  | [optional] 
 **AzureProduct** | Pointer to [**AzureProduct**](AzureProduct.md) |  | [optional] 
 **AzureProductResource** | Pointer to [**AzureMarketplaceProductResource**](AzureMarketplaceProductResource.md) |  | [optional] 
@@ -247,6 +248,31 @@ SetAwsSaasProduct sets AwsSaasProduct field to given value.
 `func (o *ProductInfo) HasAwsSaasProduct() bool`
 
 HasAwsSaasProduct returns a boolean if a field has been set.
+
+### GetAwsServiceIntegratedProduct
+
+`func (o *ProductInfo) GetAwsServiceIntegratedProduct() AwsProduct`
+
+GetAwsServiceIntegratedProduct returns the AwsServiceIntegratedProduct field if non-nil, zero value otherwise.
+
+### GetAwsServiceIntegratedProductOk
+
+`func (o *ProductInfo) GetAwsServiceIntegratedProductOk() (*AwsProduct, bool)`
+
+GetAwsServiceIntegratedProductOk returns a tuple with the AwsServiceIntegratedProduct field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAwsServiceIntegratedProduct
+
+`func (o *ProductInfo) SetAwsServiceIntegratedProduct(v AwsProduct)`
+
+SetAwsServiceIntegratedProduct sets AwsServiceIntegratedProduct field to given value.
+
+### HasAwsServiceIntegratedProduct
+
+`func (o *ProductInfo) HasAwsServiceIntegratedProduct() bool`
+
+HasAwsServiceIntegratedProduct returns a boolean if a field has been set.
 
 ### GetAwsSnsSubscriptions
 

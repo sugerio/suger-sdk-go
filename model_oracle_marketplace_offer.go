@@ -21,6 +21,8 @@ var _ MappedNullable = &OracleMarketplaceOffer{}
 
 // OracleMarketplaceOffer struct for OracleMarketplaceOffer
 type OracleMarketplaceOffer struct {
+	// BuyerAdditionalContacts are the buyer's other contacts (buyerInformation.additionalContacts).
+	BuyerAdditionalContacts []OracleContact `json:"buyerAdditionalContacts,omitempty"`
 	// BuyerCompanyName is the buyer's company name (buyerInformation.companyName).
 	BuyerCompanyName *string `json:"buyerCompanyName,omitempty"`
 	// BuyerPrimaryContact is the buyer's primary contact (buyerInformation.primaryContact).
@@ -47,6 +49,8 @@ type OracleMarketplaceOffer struct {
 	ResolvedProductIDs []string `json:"resolvedProductIDs,omitempty"`
 	// ResourceBundles are the offer's resource bundles, preserved verbatim. A multi-listing deal stays one offer record with the full bundle list.
 	ResourceBundles []OracleOfferResourceBundle `json:"resourceBundles,omitempty"`
+	// SellerAdditionalContacts are the seller's other contacts (sellerInformation.additionalContacts).
+	SellerAdditionalContacts []OracleContact `json:"sellerAdditionalContacts,omitempty"`
 	// SellerPrimaryContact is the seller's primary contact (sellerInformation.primaryContact).
 	SellerPrimaryContact *OracleContact `json:"sellerPrimaryContact,omitempty"`
 	// SellerTenancyOCID is the seller's tenancy OCID (Offer.sellerCompartmentId).
@@ -80,6 +84,38 @@ func NewOracleMarketplaceOffer() *OracleMarketplaceOffer {
 func NewOracleMarketplaceOfferWithDefaults() *OracleMarketplaceOffer {
 	this := OracleMarketplaceOffer{}
 	return &this
+}
+
+// GetBuyerAdditionalContacts returns the BuyerAdditionalContacts field value if set, zero value otherwise.
+func (o *OracleMarketplaceOffer) GetBuyerAdditionalContacts() []OracleContact {
+	if o == nil || IsNil(o.BuyerAdditionalContacts) {
+		var ret []OracleContact
+		return ret
+	}
+	return o.BuyerAdditionalContacts
+}
+
+// GetBuyerAdditionalContactsOk returns a tuple with the BuyerAdditionalContacts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OracleMarketplaceOffer) GetBuyerAdditionalContactsOk() ([]OracleContact, bool) {
+	if o == nil || IsNil(o.BuyerAdditionalContacts) {
+		return nil, false
+	}
+	return o.BuyerAdditionalContacts, true
+}
+
+// HasBuyerAdditionalContacts returns a boolean if a field has been set.
+func (o *OracleMarketplaceOffer) HasBuyerAdditionalContacts() bool {
+	if o != nil && !IsNil(o.BuyerAdditionalContacts) {
+		return true
+	}
+
+	return false
+}
+
+// SetBuyerAdditionalContacts gets a reference to the given []OracleContact and assigns it to the BuyerAdditionalContacts field.
+func (o *OracleMarketplaceOffer) SetBuyerAdditionalContacts(v []OracleContact) {
+	o.BuyerAdditionalContacts = v
 }
 
 // GetBuyerCompanyName returns the BuyerCompanyName field value if set, zero value otherwise.
@@ -498,6 +534,38 @@ func (o *OracleMarketplaceOffer) SetResourceBundles(v []OracleOfferResourceBundl
 	o.ResourceBundles = v
 }
 
+// GetSellerAdditionalContacts returns the SellerAdditionalContacts field value if set, zero value otherwise.
+func (o *OracleMarketplaceOffer) GetSellerAdditionalContacts() []OracleContact {
+	if o == nil || IsNil(o.SellerAdditionalContacts) {
+		var ret []OracleContact
+		return ret
+	}
+	return o.SellerAdditionalContacts
+}
+
+// GetSellerAdditionalContactsOk returns a tuple with the SellerAdditionalContacts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OracleMarketplaceOffer) GetSellerAdditionalContactsOk() ([]OracleContact, bool) {
+	if o == nil || IsNil(o.SellerAdditionalContacts) {
+		return nil, false
+	}
+	return o.SellerAdditionalContacts, true
+}
+
+// HasSellerAdditionalContacts returns a boolean if a field has been set.
+func (o *OracleMarketplaceOffer) HasSellerAdditionalContacts() bool {
+	if o != nil && !IsNil(o.SellerAdditionalContacts) {
+		return true
+	}
+
+	return false
+}
+
+// SetSellerAdditionalContacts gets a reference to the given []OracleContact and assigns it to the SellerAdditionalContacts field.
+func (o *OracleMarketplaceOffer) SetSellerAdditionalContacts(v []OracleContact) {
+	o.SellerAdditionalContacts = v
+}
+
 // GetSellerPrimaryContact returns the SellerPrimaryContact field value if set, zero value otherwise.
 func (o *OracleMarketplaceOffer) GetSellerPrimaryContact() OracleContact {
 	if o == nil || IsNil(o.SellerPrimaryContact) {
@@ -764,6 +832,9 @@ func (o OracleMarketplaceOffer) MarshalJSON() ([]byte, error) {
 
 func (o OracleMarketplaceOffer) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.BuyerAdditionalContacts) {
+		toSerialize["buyerAdditionalContacts"] = o.BuyerAdditionalContacts
+	}
 	if !IsNil(o.BuyerCompanyName) {
 		toSerialize["buyerCompanyName"] = o.BuyerCompanyName
 	}
@@ -802,6 +873,9 @@ func (o OracleMarketplaceOffer) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ResourceBundles) {
 		toSerialize["resourceBundles"] = o.ResourceBundles
+	}
+	if !IsNil(o.SellerAdditionalContacts) {
+		toSerialize["sellerAdditionalContacts"] = o.SellerAdditionalContacts
 	}
 	if !IsNil(o.SellerPrimaryContact) {
 		toSerialize["sellerPrimaryContact"] = o.SellerPrimaryContact

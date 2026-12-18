@@ -39,7 +39,7 @@ func (r ApiCloseSupportTicketRequest) Execute() (*SupportTicket, *http.Response,
 /*
 CloseSupportTicket close support ticket
 
-close support ticket
+Close a support ticket, setting its status to DONE. Closing a ticket that is already finished returns 400; an unknown ticket returns 404.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId Organization ID
@@ -194,7 +194,7 @@ func (r ApiCreateOrgSupportAttachmentRequest) Execute() ([]SupportTicketAttachme
 /*
 CreateOrgSupportAttachment create a support attachment before the ticket exists
 
-Stores a file against the organization, with no ticket, for an image pasted while a ticket is still being written. Requires inline=true — there is no ticket to post a timeline comment on — and returns the URL to reference the file by, which belongs in the description the caller is about to submit. GitHub backend only. Only images can be attached: PNG, JPEG, GIF or WebP, judged by the file's bytes, up to 10 MiB each.
+Stores a file against the organization, with no ticket, for an image pasted while a ticket is still being written. Requires inline=true — there is no ticket to post a timeline comment on — and returns the URL to reference the file by, which belongs in the description the caller is about to submit. Only images can be attached: PNG, JPEG, GIF or WebP, judged by the file's bytes, up to 10 MiB each.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId Organization ID
@@ -394,7 +394,7 @@ func (r ApiCreateSupportTicketRequest) Execute() (*SupportTicket, *http.Response
 /*
 CreateSupportTicket create support ticket
 
-create support ticket
+Create a support ticket for the organization. name is the title and description the body. priority must be LOW, NORMAL, HIGH or URGENT; taskType, if set, must be Task (the default), Bug or Feature Request; every watcher must be an existing user ID. Any of these failing returns 400.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId Organization ID
@@ -732,7 +732,7 @@ type ApiCreateSupportTicketCommentRequest struct {
 	body *SupportTicketComment
 }
 
-// Ticket create request
+// Comment to add
 func (r ApiCreateSupportTicketCommentRequest) Body(body SupportTicketComment) ApiCreateSupportTicketCommentRequest {
 	r.body = &body
 	return r
@@ -745,7 +745,7 @@ func (r ApiCreateSupportTicketCommentRequest) Execute() (*SupportTicketComment, 
 /*
 CreateSupportTicketComment create support ticket comment
 
-create support ticket comment
+Add a comment (comment_text) to a support ticket's timeline. Comments cannot be added to a finished ticket (400), only users can comment (API clients receive 405), and an unknown ticket returns 404.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId Organization ID
@@ -900,7 +900,7 @@ func (r ApiDownloadSupportTicketAttachmentRequest) Execute() (*SupportTicketAtta
 /*
 DownloadSupportTicketAttachment download support ticket attachment
 
-Authenticated download of a support-ticket attachment (GitHub-Issues backend). Verifies that the caller's org owns the ticket and that the ticket references this attachment, then redirects to a short-lived signed URL. Pass format=JSON to receive that URL in the response body, which is what a browser requires: it cannot follow this redirect, because the Authorization header makes the request preflighted and a preflighted request that is redirected to another origin fails.
+Authenticated download of a support-ticket attachment. Verifies that the caller's org owns the ticket and that the ticket references this attachment, then redirects to a short-lived signed URL. Pass format=JSON to receive that URL in the response body, which is what a browser requires: it cannot follow this redirect, because the Authorization header makes the request preflighted and a preflighted request that is redirected to another origin fails.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId Organization ID
@@ -1184,7 +1184,7 @@ func (r ApiGetSupportTicketRequest) Execute() (*SupportTicket, *http.Response, e
 /*
 GetSupportTicket get support ticket
 
-get support ticket
+Get a support ticket with its description and comment timeline. Returns 404 when the organization has no such ticket.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId Organization ID
@@ -1339,7 +1339,7 @@ func (r ApiListSupportTicketsRequest) Execute() (*ListSupportTicketsResponse, *h
 /*
 ListSupportTickets list support tickets
 
-list support tickets
+List the organization's support tickets, newest first. Deleted tickets are not listed. totalCount is returned only on the first page (offset 0). An invalid limit or offset returns 400.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId Organization ID
@@ -1484,7 +1484,7 @@ func (r ApiReopenSupportTicketRequest) Execute() (*SupportTicket, *http.Response
 /*
 ReopenSupportTicket reopen support ticket
 
-reopen support ticket
+Reopen a finished support ticket, setting its status to OPEN. Reopening a ticket that is not finished returns 400; an unknown ticket returns 404.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId Organization ID
@@ -1620,7 +1620,7 @@ type ApiUpdateSupportTicketRequest struct {
 	body *UpdateSupportTicketRequest
 }
 
-// Ticket create request
+// Ticket update request
 func (r ApiUpdateSupportTicketRequest) Body(body UpdateSupportTicketRequest) ApiUpdateSupportTicketRequest {
 	r.body = &body
 	return r
@@ -1633,7 +1633,7 @@ func (r ApiUpdateSupportTicketRequest) Execute() (*SupportTicket, *http.Response
 /*
 UpdateSupportTicket update support ticket
 
-update support ticket
+Update a support ticket's priority and watchers. priority is required and must be LOW, NORMAL, HIGH or URGENT; watchers replaces the watcher list, and each must be an existing user ID. Use CloseSupportTicket and ReopenSupportTicket to change the status. Returns 404 when the organization has no such ticket, and 409 while the ticket is being migrated.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId Organization ID

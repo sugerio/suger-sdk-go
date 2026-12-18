@@ -34,7 +34,7 @@ type ApiQueryAuditingEventsRequest struct {
 	s *string
 }
 
-// Number of items per page (default: 20, max: 1000)
+// Number of items per page (default: 10, max: 1000)
 func (r ApiQueryAuditingEventsRequest) PageSize(pageSize int32) ApiQueryAuditingEventsRequest {
 	r.pageSize = &pageSize
 	return r

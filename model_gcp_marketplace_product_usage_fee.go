@@ -25,7 +25,7 @@ type GcpMarketplaceProductUsageFee struct {
 	// such as \"Starter_storage\"
 	MetricId *string `json:"metricId,omitempty"`
 	PriceTiers []GcpPriceTier `json:"priceTiers,omitempty"`
-	// SkuID is the short id of the usage SKU this fee was priced from (\"6433-8887-7596\"). Written only by the Commerce Producer API sync; absent on gcp-chrome-scraped plans.
+	// SkuID is the short id of the usage SKU this fee was priced from (\"6433-8887-7596\"). Written only by the Commerce Producer API sync; absent on plans read by the Producer Portal browser sync.
 	SkuId *string `json:"skuId,omitempty"`
 }
 

@@ -44,6 +44,7 @@ const (
 	OfferType_SAAS OfferType = "SAAS"
 	OfferType_SUBSCRIPTION OfferType = "SUBSCRIPTION"
 	OfferType_MACHINE_LEARNING OfferType = "MACHINE_LEARNING"
+	OfferType_SERVICE_INTEGRATED OfferType = "SERVICE_INTEGRATED"
 )
 
 // All allowed values of OfferType enum
@@ -71,6 +72,7 @@ var AllowedOfferTypeEnumValues = []OfferType{
 	"SAAS",
 	"SUBSCRIPTION",
 	"MACHINE_LEARNING",
+	"SERVICE_INTEGRATED",
 }
 
 func (v *OfferType) UnmarshalJSON(src []byte) error {

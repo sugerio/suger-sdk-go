@@ -6,11 +6,16 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **BlockedFields** | Pointer to **map[string]string** | BlockedFields maps a field&#39;s path to why the agent left it unchanged, e.g. a close date no source names (\&quot;no date in Salesforce or calls\&quot;). | [optional] 
 **Changes** | Pointer to **map[string]map[string]interface{}** | Changes are the ACE opportunity fields to change, shaped like the info.aceOpportunityV2 part of a merge&#x3D;true update body. referral-update only. | [optional] 
+**Facts** | Pointer to [**[]SugerCosellAgentFact**](SugerCosellAgentFact.md) | Facts are what a Partner Agent proposal rests on, each with its source. | [optional] 
 **FieldSources** | Pointer to **map[string]string** | FieldSources maps a changed field&#39;s path (e.g. \&quot;LifeCycle.TargetCloseDate\&quot;) to where its value came from (e.g. \&quot;Salesforce opportunity, Close Date\&quot;). Every changed date has one. | [optional] 
 **FundRequest** | Pointer to [**CosellAgentFundRequest**](CosellAgentFundRequest.md) |  | [optional] 
 **Kind** | Pointer to [**CosellAgentProposalKind**](CosellAgentProposalKind.md) |  | [optional] 
+**Line** | Pointer to **string** | Line is the skill&#39;s routing line or rule a Partner Agent proposal quotes, word for word. | [optional] 
+**Owner** | Pointer to [**SugerCosellAgentOwner**](SugerCosellAgentOwner.md) | Owner is the internal owner a Partner Agent owner-change proposal (Rep assignment) names. | [optional] 
 **PredictedScore** | Pointer to **int32** | PredictedScore is the predicted AWS quality score after the change, when checked. | [optional] 
 **ProposedAt** | **time.Time** |  | 
+**RunId** | Pointer to **string** | RunID is the Partner Agent run that made the proposal. | [optional] 
+**SalesforceOpportunityId** | Pointer to **string** | SalesforceOpportunityID is the opportunity a Partner Agent registration proposal (AutoShare) registers. | [optional] 
 **SkillId** | Pointer to **string** | SkillID is the skill that made this proposal. partnerOps.skillId names the skill of the latest outcome, which a later NEEDS_ outcome from another skill replaces while this proposal waits. | [optional] 
 **Sources** | Pointer to **[]string** | Sources name where each fact came from (e.g. \&quot;Gong call on Sep 19\&quot;). | [optional] 
 
@@ -82,6 +87,31 @@ SetChanges sets Changes field to given value.
 `func (o *CosellAgentProposal) HasChanges() bool`
 
 HasChanges returns a boolean if a field has been set.
+
+### GetFacts
+
+`func (o *CosellAgentProposal) GetFacts() []SugerCosellAgentFact`
+
+GetFacts returns the Facts field if non-nil, zero value otherwise.
+
+### GetFactsOk
+
+`func (o *CosellAgentProposal) GetFactsOk() (*[]SugerCosellAgentFact, bool)`
+
+GetFactsOk returns a tuple with the Facts field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFacts
+
+`func (o *CosellAgentProposal) SetFacts(v []SugerCosellAgentFact)`
+
+SetFacts sets Facts field to given value.
+
+### HasFacts
+
+`func (o *CosellAgentProposal) HasFacts() bool`
+
+HasFacts returns a boolean if a field has been set.
 
 ### GetFieldSources
 
@@ -158,6 +188,56 @@ SetKind sets Kind field to given value.
 
 HasKind returns a boolean if a field has been set.
 
+### GetLine
+
+`func (o *CosellAgentProposal) GetLine() string`
+
+GetLine returns the Line field if non-nil, zero value otherwise.
+
+### GetLineOk
+
+`func (o *CosellAgentProposal) GetLineOk() (*string, bool)`
+
+GetLineOk returns a tuple with the Line field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLine
+
+`func (o *CosellAgentProposal) SetLine(v string)`
+
+SetLine sets Line field to given value.
+
+### HasLine
+
+`func (o *CosellAgentProposal) HasLine() bool`
+
+HasLine returns a boolean if a field has been set.
+
+### GetOwner
+
+`func (o *CosellAgentProposal) GetOwner() SugerCosellAgentOwner`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *CosellAgentProposal) GetOwnerOk() (*SugerCosellAgentOwner, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *CosellAgentProposal) SetOwner(v SugerCosellAgentOwner)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *CosellAgentProposal) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
 ### GetPredictedScore
 
 `func (o *CosellAgentProposal) GetPredictedScore() int32`
@@ -202,6 +282,56 @@ and a boolean to check if the value has been set.
 
 SetProposedAt sets ProposedAt field to given value.
 
+
+### GetRunId
+
+`func (o *CosellAgentProposal) GetRunId() string`
+
+GetRunId returns the RunId field if non-nil, zero value otherwise.
+
+### GetRunIdOk
+
+`func (o *CosellAgentProposal) GetRunIdOk() (*string, bool)`
+
+GetRunIdOk returns a tuple with the RunId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRunId
+
+`func (o *CosellAgentProposal) SetRunId(v string)`
+
+SetRunId sets RunId field to given value.
+
+### HasRunId
+
+`func (o *CosellAgentProposal) HasRunId() bool`
+
+HasRunId returns a boolean if a field has been set.
+
+### GetSalesforceOpportunityId
+
+`func (o *CosellAgentProposal) GetSalesforceOpportunityId() string`
+
+GetSalesforceOpportunityId returns the SalesforceOpportunityId field if non-nil, zero value otherwise.
+
+### GetSalesforceOpportunityIdOk
+
+`func (o *CosellAgentProposal) GetSalesforceOpportunityIdOk() (*string, bool)`
+
+GetSalesforceOpportunityIdOk returns a tuple with the SalesforceOpportunityId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSalesforceOpportunityId
+
+`func (o *CosellAgentProposal) SetSalesforceOpportunityId(v string)`
+
+SetSalesforceOpportunityId sets SalesforceOpportunityId field to given value.
+
+### HasSalesforceOpportunityId
+
+`func (o *CosellAgentProposal) HasSalesforceOpportunityId() bool`
+
+HasSalesforceOpportunityId returns a boolean if a field has been set.
 
 ### GetSkillId
 

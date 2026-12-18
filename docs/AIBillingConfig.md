@@ -8,8 +8,7 @@ Name | Type | Description | Notes
 **DisabledAt** | Pointer to **time.Time** | When AI usage was disabled, if applicable. | [optional] 
 **DisabledReason** | Pointer to [**AIBillingDisabledReason**](AIBillingDisabledReason.md) | Reason for AI usage being disabled, if applicable. Valid values: SPENDING_CAP_REACHED, MANUAL, PAYMENT_OVERDUE | [optional] 
 **Enabled** | Pointer to **bool** | Whether AI usage billing is enabled for this organization. Default is true. Set to false to disable AI features. | [optional] 
-**MonthlyCreditCents** | Pointer to **int32** | Monthly credit in cents. Default is 10000 ($100). Set to 0 for no credit, or a custom value for VIP customers. | [optional] 
-**MonthlySpendingCapCents** | Pointer to **int32** | Monthly spending cap in cents. Default is 50000 ($500). Set to nil for unlimited spending. | [optional] 
+**MonthlySpendingCapCents** | Pointer to **int32** | Monthly spending cap in cents. Default is 30000 ($300). Set to nil for unlimited spending. | [optional] 
 
 ## Methods
 
@@ -129,31 +128,6 @@ SetEnabled sets Enabled field to given value.
 `func (o *AIBillingConfig) HasEnabled() bool`
 
 HasEnabled returns a boolean if a field has been set.
-
-### GetMonthlyCreditCents
-
-`func (o *AIBillingConfig) GetMonthlyCreditCents() int32`
-
-GetMonthlyCreditCents returns the MonthlyCreditCents field if non-nil, zero value otherwise.
-
-### GetMonthlyCreditCentsOk
-
-`func (o *AIBillingConfig) GetMonthlyCreditCentsOk() (*int32, bool)`
-
-GetMonthlyCreditCentsOk returns a tuple with the MonthlyCreditCents field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetMonthlyCreditCents
-
-`func (o *AIBillingConfig) SetMonthlyCreditCents(v int32)`
-
-SetMonthlyCreditCents sets MonthlyCreditCents field to given value.
-
-### HasMonthlyCreditCents
-
-`func (o *AIBillingConfig) HasMonthlyCreditCents() bool`
-
-HasMonthlyCreditCents returns a boolean if a field has been set.
 
 ### GetMonthlySpendingCapCents
 

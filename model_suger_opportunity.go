@@ -26,11 +26,11 @@ type SugerOpportunity struct {
 	// AttributionChangedAt and AttributionChangedBy record the Seller's latest change of this partner's role (inline, or a different role picked when accepting a claim) and the name of the person who made it. Server-set.
 	AttributionChangedAt *time.Time `json:"attributionChangedAt,omitempty"`
 	AttributionChangedBy *string `json:"attributionChangedBy,omitempty"`
-	// AttributionClaimedAt is when the partner claimed its AttributionRole by registering the deal itself: its own create (console, Salesforce, HubSpot) or the ISV's public registration form (PE-13034-2). Stamped server-side on the partner's copy only. Nil on deals the ISV shared or registered on the partner's behalf, and on deals created before the claim existed, so those never read as awaiting confirmation.
+	// AttributionClaimedAt is when the partner claimed its AttributionRole by registering the deal itself: its own create (console, Salesforce, HubSpot) or the ISV's public registration form. Stamped server-side on the partner's copy only. Nil on deals the ISV shared or registered on the partner's behalf, and on deals created before the claim existed, so those never read as awaiting confirmation.
 	AttributionClaimedAt *time.Time `json:"attributionClaimedAt,omitempty"`
 	// AttributionConfirmedAt is when the Seller accepted a claimed deal, which confirms (or changes) the partner's role. A claim awaits confirmation while AttributionClaimedAt is set and this is nil. Server-set.
 	AttributionConfirmedAt *time.Time `json:"attributionConfirmedAt,omitempty"`
-	// AttributionRole is this partner copy's attribution role on the deal — WHY the partner is on it (PE-9737): \"sourced\" / \"influenced\" / \"transacted\", or any custom non-empty string. Distinct from DealRole. It lives ONLY on each reseller (partner) copy — a Seller copy carries none (attribution describes a partner's part in the deal; the Seller reads each partner's role via the engagement view). Multi-partner engagements have one reseller copy per partner, each with its own AttributionRole + terms.
+	// AttributionRole is this partner copy's attribution role on the deal — WHY the partner is on it: \"sourced\" / \"influenced\" / \"transacted\", or any custom non-empty string. Distinct from DealRole. It lives ONLY on each reseller (partner) copy — a Seller copy carries none (attribution describes a partner's part in the deal; the Seller reads each partner's role via the engagement view). Multi-partner engagements have one reseller copy per partner, each with its own AttributionRole + terms.
 	AttributionRole *StructsSugerAttributionRole `json:"attributionRole,omitempty"`
 	// ClosedErrorNote is the sender's note on that close, required when ClosedErrorReason is OTHER.
 	ClosedErrorNote *string `json:"closedErrorNote,omitempty"`
@@ -40,23 +40,23 @@ type SugerOpportunity struct {
 	ClosedLostReason *string `json:"closedLostReason,omitempty"`
 	// CollaborationContext describes how the partner was invited and what is needed from them.
 	CollaborationContext *SugerCollaborationContext `json:"collaborationContext,omitempty"`
-	// CommissionLifecycle tracks the post-Won commission flow (PE-9350).  REFERRER-COPY-OWNED: the lifecycle lives ONLY on each Referrer (reseller) copy and is NEVER propagated to the Seller copy. The Seller reads it back through the engagement view's Seller gate. Nil until initialized at Won.
+	// CommissionLifecycle tracks the post-Won commission flow.  REFERRER-COPY-OWNED: the lifecycle lives ONLY on each Referrer (reseller) copy and is NEVER propagated to the Seller copy. The Seller reads it back through the engagement view's Seller gate. Nil until initialized at Won.
 	CommissionLifecycle *CommissionLifecycle `json:"commissionLifecycle,omitempty"`
-	// CommissionPreview is the server-computed commission (amount + currency) produced via ComputeCommissionValue. Populated on the read path only — NOT persisted to the DB. The frontend reads this directly instead of mirroring the BE math, so the partner-side view doesn't need access to DealDetails.DealValueAmount to render the commission cell when the Seller has chosen to hide the deal value. nil for non-Won pre-commit shapes where there is not enough information to produce a number (e.g., TBD model, or Percentage without a deal value).
+	// CommissionPreview is the server-computed commission (amount + currency). Populated on responses only; never stored. Clients read this directly instead of recomputing it, so the partner-side view doesn't need access to DealDetails.DealValueAmount to render the commission cell when the Seller has chosen to hide the deal value. nil for non-Won pre-commit shapes where there is not enough information to produce a number (e.g., TBD model, or Percentage without a deal value).
 	CommissionPreview *SugerCommissionPreview `json:"commissionPreview,omitempty"`
-	// Multi-partner attribution (PE-9737): the create API is single-partner (top-level partnerId + attributionRole + revenueShareTerms describe THE partner); additional partners join an existing engagement through the InviteCosellPartners endpoint (SugerCoSellPartnerInput body), each getting its own reseller copy. The per-engagement partner summary for the list table is response-level (ListCosellReferralsResponse.EngagementPartners, keyed by referral id) — never a field on this persisted struct. CommissionsDisabled snapshots, at create time, that the PRM Cosell Commissions feature was NOT in play for this deal — stamped true only when either party lacked the feature (the bilateral both-on check failed). Mirrored identically to both copies and immutable after create, so a later org-config flip never rewrites an in-flight deal. The zero value (false) is the safe default: legacy rows and any un-stamped row read as commissions active. Read via CommissionsActive(); never the raw negative. When true, the commission surface (revenue-share terms, preview, lifecycle) is absent for the deal on both sides (PRM_COSELL_COMMISSIONS).
+	// CommissionsDisabled snapshots, at create time, that the PRM Cosell Commissions feature was NOT in play for this deal — stamped true only when either party lacked the feature (the bilateral both-on check failed). Mirrored identically to both copies and immutable after create, so a later org-config flip never rewrites an in-flight deal. The zero value (false) is the safe default: legacy rows and any un-stamped row read as commissions active. When true, the commission surface (revenue-share terms, preview, lifecycle) is absent for the deal on both sides (PRM_COSELL_COMMISSIONS).
 	CommissionsDisabled *bool `json:"commissionsDisabled,omitempty"`
-	// Conversations is the in-platform conversation thread surfaced on the co-sell detail page's Activity tab (PE-9488 Component 5). Each entry is one message from a participant. Email replies are NOT stored here — those are queried separately via the auditing / notification-event APIs. This array is for in-platform conversation only.  READ-ONLY on the write path: clients receive this on GET responses but MUST NOT modify it via PATCH. Direct changes via this field are rejected by the validator (CONVERSATION_DIRECT_EDIT). To add a message, send `newConversations` instead — the server stamps actor identity and appends.  SHARED CROSS-COPY: like CommissionLifecycle, both copies of the engagement carry the same Conversations. The engagement-sync workflow propagates additions to the counterpart row so seller and partner always see the same thread.
+	// Conversations is the in-platform conversation thread surfaced on the co-sell detail page's Activity tab. Each entry is one message from a participant. Email replies are NOT stored here — those are queried separately via the auditing / notification-event APIs. This array is for in-platform conversation only.  READ-ONLY on the write path: clients receive this on GET responses but MUST NOT modify it via PATCH. Direct changes via this field are rejected by the validator (CONVERSATION_DIRECT_EDIT). To add a message, send `newConversations` instead — the server stamps actor identity and appends.  SHARED CROSS-COPY: unlike CommissionLifecycle, both copies of the engagement carry the same Conversations. The engagement-sync workflow propagates additions to the counterpart row so seller and partner always see the same thread.
 	Conversations []SugerCosellConversation `json:"conversations,omitempty"`
 	// CreatedDateTime is when this referral was created.
 	CreatedDateTime *time.Time `json:"createdDateTime,omitempty"`
-	// CustomFields holds the values of the ISV's own deal registration form fields (PE-12485), keyed by the field's key: a string for text, long text, date (YYYY-MM-DD), select, email, phone and url; a number for number and currency (an amount in the deal's currency); true or false for boolean (Yes/No); a list of strings for multiselect. Written and validated by the AI service against the ISV's form; a partner's copy holds only the fields the ISV lets partners see. Display only: Suger never reads a value to decide anything.
+	// CustomFields holds the values of the ISV's own deal registration form fields keyed by the field's key: a string for text, long text, date (YYYY-MM-DD), select, email, phone and url; a number for number and currency (an amount in the deal's currency); true or false for boolean (Yes/No); a list of strings for multiselect. Written and validated by the AI service against the ISV's form; a partner's copy holds only the fields the ISV lets partners see. Display only: Suger never reads a value to decide anything.
 	CustomFields map[string]map[string]interface{} `json:"customFields,omitempty"`
 	// CustomerInfo contains the customer's company information.
 	CustomerInfo *SugerCustomerInfo `json:"customerInfo,omitempty"`
 	// DealDetails contains the deal information.
 	DealDetails *SugerDealDetails `json:"dealDetails,omitempty"`
-	// DealRegistrationDraft is only present on status=DRAFT rows created from an inbound partner deal-registration email (PE-11531, dealreg-<orgId>@ <sesDomain>). It carries the email's provenance for the ISV's review screen and is CARRIED OVER onto the real referral's opportunity when the ISV confirms the draft (ConfirmDealRegistrationDraft, cosell/suger/dealreg_draft.go) — only the DRAFT row itself goes away (soft-deleted). This is what satisfies the registration_source=email + originating_message_ref provenance requirement on the confirmed deal.
+	// DealRegistrationDraft is only present on status=DRAFT rows created from an inbound partner deal-registration email (sent to the organization's dealreg-<orgId>@ address). It carries the email's provenance for the ISV's review screen and is CARRIED OVER onto the real referral's opportunity when the ISV confirms the draft — only the DRAFT row itself goes away (soft-deleted), so the confirmed deal keeps its email provenance.
 	DealRegistrationDraft *SugerDealRegistrationDraft `json:"dealRegistrationDraft,omitempty"`
 	// DealRole is this party's role on the deal on this copy: \"Seller\" (their org gets the revenue, partner earns commission) or \"Referrer\" (partner gets the revenue, this party earns commission). The two copies of a referral store inverse outer roles — outbound carries the originating party's role, and inbound carries the counterparty's. Read this field to decide \"what is my role on this copy\"; never CollaborationContext.DealRole.
 	DealRole *StructsSugerDealRole `json:"dealRole,omitempty"`
@@ -70,28 +70,30 @@ type SugerOpportunity struct {
 	ExpirationDateTime *time.Time `json:"expirationDateTime,omitempty"`
 	// ExternalReferenceID is the CRM opportunity ID or any external reference ID.
 	ExternalReferenceId *string `json:"externalReferenceId,omitempty"`
-	// MatchedBuyerID is the identity.buyer record auto-matched to this co-sell's end customer by domain (CustomerInfo.Website → buyer info.companyInfo.emailDomain), set on the ISV's (outbound) copy. Drives the §3 CPPO↔co-sell linking and the \"End Customer ✓ Matched\" surface. Empty when no unambiguous buyer matched (PE-10590 §2).
+	// MatchedBuyerID is the ID of the buyer auto-matched to this co-sell's end customer by domain (CustomerInfo.Website → the buyer's company email domain), set on the ISV's (outbound) copy. Used to link CPPO offers to the co-sell and to show the end customer as matched. Empty when no unambiguous buyer matched.
 	MatchedBuyerId *string `json:"matchedBuyerId,omitempty"`
 	// NewConversations is the REQUEST-ONLY append channel for the in- platform conversation thread. Clients submit one or more new messages here on PATCH; the server stamps ID / actor identity / timestamp / source server-side, validates Body is non-empty, appends to Conversations, and clears NewConversations before persisting (the persisted shape never carries this field at the parent level).
 	NewConversations []SugerCosellConversation `json:"newConversations,omitempty"`
 	// NextSteps is a per-party, free-form field describing the immediate next actions for this co-sell. Either party can edit their own copy; never synced across copies.
 	NextSteps *string `json:"nextSteps,omitempty"`
-	// OnBehalfRegistration is set only on co-sells an ISV registered on a partner's behalf (PE-11161). Nil on every ordinary co-sell.
+	// OnBehalfRegistration is set only on co-sells an ISV registered on a partner's behalf. Nil on every ordinary co-sell.
 	OnBehalfRegistration *SugerOnBehalfRegistration `json:"onBehalfRegistration,omitempty"`
-	// PartnerActionGrants records the one-click credentials issued to partners who DO have a console login (PE-12411) — accept, close won, close lost, approve commission change.  Same credential type and the same storage contract as the map above: hashes only, cleared on use, so what remains is an audit record rather than anything that can act. The shape is the whole difference between the two, and it is the semantic difference: a token is ONE credential per action, a grant is one per RECIPIENT per action, because the email that carries a grant is addressed to one person. Sharing a credential across a deal team would record every click under whoever the first address happened to be.  A second field rather than a wider first one: widening would turn a JSON object into an array on every on-behalf row already in the database.  Unlike PartnerActionTokens these authorize action on THIS row, and they do not stand alone: consuming one resolves IssuedToEmail to a Suger user and requires that user to hold an editing role in this row's organization. The credential says which action, on which row, offered to whom; the membership check says whether that person may perform it.  Server-owned: create drops it from the request body and the update merge never copies it from a patch, so a client value can never be persisted — a stale echo from the console is simply ignored.
+	// PartnerActionGrants records the one-click credentials issued to partners who DO have a console login — accept, close won, close lost, approve commission change.  Same credential type and the same storage contract as the map above: hashes only, cleared on use, so what remains is an audit record rather than anything that can act. The shape is the whole difference between the two, and it is the semantic difference: a token is ONE credential per action, a grant is one per RECIPIENT per action, because the email that carries a grant is addressed to one person. Sharing a credential across a deal team would record every click under whoever the first address happened to be.  Unlike PartnerActionTokens these authorize action on THIS row, and they do not stand alone: consuming one resolves IssuedToEmail to a Suger user and requires that user to hold an editing role in this row's organization. The credential says which action, on which row, offered to whom; the membership check says whether that person may perform it.  Server-owned: create drops it from the request body and the update merge never copies it from a patch, so a client value can never be persisted — a stale echo from the console is simply ignored.
 	PartnerActionGrants *map[string][]SugerPartnerActionToken `json:"partnerActionGrants,omitempty"`
-	// PartnerActionTokens records the one-click partner actions BEYOND registration — confirming Close Won and confirming payment receipt.  It holds only the SHA-256 HASH of each credential, never the credential itself: the opaque token exists solely in the email sent to the partner, and is verified by hashing what the partner presents and comparing. The hash is cleared on use, so the entry that remains is an audit record (who it was issued to, when it expired, when it was consumed) rather than anything that can act. Reading this field grants no ability to perform the action. This is also why the public API schema description must not call these \"credentials\" — see SugerPartnerActionToken.  Present only on on-behalf co-sells: an ordinary partner has a console login and gets a deep link instead, so no unauthenticated mutation credential is ever minted for them.  A map rather than more fields on SugerOnBehalfConfirmation because that struct holds exactly ONE TokenHash, which cannot represent three actions outstanding at once. Keying by action is also what makes the credential action-scoped: a Close Won link cannot confirm a payment, because the dispatcher only applies the action whose hash matched.  Server-owned, like OnBehalfRegistration — see rejectOnBehalfRegistrationEdit.
+	// PartnerActionTokens records the one-click partner actions BEYOND registration — confirming Close Won and confirming payment receipt.  It holds only the SHA-256 HASH of each credential, never the credential itself: the opaque token exists solely in the email sent to the partner, and is verified by hashing what the partner presents and comparing. The hash is cleared on use, so the entry that remains is an audit record (who it was issued to, when it expired, when it was consumed) rather than anything that can act. Reading this field grants no ability to perform the action.  Present only on on-behalf co-sells: an ordinary partner has a console login and gets a deep link instead, so no unauthenticated mutation credential is ever minted for them.  Keyed by action, which makes each credential action-scoped: a Close Won link cannot confirm a payment, because only the action whose hash matched is applied.  Server-owned, like OnBehalfRegistration.
 	PartnerActionTokens *map[string]SugerPartnerActionToken `json:"partnerActionTokens,omitempty"`
 	// PartnerIds lists the Partnership ids, in this copy's own organization, of every counterparty partner in the engagement. On a seller's copy that is one id per participating partner, including partners invited after the co-sell was created; on a partner's copy it is the single partnership with the seller. Server-owned: values supplied by a client are ignored.
 	PartnerIds []string `json:"partnerIds,omitempty"`
 	// PartnerTeam is the people at the partner the co-sell was shared to, who received it first (as on SugerCoSellPartnerInput). On a registration on a partner's behalf the partnership's partner champion confirms it, so they come first whatever the request lists. Stored only on the partner's own copy, where it is also seated as Team. Server-owned after create: an update cannot change it. Empty on co-sells shared before the choice existed.
 	PartnerTeam []SugerTeamMember `json:"partnerTeam,omitempty"`
-	// PublicRegistration marks an ISV inbound co-sell created from the PUBLIC deal-registration form for a partner that has no Suger org yet (PE-11811, Path B). Its presence routes the ISV's accept through partner-org provisioning + copy pairing — the partner side does not exist until the ISV accepts. Nil on every ordinary co-sell (the on-behalf path uses OnBehalfRegistration instead). Server-owned: set only by the public-registration create path; a client value is rejected (see rejectPublicRegistrationEdit).
+	// PublicRegistration marks an ISV inbound co-sell created from the PUBLIC deal-registration form for a partner that has no Suger org yet. Its presence routes the ISV's accept through partner-org provisioning + copy pairing — the partner side does not exist until the ISV accepts. Nil on every ordinary co-sell (the on-behalf path uses OnBehalfRegistration instead). Server-owned: set only by the public-registration create path; a client value is rejected.
 	PublicRegistration *SugerPublicRegistration `json:"publicRegistration,omitempty"`
 	RecipientMode *SugerPartnerRecipientMode `json:"recipientMode,omitempty"`
+	// RegistrationTemplate is the deal registration form template the deal was registered with, set by the AI service when the deal is created; on the ISV's (Seller) copy only, never a partner's. Absent means the Default form. Display only.
+	RegistrationTemplate *SugerOpportunityRegistrationTemplate `json:"registrationTemplate,omitempty"`
 	// RevenueShareTerms defines how revenue is split between the parties.
 	RevenueShareTerms *SugerRevenueShareTerms `json:"revenueShareTerms,omitempty"`
-	// ShowDealValue controls whether THIS copy's owner sees the full deal value. Per-partner and Seller-set (create/invite ShowDealValueToPartner, or the Seller's accept-time choice on reseller-initiated deals), it lives on each reseller (partner) copy like AttributionRole — a sharing control, NOT a commission term, so it exists independently of RevenueShareTerms and survives commissions-disabled deals. Never engagement-synced; server-set only (the generic referral PATCH ignores it). Pointer so nil (\"not set\" — default visible) is distinct from an explicit false (\"hidden\"); nil-or-true means visible. The read-path redaction (RedactHiddenDealValue / RedactHiddenDealValueForReferrals) clears the numeric deal-value fields on a Referrer copy when this is false.
+	// ShowDealValue controls whether THIS copy's owner sees the full deal value. Per-partner and Seller-set (create/invite ShowDealValueToPartner, or the Seller's accept-time choice on reseller-initiated deals), it lives on each reseller (partner) copy like AttributionRole — a sharing control, NOT a commission term, so it exists independently of RevenueShareTerms and survives commissions-disabled deals. Never engagement-synced; server-set only (the generic referral PATCH ignores it). Pointer so nil (\"not set\" — default visible) is distinct from an explicit false (\"hidden\"); nil-or-true means visible. When this is false, responses clear the numeric deal-value fields on a Referrer copy.
 	ShowDealValue *bool `json:"showDealValue,omitempty"`
 	// Stage is the deal lifecycle stage. The vocabulary is SugerCosellStage — Title Case with spaces (\"Pending\", \"Active\", \"In Discovery\", \"Proposal Sent\", \"Negotiating\", \"On Hold\", \"Won\", \"Lost\"), NOT lowercase snake_case. Bulk imports can write anything, so readers must treat an unrecognised value as unknown rather than assume the enum.
 	Stage *string `json:"stage,omitempty"`
@@ -99,7 +101,7 @@ type SugerOpportunity struct {
 	Status *string `json:"status,omitempty"`
 	// Team is this copy's own org team members. Each copy holds only its own members; a party sees counterpart teams via the engagement view (EngagementPartner.Team).
 	Team []SugerTeamMember `json:"team,omitempty"`
-	// TotalAccountARR is the customer account's total annual recurring revenue (PE-13050), from this copy's own org's CRM through its Suger co-sell field mapping: prefilled when the co-sell is created from the CRM record, editable by the Seller, and refreshed by the CRM sync when the mapping row is kept in sync. Internal to the copy's org: a partner copy never carries it and the engagement view never shows it. The CRM people (opportunity owner, account owner, CSM, account manager) are Team members with a CRM role.
+	// TotalAccountARR is the customer account's total annual recurring revenue from this copy's own org's CRM through its Suger co-sell field mapping: prefilled when the co-sell is created from the CRM record, editable by the Seller, and refreshed by the CRM sync when the mapping row is kept in sync. Internal to the copy's org: a partner copy never carries it and the engagement view never shows it. The CRM people (opportunity owner, account owner, CSM, account manager) are Team members with a CRM role.
 	TotalAccountArr *float32 `json:"totalAccountArr,omitempty"`
 	// Type is the opportunity type: \"New Business\", \"Renewal\", \"Expansion\", \"Add On\".
 	Type *string `json:"type,omitempty"`
@@ -1244,6 +1246,38 @@ func (o *SugerOpportunity) SetRecipientMode(v SugerPartnerRecipientMode) {
 	o.RecipientMode = &v
 }
 
+// GetRegistrationTemplate returns the RegistrationTemplate field value if set, zero value otherwise.
+func (o *SugerOpportunity) GetRegistrationTemplate() SugerOpportunityRegistrationTemplate {
+	if o == nil || IsNil(o.RegistrationTemplate) {
+		var ret SugerOpportunityRegistrationTemplate
+		return ret
+	}
+	return *o.RegistrationTemplate
+}
+
+// GetRegistrationTemplateOk returns a tuple with the RegistrationTemplate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SugerOpportunity) GetRegistrationTemplateOk() (*SugerOpportunityRegistrationTemplate, bool) {
+	if o == nil || IsNil(o.RegistrationTemplate) {
+		return nil, false
+	}
+	return o.RegistrationTemplate, true
+}
+
+// HasRegistrationTemplate returns a boolean if a field has been set.
+func (o *SugerOpportunity) HasRegistrationTemplate() bool {
+	if o != nil && !IsNil(o.RegistrationTemplate) {
+		return true
+	}
+
+	return false
+}
+
+// SetRegistrationTemplate gets a reference to the given SugerOpportunityRegistrationTemplate and assigns it to the RegistrationTemplate field.
+func (o *SugerOpportunity) SetRegistrationTemplate(v SugerOpportunityRegistrationTemplate) {
+	o.RegistrationTemplate = &v
+}
+
 // GetRevenueShareTerms returns the RevenueShareTerms field value if set, zero value otherwise.
 func (o *SugerOpportunity) GetRevenueShareTerms() SugerRevenueShareTerms {
 	if o == nil || IsNil(o.RevenueShareTerms) {
@@ -1614,6 +1648,9 @@ func (o SugerOpportunity) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.RecipientMode) {
 		toSerialize["recipientMode"] = o.RecipientMode
+	}
+	if !IsNil(o.RegistrationTemplate) {
+		toSerialize["registrationTemplate"] = o.RegistrationTemplate
 	}
 	if !IsNil(o.RevenueShareTerms) {
 		toSerialize["revenueShareTerms"] = o.RevenueShareTerms

@@ -17,12 +17,13 @@ Name | Type | Description | Notes
 **Rules** | Pointer to [**[]AwsMarketplaceCppoOpportunityRule**](AwsMarketplaceCppoOpportunityRule.md) |  | [optional] 
 **Status** | Pointer to **string** |  | [optional] 
 **Terms** | Pointer to [**[]AwsMarketplaceCppoOpportunityTerm**](AwsMarketplaceCppoOpportunityTerm.md) |  | [optional] 
-**DiscountType** | Pointer to [**AwsMarketplaceCppoDiscountType**](AwsMarketplaceCppoDiscountType.md) | The following fields are not from aws catalog API, only used for cppo_out offer create. They shouldn&#39;t be read in other places because they will absent when fetch opportunity from aws catalog API. | [optional] 
+**DiscountType** | Pointer to [**AwsMarketplaceCppoDiscountType**](AwsMarketplaceCppoDiscountType.md) | The following fields are not from the AWS Catalog API and are used only when creating a CPPO_OUT offer. They are absent when the opportunity is fetched from the AWS Catalog API. | [optional] 
 **MaximumAgreementStartDate** | Pointer to **time.Time** | Use this field to modify and control the product agreement duration. | [optional] 
 **OpportunityDurationType** | Pointer to [**AwsMarketplaceCppoDurationType**](AwsMarketplaceCppoDurationType.md) |  | [optional] 
 **OpportunityId** | Pointer to **string** |  | [optional] 
 **PartnerId** | Pointer to **string** |  | [optional] 
-**ResellerRole** | Pointer to **string** | The role of the reseller that receives the authorization: ChannelPartner or Distributor. Defaults to ChannelPartner when omitted. ChannelPartner: the channel partner uses the authorization to create CPPOs for buyers. Distributor: for AWS Brazil 2P only. partnerId must be AWS Brazil (664418980131), which creates the offer for the buyer. AWS Brazil accepts no other role. A Distributor authorization requires a SaaS product, opportunityDurationType ONE_TIME, one buyerAwsAccountIds entry, currency USD, eulaType CUSTOM, and the BR entry of metaInfo.awsCppoAcknowledgments with both acknowledgments true. Unsupported fields, such as info.awsNetPaymentTerm, are removed on create. | [optional] 
+**PurchaseConstraints** | Pointer to [**AwsMarketplacePurchaseConstraints**](AwsMarketplacePurchaseConstraints.md) |  | [optional] 
+**ResellerRole** | Pointer to **string** | The role of the reseller that receives the authorization: ChannelPartner or Distributor. Defaults to ChannelPartner when omitted. ChannelPartner: the channel partner uses the authorization to create CPPOs for buyers. Distributor: for AWS Brazil 2P only. partnerId must be AWS Brazil (664418980131), which creates the offer for the buyer. AWS Brazil accepts no other role. Creating this authorization automatically applies the AWS Brazil 2P Distribution Program Seller Terms. The seller can create it through the API without accepting the terms in Partner Central first. Brazil 2P does not use tax inheritance. AWS pays the AWS account whose credentials are used to create the authorization. A parent account&#39;s tax settings do not apply. A Distributor authorization requires a SaaS product, opportunityDurationType ONE_TIME, one buyerAwsAccountIds entry, currency USD, eulaType CUSTOM, and the BR entry of metaInfo.awsCppoAcknowledgments with both acknowledgments true. Unsupported fields, such as info.awsNetPaymentTerm, are removed on create. | [optional] 
 
 ## Methods
 
@@ -492,6 +493,31 @@ SetPartnerId sets PartnerId field to given value.
 `func (o *AwsMarketplaceCppoOpportunity) HasPartnerId() bool`
 
 HasPartnerId returns a boolean if a field has been set.
+
+### GetPurchaseConstraints
+
+`func (o *AwsMarketplaceCppoOpportunity) GetPurchaseConstraints() AwsMarketplacePurchaseConstraints`
+
+GetPurchaseConstraints returns the PurchaseConstraints field if non-nil, zero value otherwise.
+
+### GetPurchaseConstraintsOk
+
+`func (o *AwsMarketplaceCppoOpportunity) GetPurchaseConstraintsOk() (*AwsMarketplacePurchaseConstraints, bool)`
+
+GetPurchaseConstraintsOk returns a tuple with the PurchaseConstraints field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPurchaseConstraints
+
+`func (o *AwsMarketplaceCppoOpportunity) SetPurchaseConstraints(v AwsMarketplacePurchaseConstraints)`
+
+SetPurchaseConstraints sets PurchaseConstraints field to given value.
+
+### HasPurchaseConstraints
+
+`func (o *AwsMarketplaceCppoOpportunity) HasPurchaseConstraints() bool`
+
+HasPurchaseConstraints returns a boolean if a field has been set.
 
 ### GetResellerRole
 

@@ -1098,7 +1098,7 @@ import (
 func main() {
 	orgId := "orgId_example" // string | Organization ID
 	entitlementId := "entitlementId_example" // string | Entitlement ID
-	pageSize := int32(56) // int32 | Number of items per page (default 20, max 200) (optional)
+	pageSize := int32(56) // int32 | Number of items per page (default 10, max 200) (optional)
 	pageNumber := int32(56) // int32 | Page number (default 1) (optional)
 	q := "q_example" // string | LISP-style filter expression (e.g., '(= status \\ (optional)
 	s := "s_example" // string | Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,status:asc' or '-creation_time,status') (optional)
@@ -1133,7 +1133,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **pageSize** | **int32** | Number of items per page (default 20, max 200) | 
+ **pageSize** | **int32** | Number of items per page (default 10, max 200) | 
  **pageNumber** | **int32** | Page number (default 1) | 
  **q** | **string** | LISP-style filter expression (e.g., &#39;(&#x3D; status \\ | 
  **s** | **string** | Sort fields: &#39;field:asc,field2:desc&#39; or &#39;-field,field2&#39; format (e.g., &#39;creation_time:desc,status:asc&#39; or &#39;-creation_time,status&#39;) | 
@@ -1179,7 +1179,7 @@ import (
 func main() {
 	orgId := "orgId_example" // string | Organization ID
 	entitlementId := "entitlementId_example" // string | Entitlement ID
-	pageSize := int32(56) // int32 | Number of items per page (default 20, max 1000) (optional)
+	pageSize := int32(56) // int32 | Number of items per page (default 10, max 200) (optional)
 	pageNumber := int32(56) // int32 | Page number (default 1) (optional)
 	q := "q_example" // string | LISP-style filter expression (e.g., '(= status \\ (optional)
 	s := "s_example" // string | Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'created_at:desc,status:asc') (optional)
@@ -1214,7 +1214,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **pageSize** | **int32** | Number of items per page (default 20, max 1000) | 
+ **pageSize** | **int32** | Number of items per page (default 10, max 200) | 
  **pageNumber** | **int32** | Page number (default 1) | 
  **q** | **string** | LISP-style filter expression (e.g., &#39;(&#x3D; status \\ | 
  **s** | **string** | Sort fields: &#39;field:asc,field2:desc&#39; or &#39;-field,field2&#39; format (e.g., &#39;created_at:desc,status:asc&#39;) | 
@@ -1497,7 +1497,7 @@ import (
 
 func main() {
 	orgId := "orgId_example" // string | Organization ID
-	pageSize := int32(56) // int32 | Number of items per page (default 20, max 1000) (optional)
+	pageSize := int32(56) // int32 | Number of items per page (default 10, max 1000) (optional)
 	pageNumber := int32(56) // int32 | Page number (default 1) (optional)
 	q := "q_example" // string | LISP-style filter expression (e.g., '(= status \\ (optional)
 	s := "s_example" // string | Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,product_id:asc' or '-creation_time,product_id') (optional)
@@ -1530,7 +1530,7 @@ Other parameters are passed through a pointer to a apiQueryEntitlementsRequest s
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **pageSize** | **int32** | Number of items per page (default 20, max 1000) | 
+ **pageSize** | **int32** | Number of items per page (default 10, max 1000) | 
  **pageNumber** | **int32** | Page number (default 1) | 
  **q** | **string** | LISP-style filter expression (e.g., &#39;(&#x3D; status \\ | 
  **s** | **string** | Sort fields: &#39;field:asc,field2:desc&#39; or &#39;-field,field2&#39; format (e.g., &#39;creation_time:desc,product_id:asc&#39; or &#39;-creation_time,product_id&#39;) | 

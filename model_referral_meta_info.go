@@ -59,7 +59,7 @@ type ReferralMetaInfo struct {
 	PartnerOpsRuns []CosellAgentRun `json:"partnerOpsRuns,omitempty"`
 	// PreCheckCrossCloudConflict is set when the cross-cloud conflict pre-check skipped a stage transition on this referral because an accepted offer for the same deal already exists in another cloud marketplace. Never cleared automatically — the team reviews and acts on the referral manually.
 	PreCheckCrossCloudConflict *PreCheckCrossCloudConflictInfo `json:"preCheckCrossCloudConflict,omitempty"`
-	// PredictedQualityScore is the predicted AWS opportunity quality score snapshot (PE-11127), computed by a daily cron workflow (PE-11716) once AWS has assigned its own score, so the two can be compared.
+	// PredictedQualityScore is the predicted AWS opportunity quality score snapshot, computed by a daily job once AWS has assigned its own score, so the two can be compared.
 	PredictedQualityScore *StructsPredictedQualityScoreSnapshot `json:"predictedQualityScore,omitempty"`
 	SalesforceReferralId *string `json:"salesforceReferralId,omitempty"`
 	SyncDisabled *bool `json:"syncDisabled,omitempty"`

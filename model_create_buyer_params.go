@@ -22,7 +22,7 @@ var _ MappedNullable = &CreateBuyerParams{}
 type CreateBuyerParams struct {
 	// Adyen customerId of this buyer. If not provided but Partner is ADYEN, will create a new customer on Adyen.
 	AdyenCustomerId *string `json:"adyenCustomerId,omitempty"`
-	// The Chargebee Customer ID of the buyer. If not provided, the Chargebee Customer ID will not be updated.
+	// Optional. The Chargebee Customer ID of the buyer.
 	ChargebeeCustomerID *string `json:"chargebeeCustomerID,omitempty"`
 	// Optional. CompanyInfo of the buyer.
 	CompanyInfo *CompanyInfo `json:"companyInfo,omitempty"`
@@ -42,7 +42,7 @@ type CreateBuyerParams struct {
 	Partner *Partner `json:"partner,omitempty"`
 	// Payment config for billing.
 	PaymentConfig *PaymentConfig `json:"paymentConfig,omitempty"`
-	// The Quickbooks Customer ID of the buyer. If not provided, the Quickbooks Customer ID will not be updated.
+	// Optional. The Quickbooks Customer ID of the buyer.
 	QuickbooksCustomerId *string `json:"quickbooksCustomerId,omitempty"`
 	// Stripe customerId of this buyer. If not provided but Partner is STRIPE, will create a new customer on stripe.
 	StripeCustomerId *string `json:"stripeCustomerId,omitempty"`

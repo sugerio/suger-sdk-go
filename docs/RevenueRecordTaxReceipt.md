@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Partner** | Pointer to **string** | Partner is the tax provider that filed the reconciliation group (e.g. \&quot;AVALARA\&quot;, \&quot;STRIPE\&quot;). | [optional] 
 **RecordCode** | Pointer to **string** | RecordCode is the SALE transaction code (suger-tax-&lt;saleInvoiceId&gt;) the provider filed the group under. | [optional] 
-**RefundRecordCodes** | Pointer to **map[string]string** | RefundRecordCodes maps each refund invoice id to its ReturnInvoice code (suger-tax-&lt;refundInvoiceId&gt;). A later-period refund files its own ReturnInvoice, so the receipt records the whole reconciled group, not just the sale (PE-11062 T139/D28). Empty/absent when the group is a lone sale. | [optional] 
+**RefundRecordCodes** | Pointer to **map[string]string** | RefundRecordCodes maps each refund invoice id to its ReturnInvoice code (suger-tax-&lt;refundInvoiceId&gt;). A later-period refund files its own ReturnInvoice, so the receipt records the whole reconciled group, not just the sale. Empty/absent when the group is a lone sale. | [optional] 
 
 ## Methods
 

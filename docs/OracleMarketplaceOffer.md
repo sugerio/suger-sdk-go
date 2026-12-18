@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**BuyerAdditionalContacts** | Pointer to [**[]OracleContact**](OracleContact.md) | BuyerAdditionalContacts are the buyer&#39;s other contacts (buyerInformation.additionalContacts). | [optional] 
 **BuyerCompanyName** | Pointer to **string** | BuyerCompanyName is the buyer&#39;s company name (buyerInformation.companyName). | [optional] 
 **BuyerPrimaryContact** | Pointer to [**OracleContact**](OracleContact.md) | BuyerPrimaryContact is the buyer&#39;s primary contact (buyerInformation.primaryContact). | [optional] 
 **BuyerTenancyOCID** | Pointer to **string** | BuyerTenancyOCID is the buyer&#39;s tenancy OCID (Offer.buyerCompartmentId), the dedup key for the buyer record. | [optional] 
@@ -17,6 +18,7 @@ Name | Type | Description | Notes
 **Pricing** | Pointer to [**OracleOfferPricing**](OracleOfferPricing.md) | Pricing carries the offer&#39;s currency, total amount, and billing cycle. | [optional] 
 **ResolvedProductIDs** | Pointer to **[]string** | ResolvedProductIDs are the Suger product IDs of all bundle listings that resolved to a synced product, so the full product set of a multi-listing deal stays queryable. The offer&#39;s primary ProductID is the first of these. | [optional] 
 **ResourceBundles** | Pointer to [**[]OracleOfferResourceBundle**](OracleOfferResourceBundle.md) | ResourceBundles are the offer&#39;s resource bundles, preserved verbatim. A multi-listing deal stays one offer record with the full bundle list. | [optional] 
+**SellerAdditionalContacts** | Pointer to [**[]OracleContact**](OracleContact.md) | SellerAdditionalContacts are the seller&#39;s other contacts (sellerInformation.additionalContacts). | [optional] 
 **SellerPrimaryContact** | Pointer to [**OracleContact**](OracleContact.md) | SellerPrimaryContact is the seller&#39;s primary contact (sellerInformation.primaryContact). | [optional] 
 **SellerTenancyOCID** | Pointer to **string** | SellerTenancyOCID is the seller&#39;s tenancy OCID (Offer.sellerCompartmentId). | [optional] 
 **SubscriptionID** | Pointer to **string** | SubscriptionID is the buyer&#39;s Universal Credits subscription reference. Reserved — empty in this engine; populated when billing scope lands. | [optional] 
@@ -44,6 +46,31 @@ will change when the set of required properties is changed
 NewOracleMarketplaceOfferWithDefaults instantiates a new OracleMarketplaceOffer object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetBuyerAdditionalContacts
+
+`func (o *OracleMarketplaceOffer) GetBuyerAdditionalContacts() []OracleContact`
+
+GetBuyerAdditionalContacts returns the BuyerAdditionalContacts field if non-nil, zero value otherwise.
+
+### GetBuyerAdditionalContactsOk
+
+`func (o *OracleMarketplaceOffer) GetBuyerAdditionalContactsOk() (*[]OracleContact, bool)`
+
+GetBuyerAdditionalContactsOk returns a tuple with the BuyerAdditionalContacts field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBuyerAdditionalContacts
+
+`func (o *OracleMarketplaceOffer) SetBuyerAdditionalContacts(v []OracleContact)`
+
+SetBuyerAdditionalContacts sets BuyerAdditionalContacts field to given value.
+
+### HasBuyerAdditionalContacts
+
+`func (o *OracleMarketplaceOffer) HasBuyerAdditionalContacts() bool`
+
+HasBuyerAdditionalContacts returns a boolean if a field has been set.
 
 ### GetBuyerCompanyName
 
@@ -369,6 +396,31 @@ SetResourceBundles sets ResourceBundles field to given value.
 `func (o *OracleMarketplaceOffer) HasResourceBundles() bool`
 
 HasResourceBundles returns a boolean if a field has been set.
+
+### GetSellerAdditionalContacts
+
+`func (o *OracleMarketplaceOffer) GetSellerAdditionalContacts() []OracleContact`
+
+GetSellerAdditionalContacts returns the SellerAdditionalContacts field if non-nil, zero value otherwise.
+
+### GetSellerAdditionalContactsOk
+
+`func (o *OracleMarketplaceOffer) GetSellerAdditionalContactsOk() (*[]OracleContact, bool)`
+
+GetSellerAdditionalContactsOk returns a tuple with the SellerAdditionalContacts field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSellerAdditionalContacts
+
+`func (o *OracleMarketplaceOffer) SetSellerAdditionalContacts(v []OracleContact)`
+
+SetSellerAdditionalContacts sets SellerAdditionalContacts field to given value.
+
+### HasSellerAdditionalContacts
+
+`func (o *OracleMarketplaceOffer) HasSellerAdditionalContacts() bool`
+
+HasSellerAdditionalContacts returns a boolean if a field has been set.
 
 ### GetSellerPrimaryContact
 

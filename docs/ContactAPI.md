@@ -411,7 +411,7 @@ func main() {
 	orgId := "orgId_example" // string | Organization ID
 	contactIds := "contactIds_example" // string | Comma-separated list of contact IDs to fetch specific contacts, up to 100 IDs (optional)
 	emailDomain := "emailDomain_example" // string | Email domain to filter contacts (optional)
-	keyword := "keyword_example" // string | keyword to search contacts by name or email (optional)
+	keyword := "keyword_example" // string | Keyword to search contacts by name or email, at most 100 bytes (optional)
 	limit := int32(56) // int32 | List pagination size, default 1000, max value is 1000 (ignored when contactIds is provided) (optional)
 	offset := int32(56) // int32 | List pagination offset, default 0 (ignored when contactIds is provided) (optional)
 
@@ -445,7 +445,7 @@ Name | Type | Description  | Notes
 
  **contactIds** | **string** | Comma-separated list of contact IDs to fetch specific contacts, up to 100 IDs | 
  **emailDomain** | **string** | Email domain to filter contacts | 
- **keyword** | **string** | keyword to search contacts by name or email | 
+ **keyword** | **string** | Keyword to search contacts by name or email, at most 100 bytes | 
  **limit** | **int32** | List pagination size, default 1000, max value is 1000 (ignored when contactIds is provided) | 
  **offset** | **int32** | List pagination offset, default 0 (ignored when contactIds is provided) | 
 
@@ -489,7 +489,7 @@ import (
 
 func main() {
 	orgId := "orgId_example" // string | Organization ID
-	pageSize := int32(56) // int32 | Number of items per page (default 20, max 1000) (optional)
+	pageSize := int32(56) // int32 | Number of items per page (default 10, max 1000) (optional)
 	pageNumber := int32(56) // int32 | Page number (default 1) (optional)
 	qs := "qs_example" // string | Query style: 'json' or 'lisp' (default 'lisp') (optional)
 	q := "q_example" // string | Filter expression in the format specified by qs param. Numeric comparisons (>, >=, <, <=, between) on a numeric field are compared as numbers whether the value is sent as a JSON number or as a string. (optional)
@@ -524,7 +524,7 @@ Other parameters are passed through a pointer to a apiQueryContactsRequest struc
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **pageSize** | **int32** | Number of items per page (default 20, max 1000) | 
+ **pageSize** | **int32** | Number of items per page (default 10, max 1000) | 
  **pageNumber** | **int32** | Page number (default 1) | 
  **qs** | **string** | Query style: &#39;json&#39; or &#39;lisp&#39; (default &#39;lisp&#39;) | 
  **q** | **string** | Filter expression in the format specified by qs param. Numeric comparisons (&gt;, &gt;&#x3D;, &lt;, &lt;&#x3D;, between) on a numeric field are compared as numbers whether the value is sent as a JSON number or as a string. | 

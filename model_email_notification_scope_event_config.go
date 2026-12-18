@@ -40,7 +40,7 @@ type EmailNotificationScopeEventConfig struct {
 	RoleGroupCcRecipients []RoleGroupRecipient `json:"roleGroupCcRecipients,omitempty"`
 	// Role-group recipients evaluated at notification send time against the org's user-membership table. No trigger-entity dependency — works on any scope whose entity type is in RoleGroupOptionsByEntityType.
 	RoleGroupRecipients []RoleGroupRecipient `json:"roleGroupRecipients,omitempty"`
-	// Sender identity for this scope's emails. Empty means Suger's legacy SES no-reply sender (NotificationConfigInfo.DefaultSenderEmail; backwards- compatible default). FOURS is Suger's SES sender on the Fours notification domain (NotificationConfigInfo.FoursSenderEmail, CS-96853). Any other value sends \"from\" the org's connected integration. Notification senders are org-level only -- org Gmail (GOOGLE) or the org's verified custom domain (DNS).
+	// Sender identity for this scope's emails. Empty means Suger's legacy SES no-reply sender (NotificationConfigInfo.DefaultSenderEmail; backwards- compatible default). FOURS is Suger's SES sender on the Fours notification domain (NotificationConfigInfo.FoursSenderEmail). Any other value sends \"from\" the org's connected integration. Notification senders are org-level only -- org Gmail (GOOGLE) or the org's verified custom domain (DNS).
 	SenderEmailProvider *NotificationSenderProvider `json:"senderEmailProvider,omitempty"`
 	// The ID of the notification template assigned to this scope. Empty string means no custom template -- use default.
 	TemplateId *string `json:"templateId,omitempty"`

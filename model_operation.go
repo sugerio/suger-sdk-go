@@ -26,7 +26,7 @@ type Operation struct {
 	ChildFailed *int32 `json:"childFailed,omitempty"`
 	// Pagination token for the next page of ChildWorkflowOperations. Empty string means no more pages. Pass back as `childOffsetToken` query param.
 	ChildOffsetToken *string `json:"childOffsetToken,omitempty"`
-	// Aggregate child counts from the visibility index. Populated alongside ChildWorkflowOperations when the parent is a batch workflow. Use these for total/success/failure stats rather than len(ChildWorkflowOperations). `omitempty` is intentionally omitted: callers distinguish \"BE populated these\" from \"fall back\" by field presence, so zero must round-trip.
+	// Aggregate child counts, filled only when the request sets hasChildren: from Temporal's visibility index, or from the loaded page of ChildWorkflowOperations when that lookup fails. Use these for total/success/failure stats rather than len(ChildWorkflowOperations). The fields are always present, so a response without hasChildren carries 0 here too.
 	ChildTotal *int32 `json:"childTotal,omitempty"`
 	// Only populated if it has child workflows. Otherwise it is nil. May be a truncated page; ChildTotal/ChildCompleted/ChildFailed reflect the full aggregate from Temporal's visibility index.
 	ChildWorkflowOperations []Operation `json:"childWorkflowOperations,omitempty"`

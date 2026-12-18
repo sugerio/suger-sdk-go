@@ -21,7 +21,7 @@ var _ MappedNullable = &EntityFieldRecipient{}
 // EntityFieldRecipient struct for EntityFieldRecipient
 type EntityFieldRecipient struct {
 	Field *EntityField `json:"field,omitempty"`
-	// Label is the human-readable label rendered on the FE pill. Optional.
+	// Label is the human-readable label shown on the recipient pill in the console. Optional.
 	Label *string `json:"label,omitempty"`
 }
 

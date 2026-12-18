@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **ChildCompleted** | Pointer to **int32** |  | [optional] 
 **ChildFailed** | Pointer to **int32** | ChildFailed sums Failed + Terminated + TimedOut + Canceled. | [optional] 
 **ChildOffsetToken** | Pointer to **string** | Pagination token for the next page of ChildWorkflowOperations. Empty string means no more pages. Pass back as &#x60;childOffsetToken&#x60; query param. | [optional] 
-**ChildTotal** | Pointer to **int32** | Aggregate child counts from the visibility index. Populated alongside ChildWorkflowOperations when the parent is a batch workflow. Use these for total/success/failure stats rather than len(ChildWorkflowOperations). &#x60;omitempty&#x60; is intentionally omitted: callers distinguish \&quot;BE populated these\&quot; from \&quot;fall back\&quot; by field presence, so zero must round-trip. | [optional] 
+**ChildTotal** | Pointer to **int32** | Aggregate child counts, filled only when the request sets hasChildren: from Temporal&#39;s visibility index, or from the loaded page of ChildWorkflowOperations when that lookup fails. Use these for total/success/failure stats rather than len(ChildWorkflowOperations). The fields are always present, so a response without hasChildren carries 0 here too. | [optional] 
 **ChildWorkflowOperations** | Pointer to [**[]Operation**](Operation.md) | Only populated if it has child workflows. Otherwise it is nil. May be a truncated page; ChildTotal/ChildCompleted/ChildFailed reflect the full aggregate from Temporal&#39;s visibility index. | [optional] 
 **EndTime** | Pointer to **time.Time** |  | [optional] 
 **Id** | Pointer to **string** | Operation ID. | [optional] 

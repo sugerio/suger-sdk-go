@@ -33,26 +33,34 @@ type CosellAgentReferralState struct {
 	CosellMotionBefore *string `json:"cosellMotionBefore,omitempty"`
 	// FundRequest is the funding application waiting for a person to approve or reject (kind fund-request); nil when none is waiting. It is kept apart from Proposal so a fund request and a referral change can wait side by side, each decided on its own.
 	FundRequest *CosellAgentProposal `json:"fundRequest,omitempty"`
+	// LastClearedBySkill records when a person last cleared each skill's blocker on this referral. The server refuses that skill's agent runs on the referral for CosellAgentClearHold afterwards, so the next nightly run does not raise the same blocker again.
+	LastClearedBySkill *map[string]string `json:"lastClearedBySkill,omitempty"`
 	// LastRejection records the latest rejected proposal, so the agent skips the referral for a while and follows the reason.
 	LastRejection *CosellAgentRejection `json:"lastRejection,omitempty"`
 	// LastRejectionBySkill records each skill's latest rejected proposal, so a skill's pick query skips the referral for a while after a person rejected that skill's proposal. LastRejection keeps only referral changes, so a rejected fund request does not hold back the enhancer.
 	LastRejectionBySkill *map[string]CosellAgentRejection `json:"lastRejectionBySkill,omitempty"`
 	// LastSkippedAt is when an agent run last worked this referral and stored nothing: every value it would set already matched (no change), or the change was predicted to score lower. Neither is a try nor moves the rescore cooldown, so the skill's pick query (referral-repair.md) holds the referral for 7 days from this instead; without it a nightly run re-picks and re-researches the same referral every night.
 	LastSkippedAt *time.Time `json:"lastSkippedAt,omitempty"`
-	// Lifecycle is which of the five states the Recommendations column shows, written with every run record so the list can filter on it: Applied and Outcome share statusCode UPDATED and differ only by whether AWS has re-scored since. Missing on referrals the agent has not worked since it was added; the console then reads statusCode.
+	// Lifecycle is which of the five states the Proposal column shows, written with every run record so the list can filter on it: Applied and Outcome share statusCode UPDATED and differ only by whether AWS has re-scored since. Missing on referrals the agent has not worked since it was added; the console then reads statusCode.
 	Lifecycle *CosellAgentLifecycle `json:"lifecycle,omitempty"`
 	// Note is set only on a ProposeCosellReferralUpdate response, to say why nothing was stored (e.g. the proposal was predicted to score lower than AWS's current score). Never stored.
 	Note *string `json:"note,omitempty"`
+	// PrefillOwner is the owner a person approved for a Pending Acceptance partner co-sell; Accept & Complete opens with it. The AI service writes it.
+	PrefillOwner *SugerCosellAgentOwner `json:"prefillOwner,omitempty"`
 	// Proposal is the referral change waiting for a person to approve or reject; nil when none is waiting.
 	Proposal *CosellAgentProposal `json:"proposal,omitempty"`
 	// Reason is the specifics behind StatusCode, e.g. \"No dated next step in any source\".
 	Reason *string `json:"reason,omitempty"`
+	// RetryAfterBySkill records, per skill, a date before which that skill has nothing to do on this referral, and the skill's pick query skips the referral until then: the MPOPP funding skill's is the start of an AWS agreement that has not started yet, or a week on after one that is over. It holds back only that skill.
+	RetryAfterBySkill *map[string]string `json:"retryAfterBySkill,omitempty"`
 	// SkillID is the skill that produced the latest outcome.
 	SkillId *string `json:"skillId,omitempty"`
 	// StatusCode is the outcome to show on the co-sell list and the referral.
 	StatusCode *CosellAgentStatusCode `json:"statusCode,omitempty"`
 	// UpdatedAt is when this state last changed.
 	UpdatedAt *time.Time `json:"updatedAt,omitempty"`
+	// WorkedBySkill records when each Partner Agent skill worked this partner co-sell, so a skill works it once and a later hand change sticks. The AI service writes it.
+	WorkedBySkill *map[string]string `json:"workedBySkill,omitempty"`
 }
 
 // NewCosellAgentReferralState instantiates a new CosellAgentReferralState object
@@ -296,6 +304,38 @@ func (o *CosellAgentReferralState) SetFundRequest(v CosellAgentProposal) {
 	o.FundRequest = &v
 }
 
+// GetLastClearedBySkill returns the LastClearedBySkill field value if set, zero value otherwise.
+func (o *CosellAgentReferralState) GetLastClearedBySkill() map[string]string {
+	if o == nil || IsNil(o.LastClearedBySkill) {
+		var ret map[string]string
+		return ret
+	}
+	return *o.LastClearedBySkill
+}
+
+// GetLastClearedBySkillOk returns a tuple with the LastClearedBySkill field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CosellAgentReferralState) GetLastClearedBySkillOk() (*map[string]string, bool) {
+	if o == nil || IsNil(o.LastClearedBySkill) {
+		return nil, false
+	}
+	return o.LastClearedBySkill, true
+}
+
+// HasLastClearedBySkill returns a boolean if a field has been set.
+func (o *CosellAgentReferralState) HasLastClearedBySkill() bool {
+	if o != nil && !IsNil(o.LastClearedBySkill) {
+		return true
+	}
+
+	return false
+}
+
+// SetLastClearedBySkill gets a reference to the given map[string]string and assigns it to the LastClearedBySkill field.
+func (o *CosellAgentReferralState) SetLastClearedBySkill(v map[string]string) {
+	o.LastClearedBySkill = &v
+}
+
 // GetLastRejection returns the LastRejection field value if set, zero value otherwise.
 func (o *CosellAgentReferralState) GetLastRejection() CosellAgentRejection {
 	if o == nil || IsNil(o.LastRejection) {
@@ -456,6 +496,38 @@ func (o *CosellAgentReferralState) SetNote(v string) {
 	o.Note = &v
 }
 
+// GetPrefillOwner returns the PrefillOwner field value if set, zero value otherwise.
+func (o *CosellAgentReferralState) GetPrefillOwner() SugerCosellAgentOwner {
+	if o == nil || IsNil(o.PrefillOwner) {
+		var ret SugerCosellAgentOwner
+		return ret
+	}
+	return *o.PrefillOwner
+}
+
+// GetPrefillOwnerOk returns a tuple with the PrefillOwner field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CosellAgentReferralState) GetPrefillOwnerOk() (*SugerCosellAgentOwner, bool) {
+	if o == nil || IsNil(o.PrefillOwner) {
+		return nil, false
+	}
+	return o.PrefillOwner, true
+}
+
+// HasPrefillOwner returns a boolean if a field has been set.
+func (o *CosellAgentReferralState) HasPrefillOwner() bool {
+	if o != nil && !IsNil(o.PrefillOwner) {
+		return true
+	}
+
+	return false
+}
+
+// SetPrefillOwner gets a reference to the given SugerCosellAgentOwner and assigns it to the PrefillOwner field.
+func (o *CosellAgentReferralState) SetPrefillOwner(v SugerCosellAgentOwner) {
+	o.PrefillOwner = &v
+}
+
 // GetProposal returns the Proposal field value if set, zero value otherwise.
 func (o *CosellAgentReferralState) GetProposal() CosellAgentProposal {
 	if o == nil || IsNil(o.Proposal) {
@@ -518,6 +590,38 @@ func (o *CosellAgentReferralState) HasReason() bool {
 // SetReason gets a reference to the given string and assigns it to the Reason field.
 func (o *CosellAgentReferralState) SetReason(v string) {
 	o.Reason = &v
+}
+
+// GetRetryAfterBySkill returns the RetryAfterBySkill field value if set, zero value otherwise.
+func (o *CosellAgentReferralState) GetRetryAfterBySkill() map[string]string {
+	if o == nil || IsNil(o.RetryAfterBySkill) {
+		var ret map[string]string
+		return ret
+	}
+	return *o.RetryAfterBySkill
+}
+
+// GetRetryAfterBySkillOk returns a tuple with the RetryAfterBySkill field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CosellAgentReferralState) GetRetryAfterBySkillOk() (*map[string]string, bool) {
+	if o == nil || IsNil(o.RetryAfterBySkill) {
+		return nil, false
+	}
+	return o.RetryAfterBySkill, true
+}
+
+// HasRetryAfterBySkill returns a boolean if a field has been set.
+func (o *CosellAgentReferralState) HasRetryAfterBySkill() bool {
+	if o != nil && !IsNil(o.RetryAfterBySkill) {
+		return true
+	}
+
+	return false
+}
+
+// SetRetryAfterBySkill gets a reference to the given map[string]string and assigns it to the RetryAfterBySkill field.
+func (o *CosellAgentReferralState) SetRetryAfterBySkill(v map[string]string) {
+	o.RetryAfterBySkill = &v
 }
 
 // GetSkillId returns the SkillId field value if set, zero value otherwise.
@@ -616,6 +720,38 @@ func (o *CosellAgentReferralState) SetUpdatedAt(v time.Time) {
 	o.UpdatedAt = &v
 }
 
+// GetWorkedBySkill returns the WorkedBySkill field value if set, zero value otherwise.
+func (o *CosellAgentReferralState) GetWorkedBySkill() map[string]string {
+	if o == nil || IsNil(o.WorkedBySkill) {
+		var ret map[string]string
+		return ret
+	}
+	return *o.WorkedBySkill
+}
+
+// GetWorkedBySkillOk returns a tuple with the WorkedBySkill field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CosellAgentReferralState) GetWorkedBySkillOk() (*map[string]string, bool) {
+	if o == nil || IsNil(o.WorkedBySkill) {
+		return nil, false
+	}
+	return o.WorkedBySkill, true
+}
+
+// HasWorkedBySkill returns a boolean if a field has been set.
+func (o *CosellAgentReferralState) HasWorkedBySkill() bool {
+	if o != nil && !IsNil(o.WorkedBySkill) {
+		return true
+	}
+
+	return false
+}
+
+// SetWorkedBySkill gets a reference to the given map[string]string and assigns it to the WorkedBySkill field.
+func (o *CosellAgentReferralState) SetWorkedBySkill(v map[string]string) {
+	o.WorkedBySkill = &v
+}
+
 func (o CosellAgentReferralState) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -647,6 +783,9 @@ func (o CosellAgentReferralState) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.FundRequest) {
 		toSerialize["fundRequest"] = o.FundRequest
 	}
+	if !IsNil(o.LastClearedBySkill) {
+		toSerialize["lastClearedBySkill"] = o.LastClearedBySkill
+	}
 	if !IsNil(o.LastRejection) {
 		toSerialize["lastRejection"] = o.LastRejection
 	}
@@ -662,11 +801,17 @@ func (o CosellAgentReferralState) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Note) {
 		toSerialize["note"] = o.Note
 	}
+	if !IsNil(o.PrefillOwner) {
+		toSerialize["prefillOwner"] = o.PrefillOwner
+	}
 	if !IsNil(o.Proposal) {
 		toSerialize["proposal"] = o.Proposal
 	}
 	if !IsNil(o.Reason) {
 		toSerialize["reason"] = o.Reason
+	}
+	if !IsNil(o.RetryAfterBySkill) {
+		toSerialize["retryAfterBySkill"] = o.RetryAfterBySkill
 	}
 	if !IsNil(o.SkillId) {
 		toSerialize["skillId"] = o.SkillId
@@ -676,6 +821,9 @@ func (o CosellAgentReferralState) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.UpdatedAt) {
 		toSerialize["updatedAt"] = o.UpdatedAt
+	}
+	if !IsNil(o.WorkedBySkill) {
+		toSerialize["workedBySkill"] = o.WorkedBySkill
 	}
 	return toSerialize, nil
 }

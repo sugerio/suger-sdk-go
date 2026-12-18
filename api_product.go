@@ -1387,7 +1387,7 @@ type ApiQueryProductsRequest struct {
 	dynamics365OpportunityId *string
 }
 
-// Number of items per page (default 100, max 200)
+// Number of items per page (default 10, max 200)
 func (r ApiQueryProductsRequest) PageSize(pageSize int32) ApiQueryProductsRequest {
 	r.pageSize = &pageSize
 	return r

@@ -79,9 +79,20 @@ All URIs are relative to *https://api.suger.cloud*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
+*AIUsageAPI* | [**GetAIUsage**](docs/AIUsageAPI.md#getaiusage) | **Get** /org/{orgId}/ai-usage | get AI usage data
 *APIAPI* | [**GetApiClient**](docs/APIAPI.md#getapiclient) | **Get** /org/{orgId}/apiClient/{apiClientId} | get api client
 *APIAPI* | [**ListApiClients**](docs/APIAPI.md#listapiclients) | **Get** /org/{orgId}/apiClient | list api clients
 *AuditingAPI* | [**QueryAuditingEvents**](docs/AuditingAPI.md#queryauditingevents) | **Get** /org/{orgId}/auditingEvent/query | query auditing events
+*BillingAPI* | [**CreateRefund**](docs/BillingAPI.md#createrefund) | **Post** /org/{orgId}/buyer/{buyerId}/paymentTransaction/{paymentTransactionId}/refund | create refund
+*BillingAPI* | [**GetInvoice**](docs/BillingAPI.md#getinvoice) | **Get** /org/{orgId}/invoice/{invoiceId} | get invoice
+*BillingAPI* | [**IssueInvoice**](docs/BillingAPI.md#issueinvoice) | **Patch** /org/{orgId}/invoice/{invoiceId}/issue | issue invoice
+*BillingAPI* | [**ListInvoices**](docs/BillingAPI.md#listinvoices) | **Get** /org/{orgId}/invoice | list invoices
+*BillingAPI* | [**ListPaymentTransactions**](docs/BillingAPI.md#listpaymenttransactions) | **Get** /org/{orgId}/paymentTransaction | list payment transactions
+*BillingAPI* | [**ListRefundOfPaymentTransaction**](docs/BillingAPI.md#listrefundofpaymenttransaction) | **Get** /org/{orgId}/buyer/{buyerId}/paymentTransaction/{paymentTransactionId}/refund | list refunds
+*BillingAPI* | [**PayInvoice**](docs/BillingAPI.md#payinvoice) | **Patch** /org/{orgId}/invoice/{invoiceId}/pay | pay invoice
+*BillingAPI* | [**PreviewInvoiceEmail**](docs/BillingAPI.md#previewinvoiceemail) | **Get** /org/{orgId}/invoice/{invoiceId}/preview | preview invoice email
+*BillingAPI* | [**UpdateInvoiceInfo**](docs/BillingAPI.md#updateinvoiceinfo) | **Patch** /org/{orgId}/invoice/{invoiceId}/info | update invoice info
+*BillingAPI* | [**VoidInvoice**](docs/BillingAPI.md#voidinvoice) | **Patch** /org/{orgId}/invoice/{invoiceId}/void | void invoice
 *BuyerAPI* | [**CloseCreditWallet**](docs/BuyerAPI.md#closecreditwallet) | **Patch** /org/{orgId}/buyer/{buyerId}/wallet/{walletId}/close | close credit wallet
 *BuyerAPI* | [**CreateBuyer**](docs/BuyerAPI.md#createbuyer) | **Post** /org/{orgId}/buyer | create buyer
 *BuyerAPI* | [**CreateCreditWallet**](docs/BuyerAPI.md#createcreditwallet) | **Post** /org/{orgId}/buyer/{buyerId}/wallet | create credit wallet
@@ -110,7 +121,7 @@ Class | Method | HTTP request | Description
 *CosellAPI* | [**AzureThirdPartySolutionLookup**](docs/CosellAPI.md#azurethirdpartysolutionlookup) | **Get** /org/{orgId}/cosell/partner/AZURE/thirdPartySolutions/lookup/{searchTerm} | Search third-party solutions for an Azure co-sell
 *CosellAPI* | [**BatchCreateCosellReferrals**](docs/CosellAPI.md#batchcreatecosellreferrals) | **Post** /org/{orgId}/cosell/referral/batchCreate | Batch create co-sell referrals
 *CosellAPI* | [**BatchPreviewCosellReferrals**](docs/CosellAPI.md#batchpreviewcosellreferrals) | **Post** /org/{orgId}/cosell/referral/batchPreview | Preview co-sell referrals mapped from CRM records
-*CosellAPI* | [**CreateCosellReferral**](docs/CosellAPI.md#createcosellreferral) | **Post** /org/{orgId}/cosell/referral | Create a co-sell referral (outbound)
+*CosellAPI* | [**CreateCosellReferral**](docs/CosellAPI.md#createcosellreferral) | **Post** /org/{orgId}/cosell/referral | Create one co-sell referral (outbound)
 *CosellAPI* | [**GetCosellDashboard**](docs/CosellAPI.md#getcoselldashboard) | **Get** /org/{orgId}/cosell/metric | Get co-sell dashboard / insights
 *CosellAPI* | [**GetCosellReferral**](docs/CosellAPI.md#getcosellreferral) | **Get** /org/{orgId}/cosell/referral/{referralId} | Get a co-sell referral by ID
 *CosellAPI* | [**GetLead**](docs/CosellAPI.md#getlead) | **Get** /org/{orgId}/cosell/lead/{leadId} | Get a co-sell lead by ID
@@ -160,6 +171,8 @@ Class | Method | HTTP request | Description
 *FundingAPI* | [**PreviewFundingApplicationFieldMapping**](docs/FundingAPI.md#previewfundingapplicationfieldmapping) | **Post** /org/{orgId}/fundingApplication/fieldMapping/preview | preview funding application field mapping
 *FundingAPI* | [**SubmitFundingApplication**](docs/FundingAPI.md#submitfundingapplication) | **Post** /org/{orgId}/fundingApplication/{fundingApplicationId}/submit | submit a funding application draft to AWS
 *FundingAPI* | [**ValidateFundingApplicationPayload**](docs/FundingAPI.md#validatefundingapplicationpayload) | **Post** /org/{orgId}/fundingApplication/validate | validate funding application payload
+*IntegrationAPI* | [**GetEnrichmentProgress**](docs/IntegrationAPI.md#getenrichmentprogress) | **Get** /org/{orgId}/integration/{partner}/{service}/enrichment/progress | Get CRM enrichment progress
+*IntegrationAPI* | [**ValidateEnrichmentQuery**](docs/IntegrationAPI.md#validateenrichmentquery) | **Post** /org/{orgId}/integration/{partner}/{service}/enrichment/validate-query | Validate CRM enrichment query
 *MeteringAPI* | [**AggregateUsageRecordGroups**](docs/MeteringAPI.md#aggregateusagerecordgroups) | **Get** /org/{orgId}/usageRecordGroup/aggregate | aggregate usageRecordGroups
 *MeteringAPI* | [**AggregateUsageRecordReports**](docs/MeteringAPI.md#aggregateusagerecordreports) | **Get** /org/{orgId}/usageRecordReport/aggregate | aggregate usageRecordReports
 *MeteringAPI* | [**BatchReportUsageRecordGroups**](docs/MeteringAPI.md#batchreportusagerecordgroups) | **Post** /org/{orgId}/batchCreateUsageRecordGroups | batch report usageRecordGroups
@@ -223,8 +236,12 @@ Class | Method | HTTP request | Description
 *ProductAPI* | [**UpdateProductPrice**](docs/ProductAPI.md#updateproductprice) | **Patch** /org/{orgId}/product/{productId}/price | Update product pricing (unified format)
 *ProductAPI* | [**UpdateProductPricing**](docs/ProductAPI.md#updateproductpricing) | **Patch** /org/{orgId}/product/{productId}/pricing | update product pricing
 *ProductAPI* | [**UpdateProductTargeting**](docs/ProductAPI.md#updateproducttargeting) | **Patch** /org/{orgId}/product/{productId}/targeting | update product allowlist
+*ReportAPI* | [**GetRevenueReport**](docs/ReportAPI.md#getrevenuereport) | **Post** /org/{orgId}/revenueReport | get revenue report
 *ReportAPI* | [**ListDailyRevenueRecords**](docs/ReportAPI.md#listdailyrevenuerecords) | **Get** /org/{orgId}/dailyRevenueRecord | list daily revenue records
+*ReportAPI* | [**ListRevenueRecordDetails**](docs/ReportAPI.md#listrevenuerecorddetails) | **Get** /org/{orgId}/partner/{partner}/revenueRecordDetail | list revenue record details
+*ReportAPI* | [**ListRevenueRecords**](docs/ReportAPI.md#listrevenuerecords) | **Get** /org/{orgId}/partner/{partner}/revenueRecord | list revenue records
 *ReportAPI* | [**ListUsageMeteringDailyRecords**](docs/ReportAPI.md#listusagemeteringdailyrecords) | **Get** /org/{orgId}/partner/{partner}/usageMeteringDailyRecord | list usage metering daily records
+*SearchAPI* | [**ListSearchableObjects**](docs/SearchAPI.md#listsearchableobjects) | **Get** /org/{orgId}/search | Global search
 *SupportAPI* | [**CloseSupportTicket**](docs/SupportAPI.md#closesupportticket) | **Patch** /org/{orgId}/support/ticket/{ticketId}/close | close support ticket
 *SupportAPI* | [**CreateOrgSupportAttachment**](docs/SupportAPI.md#createorgsupportattachment) | **Post** /org/{orgId}/support/attachment | create a support attachment before the ticket exists
 *SupportAPI* | [**CreateSupportTicket**](docs/SupportAPI.md#createsupportticket) | **Post** /org/{orgId}/support/ticket | create support ticket
@@ -243,6 +260,7 @@ Class | Method | HTTP request | Description
  - [AIBillingConfig](docs/AIBillingConfig.md)
  - [AIBillingDisabledReason](docs/AIBillingDisabledReason.md)
  - [AIConfig](docs/AIConfig.md)
+ - [AIUsageRecord](docs/AIUsageRecord.md)
  - [AccountFieldMapping](docs/AccountFieldMapping.md)
  - [AccountInfo](docs/AccountInfo.md)
  - [AceEventBridgeEvent](docs/AceEventBridgeEvent.md)
@@ -286,6 +304,10 @@ Class | Method | HTTP request | Description
  - [AwsBuyerContactResult](docs/AwsBuyerContactResult.md)
  - [AwsChannelPartner](docs/AwsChannelPartner.md)
  - [AwsEndTimeBehavior](docs/AwsEndTimeBehavior.md)
+ - [AwsInvoice](docs/AwsInvoice.md)
+ - [AwsInvoiceLineItemDetail](docs/AwsInvoiceLineItemDetail.md)
+ - [AwsInvoiceLineItems](docs/AwsInvoiceLineItems.md)
+ - [AwsInvoiceLinkedAccountAllocation](docs/AwsInvoiceLinkedAccountAllocation.md)
  - [AwsMarketplaceAgreementStatus](docs/AwsMarketplaceAgreementStatus.md)
  - [AwsMarketplaceAgreementV2](docs/AwsMarketplaceAgreementV2.md)
  - [AwsMarketplaceBuyerAccount](docs/AwsMarketplaceBuyerAccount.md)
@@ -330,6 +352,7 @@ Class | Method | HTTP request | Description
  - [AwsMarketplacePurchaseConstraints](docs/AwsMarketplacePurchaseConstraints.md)
  - [AwsMarketplaceResellerRole](docs/AwsMarketplaceResellerRole.md)
  - [AwsMcpRecommendationAction](docs/AwsMcpRecommendationAction.md)
+ - [AwsPaymentTransaction](docs/AwsPaymentTransaction.md)
  - [AwsPercentageRange](docs/AwsPercentageRange.md)
  - [AwsProduct](docs/AwsProduct.md)
  - [AwsProductAdditionalResource](docs/AwsProductAdditionalResource.md)
@@ -472,6 +495,9 @@ Class | Method | HTTP request | Description
  - [AzureValidationResult](docs/AzureValidationResult.md)
  - [AzureVariantResource](docs/AzureVariantResource.md)
  - [BillableDimension](docs/BillableDimension.md)
+ - [BillableDimensionFeeDetail](docs/BillableDimensionFeeDetail.md)
+ - [BillableDimensionPriceModelDetail](docs/BillableDimensionPriceModelDetail.md)
+ - [BillableDimensionUsageDailyRevenue](docs/BillableDimensionUsageDailyRevenue.md)
  - [BillableMetric](docs/BillableMetric.md)
  - [BillableMetricAggregationType](docs/BillableMetricAggregationType.md)
  - [BillableMetricFilter](docs/BillableMetricFilter.md)
@@ -484,7 +510,16 @@ Class | Method | HTTP request | Description
  - [BillingCycle](docs/BillingCycle.md)
  - [BillingDiscount](docs/BillingDiscount.md)
  - [BillingDiscountType](docs/BillingDiscountType.md)
+ - [BillingInvoice](docs/BillingInvoice.md)
+ - [BillingInvoiceInfo](docs/BillingInvoiceInfo.md)
+ - [BillingInvoiceStatus](docs/BillingInvoiceStatus.md)
+ - [BillingInvoiceType](docs/BillingInvoiceType.md)
  - [BillingMinimumCommitScope](docs/BillingMinimumCommitScope.md)
+ - [BillingPaymentInstallmentDetail](docs/BillingPaymentInstallmentDetail.md)
+ - [BillingPaymentStatus](docs/BillingPaymentStatus.md)
+ - [BillingPaymentTransaction](docs/BillingPaymentTransaction.md)
+ - [BillingPaymentTransactionInfo](docs/BillingPaymentTransactionInfo.md)
+ - [BillingPaymentTransactionType](docs/BillingPaymentTransactionType.md)
  - [BillingRefundReasonCode](docs/BillingRefundReasonCode.md)
  - [BillingRefundRequestInfo](docs/BillingRefundRequestInfo.md)
  - [BillingWallet](docs/BillingWallet.md)
@@ -513,6 +548,7 @@ Class | Method | HTTP request | Description
  - [CommissionUpdateProposal](docs/CommissionUpdateProposal.md)
  - [CommitDimension](docs/CommitDimension.md)
  - [CommitDimensionType](docs/CommitDimensionType.md)
+ - [CommitRevenueDetail](docs/CommitRevenueDetail.md)
  - [Company](docs/Company.md)
  - [CompanyContact](docs/CompanyContact.md)
  - [CompanyContactInfo](docs/CompanyContactInfo.md)
@@ -723,7 +759,9 @@ Class | Method | HTTP request | Description
  - [GcpPriceValue](docs/GcpPriceValue.md)
  - [GcpPrivateOfferSkuDiscount](docs/GcpPrivateOfferSkuDiscount.md)
  - [GcpUserInfo](docs/GcpUserInfo.md)
+ - [GetAIUsageResponse](docs/GetAIUsageResponse.md)
  - [GetOrganizationLicensesAndServicesResponse](docs/GetOrganizationLicensesAndServicesResponse.md)
+ - [GetRevenueReportParams](docs/GetRevenueReportParams.md)
  - [GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest](docs/GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataRequest.md)
  - [GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody](docs/GithubComAlibabacloudGoMarket20151101V3ClientPushMeteringDataResponseBody.md)
  - [GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest](docs/GithubComAlibabacloudGoMarketplaceintl20221230ClientPushMeteringDataRequest.md)
@@ -735,7 +773,9 @@ Class | Method | HTTP request | Description
  - [GithubComSugerioMarketplaceServicePkgIntegrationAceTypesBenefitApplicationStatus](docs/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesBenefitApplicationStatus.md)
  - [GithubComSugerioMarketplaceServicePkgIntegrationAceTypesContact](docs/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesContact.md)
  - [GithubComSugerioMarketplaceServicePkgIntegrationAceTypesCustomer](docs/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesCustomer.md)
+ - [GithubComSugerioMarketplaceServicePkgIntegrationAceTypesCustomerProjectsContext](docs/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesCustomerProjectsContext.md)
  - [GithubComSugerioMarketplaceServicePkgIntegrationAceTypesEngagementCustomer](docs/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesEngagementCustomer.md)
+ - [GithubComSugerioMarketplaceServicePkgIntegrationAceTypesEngagementCustomerProjectDetails](docs/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesEngagementCustomerProjectDetails.md)
  - [GithubComSugerioMarketplaceServicePkgIntegrationAceTypesEngagementMember](docs/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesEngagementMember.md)
  - [GithubComSugerioMarketplaceServicePkgIntegrationAceTypesExpectedCustomerSpend](docs/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesExpectedCustomerSpend.md)
  - [GithubComSugerioMarketplaceServicePkgIntegrationAceTypesFileDetail](docs/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesFileDetail.md)
@@ -763,12 +803,21 @@ Class | Method | HTTP request | Description
  - [GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRecommendation](docs/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRecommendation.md)
  - [GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRelatedEntityIdentifiers](docs/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesRelatedEntityIdentifiers.md)
  - [GithubComSugerioMarketplaceServicePkgIntegrationAceTypesSoftwareRevenue](docs/GithubComSugerioMarketplaceServicePkgIntegrationAceTypesSoftwareRevenue.md)
+ - [GroupByInterval](docs/GroupByInterval.md)
+ - [HandlerGetEnrichmentProgressResponse](docs/HandlerGetEnrichmentProgressResponse.md)
+ - [HandlerValidateQueryRequest](docs/HandlerValidateQueryRequest.md)
+ - [HandlerValidateQueryResponse](docs/HandlerValidateQueryResponse.md)
  - [HubspotList](docs/HubspotList.md)
  - [IdentityBuyer](docs/IdentityBuyer.md)
  - [IdentityConctactInfo](docs/IdentityConctactInfo.md)
  - [IdentityContact](docs/IdentityContact.md)
  - [InvitationToPartner](docs/InvitationToPartner.md)
  - [InvitePartnerCollaborationRequest](docs/InvitePartnerCollaborationRequest.md)
+ - [InvoiceAddFixedFee](docs/InvoiceAddFixedFee.md)
+ - [InvoiceAdjustDiscountByDimension](docs/InvoiceAdjustDiscountByDimension.md)
+ - [InvoiceAdjustMinimumSpendByDimension](docs/InvoiceAdjustMinimumSpendByDimension.md)
+ - [InvoiceAdjustOverallDiscount](docs/InvoiceAdjustOverallDiscount.md)
+ - [InvoiceAdjustOverallMinimumSpend](docs/InvoiceAdjustOverallMinimumSpend.md)
  - [LastModifiedBy](docs/LastModifiedBy.md)
  - [LeadEnrichmentAutoShare](docs/LeadEnrichmentAutoShare.md)
  - [LeadEnrichmentContactSelection](docs/LeadEnrichmentContactSelection.md)
@@ -786,6 +835,8 @@ Class | Method | HTTP request | Description
  - [ListOperationsResponse](docs/ListOperationsResponse.md)
  - [ListOperationsV2Request](docs/ListOperationsV2Request.md)
  - [ListOrganizationsByUserRow](docs/ListOrganizationsByUserRow.md)
+ - [ListRevenueRecordDetailsResponse](docs/ListRevenueRecordDetailsResponse.md)
+ - [ListRevenueRecordsResponse](docs/ListRevenueRecordsResponse.md)
  - [ListSupportTicketsResponse](docs/ListSupportTicketsResponse.md)
  - [ListUsageMeteringDailyRecordsResponse](docs/ListUsageMeteringDailyRecordsResponse.md)
  - [ListUsageRecordGroupsResponse](docs/ListUsageRecordGroupsResponse.md)
@@ -801,6 +852,7 @@ Class | Method | HTTP request | Description
  - [MeteringDimension](docs/MeteringDimension.md)
  - [MeteringUsageRecord](docs/MeteringUsageRecord.md)
  - [MeteringUsageRecordGroup](docs/MeteringUsageRecordGroup.md)
+ - [MeteringUsageRecordGroupByKey](docs/MeteringUsageRecordGroupByKey.md)
  - [MeteringUsageRecordGroupMetaInfo](docs/MeteringUsageRecordGroupMetaInfo.md)
  - [MeteringUsageRecordReport](docs/MeteringUsageRecordReport.md)
  - [MeteringUsageRecordReportInfo](docs/MeteringUsageRecordReportInfo.md)
@@ -880,14 +932,44 @@ Class | Method | HTTP request | Description
  - [OppOwner](docs/OppOwner.md)
  - [OpportunityFieldMapping](docs/OpportunityFieldMapping.md)
  - [OpportunityInfo](docs/OpportunityInfo.md)
+ - [OracleCceAddress](docs/OracleCceAddress.md)
+ - [OracleCceAmount](docs/OracleCceAmount.md)
+ - [OracleCceAudit](docs/OracleCceAudit.md)
+ - [OracleCceCommercialLine](docs/OracleCceCommercialLine.md)
+ - [OracleCceCommercialLineInput](docs/OracleCceCommercialLineInput.md)
+ - [OracleCceCommercialLinesWrite](docs/OracleCceCommercialLinesWrite.md)
+ - [OracleCceContact](docs/OracleCceContact.md)
+ - [OracleCceContactInput](docs/OracleCceContactInput.md)
+ - [OracleCceCreate](docs/OracleCceCreate.md)
+ - [OracleCceCreateEngagementRequest](docs/OracleCceCreateEngagementRequest.md)
+ - [OracleCceCustomer](docs/OracleCceCustomer.md)
+ - [OracleCceDecision](docs/OracleCceDecision.md)
+ - [OracleCceEngagement](docs/OracleCceEngagement.md)
+ - [OracleCceOutcome](docs/OracleCceOutcome.md)
+ - [OracleCcePartnerContactsWrite](docs/OracleCcePartnerContactsWrite.md)
+ - [OracleCceProductAttribute](docs/OracleCceProductAttribute.md)
+ - [OracleCceProductAttributeSelection](docs/OracleCceProductAttributeSelection.md)
+ - [OracleCceProductAttributeValue](docs/OracleCceProductAttributeValue.md)
+ - [OracleCceReference](docs/OracleCceReference.md)
+ - [OracleCceSalesRep](docs/OracleCceSalesRep.md)
+ - [OracleCceSelectedValue](docs/OracleCceSelectedValue.md)
+ - [OracleCceSharing](docs/OracleCceSharing.md)
+ - [OracleCceStatus](docs/OracleCceStatus.md)
  - [OracleContact](docs/OracleContact.md)
+ - [OracleListingPricingPlan](docs/OracleListingPricingPlan.md)
+ - [OracleListingPricingRate](docs/OracleListingPricingRate.md)
+ - [OracleListingUsageDimension](docs/OracleListingUsageDimension.md)
+ - [OracleListingVersion](docs/OracleListingVersion.md)
  - [OracleMarketplaceBuyer](docs/OracleMarketplaceBuyer.md)
  - [OracleMarketplaceOffer](docs/OracleMarketplaceOffer.md)
  - [OracleMarketplaceProduct](docs/OracleMarketplaceProduct.md)
  - [OracleMeteringRequest](docs/OracleMeteringRequest.md)
  - [OracleMeteringResponse](docs/OracleMeteringResponse.md)
+ - [OracleNamedLink](docs/OracleNamedLink.md)
  - [OracleOfferPricing](docs/OracleOfferPricing.md)
  - [OracleOfferResourceBundle](docs/OracleOfferResourceBundle.md)
+ - [OracleRevenueRecordDetail](docs/OracleRevenueRecordDetail.md)
+ - [OracleSupportContact](docs/OracleSupportContact.md)
  - [OracleUsageRecordSubmission](docs/OracleUsageRecordSubmission.md)
  - [OrganizationConfigInfo](docs/OrganizationConfigInfo.md)
  - [OrganizationEnvironment](docs/OrganizationEnvironment.md)
@@ -918,6 +1000,7 @@ Class | Method | HTTP request | Description
  - [PaymentConfig](docs/PaymentConfig.md)
  - [PaymentInstallment](docs/PaymentInstallment.md)
  - [PaymentScheduleType](docs/PaymentScheduleType.md)
+ - [PaymentTransactionListPaymentTransactionsResponse](docs/PaymentTransactionListPaymentTransactionsResponse.md)
  - [PendingSubmission](docs/PendingSubmission.md)
  - [PreCheckCrossCloudConflictAction](docs/PreCheckCrossCloudConflictAction.md)
  - [PreCheckCrossCloudConflictInfo](docs/PreCheckCrossCloudConflictInfo.md)
@@ -954,17 +1037,29 @@ Class | Method | HTTP request | Description
  - [RevenueBillingModel](docs/RevenueBillingModel.md)
  - [RevenueChannel](docs/RevenueChannel.md)
  - [RevenueRecord](docs/RevenueRecord.md)
+ - [RevenueRecordDetail](docs/RevenueRecordDetail.md)
  - [RevenueRecordInfo](docs/RevenueRecordInfo.md)
  - [RevenueRecordTaxReceipt](docs/RevenueRecordTaxReceipt.md)
+ - [RevenueReport](docs/RevenueReport.md)
+ - [RevenueReportSeriesPoint](docs/RevenueReportSeriesPoint.md)
+ - [RevenueReportType](docs/RevenueReportType.md)
  - [RoleGroupOption](docs/RoleGroupOption.md)
  - [RoleGroupRecipient](docs/RoleGroupRecipient.md)
  - [SSOConfigInfo](docs/SSOConfigInfo.md)
  - [SSOConnectionInfo](docs/SSOConnectionInfo.md)
+ - [SearchResponse](docs/SearchResponse.md)
+ - [SearchResultItem](docs/SearchResultItem.md)
+ - [SearchTag](docs/SearchTag.md)
+ - [SearchTagType](docs/SearchTagType.md)
  - [SendEngagementInvitationRequest](docs/SendEngagementInvitationRequest.md)
  - [ServicecontrolReportError](docs/ServicecontrolReportError.md)
  - [ServicecontrolReportResponse](docs/ServicecontrolReportResponse.md)
  - [ServicecontrolStatus](docs/ServicecontrolStatus.md)
  - [SharedBatchCreateCosellReferralsRequest](docs/SharedBatchCreateCosellReferralsRequest.md)
+ - [SnowflakeDisbursementDetail](docs/SnowflakeDisbursementDetail.md)
+ - [SnowflakeInvoiceDetail](docs/SnowflakeInvoiceDetail.md)
+ - [SnowflakeListingAccess](docs/SnowflakeListingAccess.md)
+ - [SnowflakeListingPricingPlan](docs/SnowflakeListingPricingPlan.md)
  - [SnowflakeMarketplaceBuyer](docs/SnowflakeMarketplaceBuyer.md)
  - [SnowflakeMarketplaceOffer](docs/SnowflakeMarketplaceOffer.md)
  - [SnowflakeMarketplaceOfferAttachment](docs/SnowflakeMarketplaceOfferAttachment.md)
@@ -984,8 +1079,14 @@ Class | Method | HTTP request | Description
  - [SnowflakeMarketplaceTrialDetails](docs/SnowflakeMarketplaceTrialDetails.md)
  - [SnowflakeMeteringCharge](docs/SnowflakeMeteringCharge.md)
  - [SnowflakeProviderUsageCharge](docs/SnowflakeProviderUsageCharge.md)
+ - [StripeBalanceTransaction](docs/StripeBalanceTransaction.md)
+ - [StripeBalanceTransactionFeeDetail](docs/StripeBalanceTransactionFeeDetail.md)
  - [StripeCustomer](docs/StripeCustomer.md)
  - [StripeCustomerAddress](docs/StripeCustomerAddress.md)
+ - [StripeDispute](docs/StripeDispute.md)
+ - [StripeError](docs/StripeError.md)
+ - [StripePaymentIntent](docs/StripePaymentIntent.md)
+ - [StripePaymentIntentStatus](docs/StripePaymentIntentStatus.md)
  - [StripePaymentMethod](docs/StripePaymentMethod.md)
  - [StripePaymentMethodBACSDebit](docs/StripePaymentMethodBACSDebit.md)
  - [StripePaymentMethodCard](docs/StripePaymentMethodCard.md)
@@ -994,6 +1095,11 @@ Class | Method | HTTP request | Description
  - [StripeProduct](docs/StripeProduct.md)
  - [StripeProductMarketingFeature](docs/StripeProductMarketingFeature.md)
  - [StripeProductPackageDimensions](docs/StripeProductPackageDimensions.md)
+ - [StripeRefund](docs/StripeRefund.md)
+ - [StripeRefundDestinationDetails](docs/StripeRefundDestinationDetails.md)
+ - [StripeRefundDestinationDetailsCard](docs/StripeRefundDestinationDetailsCard.md)
+ - [StripeRefundDestinationDetailsUSBankTransfer](docs/StripeRefundDestinationDetailsUSBankTransfer.md)
+ - [StripeRefundStatus](docs/StripeRefundStatus.md)
  - [StructsAwsDenialReason](docs/StructsAwsDenialReason.md)
  - [StructsAwsMcpActionType](docs/StructsAwsMcpActionType.md)
  - [StructsBatchPreviewCosellReferralsRequest](docs/StructsBatchPreviewCosellReferralsRequest.md)
@@ -1016,6 +1122,7 @@ Class | Method | HTTP request | Description
  - [StructsCosellAutoUpdateContactConfig](docs/StructsCosellAutoUpdateContactConfig.md)
  - [StructsCosellAutoUpdateOppCondition](docs/StructsCosellAutoUpdateOppCondition.md)
  - [StructsCosellAutoUpdateOppConfig](docs/StructsCosellAutoUpdateOppConfig.md)
+ - [StructsCosellAwsAccountMappingConfig](docs/StructsCosellAwsAccountMappingConfig.md)
  - [StructsCosellConfigInfo](docs/StructsCosellConfigInfo.md)
  - [StructsCosellFieldMapping](docs/StructsCosellFieldMapping.md)
  - [StructsCosellFillerConfigInfo](docs/StructsCosellFillerConfigInfo.md)
@@ -1040,6 +1147,9 @@ Class | Method | HTTP request | Description
  - [StructsHubspotListFilterOption](docs/StructsHubspotListFilterOption.md)
  - [StructsLeadInfo](docs/StructsLeadInfo.md)
  - [StructsNavigationItemID](docs/StructsNavigationItemID.md)
+ - [StructsOracleCceDecisionState](docs/StructsOracleCceDecisionState.md)
+ - [StructsOracleCceDecisionType](docs/StructsOracleCceDecisionType.md)
+ - [StructsOracleCceOutcomeType](docs/StructsOracleCceOutcomeType.md)
  - [StructsPartnerConnectionSearchResult](docs/StructsPartnerConnectionSearchResult.md)
  - [StructsPredictQualityScoreRequest](docs/StructsPredictQualityScoreRequest.md)
  - [StructsPredictQualityScoreResponse](docs/StructsPredictQualityScoreResponse.md)
@@ -1065,6 +1175,8 @@ Class | Method | HTTP request | Description
  - [SugerCommissionPreview](docs/SugerCommissionPreview.md)
  - [SugerContact](docs/SugerContact.md)
  - [SugerContacts](docs/SugerContacts.md)
+ - [SugerCosellAgentFact](docs/SugerCosellAgentFact.md)
+ - [SugerCosellAgentOwner](docs/SugerCosellAgentOwner.md)
  - [SugerCosellConversation](docs/SugerCosellConversation.md)
  - [SugerCosellConversationSource](docs/SugerCosellConversationSource.md)
  - [SugerCustomerContact](docs/SugerCustomerContact.md)
@@ -1079,6 +1191,7 @@ Class | Method | HTTP request | Description
  - [SugerOnBehalfConfirmationState](docs/SugerOnBehalfConfirmationState.md)
  - [SugerOnBehalfRegistration](docs/SugerOnBehalfRegistration.md)
  - [SugerOpportunity](docs/SugerOpportunity.md)
+ - [SugerOpportunityRegistrationTemplate](docs/SugerOpportunityRegistrationTemplate.md)
  - [SugerPartnerActionToken](docs/SugerPartnerActionToken.md)
  - [SugerPartnerRecipientMode](docs/SugerPartnerRecipientMode.md)
  - [SugerPublicRegistration](docs/SugerPublicRegistration.md)
@@ -1128,6 +1241,7 @@ Class | Method | HTTP request | Description
  - [TypesOpportunityTeamMember](docs/TypesOpportunityTeamMember.md)
  - [TypesPartnerInfo](docs/TypesPartnerInfo.md)
  - [TypesPhoneNumber](docs/TypesPhoneNumber.md)
+ - [TypesProspectList](docs/TypesProspectList.md)
  - [TypesQualificationInfo](docs/TypesQualificationInfo.md)
  - [TypesRebateExtension](docs/TypesRebateExtension.md)
  - [TypesReceiverAccount](docs/TypesReceiverAccount.md)
@@ -1149,6 +1263,7 @@ Class | Method | HTTP request | Description
  - [UpdateContactTagsRequest](docs/UpdateContactTagsRequest.md)
  - [UpdateCreditWalletParam](docs/UpdateCreditWalletParam.md)
  - [UpdateEntitlementPriceModelParams](docs/UpdateEntitlementPriceModelParams.md)
+ - [UpdateInvoiceInfoRequest](docs/UpdateInvoiceInfoRequest.md)
  - [UpdateOnboardingInfoParams](docs/UpdateOnboardingInfoParams.md)
  - [UpdateProductParams](docs/UpdateProductParams.md)
  - [UpdateProductPriceRequest](docs/UpdateProductPriceRequest.md)

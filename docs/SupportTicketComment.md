@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **CommentText** | Pointer to **string** | When creating a new comment, only CommentText is required. | [optional] 
 **Creator** | Pointer to [**SupportTicketUser**](SupportTicketUser.md) | who created the comment | [optional] 
 **Date** | Pointer to **string** |  | [optional] 
-**Edited** | Pointer to **bool** | Edited is set when the comment was changed after it was posted (GitHub&#39;s updated_at is after its created_at). Response-only; comments are never stored on our side. | [optional] 
+**Edited** | Pointer to **bool** | Edited is set when the comment was changed after it was posted. Response-only. | [optional] 
 **Id** | Pointer to **string** |  | [optional] 
 **Replies** | Pointer to [**[]SupportTicketComment**](SupportTicketComment.md) | Replies holds the threaded replies to this comment, oldest first. | [optional] 
 

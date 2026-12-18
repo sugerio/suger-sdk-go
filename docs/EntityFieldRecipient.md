@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Field** | Pointer to [**EntityField**](EntityField.md) |  | [optional] 
-**Label** | Pointer to **string** | Label is the human-readable label rendered on the FE pill. Optional. | [optional] 
+**Label** | Pointer to **string** | Label is the human-readable label shown on the recipient pill in the console. Optional. | [optional] 
 
 ## Methods
 

@@ -676,7 +676,7 @@ type ApiListFundingApplicationsRequest struct {
 	s *string
 }
 
-// Page size (default 20, max 100)
+// Page size (default 10, max 100)
 func (r ApiListFundingApplicationsRequest) PageSize(pageSize int32) ApiListFundingApplicationsRequest {
 	r.pageSize = &pageSize
 	return r

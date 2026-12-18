@@ -27,6 +27,7 @@ const (
 	ErrorCode_NotFound ErrorCode = "NotFound"
 	ErrorCode_Unauthorized ErrorCode = "Unauthorized"
 	ErrorCode_Conflict ErrorCode = "Conflict"
+	ErrorCode_TooManyRequests ErrorCode = "TooManyRequests"
 )
 
 // All allowed values of ErrorCode enum
@@ -37,6 +38,7 @@ var AllowedErrorCodeEnumValues = []ErrorCode{
 	"NotFound",
 	"Unauthorized",
 	"Conflict",
+	"TooManyRequests",
 }
 
 func (v *ErrorCode) UnmarshalJSON(src []byte) error {

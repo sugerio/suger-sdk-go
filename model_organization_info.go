@@ -24,7 +24,7 @@ type OrganizationInfo struct {
 	AiBillingConfig *AIBillingConfig `json:"aiBillingConfig,omitempty"`
 	// Store the new client signup page configuration information of the organization.
 	ClientSignupPageConfigInfo *ClientSignupPageConfigInfo `json:"clientSignupPageConfigInfo,omitempty"`
-	// CosellAccountMappingConfigs store the per-CRM Account / Opportunity field-name overrides consumed by partner-contact-metrics and other PRM read paths. One entry per (organization, CrmPartner). Nil or absent entry for a partner ⇒ no override saved ⇒ all slots default to standard field names. See pkg/structs/cosell_mapping.go.
+	// CosellAccountMappingConfigs store the per-CRM Account / Opportunity field-name overrides consumed by partner-contact-metrics and other PRM read paths. One entry per (organization, CrmPartner). Nil or absent entry for a partner ⇒ no override saved ⇒ all slots default to standard field names.
 	CosellAccountMappingConfigs []CosellAccountMappingConfig `json:"cosellAccountMappingConfigs,omitempty"`
 	// CosellAgentBlockedTerms are terms this org's AI agents may never send to a cloud partner, on top of Suger's never-share list. Set by Suger staff, not part of the customer-editable agent settings.
 	CosellAgentBlockedTerms []string `json:"cosellAgentBlockedTerms,omitempty"`
@@ -36,11 +36,11 @@ type OrganizationInfo struct {
 	CosellFillerConfigInfo []StructsCosellFillerConfigInfo `json:"cosellFillerConfigInfo,omitempty"`
 	// Store the cosell intelligence configuration information of the organization.
 	CosellIntelligenceConfigInfo *CosellIntelligenceConfigInfo `json:"cosellIntelligenceConfigInfo,omitempty"`
-	// CosellLeadEnrichmentConfigs store the AWS lead-enrichment mappings (PE-11196): which CRM field or fixed value feeds each AWS lead input, the CRM-to-AWS industry translation, and the automation rule. One entry per (CrmPartner, SourceObject) — at most two, since a Salesforce Lead and a Salesforce Contact need separate mappings. Absent ⇒ the organization has not configured lead enrichment and the scheduled run skips it. See pkg/structs/cosell_lead_enrichment.go.
+	// CosellLeadEnrichmentConfigs store the AWS lead-enrichment mappings: which CRM field or fixed value feeds each AWS lead input, the CRM-to-AWS industry translation, and the automation rule. One entry per (CrmPartner, SourceObject) — at most two, since a Salesforce Lead and a Salesforce Contact need separate mappings. Absent ⇒ the organization has not configured lead enrichment and the scheduled run skips it.
 	CosellLeadEnrichmentConfigs []CosellLeadEnrichmentConfig `json:"cosellLeadEnrichmentConfigs,omitempty"`
 	// Store funding application field mapping config info list.
 	FundingApplicationFieldMappingConfigInfo []StructsFundingApplicationFieldMappingConfigInfo `json:"fundingApplicationFieldMappingConfigInfo,omitempty"`
-	// HiddenNavigationItems lists the left-navigation entries the org's admin has hidden from the Service Quota panel. An entry renders only when its service is enabled AND it is not in this set; absent/empty means every entry of an enabled service is shown. Customer-writable (org admin) via PATCH /org/:orgId/navigationVisibility. See pkg/structs/navigation.go.
+	// HiddenNavigationItems lists the left-navigation entries the org's admin has hidden from the Service Quota panel. An entry renders only when its service is enabled AND it is not in this set; absent/empty means every entry of an enabled service is shown. Customer-writable (org admin) via PATCH /org/:orgId/navigationVisibility.
 	HiddenNavigationItems []StructsNavigationItemID `json:"hiddenNavigationItems,omitempty"`
 	// Store the notification configuration information of the organization.
 	NotificationConfigInfo *NotificationConfigInfo `json:"notificationConfigInfo,omitempty"`
@@ -52,11 +52,11 @@ type OrganizationInfo struct {
 	OnboardingInfo *OnboardingInfo `json:"onboardingInfo,omitempty"`
 	// Store the basic configuration information of the organization.
 	OrganizationConfigInfo *OrganizationConfigInfo `json:"organizationConfigInfo,omitempty"`
-	// Store the private offer configuration information of the organization. TODO: migrate the OfferFillerConfigInfos & OfferFillerCrmPartnerConfigInfos to PrivateOfferConfigInfo.
+	// Store the private offer configuration information of the organization.
 	PrivateOfferConfigInfo *PrivateOfferConfigInfo `json:"privateOfferConfigInfo,omitempty"`
 	// Store the SSO configuration information of the organization.
 	SsoConfigInfo *SSOConfigInfo `json:"ssoConfigInfo,omitempty"`
-	// Subdomains are a PARTNER org's other email domains (e.g. thinkahead.com for ahead.com), PE-12922. Each is treated as the org's own email domain when people are matched to it, and belongs to one org across Suger. Only Suger support adds one, by approving an ADD_ORGANIZATION_SUBDOMAIN manage request (prmshared.AddOrgSubdomain); org admins cannot set them.
+	// Subdomains are a PARTNER org's other email domains (e.g. example.net for example.com). Each is treated as the org's own email domain when people are matched to it, and belongs to one org across Suger. Only Suger support adds one, by approving an ADD_ORGANIZATION_SUBDOMAIN manage request; org admins cannot set them.
 	Subdomains []string `json:"subdomains,omitempty"`
 	// Store the usage metering configuration information of the organization.
 	UsageMeteringConfigInfo *UsageMeteringConfigInfo `json:"usageMeteringConfigInfo,omitempty"`

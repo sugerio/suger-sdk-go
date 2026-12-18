@@ -28,6 +28,8 @@ type ProductInfo struct {
 	AwsProfessionalServicesProduct *AwsProduct `json:"awsProfessionalServicesProduct,omitempty"`
 	AwsPurchaseConstraints *AwsMarketplacePurchaseConstraints `json:"awsPurchaseConstraints,omitempty"`
 	AwsSaasProduct *AwsProduct `json:"awsSaasProduct,omitempty"`
+	// AwsServiceIntegratedProduct holds a listing of the AWS Marketplace Product@1.0 entity (\"products integrated with AWS services\": ECR Public, RTB Fabric, SSE Connect, DaaS). Only ECR Public listings get ProductType_SERVICE_INTEGRATED; the other delivery kinds are stored with ProductType_UNKNOWN.
+	AwsServiceIntegratedProduct *AwsProduct `json:"awsServiceIntegratedProduct,omitempty"`
 	AwsSnsSubscriptions []AwsSnsSubscription `json:"awsSnsSubscriptions,omitempty"`
 	AzureProduct *AzureProduct `json:"azureProduct,omitempty"`
 	AzureProductResource *AzureMarketplaceProductResource `json:"azureProductResource,omitempty"`
@@ -320,6 +322,38 @@ func (o *ProductInfo) HasAwsSaasProduct() bool {
 // SetAwsSaasProduct gets a reference to the given AwsProduct and assigns it to the AwsSaasProduct field.
 func (o *ProductInfo) SetAwsSaasProduct(v AwsProduct) {
 	o.AwsSaasProduct = &v
+}
+
+// GetAwsServiceIntegratedProduct returns the AwsServiceIntegratedProduct field value if set, zero value otherwise.
+func (o *ProductInfo) GetAwsServiceIntegratedProduct() AwsProduct {
+	if o == nil || IsNil(o.AwsServiceIntegratedProduct) {
+		var ret AwsProduct
+		return ret
+	}
+	return *o.AwsServiceIntegratedProduct
+}
+
+// GetAwsServiceIntegratedProductOk returns a tuple with the AwsServiceIntegratedProduct field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ProductInfo) GetAwsServiceIntegratedProductOk() (*AwsProduct, bool) {
+	if o == nil || IsNil(o.AwsServiceIntegratedProduct) {
+		return nil, false
+	}
+	return o.AwsServiceIntegratedProduct, true
+}
+
+// HasAwsServiceIntegratedProduct returns a boolean if a field has been set.
+func (o *ProductInfo) HasAwsServiceIntegratedProduct() bool {
+	if o != nil && !IsNil(o.AwsServiceIntegratedProduct) {
+		return true
+	}
+
+	return false
+}
+
+// SetAwsServiceIntegratedProduct gets a reference to the given AwsProduct and assigns it to the AwsServiceIntegratedProduct field.
+func (o *ProductInfo) SetAwsServiceIntegratedProduct(v AwsProduct) {
+	o.AwsServiceIntegratedProduct = &v
 }
 
 // GetAwsSnsSubscriptions returns the AwsSnsSubscriptions field value if set, zero value otherwise.
@@ -867,6 +901,9 @@ func (o ProductInfo) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.AwsSaasProduct) {
 		toSerialize["awsSaasProduct"] = o.AwsSaasProduct
+	}
+	if !IsNil(o.AwsServiceIntegratedProduct) {
+		toSerialize["awsServiceIntegratedProduct"] = o.AwsServiceIntegratedProduct
 	}
 	if !IsNil(o.AwsSnsSubscriptions) {
 		toSerialize["awsSnsSubscriptions"] = o.AwsSnsSubscriptions

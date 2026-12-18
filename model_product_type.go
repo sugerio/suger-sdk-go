@@ -30,6 +30,7 @@ const (
 	ProductType_DATA ProductType = "DATA"
 	ProductType_FLAT_RATE ProductType = "FLAT_RATE"
 	ProductType_MACHINE_LEARNING ProductType = "MACHINE_LEARNING"
+	ProductType_SERVICE_INTEGRATED ProductType = "SERVICE_INTEGRATED"
 	ProductType_PER_USER ProductType = "PER_USER"
 	ProductType_PROFESSIONAL_SERVICES ProductType = "PROFESSIONAL_SERVICES"
 	ProductType_SAAS ProductType = "SAAS"
@@ -51,6 +52,7 @@ var AllowedProductTypeEnumValues = []ProductType{
 	"DATA",
 	"FLAT_RATE",
 	"MACHINE_LEARNING",
+	"SERVICE_INTEGRATED",
 	"PER_USER",
 	"PROFESSIONAL_SERVICES",
 	"SAAS",

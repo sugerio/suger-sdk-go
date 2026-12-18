@@ -20,16 +20,44 @@ var _ MappedNullable = &OracleMarketplaceProduct{}
 
 // OracleMarketplaceProduct struct for OracleMarketplaceProduct
 type OracleMarketplaceProduct struct {
+	// Headline is the revision's one-line headline.
+	Headline *string `json:"headline,omitempty"`
+	// IconURL is the content URL of the revision's icon.
+	IconURL *string `json:"iconURL,omitempty"`
+	// Keywords are the revision's search keywords, as Oracle stores them (a comma-separated string).
+	Keywords *string `json:"keywords,omitempty"`
 	// LifecycleState is the raw OCI listing lifecycle state, e.g. PUBLISHED.
 	LifecycleState *string `json:"lifecycleState,omitempty"`
 	// ListingID is the ID of the Marketplace Publisher listing.
 	ListingID *string `json:"listingID,omitempty"`
+	// ListingRevisionID is the OCID of the mirrored listing revision.
+	ListingRevisionID *string `json:"listingRevisionID,omitempty"`
+	// ListingRevisionStatus is the raw revision status, e.g. PUBLISHED, PUBLISHED_AS_PRIVATE, NEW.
+	ListingRevisionStatus *string `json:"listingRevisionStatus,omitempty"`
 	// ListingType is the listing type, e.g. COMMUNITY, PARTNER, PRIVATE.
 	ListingType *string `json:"listingType,omitempty"`
+	// LongDescription is the revision's long description.
+	LongDescription *string `json:"longDescription,omitempty"`
 	// Name is the listing display name.
 	Name *string `json:"name,omitempty"`
 	// PackageType is the listing package type, e.g. CONTAINER_IMAGE, HELM_CHART.
 	PackageType *string `json:"packageType,omitempty"`
+	// PricingPlans are the revision's pricing plans (OCI application listings only).
+	PricingPlans []OracleListingPricingPlan `json:"pricingPlans,omitempty"`
+	// PricingType is the raw pricing type of the revision: FREE, BYOL or PAYGO (OCI application listings only). FREE and BYOL listings have no pricing plans.
+	PricingType *string `json:"pricingType,omitempty"`
+	// ShortDescription is the revision's short description.
+	ShortDescription *string `json:"shortDescription,omitempty"`
+	// SupportContacts are the revision's support contacts.
+	SupportContacts []OracleSupportContact `json:"supportContacts,omitempty"`
+	// SupportLinks are the revision's support links.
+	SupportLinks []OracleNamedLink `json:"supportLinks,omitempty"`
+	// Tagline is the revision's tagline.
+	Tagline *string `json:"tagline,omitempty"`
+	// UsageInformation is the revision's usage instructions.
+	UsageInformation *string `json:"usageInformation,omitempty"`
+	// Version is the revision's version details.
+	Version *OracleListingVersion `json:"version,omitempty"`
 }
 
 // NewOracleMarketplaceProduct instantiates a new OracleMarketplaceProduct object
@@ -47,6 +75,102 @@ func NewOracleMarketplaceProduct() *OracleMarketplaceProduct {
 func NewOracleMarketplaceProductWithDefaults() *OracleMarketplaceProduct {
 	this := OracleMarketplaceProduct{}
 	return &this
+}
+
+// GetHeadline returns the Headline field value if set, zero value otherwise.
+func (o *OracleMarketplaceProduct) GetHeadline() string {
+	if o == nil || IsNil(o.Headline) {
+		var ret string
+		return ret
+	}
+	return *o.Headline
+}
+
+// GetHeadlineOk returns a tuple with the Headline field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OracleMarketplaceProduct) GetHeadlineOk() (*string, bool) {
+	if o == nil || IsNil(o.Headline) {
+		return nil, false
+	}
+	return o.Headline, true
+}
+
+// HasHeadline returns a boolean if a field has been set.
+func (o *OracleMarketplaceProduct) HasHeadline() bool {
+	if o != nil && !IsNil(o.Headline) {
+		return true
+	}
+
+	return false
+}
+
+// SetHeadline gets a reference to the given string and assigns it to the Headline field.
+func (o *OracleMarketplaceProduct) SetHeadline(v string) {
+	o.Headline = &v
+}
+
+// GetIconURL returns the IconURL field value if set, zero value otherwise.
+func (o *OracleMarketplaceProduct) GetIconURL() string {
+	if o == nil || IsNil(o.IconURL) {
+		var ret string
+		return ret
+	}
+	return *o.IconURL
+}
+
+// GetIconURLOk returns a tuple with the IconURL field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OracleMarketplaceProduct) GetIconURLOk() (*string, bool) {
+	if o == nil || IsNil(o.IconURL) {
+		return nil, false
+	}
+	return o.IconURL, true
+}
+
+// HasIconURL returns a boolean if a field has been set.
+func (o *OracleMarketplaceProduct) HasIconURL() bool {
+	if o != nil && !IsNil(o.IconURL) {
+		return true
+	}
+
+	return false
+}
+
+// SetIconURL gets a reference to the given string and assigns it to the IconURL field.
+func (o *OracleMarketplaceProduct) SetIconURL(v string) {
+	o.IconURL = &v
+}
+
+// GetKeywords returns the Keywords field value if set, zero value otherwise.
+func (o *OracleMarketplaceProduct) GetKeywords() string {
+	if o == nil || IsNil(o.Keywords) {
+		var ret string
+		return ret
+	}
+	return *o.Keywords
+}
+
+// GetKeywordsOk returns a tuple with the Keywords field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OracleMarketplaceProduct) GetKeywordsOk() (*string, bool) {
+	if o == nil || IsNil(o.Keywords) {
+		return nil, false
+	}
+	return o.Keywords, true
+}
+
+// HasKeywords returns a boolean if a field has been set.
+func (o *OracleMarketplaceProduct) HasKeywords() bool {
+	if o != nil && !IsNil(o.Keywords) {
+		return true
+	}
+
+	return false
+}
+
+// SetKeywords gets a reference to the given string and assigns it to the Keywords field.
+func (o *OracleMarketplaceProduct) SetKeywords(v string) {
+	o.Keywords = &v
 }
 
 // GetLifecycleState returns the LifecycleState field value if set, zero value otherwise.
@@ -113,6 +237,70 @@ func (o *OracleMarketplaceProduct) SetListingID(v string) {
 	o.ListingID = &v
 }
 
+// GetListingRevisionID returns the ListingRevisionID field value if set, zero value otherwise.
+func (o *OracleMarketplaceProduct) GetListingRevisionID() string {
+	if o == nil || IsNil(o.ListingRevisionID) {
+		var ret string
+		return ret
+	}
+	return *o.ListingRevisionID
+}
+
+// GetListingRevisionIDOk returns a tuple with the ListingRevisionID field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OracleMarketplaceProduct) GetListingRevisionIDOk() (*string, bool) {
+	if o == nil || IsNil(o.ListingRevisionID) {
+		return nil, false
+	}
+	return o.ListingRevisionID, true
+}
+
+// HasListingRevisionID returns a boolean if a field has been set.
+func (o *OracleMarketplaceProduct) HasListingRevisionID() bool {
+	if o != nil && !IsNil(o.ListingRevisionID) {
+		return true
+	}
+
+	return false
+}
+
+// SetListingRevisionID gets a reference to the given string and assigns it to the ListingRevisionID field.
+func (o *OracleMarketplaceProduct) SetListingRevisionID(v string) {
+	o.ListingRevisionID = &v
+}
+
+// GetListingRevisionStatus returns the ListingRevisionStatus field value if set, zero value otherwise.
+func (o *OracleMarketplaceProduct) GetListingRevisionStatus() string {
+	if o == nil || IsNil(o.ListingRevisionStatus) {
+		var ret string
+		return ret
+	}
+	return *o.ListingRevisionStatus
+}
+
+// GetListingRevisionStatusOk returns a tuple with the ListingRevisionStatus field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OracleMarketplaceProduct) GetListingRevisionStatusOk() (*string, bool) {
+	if o == nil || IsNil(o.ListingRevisionStatus) {
+		return nil, false
+	}
+	return o.ListingRevisionStatus, true
+}
+
+// HasListingRevisionStatus returns a boolean if a field has been set.
+func (o *OracleMarketplaceProduct) HasListingRevisionStatus() bool {
+	if o != nil && !IsNil(o.ListingRevisionStatus) {
+		return true
+	}
+
+	return false
+}
+
+// SetListingRevisionStatus gets a reference to the given string and assigns it to the ListingRevisionStatus field.
+func (o *OracleMarketplaceProduct) SetListingRevisionStatus(v string) {
+	o.ListingRevisionStatus = &v
+}
+
 // GetListingType returns the ListingType field value if set, zero value otherwise.
 func (o *OracleMarketplaceProduct) GetListingType() string {
 	if o == nil || IsNil(o.ListingType) {
@@ -143,6 +331,38 @@ func (o *OracleMarketplaceProduct) HasListingType() bool {
 // SetListingType gets a reference to the given string and assigns it to the ListingType field.
 func (o *OracleMarketplaceProduct) SetListingType(v string) {
 	o.ListingType = &v
+}
+
+// GetLongDescription returns the LongDescription field value if set, zero value otherwise.
+func (o *OracleMarketplaceProduct) GetLongDescription() string {
+	if o == nil || IsNil(o.LongDescription) {
+		var ret string
+		return ret
+	}
+	return *o.LongDescription
+}
+
+// GetLongDescriptionOk returns a tuple with the LongDescription field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OracleMarketplaceProduct) GetLongDescriptionOk() (*string, bool) {
+	if o == nil || IsNil(o.LongDescription) {
+		return nil, false
+	}
+	return o.LongDescription, true
+}
+
+// HasLongDescription returns a boolean if a field has been set.
+func (o *OracleMarketplaceProduct) HasLongDescription() bool {
+	if o != nil && !IsNil(o.LongDescription) {
+		return true
+	}
+
+	return false
+}
+
+// SetLongDescription gets a reference to the given string and assigns it to the LongDescription field.
+func (o *OracleMarketplaceProduct) SetLongDescription(v string) {
+	o.LongDescription = &v
 }
 
 // GetName returns the Name field value if set, zero value otherwise.
@@ -209,6 +429,262 @@ func (o *OracleMarketplaceProduct) SetPackageType(v string) {
 	o.PackageType = &v
 }
 
+// GetPricingPlans returns the PricingPlans field value if set, zero value otherwise.
+func (o *OracleMarketplaceProduct) GetPricingPlans() []OracleListingPricingPlan {
+	if o == nil || IsNil(o.PricingPlans) {
+		var ret []OracleListingPricingPlan
+		return ret
+	}
+	return o.PricingPlans
+}
+
+// GetPricingPlansOk returns a tuple with the PricingPlans field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OracleMarketplaceProduct) GetPricingPlansOk() ([]OracleListingPricingPlan, bool) {
+	if o == nil || IsNil(o.PricingPlans) {
+		return nil, false
+	}
+	return o.PricingPlans, true
+}
+
+// HasPricingPlans returns a boolean if a field has been set.
+func (o *OracleMarketplaceProduct) HasPricingPlans() bool {
+	if o != nil && !IsNil(o.PricingPlans) {
+		return true
+	}
+
+	return false
+}
+
+// SetPricingPlans gets a reference to the given []OracleListingPricingPlan and assigns it to the PricingPlans field.
+func (o *OracleMarketplaceProduct) SetPricingPlans(v []OracleListingPricingPlan) {
+	o.PricingPlans = v
+}
+
+// GetPricingType returns the PricingType field value if set, zero value otherwise.
+func (o *OracleMarketplaceProduct) GetPricingType() string {
+	if o == nil || IsNil(o.PricingType) {
+		var ret string
+		return ret
+	}
+	return *o.PricingType
+}
+
+// GetPricingTypeOk returns a tuple with the PricingType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OracleMarketplaceProduct) GetPricingTypeOk() (*string, bool) {
+	if o == nil || IsNil(o.PricingType) {
+		return nil, false
+	}
+	return o.PricingType, true
+}
+
+// HasPricingType returns a boolean if a field has been set.
+func (o *OracleMarketplaceProduct) HasPricingType() bool {
+	if o != nil && !IsNil(o.PricingType) {
+		return true
+	}
+
+	return false
+}
+
+// SetPricingType gets a reference to the given string and assigns it to the PricingType field.
+func (o *OracleMarketplaceProduct) SetPricingType(v string) {
+	o.PricingType = &v
+}
+
+// GetShortDescription returns the ShortDescription field value if set, zero value otherwise.
+func (o *OracleMarketplaceProduct) GetShortDescription() string {
+	if o == nil || IsNil(o.ShortDescription) {
+		var ret string
+		return ret
+	}
+	return *o.ShortDescription
+}
+
+// GetShortDescriptionOk returns a tuple with the ShortDescription field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OracleMarketplaceProduct) GetShortDescriptionOk() (*string, bool) {
+	if o == nil || IsNil(o.ShortDescription) {
+		return nil, false
+	}
+	return o.ShortDescription, true
+}
+
+// HasShortDescription returns a boolean if a field has been set.
+func (o *OracleMarketplaceProduct) HasShortDescription() bool {
+	if o != nil && !IsNil(o.ShortDescription) {
+		return true
+	}
+
+	return false
+}
+
+// SetShortDescription gets a reference to the given string and assigns it to the ShortDescription field.
+func (o *OracleMarketplaceProduct) SetShortDescription(v string) {
+	o.ShortDescription = &v
+}
+
+// GetSupportContacts returns the SupportContacts field value if set, zero value otherwise.
+func (o *OracleMarketplaceProduct) GetSupportContacts() []OracleSupportContact {
+	if o == nil || IsNil(o.SupportContacts) {
+		var ret []OracleSupportContact
+		return ret
+	}
+	return o.SupportContacts
+}
+
+// GetSupportContactsOk returns a tuple with the SupportContacts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OracleMarketplaceProduct) GetSupportContactsOk() ([]OracleSupportContact, bool) {
+	if o == nil || IsNil(o.SupportContacts) {
+		return nil, false
+	}
+	return o.SupportContacts, true
+}
+
+// HasSupportContacts returns a boolean if a field has been set.
+func (o *OracleMarketplaceProduct) HasSupportContacts() bool {
+	if o != nil && !IsNil(o.SupportContacts) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportContacts gets a reference to the given []OracleSupportContact and assigns it to the SupportContacts field.
+func (o *OracleMarketplaceProduct) SetSupportContacts(v []OracleSupportContact) {
+	o.SupportContacts = v
+}
+
+// GetSupportLinks returns the SupportLinks field value if set, zero value otherwise.
+func (o *OracleMarketplaceProduct) GetSupportLinks() []OracleNamedLink {
+	if o == nil || IsNil(o.SupportLinks) {
+		var ret []OracleNamedLink
+		return ret
+	}
+	return o.SupportLinks
+}
+
+// GetSupportLinksOk returns a tuple with the SupportLinks field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OracleMarketplaceProduct) GetSupportLinksOk() ([]OracleNamedLink, bool) {
+	if o == nil || IsNil(o.SupportLinks) {
+		return nil, false
+	}
+	return o.SupportLinks, true
+}
+
+// HasSupportLinks returns a boolean if a field has been set.
+func (o *OracleMarketplaceProduct) HasSupportLinks() bool {
+	if o != nil && !IsNil(o.SupportLinks) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportLinks gets a reference to the given []OracleNamedLink and assigns it to the SupportLinks field.
+func (o *OracleMarketplaceProduct) SetSupportLinks(v []OracleNamedLink) {
+	o.SupportLinks = v
+}
+
+// GetTagline returns the Tagline field value if set, zero value otherwise.
+func (o *OracleMarketplaceProduct) GetTagline() string {
+	if o == nil || IsNil(o.Tagline) {
+		var ret string
+		return ret
+	}
+	return *o.Tagline
+}
+
+// GetTaglineOk returns a tuple with the Tagline field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OracleMarketplaceProduct) GetTaglineOk() (*string, bool) {
+	if o == nil || IsNil(o.Tagline) {
+		return nil, false
+	}
+	return o.Tagline, true
+}
+
+// HasTagline returns a boolean if a field has been set.
+func (o *OracleMarketplaceProduct) HasTagline() bool {
+	if o != nil && !IsNil(o.Tagline) {
+		return true
+	}
+
+	return false
+}
+
+// SetTagline gets a reference to the given string and assigns it to the Tagline field.
+func (o *OracleMarketplaceProduct) SetTagline(v string) {
+	o.Tagline = &v
+}
+
+// GetUsageInformation returns the UsageInformation field value if set, zero value otherwise.
+func (o *OracleMarketplaceProduct) GetUsageInformation() string {
+	if o == nil || IsNil(o.UsageInformation) {
+		var ret string
+		return ret
+	}
+	return *o.UsageInformation
+}
+
+// GetUsageInformationOk returns a tuple with the UsageInformation field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OracleMarketplaceProduct) GetUsageInformationOk() (*string, bool) {
+	if o == nil || IsNil(o.UsageInformation) {
+		return nil, false
+	}
+	return o.UsageInformation, true
+}
+
+// HasUsageInformation returns a boolean if a field has been set.
+func (o *OracleMarketplaceProduct) HasUsageInformation() bool {
+	if o != nil && !IsNil(o.UsageInformation) {
+		return true
+	}
+
+	return false
+}
+
+// SetUsageInformation gets a reference to the given string and assigns it to the UsageInformation field.
+func (o *OracleMarketplaceProduct) SetUsageInformation(v string) {
+	o.UsageInformation = &v
+}
+
+// GetVersion returns the Version field value if set, zero value otherwise.
+func (o *OracleMarketplaceProduct) GetVersion() OracleListingVersion {
+	if o == nil || IsNil(o.Version) {
+		var ret OracleListingVersion
+		return ret
+	}
+	return *o.Version
+}
+
+// GetVersionOk returns a tuple with the Version field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OracleMarketplaceProduct) GetVersionOk() (*OracleListingVersion, bool) {
+	if o == nil || IsNil(o.Version) {
+		return nil, false
+	}
+	return o.Version, true
+}
+
+// HasVersion returns a boolean if a field has been set.
+func (o *OracleMarketplaceProduct) HasVersion() bool {
+	if o != nil && !IsNil(o.Version) {
+		return true
+	}
+
+	return false
+}
+
+// SetVersion gets a reference to the given OracleListingVersion and assigns it to the Version field.
+func (o *OracleMarketplaceProduct) SetVersion(v OracleListingVersion) {
+	o.Version = &v
+}
+
 func (o OracleMarketplaceProduct) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -219,20 +695,62 @@ func (o OracleMarketplaceProduct) MarshalJSON() ([]byte, error) {
 
 func (o OracleMarketplaceProduct) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Headline) {
+		toSerialize["headline"] = o.Headline
+	}
+	if !IsNil(o.IconURL) {
+		toSerialize["iconURL"] = o.IconURL
+	}
+	if !IsNil(o.Keywords) {
+		toSerialize["keywords"] = o.Keywords
+	}
 	if !IsNil(o.LifecycleState) {
 		toSerialize["lifecycleState"] = o.LifecycleState
 	}
 	if !IsNil(o.ListingID) {
 		toSerialize["listingID"] = o.ListingID
 	}
+	if !IsNil(o.ListingRevisionID) {
+		toSerialize["listingRevisionID"] = o.ListingRevisionID
+	}
+	if !IsNil(o.ListingRevisionStatus) {
+		toSerialize["listingRevisionStatus"] = o.ListingRevisionStatus
+	}
 	if !IsNil(o.ListingType) {
 		toSerialize["listingType"] = o.ListingType
+	}
+	if !IsNil(o.LongDescription) {
+		toSerialize["longDescription"] = o.LongDescription
 	}
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
 	}
 	if !IsNil(o.PackageType) {
 		toSerialize["packageType"] = o.PackageType
+	}
+	if !IsNil(o.PricingPlans) {
+		toSerialize["pricingPlans"] = o.PricingPlans
+	}
+	if !IsNil(o.PricingType) {
+		toSerialize["pricingType"] = o.PricingType
+	}
+	if !IsNil(o.ShortDescription) {
+		toSerialize["shortDescription"] = o.ShortDescription
+	}
+	if !IsNil(o.SupportContacts) {
+		toSerialize["supportContacts"] = o.SupportContacts
+	}
+	if !IsNil(o.SupportLinks) {
+		toSerialize["supportLinks"] = o.SupportLinks
+	}
+	if !IsNil(o.Tagline) {
+		toSerialize["tagline"] = o.Tagline
+	}
+	if !IsNil(o.UsageInformation) {
+		toSerialize["usageInformation"] = o.UsageInformation
+	}
+	if !IsNil(o.Version) {
+		toSerialize["version"] = o.Version
 	}
 	return toSerialize, nil
 }

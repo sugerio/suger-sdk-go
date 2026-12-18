@@ -18,6 +18,8 @@ Name | Type | Description | Notes
 **LagoAmount** | Pointer to **float32** | The lago amount (in dollars) of the customer. This field keeps the largest of the monthly amount. So it can only be updated when the invoice month increases. | [optional] 
 **LagoSubscriptionID** | Pointer to **string** | The lago subscription ID of the customer. | [optional] 
 **LagoUsageStartTime** | Pointer to **time.Time** | The lago usage start time of the customer usage. | [optional] 
+**MetronomeContractIDs** | Pointer to **[]string** | The Metronome contracts whose usage this quantity record holds; several can go to one entitlement in one hour. | [optional] 
+**MetronomeCustomerPlanID** | Pointer to **string** | The Metronome customer plan whose usage this quantity record holds. | [optional] 
 **MetronomeDailyCostAmount** | Pointer to **float32** | The metronome daily cost amount (in dollars) of the customer. | [optional] 
 **MetronomeInvoiceCreditBack** | Pointer to **bool** | Whether the metronome invoice has been credited back. | [optional] 
 **MetronomeInvoiceCreditBackAmount** | Pointer to **float32** | The metronome invoice amount (in dollars) of the customer. | [optional] 
@@ -28,8 +30,8 @@ Name | Type | Description | Notes
 **OrbInvoiceCreditBackAmount** | Pointer to **float32** | The credited-back amount (in dollars) for a voided orb invoice. | [optional] 
 **OrbInvoiceID** | Pointer to **string** | The orb invoice ID of the customer. | [optional] 
 **OrbSubscriptionIDs** | Pointer to **[]string** | The Orb subscriptions whose usage this record holds. Set on records with source ORB. | [optional] 
-**OriginRecords** | Pointer to **map[string]float32** | The original records reported by the customer before convertion. If no dimension mapping is applied, this field is the same as the records field. | [optional] 
-**ReportErrorMessage** | Pointer to **string** | The marketplace error from the hourly report that last failed for this group. Set when the group becomes REPORT_FAILED and cleared on the next status change. | [optional] 
+**OriginRecords** | Pointer to **map[string]float32** | The original records reported by the customer before conversion. If no dimension mapping is applied, this field is the same as the records field. | [optional] 
+**ReportErrorMessage** | Pointer to **string** | The marketplace error from the hourly report that last failed for this group, or the reason Snowflake rejected its charge. Set when the group becomes REPORT_FAILED or REJECTED and cleared on the next status change. | [optional] 
 **Source** | Pointer to [**UsageRecordGroupSource**](UsageRecordGroupSource.md) | The source of the usage record group. Can be from Suger API or other third party services, such as Metronome. | [optional] 
 **StripeInvoiceID** | Pointer to **string** |  | [optional] 
 **StripePeriodEndTime** | Pointer to **time.Time** | The stripe period end time of the summary or invoice. UTC time in format \&quot;YYYY-MM-DDTHH:MM:SSZ\&quot;. | [optional] 
@@ -37,7 +39,7 @@ Name | Type | Description | Notes
 **StripeSubscriptionItemID** | Pointer to **string** |  | [optional] 
 **StripeUsageRecordSummaryID** | Pointer to **string** |  | [optional] 
 **StripeUsageRecordSummaryTotalUsage** | Pointer to **int32** |  | [optional] 
-**Timestamp** | Pointer to **time.Time** | The timestamp (UTC)) of when the usage records were generated. Optional, if not provided, the current report timestamp will be used. | [optional] 
+**Timestamp** | Pointer to **time.Time** | The timestamp (UTC) of when the usage records were generated. Optional, if not provided, the current report timestamp will be used. | [optional] 
 **UsageAllocations** | Pointer to [**map[string][]UsageAllocation**](array.md) | usage allocation information, dimension key -&gt; UsageAllocation array. Only supported for AWS marketplace usage metering at this moment. | [optional] 
 
 ## Methods
@@ -408,6 +410,56 @@ SetLagoUsageStartTime sets LagoUsageStartTime field to given value.
 `func (o *MeteringUsageRecordGroupMetaInfo) HasLagoUsageStartTime() bool`
 
 HasLagoUsageStartTime returns a boolean if a field has been set.
+
+### GetMetronomeContractIDs
+
+`func (o *MeteringUsageRecordGroupMetaInfo) GetMetronomeContractIDs() []string`
+
+GetMetronomeContractIDs returns the MetronomeContractIDs field if non-nil, zero value otherwise.
+
+### GetMetronomeContractIDsOk
+
+`func (o *MeteringUsageRecordGroupMetaInfo) GetMetronomeContractIDsOk() (*[]string, bool)`
+
+GetMetronomeContractIDsOk returns a tuple with the MetronomeContractIDs field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMetronomeContractIDs
+
+`func (o *MeteringUsageRecordGroupMetaInfo) SetMetronomeContractIDs(v []string)`
+
+SetMetronomeContractIDs sets MetronomeContractIDs field to given value.
+
+### HasMetronomeContractIDs
+
+`func (o *MeteringUsageRecordGroupMetaInfo) HasMetronomeContractIDs() bool`
+
+HasMetronomeContractIDs returns a boolean if a field has been set.
+
+### GetMetronomeCustomerPlanID
+
+`func (o *MeteringUsageRecordGroupMetaInfo) GetMetronomeCustomerPlanID() string`
+
+GetMetronomeCustomerPlanID returns the MetronomeCustomerPlanID field if non-nil, zero value otherwise.
+
+### GetMetronomeCustomerPlanIDOk
+
+`func (o *MeteringUsageRecordGroupMetaInfo) GetMetronomeCustomerPlanIDOk() (*string, bool)`
+
+GetMetronomeCustomerPlanIDOk returns a tuple with the MetronomeCustomerPlanID field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMetronomeCustomerPlanID
+
+`func (o *MeteringUsageRecordGroupMetaInfo) SetMetronomeCustomerPlanID(v string)`
+
+SetMetronomeCustomerPlanID sets MetronomeCustomerPlanID field to given value.
+
+### HasMetronomeCustomerPlanID
+
+`func (o *MeteringUsageRecordGroupMetaInfo) HasMetronomeCustomerPlanID() bool`
+
+HasMetronomeCustomerPlanID returns a boolean if a field has been set.
 
 ### GetMetronomeDailyCostAmount
 

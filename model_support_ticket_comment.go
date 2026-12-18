@@ -26,7 +26,7 @@ type SupportTicketComment struct {
 	// who created the comment
 	Creator *SupportTicketUser `json:"creator,omitempty"`
 	Date *string `json:"date,omitempty"`
-	// Edited is set when the comment was changed after it was posted (GitHub's updated_at is after its created_at). Response-only; comments are never stored on our side.
+	// Edited is set when the comment was changed after it was posted. Response-only.
 	Edited *bool `json:"edited,omitempty"`
 	Id *string `json:"id,omitempty"`
 	// Replies holds the threaded replies to this comment, oldest first.

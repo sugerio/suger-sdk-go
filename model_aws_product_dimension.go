@@ -25,7 +25,7 @@ type AwsProductDimension struct {
 	// The term length for the commit amount, such as 6 months, or 1 year. The length is used together with timeUnit. Length and TimeUnit are only used for commit dimension.
 	Length *int32 `json:"Length,omitempty"`
 	Name *string `json:"Name,omitempty"`
-	// Below three fields are only used for pass data when create or update product's public offer pricing. Rate is only used for update public offer, becasue rate will be set as 0.01 when create new product.
+	// Below three fields are only used for pass data when create or update product's public offer pricing. Rate is only used for update public offer, because rate will be set as 0.01 when create new product.
 	Rate *float32 `json:"Rate,omitempty"`
 	TimeUnit *TimeUnit `json:"TimeUnit,omitempty"`
 	Types []string `json:"Types,omitempty"`

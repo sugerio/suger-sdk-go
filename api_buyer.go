@@ -190,7 +190,7 @@ func (r ApiCreateBuyerRequest) Execute() (*IdentityBuyer, *http.Response, error)
 /*
 CreateBuyer create buyer
 
-create a new buyer for Stripe or Adyen under the given organization.
+Create a new buyer for Stripe or Adyen under the given organization. name, a partner of STRIPE or ADYEN, and paymentConfig.currency are required. For STRIPE, the buyer is linked to the Stripe customer given in stripeCustomerId (whose payment methods are saved as wallets), or a new Stripe customer is created; a stripeCustomerId or adyenCustomerId that another buyer already uses is rejected.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId Organization ID
@@ -1092,7 +1092,7 @@ type ApiQueryBuyersRequest struct {
 	s *string
 }
 
-// Number of items per page (default 20, max 1000)
+// Number of items per page (default 10, max 1000)
 func (r ApiQueryBuyersRequest) PageSize(pageSize int32) ApiQueryBuyersRequest {
 	r.pageSize = &pageSize
 	return r

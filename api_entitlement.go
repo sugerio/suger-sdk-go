@@ -793,7 +793,7 @@ Request AWS Marketplace refunds (billing adjustments) on invoices of an AWS enti
 - `reasonCode` (required): one of INCORRECT_TERMS_ACCEPTED, INCORRECT_METERING, TEST_ENVIRONMENT_CHARGES, ALTERNATIVE_PROCUREMENT_CHANNEL, UNINTENDED_RENEWAL, BUYER_DISSATISFACTION, OTHER.
 - `description`: required when `reasonCode` is OTHER; at most 500 characters of letters, digits, spaces, line breaks and `-`, `!`, `?`, `.`.
 
-The entitlement must be ACTIVE with no scheduled cancellation, so submit refunds before cancelling it. Invoices issued by AWS EMEA SARL (`kycRefundRestricted` in ListBillingRefundInvoices) are rejected: AWS requires a KYC-verified user with MFA, so refund them in the AWS Marketplace console. An invoice that already has a refund in progress is rejected too.
+An AWS entitlement can be adjusted whatever its status, including a cancelled or expired agreement; AWS decides per invoice, and a request AWS refuses ends SUBMIT_FAILED or FAILED, with AWS's message when AWS gives one. A deleted entitlement returns 404. Invoices issued by AWS EMEA SARL (`kycRefundRestricted` in ListBillingRefundInvoices) are rejected: AWS requires a KYC-verified user with MFA, so adjust them in the AWS Marketplace console. An invoice that already has an adjustment in progress is rejected too.
 
 The call returns the created requests in status DRAFT and submits them to AWS in the background. Read their progress with ListBillingRefundRequests: PENDING_SUBMIT, then PENDING once AWS accepts the request (or SUBMIT_FAILED), then COMPLETED or FAILED. A refund AWS has processed cannot be undone.
 
@@ -1962,7 +1962,7 @@ List the invoices of an AWS entitlement that can still be refunded, for one bill
 
 Each invoice carries `maxAdjustmentAmount`, the most that can still be refunded on it before tax; only invoices with an amount left are listed. An invoice with `kycRefundRestricted` true was issued by AWS EMEA SARL: AWS requires a KYC-verified user with MFA to refund it, so it cannot be refunded through this API and has to be adjusted in the AWS Marketplace console.
 
-`agreementId` selects the billing term and must be one of this entitlement's terms; omit it for the current term. Refunds are AWS only and need an ACTIVE entitlement with no scheduled cancellation; any other entitlement returns 400.
+`agreementId` selects the billing term and must be one of this entitlement's terms; omit it for the current term. Billing adjustments are AWS only; any other entitlement returns 400. The entitlement's status does not matter: AWS decides per invoice which invoices can still be adjusted, including on a cancelled or expired agreement. A deleted entitlement returns 404.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId Organization ID
@@ -2104,7 +2104,7 @@ type ApiListBillingRefundRequestsRequest struct {
 	s *string
 }
 
-// Number of items per page (default 20, max 200)
+// Number of items per page (default 10, max 200)
 func (r ApiListBillingRefundRequestsRequest) PageSize(pageSize int32) ApiListBillingRefundRequestsRequest {
 	r.pageSize = &pageSize
 	return r
@@ -2288,7 +2288,7 @@ type ApiListEntitlementCancellationRequestsRequest struct {
 	s *string
 }
 
-// Number of items per page (default 20, max 1000)
+// Number of items per page (default 10, max 200)
 func (r ApiListEntitlementCancellationRequestsRequest) PageSize(pageSize int32) ApiListEntitlementCancellationRequestsRequest {
 	r.pageSize = &pageSize
 	return r
@@ -2966,7 +2966,7 @@ type ApiQueryEntitlementsRequest struct {
 	s *string
 }
 
-// Number of items per page (default 20, max 1000)
+// Number of items per page (default 10, max 1000)
 func (r ApiQueryEntitlementsRequest) PageSize(pageSize int32) ApiQueryEntitlementsRequest {
 	r.pageSize = &pageSize
 	return r

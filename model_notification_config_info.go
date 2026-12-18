@@ -22,11 +22,11 @@ var _ MappedNullable = &NotificationConfigInfo{}
 type NotificationConfigInfo struct {
 	// All available email notification scopes for the organization. It is used to populate the UI.
 	AllEmailNotificationScopes []NotificationScope `json:"allEmailNotificationScopes,omitempty"`
-	// CrmFieldOptionsByCrm is a read-only capability map keyed by CrmSource. Per-org integration-filtered: only CRM keys whose service=CRM integration exists for the org are emitted. Drives the FE's \"+ Add dynamic recipient ▾ → Salesforce / HubSpot ▸\" branches. Ignored on inbound (PATCH) requests.
+	// CrmFieldOptionsByCrm is a read-only capability map keyed by CrmSource. Per-org integration-filtered: only CRM keys whose service=CRM integration exists for the org are emitted. Drives the console's \"+ Add dynamic recipient ▾ → Salesforce / HubSpot ▸\" branches. Ignored on inbound (PATCH) requests.
 	CrmFieldOptionsByCrm *map[string][]CrmFieldOption `json:"crmFieldOptionsByCrm,omitempty"`
 	// The number of days before offer expiration to trigger the workflow notification. Only applicable when EnableExpireSoonOfferWorkflowNotification is true. Default is 7 days if not specified.
 	DaysToExpireSoonOfferWorkflowNotification *int32 `json:"daysToExpireSoonOfferWorkflowNotification,omitempty"`
-	// DefaultSenderEmail is the read-only \"from\" address used when a scope's senderEmailProvider is empty: Suger's legacy SES no-reply address, e.g. \"no-reply@suger.cloud\" (\"Fours legacy\" in the console). Set by the GetNotificationConfigInfo handler from the environment's SES domain so the FE can show the concrete address. Ignored on inbound (PATCH) requests.
+	// DefaultSenderEmail is the read-only \"from\" address used when a scope's senderEmailProvider is empty: Suger's legacy SES no-reply address, e.g. \"no-reply@suger.cloud\" (\"Fours legacy\" in the console). Set by the server on reads from the environment's SES domain, so the console can show the concrete address. Ignored on inbound (PATCH) requests.
 	DefaultSenderEmail *string `json:"defaultSenderEmail,omitempty"`
 	// Deprecated: retired control with no readers. It was the off-switch for the automatic offer-ready / resale-authorization-active contact emails; under config-governed enforcement (sugerio/artifacts:designs/email-config-enforcement) those emails are the PENDING_ACCEPTANCE.OFFER and ACTIVE.OFFER rows, governed by their toggle and recipients. Kept only so stored organization JSON keeps round-tripping; delete after post-cutover burn-in.
 	DisableEmailNotificationOnOfferReady *bool `json:"disableEmailNotificationOnOfferReady,omitempty"`
@@ -38,11 +38,11 @@ type NotificationConfigInfo struct {
 	EnableExpireSoonOfferWorkflowNotification *bool `json:"enableExpireSoonOfferWorkflowNotification,omitempty"`
 	// Enable the product whitelist for the webhook notification. The default is false, and allow all the products notifications sent via webhook.
 	EnableWebhookNotification *bool `json:"enableWebhookNotification,omitempty"`
-	// EntityFieldOptions is a read-only capability map keyed by EntityType. Set by the GetNotificationConfigInfo handler from the package constant EntityFieldOptionsByEntityType. Drives the FE's \"+ Add dynamic recipient ▾ → Offer ▸\" branch. Ignored on inbound (PATCH) requests.
+	// EntityFieldOptions is a read-only capability map keyed by EntityType. Set by the server on reads. Drives the console's \"+ Add dynamic recipient ▾ → Offer ▸\" branch. Ignored on inbound (PATCH) requests.
 	EntityFieldOptions *map[string][]EntityFieldOption `json:"entityFieldOptions,omitempty"`
-	// FoursSenderEmail is the read-only \"from\" address used when a scope's senderEmailProvider is FOURS: Suger's SES no-reply address on the Fours notification domain, e.g. \"no-reply@notification.fours.com\" (\"Fours default\", the recommended sender, CS-96853). Set by the GetNotificationConfigInfo handler from the environment's notification SES domain; omitted when the environment has none, in which case the FOURS provider is rejected on save. Ignored on inbound (PATCH) requests.
+	// FoursSenderEmail is the read-only \"from\" address used when a scope's senderEmailProvider is FOURS: Suger's SES no-reply address on the Fours notification domain, e.g. \"no-reply@notification.fours.com\" (\"Fours default\", the recommended sender). Set by the server on reads from the environment's notification SES domain; omitted when the environment has none, in which case the FOURS provider is rejected on save. Ignored on inbound (PATCH) requests.
 	FoursSenderEmail *string `json:"foursSenderEmail,omitempty"`
-	// RoleGroupOptionsByEntityType is a read-only capability map keyed by EntityType. Set by the GetNotificationConfigInfo handler from the package constant RoleGroupOptionsByEntityType. Drives the FE's \"+ Add dynamic recipient ▾ → Role Group ▸\" branch. Ignored on inbound (PATCH) requests.
+	// RoleGroupOptionsByEntityType is a read-only capability map keyed by EntityType. Set by the server on reads. Drives the console's \"+ Add dynamic recipient ▾ → Role Group ▸\" branch. Ignored on inbound (PATCH) requests.
 	RoleGroupOptionsByEntityType *map[string][]RoleGroupOption `json:"roleGroupOptionsByEntityType,omitempty"`
 	// ID of slack channel for suger customer support
 	SupportSlackChannelID *string `json:"supportSlackChannelID,omitempty"`

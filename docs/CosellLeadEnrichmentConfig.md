@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AutoShare** | Pointer to [**LeadEnrichmentAutoShare**](LeadEnrichmentAutoShare.md) |  | [optional] 
 **ContactSelection** | Pointer to [**LeadEnrichmentContactSelection**](LeadEnrichmentContactSelection.md) | ContactSelection is optional; the zero value is the default selection rule. | [optional] 
-**CrmPartner** | Pointer to [**Partner**](Partner.md) | CrmPartner is SALESFORCE or HUBSPOT (CS-UNK-257). Reuses the wide Partner enum but is named to communicate that only the CRM subset is valid; Validate rejects anything else rather than silently accepting it. | [optional] 
+**CrmPartner** | Pointer to [**Partner**](Partner.md) | CrmPartner is SALESFORCE or HUBSPOT. Reuses the wide Partner enum but is named to communicate that only the CRM subset is valid; Validate rejects anything else rather than silently accepting it. | [optional] 
 **FieldMapping** | Pointer to [**LeadEnrichmentFieldMapping**](LeadEnrichmentFieldMapping.md) |  | [optional] 
 **IndustryValueMap** | Pointer to **map[string]string** | IndustryValueMap translates a CRM industry picklist value to one of AWS&#39;s closed industry values. Required because AWS enforces an enum and customer picklists are arbitrary. The AWS side is validated against the installed SDK&#39;s Industry enum, never a hand-copied literal, so it cannot drift from what AWS accepts. | [optional] 
 **LastValidatedAt** | Pointer to **time.Time** | LastValidatedAt is informational, mirroring CosellAccountMappingConfig. The read path does not consult it. | [optional] 

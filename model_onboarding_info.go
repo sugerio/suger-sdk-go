@@ -22,9 +22,9 @@ var _ MappedNullable = &OnboardingInfo{}
 type OnboardingInfo struct {
 	// Org-scoped checklist dismissal.
 	Dismissed *bool `json:"dismissed,omitempty"`
-	// Backend-owned. Org-level success lease: success is an org event (aggregate readiness), sent at most once per org.
+	// Read-only. Delivery state of the organization's onboarding-ready notification, which is sent at most once per organization.
 	OrgReady *NotificationLease `json:"orgReady,omitempty"`
-	// Backend-owned. Keyed by identity.integration.id.
+	// Read-only. Per-integration notification markers, keyed by integration ID.
 	ReadinessNotified *map[string]ReadinessNotifiedEntry `json:"readinessNotified,omitempty"`
 	// Org-scoped user intent: any member's skip applies to the org. Valid values: \"crm\", \"notification\".
 	SkippedSteps []string `json:"skippedSteps,omitempty"`

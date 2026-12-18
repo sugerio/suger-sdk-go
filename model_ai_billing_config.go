@@ -29,9 +29,7 @@ type AIBillingConfig struct {
 	DisabledReason *AIBillingDisabledReason `json:"disabledReason,omitempty"`
 	// Whether AI usage billing is enabled for this organization. Default is true. Set to false to disable AI features.
 	Enabled *bool `json:"enabled,omitempty"`
-	// Monthly credit in cents. Default is 10000 ($100). Set to 0 for no credit, or a custom value for VIP customers.
-	MonthlyCreditCents *int32 `json:"monthlyCreditCents,omitempty"`
-	// Monthly spending cap in cents. Default is 50000 ($500). Set to nil for unlimited spending.
+	// Monthly spending cap in cents. Default is 30000 ($300). Set to nil for unlimited spending.
 	MonthlySpendingCapCents *int32 `json:"monthlySpendingCapCents,omitempty"`
 }
 
@@ -180,38 +178,6 @@ func (o *AIBillingConfig) SetEnabled(v bool) {
 	o.Enabled = &v
 }
 
-// GetMonthlyCreditCents returns the MonthlyCreditCents field value if set, zero value otherwise.
-func (o *AIBillingConfig) GetMonthlyCreditCents() int32 {
-	if o == nil || IsNil(o.MonthlyCreditCents) {
-		var ret int32
-		return ret
-	}
-	return *o.MonthlyCreditCents
-}
-
-// GetMonthlyCreditCentsOk returns a tuple with the MonthlyCreditCents field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *AIBillingConfig) GetMonthlyCreditCentsOk() (*int32, bool) {
-	if o == nil || IsNil(o.MonthlyCreditCents) {
-		return nil, false
-	}
-	return o.MonthlyCreditCents, true
-}
-
-// HasMonthlyCreditCents returns a boolean if a field has been set.
-func (o *AIBillingConfig) HasMonthlyCreditCents() bool {
-	if o != nil && !IsNil(o.MonthlyCreditCents) {
-		return true
-	}
-
-	return false
-}
-
-// SetMonthlyCreditCents gets a reference to the given int32 and assigns it to the MonthlyCreditCents field.
-func (o *AIBillingConfig) SetMonthlyCreditCents(v int32) {
-	o.MonthlyCreditCents = &v
-}
-
 // GetMonthlySpendingCapCents returns the MonthlySpendingCapCents field value if set, zero value otherwise.
 func (o *AIBillingConfig) GetMonthlySpendingCapCents() int32 {
 	if o == nil || IsNil(o.MonthlySpendingCapCents) {
@@ -265,9 +231,6 @@ func (o AIBillingConfig) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Enabled) {
 		toSerialize["enabled"] = o.Enabled
-	}
-	if !IsNil(o.MonthlyCreditCents) {
-		toSerialize["monthlyCreditCents"] = o.MonthlyCreditCents
 	}
 	if !IsNil(o.MonthlySpendingCapCents) {
 		toSerialize["monthlySpendingCapCents"] = o.MonthlySpendingCapCents

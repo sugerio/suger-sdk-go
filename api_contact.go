@@ -185,7 +185,7 @@ func (r ApiAddContactToOfferRequest) Execute() (string, *http.Response, error) {
 /*
 AddContactToOffer add contact to offer
 
-add contact to offer by the given organization, offer id and contact id.
+Add the contact to the offer's contacts. Both the offer and the contact must exist in the organization. Adding a contact that is already on the offer changes nothing.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId Organization ID
@@ -336,7 +336,7 @@ func (r ApiBatchCreateContactsRequest) Execute() ([][]IdentityContact, *http.Res
 /*
 BatchCreateContacts batch create contacts
 
-Create multiple contacts under the given organization. If an email address already exists, return the existing contact.
+Create up to 100 contacts under the given organization. Every contact needs an emailAddress; more than 100 contacts, or a contact without an emailAddress, returns 400. If an email address already exists, return the existing contact. Contacts are created one at a time in order, so a contact without an emailAddress or an error partway through leaves the contacts before it created.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId Organization ID
@@ -486,7 +486,7 @@ func (r ApiCreateContactRequest) Execute() (*IdentityContact, *http.Response, er
 /*
 CreateContact create contact
 
-Create a contact under the given organization. If the email address already exists, return the existing contact.
+Create a contact under the given organization. emailAddress is required (400 without it) and is stored in lower case. If the email address already exists, return the existing contact.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId Organization ID
@@ -781,7 +781,7 @@ func (r ApiListContactsRequest) EmailDomain(emailDomain string) ApiListContactsR
 	return r
 }
 
-// keyword to search contacts by name or email
+// Keyword to search contacts by name or email, at most 100 bytes
 func (r ApiListContactsRequest) Keyword(keyword string) ApiListContactsRequest {
 	r.keyword = &keyword
 	return r
@@ -958,7 +958,7 @@ type ApiQueryContactsRequest struct {
 	s *string
 }
 
-// Number of items per page (default 20, max 1000)
+// Number of items per page (default 10, max 1000)
 func (r ApiQueryContactsRequest) PageSize(pageSize int32) ApiQueryContactsRequest {
 	r.pageSize = &pageSize
 	return r

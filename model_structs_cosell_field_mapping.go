@@ -20,7 +20,7 @@ var _ MappedNullable = &StructsCosellFieldMapping{}
 
 // StructsCosellFieldMapping struct for StructsCosellFieldMapping
 type StructsCosellFieldMapping struct {
-	// TODO remove this.
+	// Not read by the server.
 	CloudPartnerDefaultValue map[string]interface{} `json:"cloudPartnerDefaultValue,omitempty"`
 	CloudPartnerField *string `json:"cloudPartnerField,omitempty"`
 	CrmPartnerDefaultValue map[string]interface{} `json:"crmPartnerDefaultValue,omitempty"`

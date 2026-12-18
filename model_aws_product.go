@@ -31,6 +31,9 @@ type AwsProduct struct {
 	Versions []AwsProductVersion `json:"Versions,omitempty"`
 	// The product Id in AWS Marketplace Data Feed Service.
 	DataFeedProductId *string `json:"dataFeedProductId,omitempty"`
+	// Set by the sync, only under ProductInfo.AwsServiceIntegratedProduct (Product@1.0): the first non-empty Versions[].DeliveryOptions[].Type (e.g. \"ecr-public-premium\") and that option's usage instructions. Stored flat so clients read them without re-implementing the document's nesting rules.
+	DeliveryOptionType *string `json:"deliveryOptionType,omitempty"`
+	DeliveryOptionUsageInstructions *string `json:"deliveryOptionUsageInstructions,omitempty"`
 	// The listing ID in AWS Marketplace.
 	ListingId *string `json:"listingId,omitempty"`
 	// AWS Product ID
@@ -342,6 +345,70 @@ func (o *AwsProduct) SetDataFeedProductId(v string) {
 	o.DataFeedProductId = &v
 }
 
+// GetDeliveryOptionType returns the DeliveryOptionType field value if set, zero value otherwise.
+func (o *AwsProduct) GetDeliveryOptionType() string {
+	if o == nil || IsNil(o.DeliveryOptionType) {
+		var ret string
+		return ret
+	}
+	return *o.DeliveryOptionType
+}
+
+// GetDeliveryOptionTypeOk returns a tuple with the DeliveryOptionType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AwsProduct) GetDeliveryOptionTypeOk() (*string, bool) {
+	if o == nil || IsNil(o.DeliveryOptionType) {
+		return nil, false
+	}
+	return o.DeliveryOptionType, true
+}
+
+// HasDeliveryOptionType returns a boolean if a field has been set.
+func (o *AwsProduct) HasDeliveryOptionType() bool {
+	if o != nil && !IsNil(o.DeliveryOptionType) {
+		return true
+	}
+
+	return false
+}
+
+// SetDeliveryOptionType gets a reference to the given string and assigns it to the DeliveryOptionType field.
+func (o *AwsProduct) SetDeliveryOptionType(v string) {
+	o.DeliveryOptionType = &v
+}
+
+// GetDeliveryOptionUsageInstructions returns the DeliveryOptionUsageInstructions field value if set, zero value otherwise.
+func (o *AwsProduct) GetDeliveryOptionUsageInstructions() string {
+	if o == nil || IsNil(o.DeliveryOptionUsageInstructions) {
+		var ret string
+		return ret
+	}
+	return *o.DeliveryOptionUsageInstructions
+}
+
+// GetDeliveryOptionUsageInstructionsOk returns a tuple with the DeliveryOptionUsageInstructions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AwsProduct) GetDeliveryOptionUsageInstructionsOk() (*string, bool) {
+	if o == nil || IsNil(o.DeliveryOptionUsageInstructions) {
+		return nil, false
+	}
+	return o.DeliveryOptionUsageInstructions, true
+}
+
+// HasDeliveryOptionUsageInstructions returns a boolean if a field has been set.
+func (o *AwsProduct) HasDeliveryOptionUsageInstructions() bool {
+	if o != nil && !IsNil(o.DeliveryOptionUsageInstructions) {
+		return true
+	}
+
+	return false
+}
+
+// SetDeliveryOptionUsageInstructions gets a reference to the given string and assigns it to the DeliveryOptionUsageInstructions field.
+func (o *AwsProduct) SetDeliveryOptionUsageInstructions(v string) {
+	o.DeliveryOptionUsageInstructions = &v
+}
+
 // GetListingId returns the ListingId field value if set, zero value otherwise.
 func (o *AwsProduct) GetListingId() string {
 	if o == nil || IsNil(o.ListingId) {
@@ -442,6 +509,12 @@ func (o AwsProduct) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.DataFeedProductId) {
 		toSerialize["dataFeedProductId"] = o.DataFeedProductId
+	}
+	if !IsNil(o.DeliveryOptionType) {
+		toSerialize["deliveryOptionType"] = o.DeliveryOptionType
+	}
+	if !IsNil(o.DeliveryOptionUsageInstructions) {
+		toSerialize["deliveryOptionUsageInstructions"] = o.DeliveryOptionUsageInstructions
 	}
 	if !IsNil(o.ListingId) {
 		toSerialize["listingId"] = o.ListingId

@@ -20,7 +20,7 @@ var _ MappedNullable = &CosellFailureReason{}
 
 // CosellFailureReason struct for CosellFailureReason
 type CosellFailureReason struct {
-	// AgentID is unused and always empty. It referenced the legacy AI agent registry, which was deleted in PR 7849; nothing writes or reads this field. Retained only to avoid a breaking shape change to the published SDK.
+	// AgentID is unused and always empty. It is kept so the response shape does not change.
 	AgentId *string `json:"agentId,omitempty"`
 	Count *int32 `json:"count,omitempty"`
 	ErrorMessage *string `json:"errorMessage,omitempty"`

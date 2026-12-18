@@ -56,6 +56,7 @@ const (
 	EntityType_PAYMENT_TRANSACTION EntityType = "PAYMENT_TRANSACTION"
 	EntityType_PRODUCT EntityType = "PRODUCT"
 	EntityType_REFERRAL EntityType = "REFERRAL"
+	EntityType_REFERRAL_PROPOSAL EntityType = "REFERRAL_PROPOSAL"
 	EntityType_REVENUE_RECORD EntityType = "REVENUE_RECORD"
 	EntityType_REVENUE_RECORD_GROUP EntityType = "REVENUE_RECORD_GROUP"
 	EntityType_SERVICE EntityType = "SERVICE"
@@ -110,6 +111,7 @@ var AllowedEntityTypeEnumValues = []EntityType{
 	"PAYMENT_TRANSACTION",
 	"PRODUCT",
 	"REFERRAL",
+	"REFERRAL_PROPOSAL",
 	"REVENUE_RECORD",
 	"REVENUE_RECORD_GROUP",
 	"SERVICE",

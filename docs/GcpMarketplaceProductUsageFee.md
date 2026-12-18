@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **DisplayQuantity** | Pointer to **int32** | such as 1 | [optional] 
 **MetricId** | Pointer to **string** | such as \&quot;Starter_storage\&quot; | [optional] 
 **PriceTiers** | Pointer to [**[]GcpPriceTier**](GcpPriceTier.md) |  | [optional] 
-**SkuId** | Pointer to **string** | SkuID is the short id of the usage SKU this fee was priced from (\&quot;6433-8887-7596\&quot;). Written only by the Commerce Producer API sync; absent on gcp-chrome-scraped plans. | [optional] 
+**SkuId** | Pointer to **string** | SkuID is the short id of the usage SKU this fee was priced from (\&quot;6433-8887-7596\&quot;). Written only by the Commerce Producer API sync; absent on plans read by the Producer Portal browser sync. | [optional] 
 
 ## Methods
 

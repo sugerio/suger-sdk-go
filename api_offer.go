@@ -1964,7 +1964,7 @@ type ApiQueryOffersRequest struct {
 	search *string
 }
 
-// Number of items per page (default 20, max 1000)
+// Number of items per page (default 10, max 1000)
 func (r ApiQueryOffersRequest) PageSize(pageSize int32) ApiQueryOffersRequest {
 	r.pageSize = &pageSize
 	return r

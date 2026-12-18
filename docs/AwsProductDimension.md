@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **Key** | Pointer to **string** |  | [optional] 
 **Length** | Pointer to **int32** | The term length for the commit amount, such as 6 months, or 1 year. The length is used together with timeUnit. Length and TimeUnit are only used for commit dimension. | [optional] 
 **Name** | Pointer to **string** |  | [optional] 
-**Rate** | Pointer to **float32** | Below three fields are only used for pass data when create or update product&#39;s public offer pricing. Rate is only used for update public offer, becasue rate will be set as 0.01 when create new product. | [optional] 
+**Rate** | Pointer to **float32** | Below three fields are only used for pass data when create or update product&#39;s public offer pricing. Rate is only used for update public offer, because rate will be set as 0.01 when create new product. | [optional] 
 **TimeUnit** | Pointer to [**TimeUnit**](TimeUnit.md) |  | [optional] 
 **Types** | Pointer to **[]string** |  | [optional] 
 **Unit** | Pointer to **string** |  | [optional] 
