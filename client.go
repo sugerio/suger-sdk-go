@@ -50,8 +50,6 @@ type APIClient struct {
 
 	// API Services
 
-	AIUsageAPI *AIUsageAPIService
-
 	APIAPI *APIAPIService
 
 	AuditingAPI *AuditingAPIService
@@ -68,8 +66,6 @@ type APIClient struct {
 
 	FundingAPI *FundingAPIService
 
-	IntegrationAPI *IntegrationAPIService
-
 	MeteringAPI *MeteringAPIService
 
 	NotificationAPI *NotificationAPIService
@@ -85,8 +81,6 @@ type APIClient struct {
 	ProductAPI *ProductAPIService
 
 	ReportAPI *ReportAPIService
-
-	SearchAPI *SearchAPIService
 
 	SupportAPI *SupportAPIService
 }
@@ -107,7 +101,6 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.common.client = c
 
 	// API Services
-	c.AIUsageAPI = (*AIUsageAPIService)(&c.common)
 	c.APIAPI = (*APIAPIService)(&c.common)
 	c.AuditingAPI = (*AuditingAPIService)(&c.common)
 	c.BillingAPI = (*BillingAPIService)(&c.common)
@@ -116,7 +109,6 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.CosellAPI = (*CosellAPIService)(&c.common)
 	c.EntitlementAPI = (*EntitlementAPIService)(&c.common)
 	c.FundingAPI = (*FundingAPIService)(&c.common)
-	c.IntegrationAPI = (*IntegrationAPIService)(&c.common)
 	c.MeteringAPI = (*MeteringAPIService)(&c.common)
 	c.NotificationAPI = (*NotificationAPIService)(&c.common)
 	c.OfferAPI = (*OfferAPIService)(&c.common)
@@ -125,7 +117,6 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.OrganizationAPI = (*OrganizationAPIService)(&c.common)
 	c.ProductAPI = (*ProductAPIService)(&c.common)
 	c.ReportAPI = (*ReportAPIService)(&c.common)
-	c.SearchAPI = (*SearchAPIService)(&c.common)
 	c.SupportAPI = (*SupportAPIService)(&c.common)
 
 	return c
