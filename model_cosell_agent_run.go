@@ -29,7 +29,9 @@ type CosellAgentRun struct {
 	Attempt *int32 `json:"attempt,omitempty"`
 	// Before is the referral as AWS saw it just before the change; After is what AWS showed after it, kept up to date with each AWS change until the agent's next attempt on the referral.
 	Before *CosellAgentRunSnapshot `json:"before,omitempty"`
-	// Mode is the org's approval mode when the record was made: AUTO for the agent's own save, and the org's mode for a proposal or outcome (#7295; before Nov 2026 every proposal said REVIEW).
+	// ClearedBy is the person who cleared the agent's blocker (CLEARED).
+	ClearedBy *string `json:"clearedBy,omitempty"`
+	// Mode is the org's approval mode when the record was made: AUTO for the agent's own save, and the org's mode for a proposal or outcome (before Nov 2026 every proposal said REVIEW).
 	Mode *StructsCosellAgentMode `json:"mode,omitempty"`
 	// Proposal is the change as shown on the card, kept after it is decided.
 	Proposal *CosellAgentProposal `json:"proposal,omitempty"`
@@ -221,6 +223,38 @@ func (o *CosellAgentRun) HasBefore() bool {
 // SetBefore gets a reference to the given CosellAgentRunSnapshot and assigns it to the Before field.
 func (o *CosellAgentRun) SetBefore(v CosellAgentRunSnapshot) {
 	o.Before = &v
+}
+
+// GetClearedBy returns the ClearedBy field value if set, zero value otherwise.
+func (o *CosellAgentRun) GetClearedBy() string {
+	if o == nil || IsNil(o.ClearedBy) {
+		var ret string
+		return ret
+	}
+	return *o.ClearedBy
+}
+
+// GetClearedByOk returns a tuple with the ClearedBy field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CosellAgentRun) GetClearedByOk() (*string, bool) {
+	if o == nil || IsNil(o.ClearedBy) {
+		return nil, false
+	}
+	return o.ClearedBy, true
+}
+
+// HasClearedBy returns a boolean if a field has been set.
+func (o *CosellAgentRun) HasClearedBy() bool {
+	if o != nil && !IsNil(o.ClearedBy) {
+		return true
+	}
+
+	return false
+}
+
+// SetClearedBy gets a reference to the given string and assigns it to the ClearedBy field.
+func (o *CosellAgentRun) SetClearedBy(v string) {
+	o.ClearedBy = &v
 }
 
 // GetMode returns the Mode field value if set, zero value otherwise.
@@ -567,6 +601,9 @@ func (o CosellAgentRun) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Before) {
 		toSerialize["before"] = o.Before
+	}
+	if !IsNil(o.ClearedBy) {
+		toSerialize["clearedBy"] = o.ClearedBy
 	}
 	if !IsNil(o.Mode) {
 		toSerialize["mode"] = o.Mode

@@ -1449,12 +1449,12 @@ type ApiListUsageRecordGroupsRequest struct {
 	entitlementId *string
 	status *string
 	source *string
-	ids *string
 	metaInfo *string
 	startDate *string
 	endDate *string
 	limit *int32
 	offset *int32
+	ids *string
 }
 
 // Cloud Partner
@@ -1487,12 +1487,6 @@ func (r ApiListUsageRecordGroupsRequest) Source(source string) ApiListUsageRecor
 	return r
 }
 
-// comma-separated search terms, at most 20; case-insensitive substring match on the usage record group ID or its external invoice ID (Metronome, Orb, Stripe, Chargebee, ERP) or Lago subscription ID
-func (r ApiListUsageRecordGroupsRequest) Ids(ids string) ApiListUsageRecordGroupsRequest {
-	r.ids = &ids
-	return r
-}
-
 // metaInfo filter
 func (r ApiListUsageRecordGroupsRequest) MetaInfo(metaInfo string) ApiListUsageRecordGroupsRequest {
 	r.metaInfo = &metaInfo
@@ -1520,6 +1514,12 @@ func (r ApiListUsageRecordGroupsRequest) Limit(limit int32) ApiListUsageRecordGr
 // List pagination offset, default 0
 func (r ApiListUsageRecordGroupsRequest) Offset(offset int32) ApiListUsageRecordGroupsRequest {
 	r.offset = &offset
+	return r
+}
+
+// comma-separated search terms, at most 20; case-insensitive substring match on the usage record group ID or its external invoice ID (Metronome, Orb, Stripe, Chargebee, ERP) or Lago subscription ID
+func (r ApiListUsageRecordGroupsRequest) Ids(ids string) ApiListUsageRecordGroupsRequest {
+	r.ids = &ids
 	return r
 }
 
@@ -1581,9 +1581,6 @@ func (a *MeteringAPIService) ListUsageRecordGroupsExecute(r ApiListUsageRecordGr
 	if r.source != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "source", r.source, "form", "")
 	}
-	if r.ids != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "ids", r.ids, "form", "")
-	}
 	if r.metaInfo != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "metaInfo", r.metaInfo, "form", "")
 	}
@@ -1598,6 +1595,9 @@ func (a *MeteringAPIService) ListUsageRecordGroupsExecute(r ApiListUsageRecordGr
 	}
 	if r.offset != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "offset", r.offset, "form", "")
+	}
+	if r.ids != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "ids", r.ids, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}

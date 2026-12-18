@@ -1098,7 +1098,7 @@ import (
 func main() {
 	orgId := "orgId_example" // string | Organization ID
 	entitlementId := "entitlementId_example" // string | Entitlement ID
-	pageSize := int32(56) // int32 | Number of items per page (default 20, max 200) (optional)
+	pageSize := int32(56) // int32 | Number of items per page (default 10, max 200) (optional)
 	pageNumber := int32(56) // int32 | Page number (default 1) (optional)
 	q := "q_example" // string | LISP-style filter expression (e.g., '(= status \\ (optional)
 	s := "s_example" // string | Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,status:asc' or '-creation_time,status') (optional)
@@ -1133,7 +1133,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **pageSize** | **int32** | Number of items per page (default 20, max 200) | 
+ **pageSize** | **int32** | Number of items per page (default 10, max 200) | 
  **pageNumber** | **int32** | Page number (default 1) | 
  **q** | **string** | LISP-style filter expression (e.g., &#39;(&#x3D; status \\ | 
  **s** | **string** | Sort fields: &#39;field:asc,field2:desc&#39; or &#39;-field,field2&#39; format (e.g., &#39;creation_time:desc,status:asc&#39; or &#39;-creation_time,status&#39;) | 
@@ -1179,7 +1179,7 @@ import (
 func main() {
 	orgId := "orgId_example" // string | Organization ID
 	entitlementId := "entitlementId_example" // string | Entitlement ID
-	pageSize := int32(56) // int32 | Number of items per page (default 20, max 1000) (optional)
+	pageSize := int32(56) // int32 | Number of items per page (default 10, max 200) (optional)
 	pageNumber := int32(56) // int32 | Page number (default 1) (optional)
 	q := "q_example" // string | LISP-style filter expression (e.g., '(= status \\ (optional)
 	s := "s_example" // string | Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'created_at:desc,status:asc') (optional)
@@ -1214,7 +1214,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **pageSize** | **int32** | Number of items per page (default 20, max 1000) | 
+ **pageSize** | **int32** | Number of items per page (default 10, max 200) | 
  **pageNumber** | **int32** | Page number (default 1) | 
  **q** | **string** | LISP-style filter expression (e.g., &#39;(&#x3D; status \\ | 
  **s** | **string** | Sort fields: &#39;field:asc,field2:desc&#39; or &#39;-field,field2&#39; format (e.g., &#39;created_at:desc,status:asc&#39;) | 
@@ -1312,7 +1312,7 @@ Name | Type | Description  | Notes
 
 ## ListEntitlements
 
-> []WorkloadEntitlement ListEntitlements(ctx, orgId).Partner(partner).ProductId(productId).OfferId(offerId).BuyerId(buyerId).ExternalId(externalId).AwsAccountId(awsAccountId).HubspotDealId(hubspotDealId).SalesforceOpportunityId(salesforceOpportunityId).Dynamics365OpportunityId(dynamics365OpportunityId).Limit(limit).Offset(offset).Execute()
+> []WorkloadEntitlement ListEntitlements(ctx, orgId).Partner(partner).ProductId(productId).OfferId(offerId).BuyerId(buyerId).ExternalId(externalId).AwsAccountId(awsAccountId).HubspotDealId(hubspotDealId).SalesforceOpportunityId(salesforceOpportunityId).Limit(limit).Offset(offset).Dynamics365OpportunityId(dynamics365OpportunityId).Execute()
 
 list entitlements
 
@@ -1340,13 +1340,13 @@ func main() {
 	awsAccountId := "awsAccountId_example" // string | filter by awsAccountId of the entitlement buyer (optional)
 	hubspotDealId := "hubspotDealId_example" // string | filter by hubspotDealId (optional)
 	salesforceOpportunityId := "salesforceOpportunityId_example" // string | filter by salesforceOpportunityId (optional)
-	dynamics365OpportunityId := "dynamics365OpportunityId_example" // string | filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces) (optional)
 	limit := int32(56) // int32 | List pagination size, default 1000, max value is 1000 (optional)
 	offset := int32(56) // int32 | List pagination offset, default 0 (optional)
+	dynamics365OpportunityId := "dynamics365OpportunityId_example" // string | filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces) (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.EntitlementAPI.ListEntitlements(context.Background(), orgId).Partner(partner).ProductId(productId).OfferId(offerId).BuyerId(buyerId).ExternalId(externalId).AwsAccountId(awsAccountId).HubspotDealId(hubspotDealId).SalesforceOpportunityId(salesforceOpportunityId).Dynamics365OpportunityId(dynamics365OpportunityId).Limit(limit).Offset(offset).Execute()
+	resp, r, err := apiClient.EntitlementAPI.ListEntitlements(context.Background(), orgId).Partner(partner).ProductId(productId).OfferId(offerId).BuyerId(buyerId).ExternalId(externalId).AwsAccountId(awsAccountId).HubspotDealId(hubspotDealId).SalesforceOpportunityId(salesforceOpportunityId).Limit(limit).Offset(offset).Dynamics365OpportunityId(dynamics365OpportunityId).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `EntitlementAPI.ListEntitlements``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1380,9 +1380,9 @@ Name | Type | Description  | Notes
  **awsAccountId** | **string** | filter by awsAccountId of the entitlement buyer | 
  **hubspotDealId** | **string** | filter by hubspotDealId | 
  **salesforceOpportunityId** | **string** | filter by salesforceOpportunityId | 
- **dynamics365OpportunityId** | **string** | filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces) | 
  **limit** | **int32** | List pagination size, default 1000, max value is 1000 | 
  **offset** | **int32** | List pagination offset, default 0 | 
+ **dynamics365OpportunityId** | **string** | filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces) | 
 
 ### Return type
 
@@ -1497,7 +1497,7 @@ import (
 
 func main() {
 	orgId := "orgId_example" // string | Organization ID
-	pageSize := int32(56) // int32 | Number of items per page (default 20, max 1000) (optional)
+	pageSize := int32(56) // int32 | Number of items per page (default 10, max 1000) (optional)
 	pageNumber := int32(56) // int32 | Page number (default 1) (optional)
 	q := "q_example" // string | LISP-style filter expression (e.g., '(= status \\ (optional)
 	s := "s_example" // string | Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,product_id:asc' or '-creation_time,product_id') (optional)
@@ -1530,7 +1530,7 @@ Other parameters are passed through a pointer to a apiQueryEntitlementsRequest s
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **pageSize** | **int32** | Number of items per page (default 20, max 1000) | 
+ **pageSize** | **int32** | Number of items per page (default 10, max 1000) | 
  **pageNumber** | **int32** | Page number (default 1) | 
  **q** | **string** | LISP-style filter expression (e.g., &#39;(&#x3D; status \\ | 
  **s** | **string** | Sort fields: &#39;field:asc,field2:desc&#39; or &#39;-field,field2&#39; format (e.g., &#39;creation_time:desc,product_id:asc&#39; or &#39;-creation_time,product_id&#39;) | 

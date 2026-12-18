@@ -54,6 +54,8 @@ type APIClient struct {
 
 	AuditingAPI *AuditingAPIService
 
+	BillingAPI *BillingAPIService
+
 	BuyerAPI *BuyerAPIService
 
 	ContactAPI *ContactAPIService
@@ -101,6 +103,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	// API Services
 	c.APIAPI = (*APIAPIService)(&c.common)
 	c.AuditingAPI = (*AuditingAPIService)(&c.common)
+	c.BillingAPI = (*BillingAPIService)(&c.common)
 	c.BuyerAPI = (*BuyerAPIService)(&c.common)
 	c.ContactAPI = (*ContactAPIService)(&c.common)
 	c.CosellAPI = (*CosellAPIService)(&c.common)

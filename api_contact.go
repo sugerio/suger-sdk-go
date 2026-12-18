@@ -185,7 +185,7 @@ func (r ApiAddContactToOfferRequest) Execute() (string, *http.Response, error) {
 /*
 AddContactToOffer add contact to offer
 
-add contact to offer by the given organization, offer id and contact id.
+Add the contact to the offer's contacts. Both the offer and the contact must exist in the organization. Adding a contact that is already on the offer changes nothing.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId Organization ID
@@ -336,7 +336,7 @@ func (r ApiBatchCreateContactsRequest) Execute() ([][]IdentityContact, *http.Res
 /*
 BatchCreateContacts batch create contacts
 
-Create multiple contacts under the given organization. If an email address already exists, return the existing contact.
+Create up to 100 contacts under the given organization. Every contact needs an emailAddress; more than 100 contacts, or a contact without an emailAddress, returns 400. If an email address already exists, return the existing contact. Contacts are created one at a time in order, so a contact without an emailAddress or an error partway through leaves the contacts before it created.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId Organization ID
@@ -486,7 +486,7 @@ func (r ApiCreateContactRequest) Execute() (*IdentityContact, *http.Response, er
 /*
 CreateContact create contact
 
-Create a contact under the given organization. If the email address already exists, return the existing contact.
+Create a contact under the given organization. emailAddress is required (400 without it) and is stored in lower case. If the email address already exists, return the existing contact.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId Organization ID
@@ -781,7 +781,7 @@ func (r ApiListContactsRequest) EmailDomain(emailDomain string) ApiListContactsR
 	return r
 }
 
-// keyword to search contacts by name or email
+// Keyword to search contacts by name or email, at most 100 bytes
 func (r ApiListContactsRequest) Keyword(keyword string) ApiListContactsRequest {
 	r.keyword = &keyword
 	return r
@@ -952,13 +952,13 @@ type ApiQueryContactsRequest struct {
 	orgId string
 	pageSize *int32
 	pageNumber *int32
-	qs *string
 	q *string
-	ss *string
 	s *string
+	qs *string
+	ss *string
 }
 
-// Number of items per page (default 20, max 1000)
+// Number of items per page (default 10, max 1000)
 func (r ApiQueryContactsRequest) PageSize(pageSize int32) ApiQueryContactsRequest {
 	r.pageSize = &pageSize
 	return r
@@ -970,27 +970,27 @@ func (r ApiQueryContactsRequest) PageNumber(pageNumber int32) ApiQueryContactsRe
 	return r
 }
 
-// Query style: &#39;json&#39; or &#39;lisp&#39; (default &#39;lisp&#39;)
-func (r ApiQueryContactsRequest) Qs(qs string) ApiQueryContactsRequest {
-	r.qs = &qs
-	return r
-}
-
 // Filter expression in the format specified by qs param. Numeric comparisons (&gt;, &gt;&#x3D;, &lt;, &lt;&#x3D;, between) on a numeric field are compared as numbers whether the value is sent as a JSON number or as a string.
 func (r ApiQueryContactsRequest) Q(q string) ApiQueryContactsRequest {
 	r.q = &q
 	return r
 }
 
-// Sort style: &#39;json&#39; or &#39;simple&#39; (default &#39;simple&#39;). Use &#39;json&#39; to set type&#x3D;numeric and nullsLast, which the &#39;simple&#39; style cannot express.
-func (r ApiQueryContactsRequest) Ss(ss string) ApiQueryContactsRequest {
-	r.ss = &ss
-	return r
-}
-
 // Sort expression in the format specified by ss param. With ss&#x3D;json this is a list of objects carrying field, direction (ASC or DESC), type (numeric, timestamp or text) and nullsLast; see this operation&#39;s description for a worked example.
 func (r ApiQueryContactsRequest) S(s string) ApiQueryContactsRequest {
 	r.s = &s
+	return r
+}
+
+// Query style: &#39;json&#39; or &#39;lisp&#39; (default &#39;lisp&#39;)
+func (r ApiQueryContactsRequest) Qs(qs string) ApiQueryContactsRequest {
+	r.qs = &qs
+	return r
+}
+
+// Sort style: &#39;json&#39; or &#39;simple&#39; (default &#39;simple&#39;). Use &#39;json&#39; to set type&#x3D;numeric and nullsLast, which the &#39;simple&#39; style cannot express.
+func (r ApiQueryContactsRequest) Ss(ss string) ApiQueryContactsRequest {
+	r.ss = &ss
 	return r
 }
 
@@ -1043,17 +1043,17 @@ func (a *ContactAPIService) QueryContactsExecute(r ApiQueryContactsRequest) (*Cr
 	if r.pageNumber != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page_number", r.pageNumber, "form", "")
 	}
-	if r.qs != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "qs", r.qs, "form", "")
-	}
 	if r.q != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "q", r.q, "form", "")
 	}
-	if r.ss != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "ss", r.ss, "form", "")
-	}
 	if r.s != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "s", r.s, "form", "")
+	}
+	if r.qs != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "qs", r.qs, "form", "")
+	}
+	if r.ss != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "ss", r.ss, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}

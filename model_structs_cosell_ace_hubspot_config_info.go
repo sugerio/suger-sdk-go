@@ -31,7 +31,7 @@ type StructsCosellAceHubspotConfigInfo struct {
 	ContactAssociationType *int32 `json:"contactAssociationType,omitempty"`
 	ContactSyncMode *string `json:"contactSyncMode,omitempty"`
 	CrmPartnerDefaultValues map[string]interface{} `json:"crmPartnerDefaultValues,omitempty"`
-	// Key: Deal pipeline ID. Value: Bi-directional map between AWS stage and deal stage. No need to store default stage for contacts and companies. We can use the CRMPartnerDefaultValue to store that.
+	// Key: Deal pipeline ID. Value: Bi-directional map between AWS stage and deal stage. Deals only: there is no stage mapping for contacts or companies.
 	DealPipelineIdToStageMapping *map[string]StructsBiStrMap `json:"dealPipelineIdToStageMapping,omitempty"`
 	// options for expectedMonthlyAwsRevenue Whatever field mapped to `expectedMonthlyAwsRevenue`, apply this factor on that field to auto-calculate the value.
 	ExpectedMonthlyAwsRevenueFactor *float32 `json:"expectedMonthlyAwsRevenueFactor,omitempty"`

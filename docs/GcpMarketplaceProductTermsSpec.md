@@ -5,8 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **EulaUri** | Pointer to **string** |  | [optional] 
-**InlineEula** | Pointer to **map[string]interface{}** | TODO: need to define the type | [optional] 
-**StandardEula** | Pointer to **map[string]interface{}** | TODO: need to define the type | [optional] 
+**InlineEula** | Pointer to **map[string]interface{}** | The inline EULA, untyped, as GCP returns it. | [optional] 
+**StandardEula** | Pointer to **map[string]interface{}** | The standard EULA, untyped, as GCP returns it. | [optional] 
 
 ## Methods
 

@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Label** | Pointer to **string** | FE-supplied display label | [optional] 
-**Role** | Pointer to [**UserRole**](UserRole.md) | ADMIN | EDITOR (Deploy 1) | [optional] 
+**Label** | Pointer to **string** | display label supplied by the client | [optional] 
+**Role** | Pointer to [**UserRole**](UserRole.md) | ADMIN | EDITOR | [optional] 
 
 ## Methods
 

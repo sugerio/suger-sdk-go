@@ -11,10 +11,10 @@ Name | Type | Description | Notes
 **Body** | Pointer to **string** | plain text; rendered as text on the frontend | [optional] 
 **CreatedAt** | Pointer to **time.Time** |  | [optional] 
 **Id** | Pointer to **string** | UUID generated server-side. | [optional] 
-**ParentId** | Pointer to **string** | PE-10525 threading + Slack sync (all optional, zero migration): | [optional] 
+**ParentId** | Pointer to **string** | \&quot;\&quot; &#x3D; root; else points at the root&#39;s ID | [optional] 
 **SlackChannelId** | Pointer to **string** | which channel this thread lives in | [optional] 
 **SlackMessageTs** | Pointer to **string** | this message&#39;s ts; also dedups the inbound pull | [optional] 
-**SlackThreadTs** | Pointer to **string** | Slack sync coordinates, stamped by SyncOutbound after a successful mirror. A mirrored message lives in exactly one Slack channel (the engagement&#39;s shared partner channel), so a single set of scalars is sufficient. | [optional] 
+**SlackThreadTs** | Pointer to **string** | root only: Slack thread anchor | [optional] 
 **Source** | Pointer to [**SugerCosellConversationSource**](SugerCosellConversationSource.md) | where the message was posted from | [optional] 
 **Visibility** | Pointer to [**CosellConversationVisibility**](CosellConversationVisibility.md) | \&quot;\&quot; treated as \&quot;all\&quot;; root-level (replies inherit) | [optional] 
 

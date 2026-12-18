@@ -57,7 +57,7 @@ type OfferInfo struct {
 	AzurePrivateOffer *AzureMarketplacePrivateOffer `json:"azurePrivateOffer,omitempty"`
 	// For Azure marketplace only.
 	AzureProductVariant *AzureProductVariant `json:"azureProductVariant,omitempty"`
-	// The resale-enabled offer authorization for Azure Marketplace: set when this Partner_AZURE + OfferType_CPPO_OUT offer is a publisher's standing grant to a resale partner rather than a private offer. Mutually exclusive with AzurePrivateOffer — the Azure offer routes, validation, workflows and sync all branch on this being non-nil. See partner/azure/marketplace_resale_authorization.go for the design note.
+	// The resale-enabled offer authorization for Azure Marketplace: set when this Partner_AZURE + OfferType_CPPO_OUT offer is a publisher's standing grant to a resale partner rather than a private offer. Mutually exclusive with AzurePrivateOffer — the Azure offer routes, validation, workflows and sync all branch on this being non-nil.
 	AzureResaleEnabledOfferAuthorization *AzureMarketplaceResaleEnabledOfferAuthorization `json:"azureResaleEnabledOfferAuthorization,omitempty"`
 	// VM image SKU ids associated with this VM plan (gen1/gen2/arm64 variants). Azure billing reports each customer's deployment as one of these skuId values in the CMA PlanId, so revenue matching uses this list to resolve a suffixed PlanId back to the base plan's offer. Only applicable for Azure Marketplace VM default offers.
 	AzureVmImageSkuIds []string `json:"azureVmImageSkuIds,omitempty"`
@@ -107,7 +107,7 @@ type OfferInfo struct {
 	GcpMaxRenewalTimes *int32 `json:"gcpMaxRenewalTimes,omitempty"`
 	// Only applicable for GCP Marketplace Offers (the default or private offer)
 	GcpMetrics []GcpMarketplaceProductMeteringMetric `json:"gcpMetrics,omitempty"`
-	// GcpOfferDataSource records which channel CREATED this offer — the Commerce Producer SDK (API) or gcp-chrome (CHROME) — and is what cancel/extend route on. Only the SDK create path sets it; sync never claims ownership of an offer it merely discovered, and an offer predating the SDK path carries no value (treated as CHROME).
+	// GcpOfferDataSource records which channel CREATED this offer — the Commerce Producer SDK (API) or the Producer Portal browser sync (CHROME). Only an offer Suger created through the SDK sets it; sync never claims ownership of an offer it merely discovered, and an offer predating the SDK path carries no value (treated as CHROME).
 	GcpOfferDataSource *StructsGcpOfferDataSource `json:"gcpOfferDataSource,omitempty"`
 	// Optional when creating GCP Marketplace private offer and replacement offer.
 	GcpOfferDealType *GcpMarketplaceOfferDealType `json:"gcpOfferDealType,omitempty"`

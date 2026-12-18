@@ -20,9 +20,9 @@ var _ MappedNullable = &RoleGroupRecipient{}
 
 // RoleGroupRecipient struct for RoleGroupRecipient
 type RoleGroupRecipient struct {
-	// FE-supplied display label
+	// display label supplied by the client
 	Label *string `json:"label,omitempty"`
-	// ADMIN | EDITOR (Deploy 1)
+	// ADMIN | EDITOR
 	Role *UserRole `json:"role,omitempty"`
 }
 

@@ -34,7 +34,7 @@ type ReferralFundingRecommendation struct {
 	Pending *bool `json:"pending,omitempty"`
 	// ReferralID is the Suger referral this was computed for.
 	ReferralId *string `json:"referralId,omitempty"`
-	// Title is the card's own heading, as the Console shows it.
+	// Title is the heading of the deal's funding overview, as the Console shows it, whichever triggerId was run. Empty when the deal has no funding overview.
 	Title *string `json:"title,omitempty"`
 	// TriggerID is the card that produced Content — the funding overview unless one was asked for.
 	TriggerId *string `json:"triggerId,omitempty"`

@@ -21,10 +21,17 @@ var _ MappedNullable = &CosellAccountMappingConfig{}
 
 // CosellAccountMappingConfig struct for CosellAccountMappingConfig
 type CosellAccountMappingConfig struct {
+	// Account and Opportunity are the old six-slot mappings. Read only while Fields is not saved.
 	Account *AccountFieldMapping `json:"account,omitempty"`
+	// AwsAccountMappingAutoShare shares the Salesforce Accounts that match a condition to AWS Account Mapping. Salesforce only.
+	AwsAccountMappingAutoShare *StructsCosellAwsAccountMappingConfig `json:"awsAccountMappingAutoShare,omitempty"`
 	CrmPartner *Partner `json:"crmPartner,omitempty"`
+	// Fields is the unified Salesforce mapping read by Contacts, Lead Enrichment and AWS Account Mapping: one field-mapping row per target. Absent (null) means not saved yet: every feature then reads its old mapping (the Account and Opportunity slots above, and Lead Enrichment's own field mapping). An empty list ([]) is a saved mapping with no rows, which stays apart from never saved. Salesforce only. See cosell_account_mapping_fields.go for the targets and the row forms.
+	Fields []map[string]interface{} `json:"fields,omitempty"`
 	LastValidatedAt *time.Time `json:"lastValidatedAt,omitempty"`
 	Opportunity *OpportunityFieldMapping `json:"opportunity,omitempty"`
+	// SavedAt is when a Salesforce entry was last saved (server time, set on save). Until the unified rows are first saved, a target the Contacts slots and Lead Enrichment's mapping set differently goes to the one saved last (see LegacyAccountMappingFields). Zero for an entry saved before this existed.
+	SavedAt *time.Time `json:"savedAt,omitempty"`
 }
 
 // NewCosellAccountMappingConfig instantiates a new CosellAccountMappingConfig object
@@ -76,6 +83,38 @@ func (o *CosellAccountMappingConfig) SetAccount(v AccountFieldMapping) {
 	o.Account = &v
 }
 
+// GetAwsAccountMappingAutoShare returns the AwsAccountMappingAutoShare field value if set, zero value otherwise.
+func (o *CosellAccountMappingConfig) GetAwsAccountMappingAutoShare() StructsCosellAwsAccountMappingConfig {
+	if o == nil || IsNil(o.AwsAccountMappingAutoShare) {
+		var ret StructsCosellAwsAccountMappingConfig
+		return ret
+	}
+	return *o.AwsAccountMappingAutoShare
+}
+
+// GetAwsAccountMappingAutoShareOk returns a tuple with the AwsAccountMappingAutoShare field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CosellAccountMappingConfig) GetAwsAccountMappingAutoShareOk() (*StructsCosellAwsAccountMappingConfig, bool) {
+	if o == nil || IsNil(o.AwsAccountMappingAutoShare) {
+		return nil, false
+	}
+	return o.AwsAccountMappingAutoShare, true
+}
+
+// HasAwsAccountMappingAutoShare returns a boolean if a field has been set.
+func (o *CosellAccountMappingConfig) HasAwsAccountMappingAutoShare() bool {
+	if o != nil && !IsNil(o.AwsAccountMappingAutoShare) {
+		return true
+	}
+
+	return false
+}
+
+// SetAwsAccountMappingAutoShare gets a reference to the given StructsCosellAwsAccountMappingConfig and assigns it to the AwsAccountMappingAutoShare field.
+func (o *CosellAccountMappingConfig) SetAwsAccountMappingAutoShare(v StructsCosellAwsAccountMappingConfig) {
+	o.AwsAccountMappingAutoShare = &v
+}
+
 // GetCrmPartner returns the CrmPartner field value if set, zero value otherwise.
 func (o *CosellAccountMappingConfig) GetCrmPartner() Partner {
 	if o == nil || IsNil(o.CrmPartner) {
@@ -106,6 +145,38 @@ func (o *CosellAccountMappingConfig) HasCrmPartner() bool {
 // SetCrmPartner gets a reference to the given Partner and assigns it to the CrmPartner field.
 func (o *CosellAccountMappingConfig) SetCrmPartner(v Partner) {
 	o.CrmPartner = &v
+}
+
+// GetFields returns the Fields field value if set, zero value otherwise.
+func (o *CosellAccountMappingConfig) GetFields() []map[string]interface{} {
+	if o == nil || IsNil(o.Fields) {
+		var ret []map[string]interface{}
+		return ret
+	}
+	return o.Fields
+}
+
+// GetFieldsOk returns a tuple with the Fields field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CosellAccountMappingConfig) GetFieldsOk() ([]map[string]interface{}, bool) {
+	if o == nil || IsNil(o.Fields) {
+		return nil, false
+	}
+	return o.Fields, true
+}
+
+// HasFields returns a boolean if a field has been set.
+func (o *CosellAccountMappingConfig) HasFields() bool {
+	if o != nil && !IsNil(o.Fields) {
+		return true
+	}
+
+	return false
+}
+
+// SetFields gets a reference to the given []map[string]interface{} and assigns it to the Fields field.
+func (o *CosellAccountMappingConfig) SetFields(v []map[string]interface{}) {
+	o.Fields = v
 }
 
 // GetLastValidatedAt returns the LastValidatedAt field value if set, zero value otherwise.
@@ -172,6 +243,38 @@ func (o *CosellAccountMappingConfig) SetOpportunity(v OpportunityFieldMapping) {
 	o.Opportunity = &v
 }
 
+// GetSavedAt returns the SavedAt field value if set, zero value otherwise.
+func (o *CosellAccountMappingConfig) GetSavedAt() time.Time {
+	if o == nil || IsNil(o.SavedAt) {
+		var ret time.Time
+		return ret
+	}
+	return *o.SavedAt
+}
+
+// GetSavedAtOk returns a tuple with the SavedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CosellAccountMappingConfig) GetSavedAtOk() (*time.Time, bool) {
+	if o == nil || IsNil(o.SavedAt) {
+		return nil, false
+	}
+	return o.SavedAt, true
+}
+
+// HasSavedAt returns a boolean if a field has been set.
+func (o *CosellAccountMappingConfig) HasSavedAt() bool {
+	if o != nil && !IsNil(o.SavedAt) {
+		return true
+	}
+
+	return false
+}
+
+// SetSavedAt gets a reference to the given time.Time and assigns it to the SavedAt field.
+func (o *CosellAccountMappingConfig) SetSavedAt(v time.Time) {
+	o.SavedAt = &v
+}
+
 func (o CosellAccountMappingConfig) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -185,14 +288,23 @@ func (o CosellAccountMappingConfig) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Account) {
 		toSerialize["account"] = o.Account
 	}
+	if !IsNil(o.AwsAccountMappingAutoShare) {
+		toSerialize["awsAccountMappingAutoShare"] = o.AwsAccountMappingAutoShare
+	}
 	if !IsNil(o.CrmPartner) {
 		toSerialize["crmPartner"] = o.CrmPartner
+	}
+	if !IsNil(o.Fields) {
+		toSerialize["fields"] = o.Fields
 	}
 	if !IsNil(o.LastValidatedAt) {
 		toSerialize["lastValidatedAt"] = o.LastValidatedAt
 	}
 	if !IsNil(o.Opportunity) {
 		toSerialize["opportunity"] = o.Opportunity
+	}
+	if !IsNil(o.SavedAt) {
+		toSerialize["savedAt"] = o.SavedAt
 	}
 	return toSerialize, nil
 }

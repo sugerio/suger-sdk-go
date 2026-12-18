@@ -32,9 +32,9 @@ type ApiListDailyRevenueRecordsRequest struct {
 	productId *string
 	buyerId *string
 	entitlementId *string
-	currency *string
 	startDate *string
 	endDate *string
+	currency *string
 }
 
 // Cloud Partner
@@ -61,12 +61,6 @@ func (r ApiListDailyRevenueRecordsRequest) EntitlementId(entitlementId string) A
 	return r
 }
 
-// Filter by ISO 4217 currency code; ALL includes every currency
-func (r ApiListDailyRevenueRecordsRequest) Currency(currency string) ApiListDailyRevenueRecordsRequest {
-	r.currency = &currency
-	return r
-}
-
 // start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate
 func (r ApiListDailyRevenueRecordsRequest) StartDate(startDate string) ApiListDailyRevenueRecordsRequest {
 	r.startDate = &startDate
@@ -76,6 +70,12 @@ func (r ApiListDailyRevenueRecordsRequest) StartDate(startDate string) ApiListDa
 // end date (UTC) in YYYY-MM-DD format, default is today
 func (r ApiListDailyRevenueRecordsRequest) EndDate(endDate string) ApiListDailyRevenueRecordsRequest {
 	r.endDate = &endDate
+	return r
+}
+
+// Filter by ISO 4217 currency code; ALL includes every currency
+func (r ApiListDailyRevenueRecordsRequest) Currency(currency string) ApiListDailyRevenueRecordsRequest {
+	r.currency = &currency
 	return r
 }
 
@@ -134,14 +134,226 @@ func (a *ReportAPIService) ListDailyRevenueRecordsExecute(r ApiListDailyRevenueR
 	if r.entitlementId != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "entitlementId", r.entitlementId, "form", "")
 	}
+	if r.startDate != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "startDate", r.startDate, "form", "")
+	}
+	if r.endDate != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "endDate", r.endDate, "form", "")
+	}
 	if r.currency != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "currency", r.currency, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["APIKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v string
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v string
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiListRevenueRecordsRequest struct {
+	ctx context.Context
+	ApiService *ReportAPIService
+	orgId string
+	partner string
+	productId *string
+	entitlementId *string
+	buyerId *string
+	startDate *string
+	endDate *string
+	limit *int32
+	offset *int32
+}
+
+// Filter revenue records by the given product ID
+func (r ApiListRevenueRecordsRequest) ProductId(productId string) ApiListRevenueRecordsRequest {
+	r.productId = &productId
+	return r
+}
+
+// Filter revenue records by the given entitlement ID
+func (r ApiListRevenueRecordsRequest) EntitlementId(entitlementId string) ApiListRevenueRecordsRequest {
+	r.entitlementId = &entitlementId
+	return r
+}
+
+// Filter revenue records by the given buyer ID
+func (r ApiListRevenueRecordsRequest) BuyerId(buyerId string) ApiListRevenueRecordsRequest {
+	r.buyerId = &buyerId
+	return r
+}
+
+// start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate
+func (r ApiListRevenueRecordsRequest) StartDate(startDate string) ApiListRevenueRecordsRequest {
+	r.startDate = &startDate
+	return r
+}
+
+// end date (UTC) in YYYY-MM-DD format, default is today
+func (r ApiListRevenueRecordsRequest) EndDate(endDate string) ApiListRevenueRecordsRequest {
+	r.endDate = &endDate
+	return r
+}
+
+// List pagination size, default 1000, max value is 1000
+func (r ApiListRevenueRecordsRequest) Limit(limit int32) ApiListRevenueRecordsRequest {
+	r.limit = &limit
+	return r
+}
+
+// List pagination offset, default 0
+func (r ApiListRevenueRecordsRequest) Offset(offset int32) ApiListRevenueRecordsRequest {
+	r.offset = &offset
+	return r
+}
+
+func (r ApiListRevenueRecordsRequest) Execute() (*ListRevenueRecordsResponse, *http.Response, error) {
+	return r.ApiService.ListRevenueRecordsExecute(r)
+}
+
+/*
+ListRevenueRecords list revenue records
+
+list the revenue records for the given organization, product, entitlement, or buyer. The date range spans at most 731 days.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId Organization ID
+ @param partner Cloud Partner
+ @return ApiListRevenueRecordsRequest
+*/
+func (a *ReportAPIService) ListRevenueRecords(ctx context.Context, orgId string, partner string) ApiListRevenueRecordsRequest {
+	return ApiListRevenueRecordsRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+		partner: partner,
+	}
+}
+
+// Execute executes the request
+//  @return ListRevenueRecordsResponse
+func (a *ReportAPIService) ListRevenueRecordsExecute(r ApiListRevenueRecordsRequest) (*ListRevenueRecordsResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ListRevenueRecordsResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ReportAPIService.ListRevenueRecords")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/org/{orgId}/partner/{partner}/revenueRecord"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"partner"+"}", url.PathEscape(parameterValueToString(r.partner, "partner")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.productId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "productId", r.productId, "form", "")
+	}
+	if r.entitlementId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "entitlementId", r.entitlementId, "form", "")
+	}
+	if r.buyerId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "buyerId", r.buyerId, "form", "")
 	}
 	if r.startDate != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "startDate", r.startDate, "form", "")
 	}
 	if r.endDate != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "endDate", r.endDate, "form", "")
+	}
+	if r.limit != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
+	}
+	if r.offset != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "offset", r.offset, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}

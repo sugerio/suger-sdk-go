@@ -27,13 +27,23 @@ type CosellAgentProposal struct {
 	BlockedFields *map[string]string `json:"blockedFields,omitempty"`
 	// Changes are the ACE opportunity fields to change, shaped like the info.aceOpportunityV2 part of a merge=true update body. referral-update only.
 	Changes map[string]map[string]interface{} `json:"changes,omitempty"`
+	// Facts are what a Partner Agent proposal rests on, each with its source.
+	Facts []SugerCosellAgentFact `json:"facts,omitempty"`
 	// FieldSources maps a changed field's path (e.g. \"LifeCycle.TargetCloseDate\") to where its value came from (e.g. \"Salesforce opportunity, Close Date\"). Every changed date has one.
 	FieldSources *map[string]string `json:"fieldSources,omitempty"`
 	FundRequest *CosellAgentFundRequest `json:"fundRequest,omitempty"`
 	Kind *CosellAgentProposalKind `json:"kind,omitempty"`
+	// Line is the skill's routing line or rule a Partner Agent proposal quotes, word for word.
+	Line *string `json:"line,omitempty"`
+	// Owner is the internal owner a Partner Agent owner-change proposal (Rep assignment) names.
+	Owner *SugerCosellAgentOwner `json:"owner,omitempty"`
 	// PredictedScore is the predicted AWS quality score after the change, when checked.
 	PredictedScore *int32 `json:"predictedScore,omitempty"`
 	ProposedAt time.Time `json:"proposedAt"`
+	// RunID is the Partner Agent run that made the proposal.
+	RunId *string `json:"runId,omitempty"`
+	// SalesforceOpportunityID is the opportunity a Partner Agent registration proposal (AutoShare) registers.
+	SalesforceOpportunityId *string `json:"salesforceOpportunityId,omitempty"`
 	// SkillID is the skill that made this proposal. partnerOps.skillId names the skill of the latest outcome, which a later NEEDS_ outcome from another skill replaces while this proposal waits.
 	SkillId *string `json:"skillId,omitempty"`
 	// Sources name where each fact came from (e.g. \"Gong call on Sep 19\").
@@ -122,6 +132,38 @@ func (o *CosellAgentProposal) HasChanges() bool {
 // SetChanges gets a reference to the given map[string]map[string]interface{} and assigns it to the Changes field.
 func (o *CosellAgentProposal) SetChanges(v map[string]map[string]interface{}) {
 	o.Changes = v
+}
+
+// GetFacts returns the Facts field value if set, zero value otherwise.
+func (o *CosellAgentProposal) GetFacts() []SugerCosellAgentFact {
+	if o == nil || IsNil(o.Facts) {
+		var ret []SugerCosellAgentFact
+		return ret
+	}
+	return o.Facts
+}
+
+// GetFactsOk returns a tuple with the Facts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CosellAgentProposal) GetFactsOk() ([]SugerCosellAgentFact, bool) {
+	if o == nil || IsNil(o.Facts) {
+		return nil, false
+	}
+	return o.Facts, true
+}
+
+// HasFacts returns a boolean if a field has been set.
+func (o *CosellAgentProposal) HasFacts() bool {
+	if o != nil && !IsNil(o.Facts) {
+		return true
+	}
+
+	return false
+}
+
+// SetFacts gets a reference to the given []SugerCosellAgentFact and assigns it to the Facts field.
+func (o *CosellAgentProposal) SetFacts(v []SugerCosellAgentFact) {
+	o.Facts = v
 }
 
 // GetFieldSources returns the FieldSources field value if set, zero value otherwise.
@@ -220,6 +262,70 @@ func (o *CosellAgentProposal) SetKind(v CosellAgentProposalKind) {
 	o.Kind = &v
 }
 
+// GetLine returns the Line field value if set, zero value otherwise.
+func (o *CosellAgentProposal) GetLine() string {
+	if o == nil || IsNil(o.Line) {
+		var ret string
+		return ret
+	}
+	return *o.Line
+}
+
+// GetLineOk returns a tuple with the Line field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CosellAgentProposal) GetLineOk() (*string, bool) {
+	if o == nil || IsNil(o.Line) {
+		return nil, false
+	}
+	return o.Line, true
+}
+
+// HasLine returns a boolean if a field has been set.
+func (o *CosellAgentProposal) HasLine() bool {
+	if o != nil && !IsNil(o.Line) {
+		return true
+	}
+
+	return false
+}
+
+// SetLine gets a reference to the given string and assigns it to the Line field.
+func (o *CosellAgentProposal) SetLine(v string) {
+	o.Line = &v
+}
+
+// GetOwner returns the Owner field value if set, zero value otherwise.
+func (o *CosellAgentProposal) GetOwner() SugerCosellAgentOwner {
+	if o == nil || IsNil(o.Owner) {
+		var ret SugerCosellAgentOwner
+		return ret
+	}
+	return *o.Owner
+}
+
+// GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CosellAgentProposal) GetOwnerOk() (*SugerCosellAgentOwner, bool) {
+	if o == nil || IsNil(o.Owner) {
+		return nil, false
+	}
+	return o.Owner, true
+}
+
+// HasOwner returns a boolean if a field has been set.
+func (o *CosellAgentProposal) HasOwner() bool {
+	if o != nil && !IsNil(o.Owner) {
+		return true
+	}
+
+	return false
+}
+
+// SetOwner gets a reference to the given SugerCosellAgentOwner and assigns it to the Owner field.
+func (o *CosellAgentProposal) SetOwner(v SugerCosellAgentOwner) {
+	o.Owner = &v
+}
+
 // GetPredictedScore returns the PredictedScore field value if set, zero value otherwise.
 func (o *CosellAgentProposal) GetPredictedScore() int32 {
 	if o == nil || IsNil(o.PredictedScore) {
@@ -274,6 +380,70 @@ func (o *CosellAgentProposal) GetProposedAtOk() (*time.Time, bool) {
 // SetProposedAt sets field value
 func (o *CosellAgentProposal) SetProposedAt(v time.Time) {
 	o.ProposedAt = v
+}
+
+// GetRunId returns the RunId field value if set, zero value otherwise.
+func (o *CosellAgentProposal) GetRunId() string {
+	if o == nil || IsNil(o.RunId) {
+		var ret string
+		return ret
+	}
+	return *o.RunId
+}
+
+// GetRunIdOk returns a tuple with the RunId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CosellAgentProposal) GetRunIdOk() (*string, bool) {
+	if o == nil || IsNil(o.RunId) {
+		return nil, false
+	}
+	return o.RunId, true
+}
+
+// HasRunId returns a boolean if a field has been set.
+func (o *CosellAgentProposal) HasRunId() bool {
+	if o != nil && !IsNil(o.RunId) {
+		return true
+	}
+
+	return false
+}
+
+// SetRunId gets a reference to the given string and assigns it to the RunId field.
+func (o *CosellAgentProposal) SetRunId(v string) {
+	o.RunId = &v
+}
+
+// GetSalesforceOpportunityId returns the SalesforceOpportunityId field value if set, zero value otherwise.
+func (o *CosellAgentProposal) GetSalesforceOpportunityId() string {
+	if o == nil || IsNil(o.SalesforceOpportunityId) {
+		var ret string
+		return ret
+	}
+	return *o.SalesforceOpportunityId
+}
+
+// GetSalesforceOpportunityIdOk returns a tuple with the SalesforceOpportunityId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CosellAgentProposal) GetSalesforceOpportunityIdOk() (*string, bool) {
+	if o == nil || IsNil(o.SalesforceOpportunityId) {
+		return nil, false
+	}
+	return o.SalesforceOpportunityId, true
+}
+
+// HasSalesforceOpportunityId returns a boolean if a field has been set.
+func (o *CosellAgentProposal) HasSalesforceOpportunityId() bool {
+	if o != nil && !IsNil(o.SalesforceOpportunityId) {
+		return true
+	}
+
+	return false
+}
+
+// SetSalesforceOpportunityId gets a reference to the given string and assigns it to the SalesforceOpportunityId field.
+func (o *CosellAgentProposal) SetSalesforceOpportunityId(v string) {
+	o.SalesforceOpportunityId = &v
 }
 
 // GetSkillId returns the SkillId field value if set, zero value otherwise.
@@ -356,6 +526,9 @@ func (o CosellAgentProposal) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Changes) {
 		toSerialize["changes"] = o.Changes
 	}
+	if !IsNil(o.Facts) {
+		toSerialize["facts"] = o.Facts
+	}
 	if !IsNil(o.FieldSources) {
 		toSerialize["fieldSources"] = o.FieldSources
 	}
@@ -365,10 +538,22 @@ func (o CosellAgentProposal) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Kind) {
 		toSerialize["kind"] = o.Kind
 	}
+	if !IsNil(o.Line) {
+		toSerialize["line"] = o.Line
+	}
+	if !IsNil(o.Owner) {
+		toSerialize["owner"] = o.Owner
+	}
 	if !IsNil(o.PredictedScore) {
 		toSerialize["predictedScore"] = o.PredictedScore
 	}
 	toSerialize["proposedAt"] = o.ProposedAt
+	if !IsNil(o.RunId) {
+		toSerialize["runId"] = o.RunId
+	}
+	if !IsNil(o.SalesforceOpportunityId) {
+		toSerialize["salesforceOpportunityId"] = o.SalesforceOpportunityId
+	}
 	if !IsNil(o.SkillId) {
 		toSerialize["skillId"] = o.SkillId
 	}

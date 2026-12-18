@@ -686,7 +686,7 @@ Name | Type | Description  | Notes
 
 ## ListUsageRecordGroups
 
-> ListUsageRecordGroupsResponse ListUsageRecordGroups(ctx, orgId).Partner(partner).BuyerId(buyerId).EntitlementId(entitlementId).Status(status).Source(source).Ids(ids).MetaInfo(metaInfo).StartDate(startDate).EndDate(endDate).Limit(limit).Offset(offset).Execute()
+> ListUsageRecordGroupsResponse ListUsageRecordGroups(ctx, orgId).Partner(partner).BuyerId(buyerId).EntitlementId(entitlementId).Status(status).Source(source).MetaInfo(metaInfo).StartDate(startDate).EndDate(endDate).Limit(limit).Offset(offset).Ids(ids).Execute()
 
 list usageRecordGroups
 
@@ -711,16 +711,16 @@ func main() {
 	entitlementId := "entitlementId_example" // string | filter by entitlement ID, default no filter by entitlementId if not provided (optional)
 	status := "status_example" // string | The status of the usage record group, default no filter by status if not provided (optional)
 	source := "source_example" // string | The source of the usage record group, default no filter by source if not provided (optional)
-	ids := "ids_example" // string | comma-separated search terms, at most 20; case-insensitive substring match on the usage record group ID or its external invoice ID (Metronome, Orb, Stripe, Chargebee, ERP) or Lago subscription ID (optional)
 	metaInfo := "metaInfo_example" // string | metaInfo filter (optional)
 	startDate := "startDate_example" // string | start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate (optional)
 	endDate := "endDate_example" // string | end date (UTC) in YYYY-MM-DD format, default is today (optional)
 	limit := int32(56) // int32 | List pagination size, default 1000, max value is 1000 (optional)
 	offset := int32(56) // int32 | List pagination offset, default 0 (optional)
+	ids := "ids_example" // string | comma-separated search terms, at most 20; case-insensitive substring match on the usage record group ID or its external invoice ID (Metronome, Orb, Stripe, Chargebee, ERP) or Lago subscription ID (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.MeteringAPI.ListUsageRecordGroups(context.Background(), orgId).Partner(partner).BuyerId(buyerId).EntitlementId(entitlementId).Status(status).Source(source).Ids(ids).MetaInfo(metaInfo).StartDate(startDate).EndDate(endDate).Limit(limit).Offset(offset).Execute()
+	resp, r, err := apiClient.MeteringAPI.ListUsageRecordGroups(context.Background(), orgId).Partner(partner).BuyerId(buyerId).EntitlementId(entitlementId).Status(status).Source(source).MetaInfo(metaInfo).StartDate(startDate).EndDate(endDate).Limit(limit).Offset(offset).Ids(ids).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `MeteringAPI.ListUsageRecordGroups``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -751,12 +751,12 @@ Name | Type | Description  | Notes
  **entitlementId** | **string** | filter by entitlement ID, default no filter by entitlementId if not provided | 
  **status** | **string** | The status of the usage record group, default no filter by status if not provided | 
  **source** | **string** | The source of the usage record group, default no filter by source if not provided | 
- **ids** | **string** | comma-separated search terms, at most 20; case-insensitive substring match on the usage record group ID or its external invoice ID (Metronome, Orb, Stripe, Chargebee, ERP) or Lago subscription ID | 
  **metaInfo** | **string** | metaInfo filter | 
  **startDate** | **string** | start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate | 
  **endDate** | **string** | end date (UTC) in YYYY-MM-DD format, default is today | 
  **limit** | **int32** | List pagination size, default 1000, max value is 1000 | 
  **offset** | **int32** | List pagination offset, default 0 | 
+ **ids** | **string** | comma-separated search terms, at most 20; case-insensitive substring match on the usage record group ID or its external invoice ID (Metronome, Orb, Stripe, Chargebee, ERP) or Lago subscription ID | 
 
 ### Return type
 

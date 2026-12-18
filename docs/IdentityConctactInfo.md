@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **CompanyLocation** | Pointer to **string** |  | [optional] 
 **CompanyName** | Pointer to **string** |  | [optional] 
 **CosellPartnerMetrics** | Pointer to [**CosellPartnerContactMetrics**](CosellPartnerContactMetrics.md) | CosellPartnerMetrics holds computed metrics for partner contacts (AWS PDMs, Azure PMs, GCP contacts). Only populated for contacts with tags containing \&quot;partner\&quot;. | [optional] 
+**Country** | Pointer to **string** | Country is the contact&#39;s direct country. AWS checkout supplies an ISO alpha-3 code. | [optional] 
 **EnrichedContactInfo** | Pointer to [**CompanyContact**](CompanyContact.md) | Enriched contact information from enrichment service | [optional] 
 **LastModifiedBy** | Pointer to **string** |  | [optional] 
 **Partner** | Pointer to [**Partner**](Partner.md) |  | [optional] 
@@ -109,6 +110,31 @@ SetCosellPartnerMetrics sets CosellPartnerMetrics field to given value.
 `func (o *IdentityConctactInfo) HasCosellPartnerMetrics() bool`
 
 HasCosellPartnerMetrics returns a boolean if a field has been set.
+
+### GetCountry
+
+`func (o *IdentityConctactInfo) GetCountry() string`
+
+GetCountry returns the Country field if non-nil, zero value otherwise.
+
+### GetCountryOk
+
+`func (o *IdentityConctactInfo) GetCountryOk() (*string, bool)`
+
+GetCountryOk returns a tuple with the Country field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCountry
+
+`func (o *IdentityConctactInfo) SetCountry(v string)`
+
+SetCountry sets Country field to given value.
+
+### HasCountry
+
+`func (o *IdentityConctactInfo) HasCountry() bool`
+
+HasCountry returns a boolean if a field has been set.
 
 ### GetEnrichedContactInfo
 

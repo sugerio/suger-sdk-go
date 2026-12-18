@@ -4,10 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**AceCustomerProject** | Pointer to [**GithubComSugerioMarketplaceServicePkgIntegrationAceTypesCustomerProjectsContext**](GithubComSugerioMarketplaceServicePkgIntegrationAceTypesCustomerProjectsContext.md) | AceCustomerProject is the CustomerProject context AWS attaches to the lead&#39;s engagement: the customer&#39;s project title, business problem and target date. Nil when AWS sent none. | [optional] 
 **AceLeadContext** | Pointer to [**GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadContext**](GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadContext.md) |  | [optional] 
 **AceLeadInvitation** | Pointer to [**GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadInvitationPayload**](GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadInvitationPayload.md) |  | [optional] 
+**AceProspectList** | Pointer to [**TypesProspectList**](TypesProspectList.md) | AceProspectList is the AWS prospect list the lead came from, with that list&#39;s readiness level. A lead on several lists keeps the one with the highest readiness level. Nil when the lead is on no prospect list. | [optional] 
 **AceProspectingResult** | Pointer to [**GithubComSugerioMarketplaceServicePkgIntegrationAceTypesProspectingResult**](GithubComSugerioMarketplaceServicePkgIntegrationAceTypesProspectingResult.md) | AceProspectingResult is the AWS enrichment context (marketplace/solution scores, enriched customer profile) attached to the engagement alongside the Lead context. Populated post-accept once AWS prospecting has run. | [optional] 
-**LastEnrichmentTime** | Pointer to **string** | LastEnrichmentTime is when enrichment last reached A TERMINAL outcome — ENRICHED, NO_DATA or FAILED (PE-12565). Written by rds_db.UpdateCosellLeadEnrichmentState and read only by the 30-day re-enrichment gate on the manual Enrich endpoint. Nil means enrichment never finished for this lead, which is also what every row written before the field existed reads as.  Here rather than in a column because it has one writer, one reader, and is never a query predicate — the same reasoning that put AceProspectingResult here.  FAILED is included deliberately. If only the successful outcomes wrote it, a lead that keeps failing would never get a value, the gate could never engage, and every manual Enrich click would start another AWS prospecting task on an endpoint with no rate limit. | [optional] 
+**LastEnrichmentTime** | Pointer to **string** | LastEnrichmentTime is when enrichment last reached A TERMINAL outcome — ENRICHED, NO_DATA or FAILED. Written by rds_db.UpdateCosellLeadEnrichmentState and read only by the 30-day re-enrichment gate on the manual Enrich endpoint. Nil means enrichment never finished for this lead, which is also what every row written before the field existed reads as.  Here rather than in a column because it has one writer, one reader, and is never a query predicate — the same reasoning that put AceProspectingResult here.  FAILED is included deliberately. If only the successful outcomes wrote it, a lead that keeps failing would never get a value, the gate could never engage, and every manual Enrich click would start another AWS prospecting task on an endpoint with no rate limit. | [optional] 
 
 ## Methods
 
@@ -27,6 +29,31 @@ will change when the set of required properties is changed
 NewStructsLeadInfoWithDefaults instantiates a new StructsLeadInfo object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetAceCustomerProject
+
+`func (o *StructsLeadInfo) GetAceCustomerProject() GithubComSugerioMarketplaceServicePkgIntegrationAceTypesCustomerProjectsContext`
+
+GetAceCustomerProject returns the AceCustomerProject field if non-nil, zero value otherwise.
+
+### GetAceCustomerProjectOk
+
+`func (o *StructsLeadInfo) GetAceCustomerProjectOk() (*GithubComSugerioMarketplaceServicePkgIntegrationAceTypesCustomerProjectsContext, bool)`
+
+GetAceCustomerProjectOk returns a tuple with the AceCustomerProject field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAceCustomerProject
+
+`func (o *StructsLeadInfo) SetAceCustomerProject(v GithubComSugerioMarketplaceServicePkgIntegrationAceTypesCustomerProjectsContext)`
+
+SetAceCustomerProject sets AceCustomerProject field to given value.
+
+### HasAceCustomerProject
+
+`func (o *StructsLeadInfo) HasAceCustomerProject() bool`
+
+HasAceCustomerProject returns a boolean if a field has been set.
 
 ### GetAceLeadContext
 
@@ -77,6 +104,31 @@ SetAceLeadInvitation sets AceLeadInvitation field to given value.
 `func (o *StructsLeadInfo) HasAceLeadInvitation() bool`
 
 HasAceLeadInvitation returns a boolean if a field has been set.
+
+### GetAceProspectList
+
+`func (o *StructsLeadInfo) GetAceProspectList() TypesProspectList`
+
+GetAceProspectList returns the AceProspectList field if non-nil, zero value otherwise.
+
+### GetAceProspectListOk
+
+`func (o *StructsLeadInfo) GetAceProspectListOk() (*TypesProspectList, bool)`
+
+GetAceProspectListOk returns a tuple with the AceProspectList field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAceProspectList
+
+`func (o *StructsLeadInfo) SetAceProspectList(v TypesProspectList)`
+
+SetAceProspectList sets AceProspectList field to given value.
+
+### HasAceProspectList
+
+`func (o *StructsLeadInfo) HasAceProspectList() bool`
+
+HasAceProspectList returns a boolean if a field has been set.
 
 ### GetAceProspectingResult
 

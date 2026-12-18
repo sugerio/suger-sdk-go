@@ -330,7 +330,7 @@ import (
 
 func main() {
 	orgId := "orgId_example" // string | Organization ID
-	pageSize := int32(56) // int32 | Page size (default 20, max 100) (optional)
+	pageSize := int32(56) // int32 | Page size (default 10, max 100) (optional)
 	pageNumber := int32(56) // int32 | Page number (default 1) (optional)
 	qs := "qs_example" // string | Query style: 'json' or 'lisp' (default 'lisp') (optional)
 	q := "q_example" // string | Filter expression in the format specified by qs param (optional)
@@ -365,7 +365,7 @@ Other parameters are passed through a pointer to a apiListFundingApplicationsReq
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **pageSize** | **int32** | Page size (default 20, max 100) | 
+ **pageSize** | **int32** | Page size (default 10, max 100) | 
  **pageNumber** | **int32** | Page number (default 1) | 
  **qs** | **string** | Query style: &#39;json&#39; or &#39;lisp&#39; (default &#39;lisp&#39;) | 
  **q** | **string** | Filter expression in the format specified by qs param | 

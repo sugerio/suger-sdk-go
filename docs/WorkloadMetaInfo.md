@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AceApnCrmUniqueIdentifier** | Pointer to **string** | The linked ACE ApnCrmUniqueIdentifier of the private offer if available. | [optional] 
 **ApprovalInfo** | Pointer to [**ApprovalInfo**](ApprovalInfo.md) | The approval information for the offer, tracking submission, approval/decline status and decision dates. | [optional] 
-**AwsCppoAcknowledgments** | Pointer to **[]map[string]interface{}** | The acknowledgments the seller gave for an AWS CPPO_OUT, one per country whose program asks for them; each item is that country&#39;s variant. An AWS Brazil 2P Distributor authorization is created only with the BR entry and both of its acknowledgments true; a draft saves without them, e.g. [{\&quot;country\&quot;: \&quot;BR\&quot;, \&quot;sellerTermsAccepted\&quot;: true, \&quot;withholdingTaxAcknowledged\&quot;: true}]. | [optional] 
+**AwsCppoAcknowledgments** | Pointer to **[]map[string]interface{}** | The acknowledgments the seller gave for an AWS CPPO_OUT, one per country whose program asks for them; each item is that country&#39;s variant. Fours requires the BR entry with both acknowledgments true to create an AWS Brazil 2P Distributor authorization. A draft can be saved without them. AWS has no fields for these acknowledgments. Fours keeps them in metaInfo and does not send them to AWS. For example, [{\&quot;country\&quot;: \&quot;BR\&quot;, \&quot;sellerTermsAccepted\&quot;: true, \&quot;withholdingTaxAcknowledged\&quot;: true}]. | [optional] 
 **AwsRenewalAdjustedUplift** | Pointer to [**AwsRenewalAdjustedUplift**](AwsRenewalAdjustedUplift.md) | Applicable for AWS Marketplace pre-authorized renewals (PAR). Records the seller&#39;s finalized in-range uplift for the next renewal, set when an adjust-uplift succeeds. Stored on MetaInfo (not Info) so it survives every sync — sync rebuilds Info from the agreement/offer but leaves MetaInfo intact. AdjustedBy records who applied it (audit); the UI surfaces only the percentage. | [optional] 
 **AwsSaasProductDimensions** | Pointer to [**[]AwsProductDimension**](AwsProductDimension.md) | The AWS SaaS product dimensions. Applicable for AWS SaaS products only. This is used to save price info when creating AWS SaaS product. | [optional] 
 **AzureBillingAccountID** | Pointer to **string** | The Azure billing account ID of the buyer for this entitlement. It is populated when syncing Azure private offers or subscriptions. | [optional] 
@@ -23,14 +23,14 @@ Name | Type | Description | Notes
 **CppoInOfferId** | Pointer to **string** | The Suger CPPO_IN offer ID. | [optional] 
 **CppoOfferId** | Pointer to **string** | The Suger CPPO offer ID. Reseller to end buyer | [optional] 
 **CppoOutOfferId** | Pointer to **string** | The Suger CPPO_OUT offer ID. ISV to reseller | [optional] 
-**CreateRetryAttempts** | Pointer to **int32** | CreateRetryAttempts counts the out-of-process create retries scheduled for this offer after the partner worker&#39;s own in-process retries were exhausted with a retryable failure. Server-owned and bounded; see partner/gcp/marketplace_offer_retry_temporal.go for the delay ladder and PE-11626 for the background. Currently written only by the GCP create path. | [optional] 
+**CreateRetryAttempts** | Pointer to **int32** | CreateRetryAttempts counts the delayed create retries scheduled for this offer after its immediate retries were exhausted with a retryable failure. Set by the server, at most 5; when the last one also fails, the offer is marked CREATE_FAILED. Currently written only for GCP offers. | [optional] 
 **CreatedByEmail** | Pointer to **string** | The email address of the user who created the offer. This field is immutable after creation. Especially useful for offers created from Salesforce/HubSpot integrations where the creator may not have a Suger account yet. | [optional] 
 **CreatedBySource** | Pointer to [**CreatedBySource**](CreatedBySource.md) | The source system that created the offer (CONSOLE, SALESFORCE, HUBSPOT, API). This field is immutable after creation, auto-detected from the authentication context. | [optional] 
 **CustomMetaInfo** | Pointer to **map[string]string** | The custom meta info of the offer can be updated by seller via API or console. | [optional] 
 **Discount** | Pointer to **NullableFloat32** | Discount is the private offer&#39;s uniform discount percentage relative to the product&#39;s public/list price, in 0-100 (e.g. 20 means the negotiated per-dimension rate is 20% off list), matching the Azure / GCP / DiscountGroup convention. AWS-only: unlike Azure percentage / GCP offers, AWS stores only absolute rates, so Suger persists this percentage so a later product list-price change can be re-applied to the private offer as listRate*(1-Discount/100). Set by the caller in the create-offer or updateMetaInfo request (or a backfill script); nil when unset (offer is skipped by discount propagation). A future per-dimension discount map can be added alongside this field, falling back to it. | [optional] 
 **Dynamics365OpportunityId** | Pointer to **string** | Microsoft Dynamics 365 opportunity GUID (lowercased, no braces) linked to this offer. Persisted into workload_offer.meta_info JSONB; filtered by the dynamics365OpportunityId query parameter on the offer/entitlement list endpoints. Additive to SalesforceOpportunityId / HubspotDealId — an offer may carry any combination of the three. | [optional] 
 **EnableTestUsageMetering** | Pointer to **bool** | If enabled, Suger will test metering the usage for this entitlement hourly. | [optional] 
-**EntitlementCancellationSchedule** | Pointer to [**CancellationSchedule**](CancellationSchedule.md) | The cancellation schedule for the entitlement. It is nill if no cancellation schedule. | [optional] 
+**EntitlementCancellationSchedule** | Pointer to [**CancellationSchedule**](CancellationSchedule.md) | The cancellation schedule for the entitlement, or nil if it has none. | [optional] 
 **ErrorMessages** | Pointer to **[]string** | The error messages when the offer is invalid or offer related tasks failed. This is the raw error messages from the offer related tasks. | [optional] 
 **GcpBillingAccountID** | Pointer to **string** | The GCP billing account ID of the buyer for this entitlement. It is populated when syncing GCP Marketplace entitlements. | [optional] 
 **HubspotDealId** | Pointer to **string** | Hubsport deal ID of the private offer if available. | [optional] 
@@ -41,7 +41,7 @@ Name | Type | Description | Notes
 **IsRenewalOffer** | Pointer to **bool** | Applicable for AWS Marketplace only. If this offer is renewal offer of existing agreement. The existing agreement can be within or outside AWS Marketplace. AWS may audit and verify your offer is a renewal. If AWS is unable to verify your offer, then AWS may revoke the offer and entitlements from your customer. Ignored for an agreement-based offer (isAgreementBasedOffer with a baseAgreementId): it never sends a renewal declaration to AWS, because the offer already names the agreement it replaces. | [optional] 
 **IsReplacementOffer** | Pointer to **bool** | If this offer is a GCP replacement offer. Applicable for GCP Marketplace replacement offer only. | [optional] 
 **LastModifiedBy** | Pointer to [**LastModifiedBy**](LastModifiedBy.md) | The user who last modified the product/offer/buyer/contact. | [optional] 
-**NextCreateRetryAt** | Pointer to **time.Time** | NextCreateRetryAt is when the requeue Temporal workflow will resubmit the SQS create message. It is set only while the offer is PENDING_CREATE with a retry in flight, and is what distinguishes \&quot;still retrying\&quot; from a fresh submit; it is cleared once the offer is created, gives up, or the retry is abandoned. Best-effort: a terminated or timed-out requeue workflow can leave it stale, so treat Temporal as the source of truth. | [optional] 
+**NextCreateRetryAt** | Pointer to **time.Time** | NextCreateRetryAt is when the next delayed create retry is due. It is set only while the offer is PENDING_CREATE with a retry scheduled, and is what distinguishes \&quot;still retrying\&quot; from a fresh submit; it is cleared once the offer is created, gives up, or the retry is abandoned. Best-effort: a retry that stops unexpectedly can leave it stale. | [optional] 
 **Notifications** | Pointer to [**[]NotificationEvent**](NotificationEvent.md) | The notifications of the offer if any updates. In most cases, it is to notify contacts/buyers when the offer is pending acceptance. | [optional] 
 **OfferAcceptDate** | Pointer to **time.Time** | The date when the offer is accepted by the buyer. Only available when the private offer has been accepted. | [optional] 
 **OfferCreationSuccessDate** | Pointer to **time.Time** | The datetime when the offer was successfully created on the partner&#39;s marketplace (AWS, Azure, GCP, etc). | [optional] 
@@ -54,6 +54,7 @@ Name | Type | Description | Notes
 **ReplacedOfferPaymentRecurrence** | Pointer to **string** | The payment recurrence of the replaced (base) offer, captured when the replacement draft is saved. The draft edit page rebuilds the allowed payment-recurrence options from it, since that page navigates without an entitlement and cannot re-derive the base cadence. Applicable for GCP Marketplace replacement offer only. | [optional] 
 **ReplacedOfferResourceName** | Pointer to **string** | The resource name of the GCP Marketplace offer that this offer is replacing. In format of \&quot;projects/{gcpProjectNumber}/services/{productServiceName}/privateOffers/{privateOfferId}\&quot; Applicable for GCP Marketplace replacement offer only. | [optional] 
 **ReplacedResellerPrivateOfferPlan** | Pointer to **string** | The resource name of the GCP marketplace reseller private offer plan that this offer is replacing. In format of \&quot;resellerPrivateOfferPlans/{resellerOfferPrivatePlanId}\&quot; | [optional] 
+**ReplacedStandardOfferResourceName** | Pointer to **string** | The resource name of the GCP Marketplace standard (list-price) offer that this private offer is replacing. In format of \&quot;projects/{project}/[locations/global/]services/{productServiceName}/standardOffers/{standardOfferId}\&quot; Kept separate from ReplacedOfferResourceName, which is private-offer-only. | [optional] 
 **ResellerIds** | Pointer to **[]string** | The reseller IDs (in the identity.buyer table) associated with this offer. Only applicable for CPPO_OUT &amp; CPPO offers. | [optional] 
 **SalesforceAccountId** | Pointer to **string** | The Salesforce account ID directly linked to the private offer if available. Lets a user associate an offer with a Salesforce Account without going through an opportunity. Surfaced alongside opportunity-linked offers in the Salesforce app&#39;s account insights panel (AccountController.getActiveAndAcceptedOffersForAccount). | [optional] 
 **SalesforceEntitlementURL** | Pointer to **string** | The Salesforce entitlement URL | [optional] 
@@ -1346,6 +1347,31 @@ SetReplacedResellerPrivateOfferPlan sets ReplacedResellerPrivateOfferPlan field 
 `func (o *WorkloadMetaInfo) HasReplacedResellerPrivateOfferPlan() bool`
 
 HasReplacedResellerPrivateOfferPlan returns a boolean if a field has been set.
+
+### GetReplacedStandardOfferResourceName
+
+`func (o *WorkloadMetaInfo) GetReplacedStandardOfferResourceName() string`
+
+GetReplacedStandardOfferResourceName returns the ReplacedStandardOfferResourceName field if non-nil, zero value otherwise.
+
+### GetReplacedStandardOfferResourceNameOk
+
+`func (o *WorkloadMetaInfo) GetReplacedStandardOfferResourceNameOk() (*string, bool)`
+
+GetReplacedStandardOfferResourceNameOk returns a tuple with the ReplacedStandardOfferResourceName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetReplacedStandardOfferResourceName
+
+`func (o *WorkloadMetaInfo) SetReplacedStandardOfferResourceName(v string)`
+
+SetReplacedStandardOfferResourceName sets ReplacedStandardOfferResourceName field to given value.
+
+### HasReplacedStandardOfferResourceName
+
+`func (o *WorkloadMetaInfo) HasReplacedStandardOfferResourceName() bool`
+
+HasReplacedStandardOfferResourceName returns a boolean if a field has been set.
 
 ### GetResellerIds
 

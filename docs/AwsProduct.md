@@ -13,6 +13,8 @@ Name | Type | Description | Notes
 **Targeting** | Pointer to [**AwsProductTargeting**](AwsProductTargeting.md) | Targeting is the allowlist of a Limited-visibility product: the buyer AWS accounts that can view and subscribe to it before it goes Public. Read from DescribeEntity; written with UpdateTargeting. | [optional] 
 **Versions** | Pointer to [**[]AwsProductVersion**](AwsProductVersion.md) |  | [optional] 
 **DataFeedProductId** | Pointer to **string** | The product Id in AWS Marketplace Data Feed Service. | [optional] 
+**DeliveryOptionType** | Pointer to **string** | Set by the sync, only under ProductInfo.AwsServiceIntegratedProduct (Product@1.0): the first non-empty Versions[].DeliveryOptions[].Type (e.g. \&quot;ecr-public-premium\&quot;) and that option&#39;s usage instructions. Stored flat so clients read them without re-implementing the document&#39;s nesting rules. | [optional] 
+**DeliveryOptionUsageInstructions** | Pointer to **string** |  | [optional] 
 **ListingId** | Pointer to **string** | The listing ID in AWS Marketplace. | [optional] 
 **ProductId** | Pointer to **string** | AWS Product ID | [optional] 
 
@@ -259,6 +261,56 @@ SetDataFeedProductId sets DataFeedProductId field to given value.
 `func (o *AwsProduct) HasDataFeedProductId() bool`
 
 HasDataFeedProductId returns a boolean if a field has been set.
+
+### GetDeliveryOptionType
+
+`func (o *AwsProduct) GetDeliveryOptionType() string`
+
+GetDeliveryOptionType returns the DeliveryOptionType field if non-nil, zero value otherwise.
+
+### GetDeliveryOptionTypeOk
+
+`func (o *AwsProduct) GetDeliveryOptionTypeOk() (*string, bool)`
+
+GetDeliveryOptionTypeOk returns a tuple with the DeliveryOptionType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDeliveryOptionType
+
+`func (o *AwsProduct) SetDeliveryOptionType(v string)`
+
+SetDeliveryOptionType sets DeliveryOptionType field to given value.
+
+### HasDeliveryOptionType
+
+`func (o *AwsProduct) HasDeliveryOptionType() bool`
+
+HasDeliveryOptionType returns a boolean if a field has been set.
+
+### GetDeliveryOptionUsageInstructions
+
+`func (o *AwsProduct) GetDeliveryOptionUsageInstructions() string`
+
+GetDeliveryOptionUsageInstructions returns the DeliveryOptionUsageInstructions field if non-nil, zero value otherwise.
+
+### GetDeliveryOptionUsageInstructionsOk
+
+`func (o *AwsProduct) GetDeliveryOptionUsageInstructionsOk() (*string, bool)`
+
+GetDeliveryOptionUsageInstructionsOk returns a tuple with the DeliveryOptionUsageInstructions field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDeliveryOptionUsageInstructions
+
+`func (o *AwsProduct) SetDeliveryOptionUsageInstructions(v string)`
+
+SetDeliveryOptionUsageInstructions sets DeliveryOptionUsageInstructions field to given value.
+
+### HasDeliveryOptionUsageInstructions
+
+`func (o *AwsProduct) HasDeliveryOptionUsageInstructions() bool`
+
+HasDeliveryOptionUsageInstructions returns a boolean if a field has been set.
 
 ### GetListingId
 

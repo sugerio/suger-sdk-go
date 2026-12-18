@@ -10,7 +10,7 @@ Method | HTTP request | Description
 [**AzureThirdPartySolutionLookup**](CosellAPI.md#AzureThirdPartySolutionLookup) | **Get** /org/{orgId}/cosell/partner/AZURE/thirdPartySolutions/lookup/{searchTerm} | Search third-party solutions for an Azure co-sell
 [**BatchCreateCosellReferrals**](CosellAPI.md#BatchCreateCosellReferrals) | **Post** /org/{orgId}/cosell/referral/batchCreate | Batch create co-sell referrals
 [**BatchPreviewCosellReferrals**](CosellAPI.md#BatchPreviewCosellReferrals) | **Post** /org/{orgId}/cosell/referral/batchPreview | Preview co-sell referrals mapped from CRM records
-[**CreateCosellReferral**](CosellAPI.md#CreateCosellReferral) | **Post** /org/{orgId}/cosell/referral | Create a co-sell referral (outbound)
+[**CreateCosellReferral**](CosellAPI.md#CreateCosellReferral) | **Post** /org/{orgId}/cosell/referral | Create one co-sell referral (outbound)
 [**GetCosellDashboard**](CosellAPI.md#GetCosellDashboard) | **Get** /org/{orgId}/cosell/metric | Get co-sell dashboard / insights
 [**GetCosellReferral**](CosellAPI.md#GetCosellReferral) | **Get** /org/{orgId}/cosell/referral/{referralId} | Get a co-sell referral by ID
 [**GetLead**](CosellAPI.md#GetLead) | **Get** /org/{orgId}/cosell/lead/{leadId} | Get a co-sell lead by ID
@@ -469,7 +469,7 @@ Name | Type | Description  | Notes
 
 > OperationExecutionDetails CreateCosellReferral(ctx, orgId).Data(data).ForceCreate(forceCreate).Execute()
 
-Create a co-sell referral (outbound)
+Create one co-sell referral (outbound)
 
 
 
@@ -944,7 +944,7 @@ import (
 
 func main() {
 	orgId := "orgId_example" // string | Organization ID
-	pageSize := int32(56) // int32 | Number of items per page (default 20, max 100) (optional)
+	pageSize := int32(56) // int32 | Number of items per page (default 10, max 100) (optional)
 	pageNumber := int32(56) // int32 | Page number (default 1) (optional)
 	qs := "qs_example" // string | Query style: 'json' or 'lisp' (default 'lisp') (optional)
 	q := "q_example" // string | Filter expression in the format specified by qs param (optional)
@@ -982,7 +982,7 @@ Other parameters are passed through a pointer to a apiListCosellReferralsRequest
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **pageSize** | **int32** | Number of items per page (default 20, max 100) | 
+ **pageSize** | **int32** | Number of items per page (default 10, max 100) | 
  **pageNumber** | **int32** | Page number (default 1) | 
  **qs** | **string** | Query style: &#39;json&#39; or &#39;lisp&#39; (default &#39;lisp&#39;) | 
  **q** | **string** | Filter expression in the format specified by qs param | 

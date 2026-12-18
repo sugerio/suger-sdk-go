@@ -21,12 +21,12 @@ var _ MappedNullable = &ReadinessNotifiedEntry{}
 
 // ReadinessNotifiedEntry Per-integration onboarding notification markers.
 type ReadinessNotifiedEntry struct {
-	// Set by the evaluator on first observation of MdfsEnrollmentPassed — the FIRST_SYNC_STALLED escalation clock.
+	// When the marketplace data feed enrollment was first observed as passed; starts the FIRST_SYNC_STALLED escalation clock.
 	DataFeedConfiguredAt *time.Time `json:"dataFeedConfiguredAt,omitempty"`
 	// Failure-notification lease for this integration.
 	FailureClaimedAt *time.Time `json:"failureClaimedAt,omitempty"`
 	FailureSentAt *time.Time `json:"failureSentAt,omitempty"`
-	// Set by the evaluator on first observation of status VERIFIED — the 24h failure-grace clock (the integration table has no verified-at column: creation_time may long predate verification and last_update_time is rewritten hourly). Never used for readiness participation.
+	// When the integration was first observed with status VERIFIED; starts the 24h failure-grace clock. Never used for readiness participation.
 	FirstVerifiedAt *time.Time `json:"firstVerifiedAt,omitempty"`
 }
 

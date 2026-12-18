@@ -26,7 +26,7 @@ type PrivateOfferConfigInfo struct {
 	DimensionTagConfigs []DimensionTagConfig `json:"dimensionTagConfigs,omitempty"`
 	// Fans a product's tag values onto its offers' contacts as they are tagged or attached. Turning it off stops new fan-out; it never removes a value a contact already carries.
 	EnableContactRouting *bool `json:"enableContactRouting,omitempty"`
-	// Enable Dimension Tagging & Discount Groups for this org. Default false: when off, offer creation behaves exactly as today (flat per-dimension pricing) and the tagging UI is hidden.
+	// Enable Dimension Tagging & Discount Groups for this org. Default false: when off, offer creation uses flat per-dimension pricing and the tagging UI is hidden.
 	EnableDimensionTagging *bool `json:"enableDimensionTagging,omitempty"`
 	// Enable the filter on the product listing API. Default is false.
 	EnableListProductFilter *bool `json:"enableListProductFilter,omitempty"`

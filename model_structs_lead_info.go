@@ -20,11 +20,15 @@ var _ MappedNullable = &StructsLeadInfo{}
 
 // StructsLeadInfo struct for StructsLeadInfo
 type StructsLeadInfo struct {
+	// AceCustomerProject is the CustomerProject context AWS attaches to the lead's engagement: the customer's project title, business problem and target date. Nil when AWS sent none.
+	AceCustomerProject *GithubComSugerioMarketplaceServicePkgIntegrationAceTypesCustomerProjectsContext `json:"aceCustomerProject,omitempty"`
 	AceLeadContext *GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadContext `json:"aceLeadContext,omitempty"`
 	AceLeadInvitation *GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadInvitationPayload `json:"aceLeadInvitation,omitempty"`
+	// AceProspectList is the AWS prospect list the lead came from, with that list's readiness level. A lead on several lists keeps the one with the highest readiness level. Nil when the lead is on no prospect list.
+	AceProspectList *TypesProspectList `json:"aceProspectList,omitempty"`
 	// AceProspectingResult is the AWS enrichment context (marketplace/solution scores, enriched customer profile) attached to the engagement alongside the Lead context. Populated post-accept once AWS prospecting has run.
 	AceProspectingResult *GithubComSugerioMarketplaceServicePkgIntegrationAceTypesProspectingResult `json:"aceProspectingResult,omitempty"`
-	// LastEnrichmentTime is when enrichment last reached A TERMINAL outcome — ENRICHED, NO_DATA or FAILED (PE-12565). Written by rds_db.UpdateCosellLeadEnrichmentState and read only by the 30-day re-enrichment gate on the manual Enrich endpoint. Nil means enrichment never finished for this lead, which is also what every row written before the field existed reads as.  Here rather than in a column because it has one writer, one reader, and is never a query predicate — the same reasoning that put AceProspectingResult here.  FAILED is included deliberately. If only the successful outcomes wrote it, a lead that keeps failing would never get a value, the gate could never engage, and every manual Enrich click would start another AWS prospecting task on an endpoint with no rate limit.
+	// LastEnrichmentTime is when enrichment last reached A TERMINAL outcome — ENRICHED, NO_DATA or FAILED. Written by rds_db.UpdateCosellLeadEnrichmentState and read only by the 30-day re-enrichment gate on the manual Enrich endpoint. Nil means enrichment never finished for this lead, which is also what every row written before the field existed reads as.  Here rather than in a column because it has one writer, one reader, and is never a query predicate — the same reasoning that put AceProspectingResult here.  FAILED is included deliberately. If only the successful outcomes wrote it, a lead that keeps failing would never get a value, the gate could never engage, and every manual Enrich click would start another AWS prospecting task on an endpoint with no rate limit.
 	LastEnrichmentTime *string `json:"lastEnrichmentTime,omitempty"`
 }
 
@@ -43,6 +47,38 @@ func NewStructsLeadInfo() *StructsLeadInfo {
 func NewStructsLeadInfoWithDefaults() *StructsLeadInfo {
 	this := StructsLeadInfo{}
 	return &this
+}
+
+// GetAceCustomerProject returns the AceCustomerProject field value if set, zero value otherwise.
+func (o *StructsLeadInfo) GetAceCustomerProject() GithubComSugerioMarketplaceServicePkgIntegrationAceTypesCustomerProjectsContext {
+	if o == nil || IsNil(o.AceCustomerProject) {
+		var ret GithubComSugerioMarketplaceServicePkgIntegrationAceTypesCustomerProjectsContext
+		return ret
+	}
+	return *o.AceCustomerProject
+}
+
+// GetAceCustomerProjectOk returns a tuple with the AceCustomerProject field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *StructsLeadInfo) GetAceCustomerProjectOk() (*GithubComSugerioMarketplaceServicePkgIntegrationAceTypesCustomerProjectsContext, bool) {
+	if o == nil || IsNil(o.AceCustomerProject) {
+		return nil, false
+	}
+	return o.AceCustomerProject, true
+}
+
+// HasAceCustomerProject returns a boolean if a field has been set.
+func (o *StructsLeadInfo) HasAceCustomerProject() bool {
+	if o != nil && !IsNil(o.AceCustomerProject) {
+		return true
+	}
+
+	return false
+}
+
+// SetAceCustomerProject gets a reference to the given GithubComSugerioMarketplaceServicePkgIntegrationAceTypesCustomerProjectsContext and assigns it to the AceCustomerProject field.
+func (o *StructsLeadInfo) SetAceCustomerProject(v GithubComSugerioMarketplaceServicePkgIntegrationAceTypesCustomerProjectsContext) {
+	o.AceCustomerProject = &v
 }
 
 // GetAceLeadContext returns the AceLeadContext field value if set, zero value otherwise.
@@ -107,6 +143,38 @@ func (o *StructsLeadInfo) HasAceLeadInvitation() bool {
 // SetAceLeadInvitation gets a reference to the given GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadInvitationPayload and assigns it to the AceLeadInvitation field.
 func (o *StructsLeadInfo) SetAceLeadInvitation(v GithubComSugerioMarketplaceServicePkgIntegrationAceTypesLeadInvitationPayload) {
 	o.AceLeadInvitation = &v
+}
+
+// GetAceProspectList returns the AceProspectList field value if set, zero value otherwise.
+func (o *StructsLeadInfo) GetAceProspectList() TypesProspectList {
+	if o == nil || IsNil(o.AceProspectList) {
+		var ret TypesProspectList
+		return ret
+	}
+	return *o.AceProspectList
+}
+
+// GetAceProspectListOk returns a tuple with the AceProspectList field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *StructsLeadInfo) GetAceProspectListOk() (*TypesProspectList, bool) {
+	if o == nil || IsNil(o.AceProspectList) {
+		return nil, false
+	}
+	return o.AceProspectList, true
+}
+
+// HasAceProspectList returns a boolean if a field has been set.
+func (o *StructsLeadInfo) HasAceProspectList() bool {
+	if o != nil && !IsNil(o.AceProspectList) {
+		return true
+	}
+
+	return false
+}
+
+// SetAceProspectList gets a reference to the given TypesProspectList and assigns it to the AceProspectList field.
+func (o *StructsLeadInfo) SetAceProspectList(v TypesProspectList) {
+	o.AceProspectList = &v
 }
 
 // GetAceProspectingResult returns the AceProspectingResult field value if set, zero value otherwise.
@@ -183,11 +251,17 @@ func (o StructsLeadInfo) MarshalJSON() ([]byte, error) {
 
 func (o StructsLeadInfo) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.AceCustomerProject) {
+		toSerialize["aceCustomerProject"] = o.AceCustomerProject
+	}
 	if !IsNil(o.AceLeadContext) {
 		toSerialize["aceLeadContext"] = o.AceLeadContext
 	}
 	if !IsNil(o.AceLeadInvitation) {
 		toSerialize["aceLeadInvitation"] = o.AceLeadInvitation
+	}
+	if !IsNil(o.AceProspectList) {
+		toSerialize["aceProspectList"] = o.AceProspectList
 	}
 	if !IsNil(o.AceProspectingResult) {
 		toSerialize["aceProspectingResult"] = o.AceProspectingResult

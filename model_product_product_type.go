@@ -38,6 +38,7 @@ const (
 	ProductTypeKUBERNETES_APP ProductProductType = "KUBERNETES_APP"
 	ProductTypeVM ProductProductType = "VM"
 	ProductTypeNON_TRANSACTIONAL ProductProductType = "NON_TRANSACTIONAL"
+	ProductTypeSERVICE_INTEGRATED ProductProductType = "SERVICE_INTEGRATED"
 )
 
 // All allowed values of ProductProductType enum
@@ -59,6 +60,7 @@ var AllowedProductProductTypeEnumValues = []ProductProductType{
 	"KUBERNETES_APP",
 	"VM",
 	"NON_TRANSACTIONAL",
+	"SERVICE_INTEGRATED",
 }
 
 func (v *ProductProductType) UnmarshalJSON(src []byte) error {

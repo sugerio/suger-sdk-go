@@ -34,13 +34,13 @@ type SugerCosellConversation struct {
 	CreatedAt *time.Time `json:"createdAt,omitempty"`
 	// UUID generated server-side.
 	Id *string `json:"id,omitempty"`
-	// PE-10525 threading + Slack sync (all optional, zero migration):
+	// \"\" = root; else points at the root's ID
 	ParentId *string `json:"parentId,omitempty"`
 	// which channel this thread lives in
 	SlackChannelId *string `json:"slackChannelId,omitempty"`
 	// this message's ts; also dedups the inbound pull
 	SlackMessageTs *string `json:"slackMessageTs,omitempty"`
-	// Slack sync coordinates, stamped by SyncOutbound after a successful mirror. A mirrored message lives in exactly one Slack channel (the engagement's shared partner channel), so a single set of scalars is sufficient.
+	// root only: Slack thread anchor
 	SlackThreadTs *string `json:"slackThreadTs,omitempty"`
 	// where the message was posted from
 	Source *SugerCosellConversationSource `json:"source,omitempty"`

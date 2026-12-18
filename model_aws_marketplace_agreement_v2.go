@@ -32,7 +32,7 @@ type AwsMarketplaceAgreementV2 struct {
 	EndTimeBehavior *AwsEndTimeBehavior `json:"endTimeBehavior,omitempty"`
 	// When the agreement's free trial ends, from the AWS Agreement API (SearchAgreements FreeTrialEndTime / DescribeAgreement FreeTrialSummary.TrialEndTime). nil when the agreement has no trial, or when it was built from an EventBridge event. For a legacy trial it equals EndTime.
 	FreeTrialEndTime *time.Time `json:"freeTrialEndTime,omitempty"`
-	// Root of the agreement provenance chain (DescribeAgreement.InitialAgreementId). Present on every agreement incl. terminal ones; equals the agreement's own id for standalone agreements, or the chain root for renewals. The single stored renewal-chain grouping key — predecessor and cycle \"N of M\" are DERIVED at read time from this + StartTime ordering (data-model Entity 3).
+	// Root of the agreement provenance chain (DescribeAgreement.InitialAgreementId). Present on every agreement incl. terminal ones; equals the agreement's own id for standalone agreements, or the chain root for renewals. The single stored renewal-chain grouping key — predecessor and cycle \"N of M\" are DERIVED at read time from this + StartTime ordering.
 	InitialAgreementId *string `json:"initialAgreementId,omitempty"`
 	// AWS License Manager license ARN associated with this agreement (Concurrent Agreement support).
 	LicenseArn *string `json:"licenseArn,omitempty"`

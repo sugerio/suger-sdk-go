@@ -21,10 +21,16 @@ var _ MappedNullable = &SnowflakeMeteringCharge{}
 // SnowflakeMeteringCharge struct for SnowflakeMeteringCharge
 type SnowflakeMeteringCharge struct {
 	AdditionalData *string `json:"additionalData,omitempty"`
+	// BilledAmount is what the consumer was billed, once the charge is CHARGED.
+	BilledAmount *float32 `json:"billedAmount,omitempty"`
+	// The fields below are written by the usage record report status sync from the matching MARKETPLACE_PROVIDER_USAGE_EVENTS row; they are empty until Snowflake has persisted the charge.  ChargeStatus is the consumer-side validation outcome: PENDING, CHARGED or REJECTED.
+	ChargeStatus *string `json:"chargeStatus,omitempty"`
 	ConsumerIdentifier *string `json:"consumerIdentifier,omitempty"`
 	EventName *string `json:"eventName,omitempty"`
 	EventTimestampMs *int32 `json:"eventTimestampMs,omitempty"`
 	ListingGlobalName *string `json:"listingGlobalName,omitempty"`
+	// RejectionReason is why the consumer rejected the charge, when it did.
+	RejectionReason *string `json:"rejectionReason,omitempty"`
 	// Result is \"true\" on success, otherwise the Snowflake error text or skip reason.
 	Result *string `json:"result,omitempty"`
 	// Skipped is true when the dimension was not sent (unmapped to catalog, or units <= 0).
@@ -79,6 +85,70 @@ func (o *SnowflakeMeteringCharge) HasAdditionalData() bool {
 // SetAdditionalData gets a reference to the given string and assigns it to the AdditionalData field.
 func (o *SnowflakeMeteringCharge) SetAdditionalData(v string) {
 	o.AdditionalData = &v
+}
+
+// GetBilledAmount returns the BilledAmount field value if set, zero value otherwise.
+func (o *SnowflakeMeteringCharge) GetBilledAmount() float32 {
+	if o == nil || IsNil(o.BilledAmount) {
+		var ret float32
+		return ret
+	}
+	return *o.BilledAmount
+}
+
+// GetBilledAmountOk returns a tuple with the BilledAmount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SnowflakeMeteringCharge) GetBilledAmountOk() (*float32, bool) {
+	if o == nil || IsNil(o.BilledAmount) {
+		return nil, false
+	}
+	return o.BilledAmount, true
+}
+
+// HasBilledAmount returns a boolean if a field has been set.
+func (o *SnowflakeMeteringCharge) HasBilledAmount() bool {
+	if o != nil && !IsNil(o.BilledAmount) {
+		return true
+	}
+
+	return false
+}
+
+// SetBilledAmount gets a reference to the given float32 and assigns it to the BilledAmount field.
+func (o *SnowflakeMeteringCharge) SetBilledAmount(v float32) {
+	o.BilledAmount = &v
+}
+
+// GetChargeStatus returns the ChargeStatus field value if set, zero value otherwise.
+func (o *SnowflakeMeteringCharge) GetChargeStatus() string {
+	if o == nil || IsNil(o.ChargeStatus) {
+		var ret string
+		return ret
+	}
+	return *o.ChargeStatus
+}
+
+// GetChargeStatusOk returns a tuple with the ChargeStatus field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SnowflakeMeteringCharge) GetChargeStatusOk() (*string, bool) {
+	if o == nil || IsNil(o.ChargeStatus) {
+		return nil, false
+	}
+	return o.ChargeStatus, true
+}
+
+// HasChargeStatus returns a boolean if a field has been set.
+func (o *SnowflakeMeteringCharge) HasChargeStatus() bool {
+	if o != nil && !IsNil(o.ChargeStatus) {
+		return true
+	}
+
+	return false
+}
+
+// SetChargeStatus gets a reference to the given string and assigns it to the ChargeStatus field.
+func (o *SnowflakeMeteringCharge) SetChargeStatus(v string) {
+	o.ChargeStatus = &v
 }
 
 // GetConsumerIdentifier returns the ConsumerIdentifier field value if set, zero value otherwise.
@@ -209,6 +279,38 @@ func (o *SnowflakeMeteringCharge) SetListingGlobalName(v string) {
 	o.ListingGlobalName = &v
 }
 
+// GetRejectionReason returns the RejectionReason field value if set, zero value otherwise.
+func (o *SnowflakeMeteringCharge) GetRejectionReason() string {
+	if o == nil || IsNil(o.RejectionReason) {
+		var ret string
+		return ret
+	}
+	return *o.RejectionReason
+}
+
+// GetRejectionReasonOk returns a tuple with the RejectionReason field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SnowflakeMeteringCharge) GetRejectionReasonOk() (*string, bool) {
+	if o == nil || IsNil(o.RejectionReason) {
+		return nil, false
+	}
+	return o.RejectionReason, true
+}
+
+// HasRejectionReason returns a boolean if a field has been set.
+func (o *SnowflakeMeteringCharge) HasRejectionReason() bool {
+	if o != nil && !IsNil(o.RejectionReason) {
+		return true
+	}
+
+	return false
+}
+
+// SetRejectionReason gets a reference to the given string and assigns it to the RejectionReason field.
+func (o *SnowflakeMeteringCharge) SetRejectionReason(v string) {
+	o.RejectionReason = &v
+}
+
 // GetResult returns the Result field value if set, zero value otherwise.
 func (o *SnowflakeMeteringCharge) GetResult() string {
 	if o == nil || IsNil(o.Result) {
@@ -318,6 +420,12 @@ func (o SnowflakeMeteringCharge) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.AdditionalData) {
 		toSerialize["additionalData"] = o.AdditionalData
 	}
+	if !IsNil(o.BilledAmount) {
+		toSerialize["billedAmount"] = o.BilledAmount
+	}
+	if !IsNil(o.ChargeStatus) {
+		toSerialize["chargeStatus"] = o.ChargeStatus
+	}
 	if !IsNil(o.ConsumerIdentifier) {
 		toSerialize["consumerIdentifier"] = o.ConsumerIdentifier
 	}
@@ -329,6 +437,9 @@ func (o SnowflakeMeteringCharge) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ListingGlobalName) {
 		toSerialize["listingGlobalName"] = o.ListingGlobalName
+	}
+	if !IsNil(o.RejectionReason) {
+		toSerialize["rejectionReason"] = o.RejectionReason
 	}
 	if !IsNil(o.Result) {
 		toSerialize["result"] = o.Result

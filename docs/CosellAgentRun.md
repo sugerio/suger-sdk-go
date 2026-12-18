@@ -9,7 +9,8 @@ Name | Type | Description | Notes
 **AppliedBy** | Pointer to **string** | AppliedBy is the person who approved; empty for an Auto save. | [optional] 
 **Attempt** | Pointer to **int32** | Attempt is the skill&#39;s try count on this referral once this record was made: a proposal or a save is a new try, an outcome is not. | [optional] 
 **Before** | Pointer to [**CosellAgentRunSnapshot**](CosellAgentRunSnapshot.md) | Before is the referral as AWS saw it just before the change; After is what AWS showed after it, kept up to date with each AWS change until the agent&#39;s next attempt on the referral. | [optional] 
-**Mode** | Pointer to [**StructsCosellAgentMode**](StructsCosellAgentMode.md) | Mode is the org&#39;s approval mode when the record was made: AUTO for the agent&#39;s own save, and the org&#39;s mode for a proposal or outcome (#7295; before Nov 2026 every proposal said REVIEW). | [optional] 
+**ClearedBy** | Pointer to **string** | ClearedBy is the person who cleared the agent&#39;s blocker (CLEARED). | [optional] 
+**Mode** | Pointer to [**StructsCosellAgentMode**](StructsCosellAgentMode.md) | Mode is the org&#39;s approval mode when the record was made: AUTO for the agent&#39;s own save, and the org&#39;s mode for a proposal or outcome (before Nov 2026 every proposal said REVIEW). | [optional] 
 **Proposal** | Pointer to [**CosellAgentProposal**](CosellAgentProposal.md) | Proposal is the change as shown on the card, kept after it is decided. | [optional] 
 **Reason** | Pointer to **string** | Reason is the outcome&#39;s reason, the rejection&#39;s reason, or why the record was made. | [optional] 
 **RecordedAt** | Pointer to **time.Time** |  | [optional] 
@@ -163,6 +164,31 @@ SetBefore sets Before field to given value.
 `func (o *CosellAgentRun) HasBefore() bool`
 
 HasBefore returns a boolean if a field has been set.
+
+### GetClearedBy
+
+`func (o *CosellAgentRun) GetClearedBy() string`
+
+GetClearedBy returns the ClearedBy field if non-nil, zero value otherwise.
+
+### GetClearedByOk
+
+`func (o *CosellAgentRun) GetClearedByOk() (*string, bool)`
+
+GetClearedByOk returns a tuple with the ClearedBy field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetClearedBy
+
+`func (o *CosellAgentRun) SetClearedBy(v string)`
+
+SetClearedBy sets ClearedBy field to given value.
+
+### HasClearedBy
+
+`func (o *CosellAgentRun) HasClearedBy() bool`
+
+HasClearedBy returns a boolean if a field has been set.
 
 ### GetMode
 

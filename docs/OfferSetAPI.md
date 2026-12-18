@@ -177,10 +177,10 @@ import (
 
 func main() {
 	orgId := "orgId_example" // string | Organization ID
-	pageSize := int32(56) // int32 | Number of items per page (default 20, max 1000) (optional)
+	pageSize := int32(56) // int32 | Number of items per page (default 10, max 1000) (optional)
 	pageNumber := int32(56) // int32 | Page number (default 1) (optional)
-	q := "q_example" // string | LISP-style filter expression (e.g., '(= status \\ (optional)
-	s := "s_example" // string | Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,name:asc' or '-creation_time,name') (optional)
+	q := "q_example" // string | LISP-style filter expression (e.g., (= status 'ACTIVE')); an unparsable filter returns 400, text after the first complete expression is ignored, and a filter on an unknown field returns 500 (optional)
+	s := "s_example" // string | Sort fields: 'field:asc,field2:desc' or '-field,field2' format (e.g., 'creation_time:desc,name:asc' or '-creation_time,name'). Unless creation_time is one of them, creation_time descending is added as the last sort key. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -210,10 +210,10 @@ Other parameters are passed through a pointer to a apiListOfferSetsRequest struc
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **pageSize** | **int32** | Number of items per page (default 20, max 1000) | 
+ **pageSize** | **int32** | Number of items per page (default 10, max 1000) | 
  **pageNumber** | **int32** | Page number (default 1) | 
- **q** | **string** | LISP-style filter expression (e.g., &#39;(&#x3D; status \\ | 
- **s** | **string** | Sort fields: &#39;field:asc,field2:desc&#39; or &#39;-field,field2&#39; format (e.g., &#39;creation_time:desc,name:asc&#39; or &#39;-creation_time,name&#39;) | 
+ **q** | **string** | LISP-style filter expression (e.g., (&#x3D; status &#39;ACTIVE&#39;)); an unparsable filter returns 400, text after the first complete expression is ignored, and a filter on an unknown field returns 500 | 
+ **s** | **string** | Sort fields: &#39;field:asc,field2:desc&#39; or &#39;-field,field2&#39; format (e.g., &#39;creation_time:desc,name:asc&#39; or &#39;-creation_time,name&#39;). Unless creation_time is one of them, creation_time descending is added as the last sort key. | 
 
 ### Return type
 

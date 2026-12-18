@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AdyenCustomerId** | Pointer to **string** | Adyen customerId of this buyer. If not provided but Partner is ADYEN, will create a new customer on Adyen. | [optional] 
-**ChargebeeCustomerID** | Pointer to **string** | The Chargebee Customer ID of the buyer. If not provided, the Chargebee Customer ID will not be updated. | [optional] 
+**ChargebeeCustomerID** | Pointer to **string** | Optional. The Chargebee Customer ID of the buyer. | [optional] 
 **CompanyInfo** | Pointer to [**CompanyInfo**](CompanyInfo.md) | Optional. CompanyInfo of the buyer. | [optional] 
 **CustomerId** | Pointer to **string** | The customer ID to recognize the cloud marketplace buyer in your internal system. | [optional] 
 **Description** | Pointer to **string** | The description of the buyer. | [optional] 
@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 **OrbCustomerId** | Pointer to **string** | Optional. The Orb Customer ID of the buyer. | [optional] 
 **Partner** | Pointer to [**Partner**](Partner.md) | The channel partner where this buyer is billed. Only STRIPE &amp; ADYEN are supported at the moment. | [optional] 
 **PaymentConfig** | Pointer to [**PaymentConfig**](PaymentConfig.md) | Payment config for billing. | [optional] 
-**QuickbooksCustomerId** | Pointer to **string** | The Quickbooks Customer ID of the buyer. If not provided, the Quickbooks Customer ID will not be updated. | [optional] 
+**QuickbooksCustomerId** | Pointer to **string** | Optional. The Quickbooks Customer ID of the buyer. | [optional] 
 **StripeCustomerId** | Pointer to **string** | Stripe customerId of this buyer. If not provided but Partner is STRIPE, will create a new customer on stripe. | [optional] 
 
 ## Methods

@@ -25,7 +25,7 @@ type WorkloadMetaInfo struct {
 	AceApnCrmUniqueIdentifier *string `json:"aceApnCrmUniqueIdentifier,omitempty"`
 	// The approval information for the offer, tracking submission, approval/decline status and decision dates.
 	ApprovalInfo *ApprovalInfo `json:"approvalInfo,omitempty"`
-	// The acknowledgments the seller gave for an AWS CPPO_OUT, one per country whose program asks for them; each item is that country's variant. An AWS Brazil 2P Distributor authorization is created only with the BR entry and both of its acknowledgments true; a draft saves without them, e.g. [{\"country\": \"BR\", \"sellerTermsAccepted\": true, \"withholdingTaxAcknowledged\": true}].
+	// The acknowledgments the seller gave for an AWS CPPO_OUT, one per country whose program asks for them; each item is that country's variant. Fours requires the BR entry with both acknowledgments true to create an AWS Brazil 2P Distributor authorization. A draft can be saved without them. AWS has no fields for these acknowledgments. Fours keeps them in metaInfo and does not send them to AWS. For example, [{\"country\": \"BR\", \"sellerTermsAccepted\": true, \"withholdingTaxAcknowledged\": true}].
 	AwsCppoAcknowledgments []map[string]interface{} `json:"awsCppoAcknowledgments,omitempty"`
 	// Applicable for AWS Marketplace pre-authorized renewals (PAR). Records the seller's finalized in-range uplift for the next renewal, set when an adjust-uplift succeeds. Stored on MetaInfo (not Info) so it survives every sync — sync rebuilds Info from the agreement/offer but leaves MetaInfo intact. AdjustedBy records who applied it (audit); the UI surfaces only the percentage.
 	AwsRenewalAdjustedUplift *AwsRenewalAdjustedUplift `json:"awsRenewalAdjustedUplift,omitempty"`
@@ -59,7 +59,7 @@ type WorkloadMetaInfo struct {
 	CppoOfferId *string `json:"cppoOfferId,omitempty"`
 	// The Suger CPPO_OUT offer ID. ISV to reseller
 	CppoOutOfferId *string `json:"cppoOutOfferId,omitempty"`
-	// CreateRetryAttempts counts the out-of-process create retries scheduled for this offer after the partner worker's own in-process retries were exhausted with a retryable failure. Server-owned and bounded; see partner/gcp/marketplace_offer_retry_temporal.go for the delay ladder and PE-11626 for the background. Currently written only by the GCP create path.
+	// CreateRetryAttempts counts the delayed create retries scheduled for this offer after its immediate retries were exhausted with a retryable failure. Set by the server, at most 5; when the last one also fails, the offer is marked CREATE_FAILED. Currently written only for GCP offers.
 	CreateRetryAttempts *int32 `json:"createRetryAttempts,omitempty"`
 	// The email address of the user who created the offer. This field is immutable after creation. Especially useful for offers created from Salesforce/HubSpot integrations where the creator may not have a Suger account yet.
 	CreatedByEmail *string `json:"createdByEmail,omitempty"`
@@ -73,7 +73,7 @@ type WorkloadMetaInfo struct {
 	Dynamics365OpportunityId *string `json:"dynamics365OpportunityId,omitempty"`
 	// If enabled, Suger will test metering the usage for this entitlement hourly.
 	EnableTestUsageMetering *bool `json:"enableTestUsageMetering,omitempty"`
-	// The cancellation schedule for the entitlement. It is nill if no cancellation schedule.
+	// The cancellation schedule for the entitlement, or nil if it has none.
 	EntitlementCancellationSchedule *CancellationSchedule `json:"entitlementCancellationSchedule,omitempty"`
 	// The error messages when the offer is invalid or offer related tasks failed. This is the raw error messages from the offer related tasks.
 	ErrorMessages []string `json:"errorMessages,omitempty"`
@@ -95,7 +95,7 @@ type WorkloadMetaInfo struct {
 	IsReplacementOffer *bool `json:"isReplacementOffer,omitempty"`
 	// The user who last modified the product/offer/buyer/contact.
 	LastModifiedBy *LastModifiedBy `json:"lastModifiedBy,omitempty"`
-	// NextCreateRetryAt is when the requeue Temporal workflow will resubmit the SQS create message. It is set only while the offer is PENDING_CREATE with a retry in flight, and is what distinguishes \"still retrying\" from a fresh submit; it is cleared once the offer is created, gives up, or the retry is abandoned. Best-effort: a terminated or timed-out requeue workflow can leave it stale, so treat Temporal as the source of truth.
+	// NextCreateRetryAt is when the next delayed create retry is due. It is set only while the offer is PENDING_CREATE with a retry scheduled, and is what distinguishes \"still retrying\" from a fresh submit; it is cleared once the offer is created, gives up, or the retry is abandoned. Best-effort: a retry that stops unexpectedly can leave it stale.
 	NextCreateRetryAt *time.Time `json:"nextCreateRetryAt,omitempty"`
 	// The notifications of the offer if any updates. In most cases, it is to notify contacts/buyers when the offer is pending acceptance.
 	Notifications []NotificationEvent `json:"notifications,omitempty"`
@@ -121,6 +121,8 @@ type WorkloadMetaInfo struct {
 	ReplacedOfferResourceName *string `json:"replacedOfferResourceName,omitempty"`
 	// The resource name of the GCP marketplace reseller private offer plan that this offer is replacing. In format of \"resellerPrivateOfferPlans/{resellerOfferPrivatePlanId}\"
 	ReplacedResellerPrivateOfferPlan *string `json:"replacedResellerPrivateOfferPlan,omitempty"`
+	// The resource name of the GCP Marketplace standard (list-price) offer that this private offer is replacing. In format of \"projects/{project}/[locations/global/]services/{productServiceName}/standardOffers/{standardOfferId}\" Kept separate from ReplacedOfferResourceName, which is private-offer-only.
+	ReplacedStandardOfferResourceName *string `json:"replacedStandardOfferResourceName,omitempty"`
 	// The reseller IDs (in the identity.buyer table) associated with this offer. Only applicable for CPPO_OUT & CPPO offers.
 	ResellerIds []string `json:"resellerIds,omitempty"`
 	// The Salesforce account ID directly linked to the private offer if available. Lets a user associate an offer with a Salesforce Account without going through an opportunity. Surfaced alongside opportunity-linked offers in the Salesforce app's account insights panel (AccountController.getActiveAndAcceptedOffersForAccount).
@@ -1776,6 +1778,38 @@ func (o *WorkloadMetaInfo) SetReplacedResellerPrivateOfferPlan(v string) {
 	o.ReplacedResellerPrivateOfferPlan = &v
 }
 
+// GetReplacedStandardOfferResourceName returns the ReplacedStandardOfferResourceName field value if set, zero value otherwise.
+func (o *WorkloadMetaInfo) GetReplacedStandardOfferResourceName() string {
+	if o == nil || IsNil(o.ReplacedStandardOfferResourceName) {
+		var ret string
+		return ret
+	}
+	return *o.ReplacedStandardOfferResourceName
+}
+
+// GetReplacedStandardOfferResourceNameOk returns a tuple with the ReplacedStandardOfferResourceName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkloadMetaInfo) GetReplacedStandardOfferResourceNameOk() (*string, bool) {
+	if o == nil || IsNil(o.ReplacedStandardOfferResourceName) {
+		return nil, false
+	}
+	return o.ReplacedStandardOfferResourceName, true
+}
+
+// HasReplacedStandardOfferResourceName returns a boolean if a field has been set.
+func (o *WorkloadMetaInfo) HasReplacedStandardOfferResourceName() bool {
+	if o != nil && !IsNil(o.ReplacedStandardOfferResourceName) {
+		return true
+	}
+
+	return false
+}
+
+// SetReplacedStandardOfferResourceName gets a reference to the given string and assigns it to the ReplacedStandardOfferResourceName field.
+func (o *WorkloadMetaInfo) SetReplacedStandardOfferResourceName(v string) {
+	o.ReplacedStandardOfferResourceName = &v
+}
+
 // GetResellerIds returns the ResellerIds field value if set, zero value otherwise.
 func (o *WorkloadMetaInfo) GetResellerIds() []string {
 	if o == nil || IsNil(o.ResellerIds) {
@@ -2351,6 +2385,9 @@ func (o WorkloadMetaInfo) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ReplacedResellerPrivateOfferPlan) {
 		toSerialize["replacedResellerPrivateOfferPlan"] = o.ReplacedResellerPrivateOfferPlan
+	}
+	if !IsNil(o.ReplacedStandardOfferResourceName) {
+		toSerialize["replacedStandardOfferResourceName"] = o.ReplacedStandardOfferResourceName
 	}
 	if !IsNil(o.ResellerIds) {
 		toSerialize["resellerIds"] = o.ResellerIds

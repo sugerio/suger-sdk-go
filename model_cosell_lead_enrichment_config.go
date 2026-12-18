@@ -24,7 +24,7 @@ type CosellLeadEnrichmentConfig struct {
 	AutoShare *LeadEnrichmentAutoShare `json:"autoShare,omitempty"`
 	// ContactSelection is optional; the zero value is the default selection rule.
 	ContactSelection *LeadEnrichmentContactSelection `json:"contactSelection,omitempty"`
-	// CrmPartner is SALESFORCE or HUBSPOT (CS-UNK-257). Reuses the wide Partner enum but is named to communicate that only the CRM subset is valid; Validate rejects anything else rather than silently accepting it.
+	// CrmPartner is SALESFORCE or HUBSPOT. Reuses the wide Partner enum but is named to communicate that only the CRM subset is valid; Validate rejects anything else rather than silently accepting it.
 	CrmPartner *Partner `json:"crmPartner,omitempty"`
 	FieldMapping *LeadEnrichmentFieldMapping `json:"fieldMapping,omitempty"`
 	// IndustryValueMap translates a CRM industry picklist value to one of AWS's closed industry values. Required because AWS enforces an enum and customer picklists are arbitrary. The AWS side is validated against the installed SDK's Industry enum, never a hand-copied literal, so it cannot drift from what AWS accepts.

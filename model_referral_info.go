@@ -32,6 +32,18 @@ type ReferralInfo struct {
 	GcpOpportunity *GCPOpportunity `json:"gcpOpportunity,omitempty"`
 	GcpOpportunityV2 *TypesOpportunity `json:"gcpOpportunityV2,omitempty"`
 	MicrosoftReferralSet *MicrosoftReferralSet `json:"microsoftReferralSet,omitempty"`
+	// OracleCceCommercialLinesWrite is the latest commercial lines change Suger sent (or is sending) to Oracle for an outbound partner=ORACLE referral after its create, and its state. It is bookkeeping, not an input. The inbound sync never overwrites it.
+	OracleCceCommercialLinesWrite *OracleCceCommercialLinesWrite `json:"oracleCceCommercialLinesWrite,omitempty"`
+	// OracleCceCreate is the create-engagement request of an outbound partner=ORACLE referral and the state of sending it. It is bookkeeping, not an input: clients describe the engagement in info.oracleCceEngagement. The inbound sync never overwrites it.
+	OracleCceCreate *OracleCceCreate `json:"oracleCceCreate,omitempty"`
+	// OracleCceDecision holds the partner's accept/decline request for partner=ORACLE referrals and the state of sending it to Oracle. The inbound sync never overwrites it.
+	OracleCceDecision *OracleCceDecision `json:"oracleCceDecision,omitempty"`
+	// OracleCceEngagement mirrors the Oracle CCE engagement for partner=ORACLE referrals. Only the inbound sync writes it; client updates never change it.
+	OracleCceEngagement *OracleCceEngagement `json:"oracleCceEngagement,omitempty"`
+	// OracleCceOutcome holds the deal outcome (WON/LOST) reported to Oracle for partner=ORACLE referrals once the linked CRM opportunity closed. The inbound sync never overwrites it.
+	OracleCceOutcome *OracleCceOutcome `json:"oracleCceOutcome,omitempty"`
+	// OracleCcePartnerContactsWrite is the latest partner sales reps write Suger sent (or is sending) to Oracle for partner=ORACLE referrals, and its state. It is bookkeeping, not an input: clients send the reps they want as info.oracleCceEngagement.contacts, and Suger appends the ones Oracle does not have. The inbound sync never overwrites it.
+	OracleCcePartnerContactsWrite *OracleCcePartnerContactsWrite `json:"oracleCcePartnerContactsWrite,omitempty"`
 	// SugerOpportunity stores the PRM co-sell opportunity data for partner=SUGER referrals.
 	SugerOpportunity *SugerOpportunity `json:"sugerOpportunity,omitempty"`
 }
@@ -309,6 +321,198 @@ func (o *ReferralInfo) SetMicrosoftReferralSet(v MicrosoftReferralSet) {
 	o.MicrosoftReferralSet = &v
 }
 
+// GetOracleCceCommercialLinesWrite returns the OracleCceCommercialLinesWrite field value if set, zero value otherwise.
+func (o *ReferralInfo) GetOracleCceCommercialLinesWrite() OracleCceCommercialLinesWrite {
+	if o == nil || IsNil(o.OracleCceCommercialLinesWrite) {
+		var ret OracleCceCommercialLinesWrite
+		return ret
+	}
+	return *o.OracleCceCommercialLinesWrite
+}
+
+// GetOracleCceCommercialLinesWriteOk returns a tuple with the OracleCceCommercialLinesWrite field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ReferralInfo) GetOracleCceCommercialLinesWriteOk() (*OracleCceCommercialLinesWrite, bool) {
+	if o == nil || IsNil(o.OracleCceCommercialLinesWrite) {
+		return nil, false
+	}
+	return o.OracleCceCommercialLinesWrite, true
+}
+
+// HasOracleCceCommercialLinesWrite returns a boolean if a field has been set.
+func (o *ReferralInfo) HasOracleCceCommercialLinesWrite() bool {
+	if o != nil && !IsNil(o.OracleCceCommercialLinesWrite) {
+		return true
+	}
+
+	return false
+}
+
+// SetOracleCceCommercialLinesWrite gets a reference to the given OracleCceCommercialLinesWrite and assigns it to the OracleCceCommercialLinesWrite field.
+func (o *ReferralInfo) SetOracleCceCommercialLinesWrite(v OracleCceCommercialLinesWrite) {
+	o.OracleCceCommercialLinesWrite = &v
+}
+
+// GetOracleCceCreate returns the OracleCceCreate field value if set, zero value otherwise.
+func (o *ReferralInfo) GetOracleCceCreate() OracleCceCreate {
+	if o == nil || IsNil(o.OracleCceCreate) {
+		var ret OracleCceCreate
+		return ret
+	}
+	return *o.OracleCceCreate
+}
+
+// GetOracleCceCreateOk returns a tuple with the OracleCceCreate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ReferralInfo) GetOracleCceCreateOk() (*OracleCceCreate, bool) {
+	if o == nil || IsNil(o.OracleCceCreate) {
+		return nil, false
+	}
+	return o.OracleCceCreate, true
+}
+
+// HasOracleCceCreate returns a boolean if a field has been set.
+func (o *ReferralInfo) HasOracleCceCreate() bool {
+	if o != nil && !IsNil(o.OracleCceCreate) {
+		return true
+	}
+
+	return false
+}
+
+// SetOracleCceCreate gets a reference to the given OracleCceCreate and assigns it to the OracleCceCreate field.
+func (o *ReferralInfo) SetOracleCceCreate(v OracleCceCreate) {
+	o.OracleCceCreate = &v
+}
+
+// GetOracleCceDecision returns the OracleCceDecision field value if set, zero value otherwise.
+func (o *ReferralInfo) GetOracleCceDecision() OracleCceDecision {
+	if o == nil || IsNil(o.OracleCceDecision) {
+		var ret OracleCceDecision
+		return ret
+	}
+	return *o.OracleCceDecision
+}
+
+// GetOracleCceDecisionOk returns a tuple with the OracleCceDecision field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ReferralInfo) GetOracleCceDecisionOk() (*OracleCceDecision, bool) {
+	if o == nil || IsNil(o.OracleCceDecision) {
+		return nil, false
+	}
+	return o.OracleCceDecision, true
+}
+
+// HasOracleCceDecision returns a boolean if a field has been set.
+func (o *ReferralInfo) HasOracleCceDecision() bool {
+	if o != nil && !IsNil(o.OracleCceDecision) {
+		return true
+	}
+
+	return false
+}
+
+// SetOracleCceDecision gets a reference to the given OracleCceDecision and assigns it to the OracleCceDecision field.
+func (o *ReferralInfo) SetOracleCceDecision(v OracleCceDecision) {
+	o.OracleCceDecision = &v
+}
+
+// GetOracleCceEngagement returns the OracleCceEngagement field value if set, zero value otherwise.
+func (o *ReferralInfo) GetOracleCceEngagement() OracleCceEngagement {
+	if o == nil || IsNil(o.OracleCceEngagement) {
+		var ret OracleCceEngagement
+		return ret
+	}
+	return *o.OracleCceEngagement
+}
+
+// GetOracleCceEngagementOk returns a tuple with the OracleCceEngagement field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ReferralInfo) GetOracleCceEngagementOk() (*OracleCceEngagement, bool) {
+	if o == nil || IsNil(o.OracleCceEngagement) {
+		return nil, false
+	}
+	return o.OracleCceEngagement, true
+}
+
+// HasOracleCceEngagement returns a boolean if a field has been set.
+func (o *ReferralInfo) HasOracleCceEngagement() bool {
+	if o != nil && !IsNil(o.OracleCceEngagement) {
+		return true
+	}
+
+	return false
+}
+
+// SetOracleCceEngagement gets a reference to the given OracleCceEngagement and assigns it to the OracleCceEngagement field.
+func (o *ReferralInfo) SetOracleCceEngagement(v OracleCceEngagement) {
+	o.OracleCceEngagement = &v
+}
+
+// GetOracleCceOutcome returns the OracleCceOutcome field value if set, zero value otherwise.
+func (o *ReferralInfo) GetOracleCceOutcome() OracleCceOutcome {
+	if o == nil || IsNil(o.OracleCceOutcome) {
+		var ret OracleCceOutcome
+		return ret
+	}
+	return *o.OracleCceOutcome
+}
+
+// GetOracleCceOutcomeOk returns a tuple with the OracleCceOutcome field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ReferralInfo) GetOracleCceOutcomeOk() (*OracleCceOutcome, bool) {
+	if o == nil || IsNil(o.OracleCceOutcome) {
+		return nil, false
+	}
+	return o.OracleCceOutcome, true
+}
+
+// HasOracleCceOutcome returns a boolean if a field has been set.
+func (o *ReferralInfo) HasOracleCceOutcome() bool {
+	if o != nil && !IsNil(o.OracleCceOutcome) {
+		return true
+	}
+
+	return false
+}
+
+// SetOracleCceOutcome gets a reference to the given OracleCceOutcome and assigns it to the OracleCceOutcome field.
+func (o *ReferralInfo) SetOracleCceOutcome(v OracleCceOutcome) {
+	o.OracleCceOutcome = &v
+}
+
+// GetOracleCcePartnerContactsWrite returns the OracleCcePartnerContactsWrite field value if set, zero value otherwise.
+func (o *ReferralInfo) GetOracleCcePartnerContactsWrite() OracleCcePartnerContactsWrite {
+	if o == nil || IsNil(o.OracleCcePartnerContactsWrite) {
+		var ret OracleCcePartnerContactsWrite
+		return ret
+	}
+	return *o.OracleCcePartnerContactsWrite
+}
+
+// GetOracleCcePartnerContactsWriteOk returns a tuple with the OracleCcePartnerContactsWrite field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ReferralInfo) GetOracleCcePartnerContactsWriteOk() (*OracleCcePartnerContactsWrite, bool) {
+	if o == nil || IsNil(o.OracleCcePartnerContactsWrite) {
+		return nil, false
+	}
+	return o.OracleCcePartnerContactsWrite, true
+}
+
+// HasOracleCcePartnerContactsWrite returns a boolean if a field has been set.
+func (o *ReferralInfo) HasOracleCcePartnerContactsWrite() bool {
+	if o != nil && !IsNil(o.OracleCcePartnerContactsWrite) {
+		return true
+	}
+
+	return false
+}
+
+// SetOracleCcePartnerContactsWrite gets a reference to the given OracleCcePartnerContactsWrite and assigns it to the OracleCcePartnerContactsWrite field.
+func (o *ReferralInfo) SetOracleCcePartnerContactsWrite(v OracleCcePartnerContactsWrite) {
+	o.OracleCcePartnerContactsWrite = &v
+}
+
 // GetSugerOpportunity returns the SugerOpportunity field value if set, zero value otherwise.
 func (o *ReferralInfo) GetSugerOpportunity() SugerOpportunity {
 	if o == nil || IsNil(o.SugerOpportunity) {
@@ -374,6 +578,24 @@ func (o ReferralInfo) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.MicrosoftReferralSet) {
 		toSerialize["microsoftReferralSet"] = o.MicrosoftReferralSet
+	}
+	if !IsNil(o.OracleCceCommercialLinesWrite) {
+		toSerialize["oracleCceCommercialLinesWrite"] = o.OracleCceCommercialLinesWrite
+	}
+	if !IsNil(o.OracleCceCreate) {
+		toSerialize["oracleCceCreate"] = o.OracleCceCreate
+	}
+	if !IsNil(o.OracleCceDecision) {
+		toSerialize["oracleCceDecision"] = o.OracleCceDecision
+	}
+	if !IsNil(o.OracleCceEngagement) {
+		toSerialize["oracleCceEngagement"] = o.OracleCceEngagement
+	}
+	if !IsNil(o.OracleCceOutcome) {
+		toSerialize["oracleCceOutcome"] = o.OracleCceOutcome
+	}
+	if !IsNil(o.OracleCcePartnerContactsWrite) {
+		toSerialize["oracleCcePartnerContactsWrite"] = o.OracleCcePartnerContactsWrite
 	}
 	if !IsNil(o.SugerOpportunity) {
 		toSerialize["sugerOpportunity"] = o.SugerOpportunity

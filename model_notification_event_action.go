@@ -112,6 +112,7 @@ const (
 	NotificationEventAction_REGISTER_ON_BEHALF NotificationEventAction = "REGISTER_ON_BEHALF"
 	NotificationEventAction_ACCESS_REQUESTED NotificationEventAction = "ACCESS_REQUESTED"
 	NotificationEventAction_ACCESS_UPDATED NotificationEventAction = "ACCESS_UPDATED"
+	NotificationEventAction_PENDING_APPROVAL NotificationEventAction = "PENDING_APPROVAL"
 )
 
 // All allowed values of NotificationEventAction enum
@@ -207,6 +208,7 @@ var AllowedNotificationEventActionEnumValues = []NotificationEventAction{
 	"REGISTER_ON_BEHALF",
 	"ACCESS_REQUESTED",
 	"ACCESS_UPDATED",
+	"PENDING_APPROVAL",
 }
 
 func (v *NotificationEventAction) UnmarshalJSON(src []byte) error {

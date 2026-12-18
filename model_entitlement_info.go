@@ -106,6 +106,8 @@ type EntitlementInfo struct {
 	PaymentSchedule *PaymentScheduleType `json:"paymentSchedule,omitempty"`
 	RefundCancellationPolicy *string `json:"refundCancellationPolicy,omitempty"`
 	SellerNotes *string `json:"sellerNotes,omitempty"`
+	// Snowflake paid listing access (the consumer's purchase state of a public offer), set only on entitlements synced from the paid listing access change log.
+	SnowflakeListingAccess *SnowflakeListingAccess `json:"snowflakeListingAccess,omitempty"`
 	// Snowfalke offer info
 	SnowflakeOffer *SnowflakeMarketplaceOffer `json:"snowflakeOffer,omitempty"`
 	// The URL with JWT as auth method for the entitlement SPA. It can be shared with the buyer to access the SPA without login.
@@ -1583,6 +1585,38 @@ func (o *EntitlementInfo) SetSellerNotes(v string) {
 	o.SellerNotes = &v
 }
 
+// GetSnowflakeListingAccess returns the SnowflakeListingAccess field value if set, zero value otherwise.
+func (o *EntitlementInfo) GetSnowflakeListingAccess() SnowflakeListingAccess {
+	if o == nil || IsNil(o.SnowflakeListingAccess) {
+		var ret SnowflakeListingAccess
+		return ret
+	}
+	return *o.SnowflakeListingAccess
+}
+
+// GetSnowflakeListingAccessOk returns a tuple with the SnowflakeListingAccess field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *EntitlementInfo) GetSnowflakeListingAccessOk() (*SnowflakeListingAccess, bool) {
+	if o == nil || IsNil(o.SnowflakeListingAccess) {
+		return nil, false
+	}
+	return o.SnowflakeListingAccess, true
+}
+
+// HasSnowflakeListingAccess returns a boolean if a field has been set.
+func (o *EntitlementInfo) HasSnowflakeListingAccess() bool {
+	if o != nil && !IsNil(o.SnowflakeListingAccess) {
+		return true
+	}
+
+	return false
+}
+
+// SetSnowflakeListingAccess gets a reference to the given SnowflakeListingAccess and assigns it to the SnowflakeListingAccess field.
+func (o *EntitlementInfo) SetSnowflakeListingAccess(v SnowflakeListingAccess) {
+	o.SnowflakeListingAccess = &v
+}
+
 // GetSnowflakeOffer returns the SnowflakeOffer field value if set, zero value otherwise.
 func (o *EntitlementInfo) GetSnowflakeOffer() SnowflakeMarketplaceOffer {
 	if o == nil || IsNil(o.SnowflakeOffer) {
@@ -1855,6 +1889,9 @@ func (o EntitlementInfo) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.SellerNotes) {
 		toSerialize["sellerNotes"] = o.SellerNotes
+	}
+	if !IsNil(o.SnowflakeListingAccess) {
+		toSerialize["snowflakeListingAccess"] = o.SnowflakeListingAccess
 	}
 	if !IsNil(o.SnowflakeOffer) {
 		toSerialize["snowflakeOffer"] = o.SnowflakeOffer

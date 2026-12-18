@@ -24,6 +24,7 @@ const (
 	GcpMarketplaceOfferStartPolicy_UNKNOWN GcpMarketplaceOfferStartPolicy = ""
 	GcpMarketplaceOfferStartPolicy_IMMEDIATE GcpMarketplaceOfferStartPolicy = "OFFER_START_POLICY_IMMEDIATE"
 	GcpMarketplaceOfferStartPolicy_SCHEDULED GcpMarketplaceOfferStartPolicy = "OFFER_START_POLICY_SCHEDULED"
+	GcpMarketplaceOfferStartPolicy_UNSPECIFIED GcpMarketplaceOfferStartPolicy = "OFFER_START_POLICY_UNSPECIFIED"
 )
 
 // All allowed values of GcpMarketplaceOfferStartPolicy enum
@@ -31,6 +32,7 @@ var AllowedGcpMarketplaceOfferStartPolicyEnumValues = []GcpMarketplaceOfferStart
 	"",
 	"OFFER_START_POLICY_IMMEDIATE",
 	"OFFER_START_POLICY_SCHEDULED",
+	"OFFER_START_POLICY_UNSPECIFIED",
 }
 
 func (v *GcpMarketplaceOfferStartPolicy) UnmarshalJSON(src []byte) error {

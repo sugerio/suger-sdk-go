@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AgentId** | Pointer to **string** | AgentID is unused and always empty. It referenced the legacy AI agent registry, which was deleted in PR 7849; nothing writes or reads this field. Retained only to avoid a breaking shape change to the published SDK. | [optional] 
+**AgentId** | Pointer to **string** | AgentID is unused and always empty. It is kept so the response shape does not change. | [optional] 
 **Count** | Pointer to **int32** |  | [optional] 
 **ErrorMessage** | Pointer to **string** |  | [optional] 
 **Referrals** | Pointer to [**[]CosellFailureRef**](CosellFailureRef.md) |  | [optional] 

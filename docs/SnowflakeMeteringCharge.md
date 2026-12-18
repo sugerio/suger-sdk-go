@@ -5,10 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AdditionalData** | Pointer to **string** |  | [optional] 
+**BilledAmount** | Pointer to **float32** | BilledAmount is what the consumer was billed, once the charge is CHARGED. | [optional] 
+**ChargeStatus** | Pointer to **string** | The fields below are written by the usage record report status sync from the matching MARKETPLACE_PROVIDER_USAGE_EVENTS row; they are empty until Snowflake has persisted the charge.  ChargeStatus is the consumer-side validation outcome: PENDING, CHARGED or REJECTED. | [optional] 
 **ConsumerIdentifier** | Pointer to **string** |  | [optional] 
 **EventName** | Pointer to **string** |  | [optional] 
 **EventTimestampMs** | Pointer to **int32** |  | [optional] 
 **ListingGlobalName** | Pointer to **string** |  | [optional] 
+**RejectionReason** | Pointer to **string** | RejectionReason is why the consumer rejected the charge, when it did. | [optional] 
 **Result** | Pointer to **string** | Result is \&quot;true\&quot; on success, otherwise the Snowflake error text or skip reason. | [optional] 
 **Skipped** | Pointer to **bool** | Skipped is true when the dimension was not sent (unmapped to catalog, or units &lt;&#x3D; 0). | [optional] 
 **Units** | Pointer to **float32** |  | [optional] 
@@ -56,6 +59,56 @@ SetAdditionalData sets AdditionalData field to given value.
 `func (o *SnowflakeMeteringCharge) HasAdditionalData() bool`
 
 HasAdditionalData returns a boolean if a field has been set.
+
+### GetBilledAmount
+
+`func (o *SnowflakeMeteringCharge) GetBilledAmount() float32`
+
+GetBilledAmount returns the BilledAmount field if non-nil, zero value otherwise.
+
+### GetBilledAmountOk
+
+`func (o *SnowflakeMeteringCharge) GetBilledAmountOk() (*float32, bool)`
+
+GetBilledAmountOk returns a tuple with the BilledAmount field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBilledAmount
+
+`func (o *SnowflakeMeteringCharge) SetBilledAmount(v float32)`
+
+SetBilledAmount sets BilledAmount field to given value.
+
+### HasBilledAmount
+
+`func (o *SnowflakeMeteringCharge) HasBilledAmount() bool`
+
+HasBilledAmount returns a boolean if a field has been set.
+
+### GetChargeStatus
+
+`func (o *SnowflakeMeteringCharge) GetChargeStatus() string`
+
+GetChargeStatus returns the ChargeStatus field if non-nil, zero value otherwise.
+
+### GetChargeStatusOk
+
+`func (o *SnowflakeMeteringCharge) GetChargeStatusOk() (*string, bool)`
+
+GetChargeStatusOk returns a tuple with the ChargeStatus field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetChargeStatus
+
+`func (o *SnowflakeMeteringCharge) SetChargeStatus(v string)`
+
+SetChargeStatus sets ChargeStatus field to given value.
+
+### HasChargeStatus
+
+`func (o *SnowflakeMeteringCharge) HasChargeStatus() bool`
+
+HasChargeStatus returns a boolean if a field has been set.
 
 ### GetConsumerIdentifier
 
@@ -156,6 +209,31 @@ SetListingGlobalName sets ListingGlobalName field to given value.
 `func (o *SnowflakeMeteringCharge) HasListingGlobalName() bool`
 
 HasListingGlobalName returns a boolean if a field has been set.
+
+### GetRejectionReason
+
+`func (o *SnowflakeMeteringCharge) GetRejectionReason() string`
+
+GetRejectionReason returns the RejectionReason field if non-nil, zero value otherwise.
+
+### GetRejectionReasonOk
+
+`func (o *SnowflakeMeteringCharge) GetRejectionReasonOk() (*string, bool)`
+
+GetRejectionReasonOk returns a tuple with the RejectionReason field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRejectionReason
+
+`func (o *SnowflakeMeteringCharge) SetRejectionReason(v string)`
+
+SetRejectionReason sets RejectionReason field to given value.
+
+### HasRejectionReason
+
+`func (o *SnowflakeMeteringCharge) HasRejectionReason() bool`
+
+HasRejectionReason returns a boolean if a field has been set.
 
 ### GetResult
 

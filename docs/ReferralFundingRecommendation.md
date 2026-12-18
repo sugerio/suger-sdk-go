@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **FromCache** | Pointer to **bool** | FromCache reports whether AWS was asked again or the stored answer was reused. Answers are kept per organization, opportunity and USER for 48 hours, so another caller — a person in the Console, say — does not warm this for an agent. | [optional] 
 **Pending** | Pointer to **bool** | Pending is true when AWS had not answered within the wait: the answer is still being generated, so call again in about a minute with the same triggerId — that call returns it, or the error if AWS failed. Content is empty. | [optional] 
 **ReferralId** | Pointer to **string** | ReferralID is the Suger referral this was computed for. | [optional] 
-**Title** | Pointer to **string** | Title is the card&#39;s own heading, as the Console shows it. | [optional] 
+**Title** | Pointer to **string** | Title is the heading of the deal&#39;s funding overview, as the Console shows it, whichever triggerId was run. Empty when the deal has no funding overview. | [optional] 
 **TriggerId** | Pointer to **string** | TriggerID is the card that produced Content — the funding overview unless one was asked for. | [optional] 
 
 ## Methods

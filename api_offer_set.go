@@ -44,7 +44,7 @@ func (r ApiCreateOfferSetRequest) Execute() (*CreateOfferSetParams, *http.Respon
 /*
 CreateOfferSet Create offer set
 
-Create a new offer set under the given organization.
+Create an offer set: 2 to 15 private offers created together, at most one per product. All products must have the same partner, service and partner account, and on AWS every offer must list the same buyerAwsAccountIds. info.buyerNotes is required (at most 1000 bytes), metaInfo.internalNote is at most 1000 bytes, and each offer is validated as in CreateOffer and takes the offer set's expireTime. The offer set is saved as DRAFT with its offers; for AWS, creating and releasing it in AWS Marketplace then runs in the background. Returns the offer set with the created offers.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId Organization ID
@@ -199,7 +199,7 @@ func (r ApiGetOfferSetRequest) Execute() (*CreateOfferSetParams, *http.Response,
 /*
 GetOfferSet Get offer set
 
-Get the offer set by the given offer set ID.
+Get the offer set by the given offer set ID, with its offers. An offer that cannot be read is left out of offers.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId Organization ID
@@ -359,7 +359,7 @@ type ApiListOfferSetsRequest struct {
 	s *string
 }
 
-// Number of items per page (default 20, max 1000)
+// Number of items per page (default 10, max 1000)
 func (r ApiListOfferSetsRequest) PageSize(pageSize int32) ApiListOfferSetsRequest {
 	r.pageSize = &pageSize
 	return r
@@ -371,13 +371,13 @@ func (r ApiListOfferSetsRequest) PageNumber(pageNumber int32) ApiListOfferSetsRe
 	return r
 }
 
-// LISP-style filter expression (e.g., &#39;(&#x3D; status \\
+// LISP-style filter expression (e.g., (&#x3D; status &#39;ACTIVE&#39;)); an unparsable filter returns 400, text after the first complete expression is ignored, and a filter on an unknown field returns 500
 func (r ApiListOfferSetsRequest) Q(q string) ApiListOfferSetsRequest {
 	r.q = &q
 	return r
 }
 
-// Sort fields: &#39;field:asc,field2:desc&#39; or &#39;-field,field2&#39; format (e.g., &#39;creation_time:desc,name:asc&#39; or &#39;-creation_time,name&#39;)
+// Sort fields: &#39;field:asc,field2:desc&#39; or &#39;-field,field2&#39; format (e.g., &#39;creation_time:desc,name:asc&#39; or &#39;-creation_time,name&#39;). Unless creation_time is one of them, creation_time descending is added as the last sort key.
 func (r ApiListOfferSetsRequest) S(s string) ApiListOfferSetsRequest {
 	r.s = &s
 	return r

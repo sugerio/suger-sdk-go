@@ -31,6 +31,7 @@ const (
 	CosellAgentRunSkippedPredictedBelow CosellAgentRunStatus = "SKIPPED_PREDICTED_BELOW"
 	CosellAgentRunSkippedNoChange CosellAgentRunStatus = "SKIPPED_NO_CHANGE"
 	CosellAgentRunAttemptsReset CosellAgentRunStatus = "ATTEMPTS_RESET"
+	CosellAgentRunCleared CosellAgentRunStatus = "CLEARED"
 	CosellAgentRunNeedsNextStep CosellAgentRunStatus = "NEEDS_NEXT_STEP"
 	CosellAgentRunNeedsContact CosellAgentRunStatus = "NEEDS_CONTACT"
 	CosellAgentRunNeedsAddress CosellAgentRunStatus = "NEEDS_ADDRESS"
@@ -53,6 +54,7 @@ var AllowedCosellAgentRunStatusEnumValues = []CosellAgentRunStatus{
 	"SKIPPED_PREDICTED_BELOW",
 	"SKIPPED_NO_CHANGE",
 	"ATTEMPTS_RESET",
+	"CLEARED",
 	"NEEDS_NEXT_STEP",
 	"NEEDS_CONTACT",
 	"NEEDS_ADDRESS",

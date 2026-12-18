@@ -314,6 +314,8 @@ type ApiListNotificationEventsRequest struct {
 	offset *int32
 	priorities *string
 	message *string
+	entityType *string
+	action *string
 }
 
 // start date (UTC) in YYYY-MM-DD format, default is 30 days before the endDate
@@ -340,7 +342,7 @@ func (r ApiListNotificationEventsRequest) Offset(offset int32) ApiListNotificati
 	return r
 }
 
-// Filter by priorities, empty means HIGH and CRITICAL only. Valid values are: LOW, MEDIUM, HIGH, CRITICAL. Multiple values are supported, separated by comma.
+// Filter by priorities, separated by comma. Valid values are: LOW, MEDIUM, HIGH, CRITICAL. Omitted or empty means HIGH and CRITICAL only, so LOW events are returned only when LOW is listed explicitly.
 func (r ApiListNotificationEventsRequest) Priorities(priorities string) ApiListNotificationEventsRequest {
 	r.priorities = &priorities
 	return r
@@ -349,6 +351,18 @@ func (r ApiListNotificationEventsRequest) Priorities(priorities string) ApiListN
 // Filter by event message containing the specified string, case-insensitive.
 func (r ApiListNotificationEventsRequest) Message(message string) ApiListNotificationEventsRequest {
 	r.message = &message
+	return r
+}
+
+// Filter by entity type, case-insensitive, such as OFFER, ENTITLEMENT, PRODUCT or INTEGRATION. Applies to the total count as well as the page. Omitted or empty means every entity type.
+func (r ApiListNotificationEventsRequest) EntityType(entityType string) ApiListNotificationEventsRequest {
+	r.entityType = &entityType
+	return r
+}
+
+// Filter by event action, case-insensitive, such as ACCEPT, CREATE or NEW_CLIENT_SIGNUP. Applies to the total count as well as the page. Omitted or empty means every action.
+func (r ApiListNotificationEventsRequest) Action(action string) ApiListNotificationEventsRequest {
+	r.action = &action
 	return r
 }
 
@@ -412,6 +426,12 @@ func (a *NotificationAPIService) ListNotificationEventsExecute(r ApiListNotifica
 	}
 	if r.message != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "message", r.message, "form", "")
+	}
+	if r.entityType != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "entityType", r.entityType, "form", "")
+	}
+	if r.action != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "action", r.action, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -856,7 +876,7 @@ func (r ApiUpdateNotificationConfigInfoRequest) Execute() (*NotificationConfigIn
 /*
 UpdateNotificationConfigInfo update notification config info
 
-Update the notification config info of the given organization.
+Replace the notification config info of the given organization with the request body: fields left out of the body are cleared, so send back the whole object from GetNotificationConfigInfo with your changes. Read-only fields (the option lists and allEmailNotificationScopes) and fields that Suger manages are ignored. A key in emailNotificationScopeEventConfigs that is not a known scope, or an invalid per-scope config, returns 400; retired scopes are dropped silently.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId Organization ID

@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DataFeedConfiguredAt** | Pointer to **time.Time** | Set by the evaluator on first observation of MdfsEnrollmentPassed — the FIRST_SYNC_STALLED escalation clock. | [optional] 
+**DataFeedConfiguredAt** | Pointer to **time.Time** | When the marketplace data feed enrollment was first observed as passed; starts the FIRST_SYNC_STALLED escalation clock. | [optional] 
 **FailureClaimedAt** | Pointer to **time.Time** | Failure-notification lease for this integration. | [optional] 
 **FailureSentAt** | Pointer to **time.Time** |  | [optional] 
-**FirstVerifiedAt** | Pointer to **time.Time** | Set by the evaluator on first observation of status VERIFIED — the 24h failure-grace clock (the integration table has no verified-at column: creation_time may long predate verification and last_update_time is rewritten hourly). Never used for readiness participation. | [optional] 
+**FirstVerifiedAt** | Pointer to **time.Time** | When the integration was first observed with status VERIFIED; starts the 24h failure-grace clock. Never used for readiness participation. | [optional] 
 
 ## Methods
 

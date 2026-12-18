@@ -25,6 +25,7 @@ const (
 	CosellreferralPartnerAZURE CosellreferralPartner = "AZURE"
 	CosellreferralPartnerGCP CosellreferralPartner = "GCP"
 	PartnerSUGER CosellreferralPartner = "SUGER"
+	PartnerORACLE CosellreferralPartner = "ORACLE"
 )
 
 // All allowed values of CosellreferralPartner enum
@@ -33,6 +34,7 @@ var AllowedCosellreferralPartnerEnumValues = []CosellreferralPartner{
 	"AZURE",
 	"GCP",
 	"SUGER",
+	"ORACLE",
 }
 
 func (v *CosellreferralPartner) UnmarshalJSON(src []byte) error {

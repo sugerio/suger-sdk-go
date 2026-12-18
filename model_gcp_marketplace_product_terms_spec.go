@@ -21,9 +21,9 @@ var _ MappedNullable = &GcpMarketplaceProductTermsSpec{}
 // GcpMarketplaceProductTermsSpec struct for GcpMarketplaceProductTermsSpec
 type GcpMarketplaceProductTermsSpec struct {
 	EulaUri *string `json:"eulaUri,omitempty"`
-	// TODO: need to define the type
+	// The inline EULA, untyped, as GCP returns it.
 	InlineEula map[string]interface{} `json:"inlineEula,omitempty"`
-	// TODO: need to define the type
+	// The standard EULA, untyped, as GCP returns it.
 	StandardEula map[string]interface{} `json:"standardEula,omitempty"`
 }
 

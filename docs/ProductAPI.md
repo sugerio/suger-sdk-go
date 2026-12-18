@@ -647,7 +647,7 @@ import (
 
 func main() {
 	orgId := "orgId_example" // string | Organization ID
-	pageSize := int32(56) // int32 | Number of items per page (default 100, max 200) (optional)
+	pageSize := int32(56) // int32 | Number of items per page (default 10, max 200) (optional)
 	pageNumber := int32(56) // int32 | Page number (default 1) (optional)
 	fields := "fields_example" // string | Comma-separated fields to return (e.g., 'id,name,status'). Dot notation supported. Ignored when forCreateOffer=true. (optional)
 	q := "q_example" // string | LISP-style filter expression (e.g., '(= partner \\ (optional)
@@ -686,7 +686,7 @@ Other parameters are passed through a pointer to a apiQueryProductsRequest struc
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **pageSize** | **int32** | Number of items per page (default 100, max 200) | 
+ **pageSize** | **int32** | Number of items per page (default 10, max 200) | 
  **pageNumber** | **int32** | Page number (default 1) | 
  **fields** | **string** | Comma-separated fields to return (e.g., &#39;id,name,status&#39;). Dot notation supported. Ignored when forCreateOffer&#x3D;true. | 
  **q** | **string** | LISP-style filter expression (e.g., &#39;(&#x3D; partner \\ | 

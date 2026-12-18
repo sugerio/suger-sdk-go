@@ -56,7 +56,7 @@ type GcpMarketplacePrivateOffer struct {
 	PriceModelType *GcpMarketplacePrivateOfferPriceModelType `json:"priceModelType,omitempty"`
 	// Revenue share information for this private offer
 	PrivateOfferRevenueShare *GcpMarketplacePrivateOfferRevenueShare `json:"privateOfferRevenueShare,omitempty"`
-	// Proration controls whether GCP prorates the first installment on monthly-billed offers. When absent from the outbound payload GCP falls back to a plan-specific default, which for some commitment-discount plans is PRORATED and can surprise sellers (see CS-86474).  Send it explicitly on monthly, non-USAGE_DISCOUNT_ONLY offers. It is deliberately left unset — and dropped from the wire by omitempty — for non-monthly cadences and for USAGE_DISCOUNT_ONLY, where GCP has no prorated variant to ask for, and on an amendment that carries no policy of its own. resolveOutboundProration decides.
+	// Proration controls whether GCP prorates the first installment on monthly-billed offers. When absent from the outbound payload GCP falls back to a plan-specific default, which for some commitment-discount plans is PRORATED and can surprise sellers.  Send it explicitly on monthly, non-USAGE_DISCOUNT_ONLY offers. It is deliberately left unset — and dropped from the wire by omitempty — for non-monthly cadences and for USAGE_DISCOUNT_ONLY, where GCP has no prorated variant to ask for, and on an amendment that carries no policy of its own.
 	Proration *GcpMarketplaceOfferProration `json:"proration,omitempty"`
 	ProviderCancellationInternalNote *string `json:"providerCancellationInternalNote,omitempty"`
 	ProviderInfo *GcpMarketplacePrivateOfferProviderInfo `json:"providerInfo,omitempty"`
@@ -71,7 +71,7 @@ type GcpMarketplacePrivateOffer struct {
 	ServiceLevel *string `json:"serviceLevel,omitempty"`
 	UpdateTime *time.Time `json:"updateTime,omitempty"`
 	UseLegacyPartnerEula *bool `json:"useLegacyPartnerEula,omitempty"`
-	// UserLabels are the key/value labels GCP attaches to the offer. Archiving an offer in the Producer Portal adds \"cloudmarketplace.googleapis.com/archive\": \"true\". This must stay an array of objects: it was typed []string, which made every archived offer's payload fail to unmarshal and silently stop syncing (PE-12366).
+	// UserLabels are the key/value labels GCP attaches to the offer, as an array of objects. Archiving an offer in the Producer Portal adds \"cloudmarketplace.googleapis.com/archive\": \"true\".
 	UserLabels []GcpMarketplaceUserLabel `json:"userLabels,omitempty"`
 }
 

@@ -1674,13 +1674,13 @@ type ApiListOffersRequest struct {
 	buyerId *string
 	hubspotDealId *string
 	salesforceOpportunityId *string
-	dynamics365OpportunityId *string
 	contactId *string
+	limit *int32
+	offset *int32
+	dynamics365OpportunityId *string
 	channelType *string
 	pricingType *string
 	productType *string
-	limit *int32
-	offset *int32
 }
 
 // filter by offer status
@@ -1725,15 +1725,27 @@ func (r ApiListOffersRequest) SalesforceOpportunityId(salesforceOpportunityId st
 	return r
 }
 
-// filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
-func (r ApiListOffersRequest) Dynamics365OpportunityId(dynamics365OpportunityId string) ApiListOffersRequest {
-	r.dynamics365OpportunityId = &dynamics365OpportunityId
-	return r
-}
-
 // filter by contactId
 func (r ApiListOffersRequest) ContactId(contactId string) ApiListOffersRequest {
 	r.contactId = &contactId
+	return r
+}
+
+// List pagination size, default 1000, max value is 1000
+func (r ApiListOffersRequest) Limit(limit int32) ApiListOffersRequest {
+	r.limit = &limit
+	return r
+}
+
+// List pagination offset, default 0
+func (r ApiListOffersRequest) Offset(offset int32) ApiListOffersRequest {
+	r.offset = &offset
+	return r
+}
+
+// filter by Microsoft Dynamics 365 Opportunity ID (lowercased GUID, no braces)
+func (r ApiListOffersRequest) Dynamics365OpportunityId(dynamics365OpportunityId string) ApiListOffersRequest {
+	r.dynamics365OpportunityId = &dynamics365OpportunityId
 	return r
 }
 
@@ -1752,18 +1764,6 @@ func (r ApiListOffersRequest) PricingType(pricingType string) ApiListOffersReque
 // filter by productType (AMI, SAAS, CONTAINER, etc.)
 func (r ApiListOffersRequest) ProductType(productType string) ApiListOffersRequest {
 	r.productType = &productType
-	return r
-}
-
-// List pagination size, default 1000, max value is 1000
-func (r ApiListOffersRequest) Limit(limit int32) ApiListOffersRequest {
-	r.limit = &limit
-	return r
-}
-
-// List pagination offset, default 0
-func (r ApiListOffersRequest) Offset(offset int32) ApiListOffersRequest {
-	r.offset = &offset
 	return r
 }
 
@@ -1831,11 +1831,17 @@ func (a *OfferAPIService) ListOffersExecute(r ApiListOffersRequest) ([]WorkloadO
 	if r.salesforceOpportunityId != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "salesforceOpportunityId", r.salesforceOpportunityId, "form", "")
 	}
-	if r.dynamics365OpportunityId != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "dynamics365OpportunityId", r.dynamics365OpportunityId, "form", "")
-	}
 	if r.contactId != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "contactId", r.contactId, "form", "")
+	}
+	if r.limit != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
+	}
+	if r.offset != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "offset", r.offset, "form", "")
+	}
+	if r.dynamics365OpportunityId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "dynamics365OpportunityId", r.dynamics365OpportunityId, "form", "")
 	}
 	if r.channelType != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "channelType", r.channelType, "form", "")
@@ -1845,12 +1851,6 @@ func (a *OfferAPIService) ListOffersExecute(r ApiListOffersRequest) ([]WorkloadO
 	}
 	if r.productType != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "productType", r.productType, "form", "")
-	}
-	if r.limit != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
-	}
-	if r.offset != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "offset", r.offset, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -1958,13 +1958,13 @@ type ApiQueryOffersRequest struct {
 	orgId string
 	pageSize *int32
 	pageNumber *int32
-	fields *string
 	q *string
 	s *string
+	fields *string
 	search *string
 }
 
-// Number of items per page (default 20, max 1000)
+// Number of items per page (default 10, max 1000)
 func (r ApiQueryOffersRequest) PageSize(pageSize int32) ApiQueryOffersRequest {
 	r.pageSize = &pageSize
 	return r
@@ -1973,12 +1973,6 @@ func (r ApiQueryOffersRequest) PageSize(pageSize int32) ApiQueryOffersRequest {
 // Page number (default 1)
 func (r ApiQueryOffersRequest) PageNumber(pageNumber int32) ApiQueryOffersRequest {
 	r.pageNumber = &pageNumber
-	return r
-}
-
-// Comma-separated fields to return (e.g., &#39;id,name,status&#39;). Dot notation supported for JSONB paths (e.g., &#39;info.awsResaleAuthorizationId&#39;).
-func (r ApiQueryOffersRequest) Fields(fields string) ApiQueryOffersRequest {
-	r.fields = &fields
 	return r
 }
 
@@ -1991,6 +1985,12 @@ func (r ApiQueryOffersRequest) Q(q string) ApiQueryOffersRequest {
 // Sort fields: &#39;field:asc,field2:desc&#39; or &#39;-field,field2&#39; format (e.g., &#39;creation_time:desc,name:asc&#39; or &#39;-creation_time,name&#39;)
 func (r ApiQueryOffersRequest) S(s string) ApiQueryOffersRequest {
 	r.s = &s
+	return r
+}
+
+// Comma-separated fields to return (e.g., &#39;id,name,status&#39;). Dot notation supported for JSONB paths (e.g., &#39;info.awsResaleAuthorizationId&#39;).
+func (r ApiQueryOffersRequest) Fields(fields string) ApiQueryOffersRequest {
+	r.fields = &fields
 	return r
 }
 
@@ -2049,14 +2049,14 @@ func (a *OfferAPIService) QueryOffersExecute(r ApiQueryOffersRequest) (*CrudList
 	if r.pageNumber != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page_number", r.pageNumber, "form", "")
 	}
-	if r.fields != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "fields", r.fields, "form", "")
-	}
 	if r.q != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "q", r.q, "form", "")
 	}
 	if r.s != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "s", r.s, "form", "")
+	}
+	if r.fields != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "fields", r.fields, "form", "")
 	}
 	if r.search != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "search", r.search, "form", "")

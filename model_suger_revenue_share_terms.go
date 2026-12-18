@@ -13,6 +13,7 @@ package suger
 
 import (
 	"encoding/json"
+	"time"
 )
 
 // checks if the SugerRevenueShareTerms type satisfies the MappedNullable interface at compile time
@@ -29,6 +30,10 @@ type SugerRevenueShareTerms struct {
 	CommissionType *string `json:"commissionType,omitempty"`
 	// FromStandardDefaults says the terms were picked by hand from the Standard Defaults (\"Use Standard Defaults\") when they were first set: no commission plan is recorded for them. A client may set it on the terms a copy first gets; the server keeps the stored value on every later write.
 	FromStandardDefaults *bool `json:"fromStandardDefaults,omitempty"`
+	// LastEditedAt and LastEditedBy are the latest change, on this deal, of what the partner is paid or when, made after the terms were first set: once set, the terms are no longer what the record above (the plan and version, or FromStandardDefaults) gave. Both are empty while they still are. The server writes them; values a client sends are ignored, and once set they stay. LastEditedAt is when the change was saved.
+	LastEditedAt *time.Time `json:"lastEditedAt,omitempty"`
+	// LastEditedBy names the person who made it: their name, or their email when they have no name. Empty when no person made it (a sync, an automation).
+	LastEditedBy *string `json:"lastEditedBy,omitempty"`
 	// MaxCap is the per-deal commission ceiling, snapshotted from the matching CommissionSetting at terms-agreed time. Pointer so nil (\"no cap\") distinguishes from an explicit cap of 0. ComputeCommissionValue clamps the computed commission to this value when set.
 	MaxCap *float32 `json:"maxCap,omitempty"`
 	// MinDealValue is the per-deal threshold below which no commission is earned, snapshotted from the matching CommissionSetting at terms-agreed time. Pointer so nil (\"no floor\") distinguishes from an explicit 0. ComputeCommissionValue returns a $0 commission when DealValueAmount is below this floor; the lifecycle still runs so the audit trail records the closed-Won transition.
@@ -41,7 +46,7 @@ type SugerRevenueShareTerms struct {
 	ShareAmount *float32 `json:"shareAmount,omitempty"`
 	// ISO 4217, paired with ShareAmount
 	ShareCurrency *string `json:"shareCurrency,omitempty"`
-	// SharePercentage and ShareAmount drop `omitempty` deliberately: 0 is a legitimate persisted value (parties may agree on \"no commission for this deal\", see the >= 0 branches in create_referral_validator.go and update_referral_validator.go). With `omitempty` Go's JSON encoder strips zero values and the frontend can't tell apart \"saved as 0\" from \"never set\" — the Partner Cut renders as \"--\" instead of $0.00.
+	// SharePercentage and ShareAmount are always present, zero included: 0 is a legitimate value (parties may agree on \"no commission for this deal\"), so a client can tell \"saved as 0\" from \"never set\".
 	SharePercentage *float32 `json:"sharePercentage,omitempty"`
 }
 
@@ -220,6 +225,70 @@ func (o *SugerRevenueShareTerms) HasFromStandardDefaults() bool {
 // SetFromStandardDefaults gets a reference to the given bool and assigns it to the FromStandardDefaults field.
 func (o *SugerRevenueShareTerms) SetFromStandardDefaults(v bool) {
 	o.FromStandardDefaults = &v
+}
+
+// GetLastEditedAt returns the LastEditedAt field value if set, zero value otherwise.
+func (o *SugerRevenueShareTerms) GetLastEditedAt() time.Time {
+	if o == nil || IsNil(o.LastEditedAt) {
+		var ret time.Time
+		return ret
+	}
+	return *o.LastEditedAt
+}
+
+// GetLastEditedAtOk returns a tuple with the LastEditedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SugerRevenueShareTerms) GetLastEditedAtOk() (*time.Time, bool) {
+	if o == nil || IsNil(o.LastEditedAt) {
+		return nil, false
+	}
+	return o.LastEditedAt, true
+}
+
+// HasLastEditedAt returns a boolean if a field has been set.
+func (o *SugerRevenueShareTerms) HasLastEditedAt() bool {
+	if o != nil && !IsNil(o.LastEditedAt) {
+		return true
+	}
+
+	return false
+}
+
+// SetLastEditedAt gets a reference to the given time.Time and assigns it to the LastEditedAt field.
+func (o *SugerRevenueShareTerms) SetLastEditedAt(v time.Time) {
+	o.LastEditedAt = &v
+}
+
+// GetLastEditedBy returns the LastEditedBy field value if set, zero value otherwise.
+func (o *SugerRevenueShareTerms) GetLastEditedBy() string {
+	if o == nil || IsNil(o.LastEditedBy) {
+		var ret string
+		return ret
+	}
+	return *o.LastEditedBy
+}
+
+// GetLastEditedByOk returns a tuple with the LastEditedBy field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SugerRevenueShareTerms) GetLastEditedByOk() (*string, bool) {
+	if o == nil || IsNil(o.LastEditedBy) {
+		return nil, false
+	}
+	return o.LastEditedBy, true
+}
+
+// HasLastEditedBy returns a boolean if a field has been set.
+func (o *SugerRevenueShareTerms) HasLastEditedBy() bool {
+	if o != nil && !IsNil(o.LastEditedBy) {
+		return true
+	}
+
+	return false
+}
+
+// SetLastEditedBy gets a reference to the given string and assigns it to the LastEditedBy field.
+func (o *SugerRevenueShareTerms) SetLastEditedBy(v string) {
+	o.LastEditedBy = &v
 }
 
 // GetMaxCap returns the MaxCap field value if set, zero value otherwise.
@@ -502,6 +571,12 @@ func (o SugerRevenueShareTerms) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.FromStandardDefaults) {
 		toSerialize["fromStandardDefaults"] = o.FromStandardDefaults
+	}
+	if !IsNil(o.LastEditedAt) {
+		toSerialize["lastEditedAt"] = o.LastEditedAt
+	}
+	if !IsNil(o.LastEditedBy) {
+		toSerialize["lastEditedBy"] = o.LastEditedBy
 	}
 	if !IsNil(o.MaxCap) {
 		toSerialize["maxCap"] = o.MaxCap

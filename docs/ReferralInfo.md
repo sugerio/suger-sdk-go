@@ -12,6 +12,12 @@ Name | Type | Description | Notes
 **GcpOpportunity** | Pointer to [**GCPOpportunity**](GCPOpportunity.md) |  | [optional] 
 **GcpOpportunityV2** | Pointer to [**TypesOpportunity**](TypesOpportunity.md) |  | [optional] 
 **MicrosoftReferralSet** | Pointer to [**MicrosoftReferralSet**](MicrosoftReferralSet.md) |  | [optional] 
+**OracleCceCommercialLinesWrite** | Pointer to [**OracleCceCommercialLinesWrite**](OracleCceCommercialLinesWrite.md) | OracleCceCommercialLinesWrite is the latest commercial lines change Suger sent (or is sending) to Oracle for an outbound partner&#x3D;ORACLE referral after its create, and its state. It is bookkeeping, not an input. The inbound sync never overwrites it. | [optional] 
+**OracleCceCreate** | Pointer to [**OracleCceCreate**](OracleCceCreate.md) | OracleCceCreate is the create-engagement request of an outbound partner&#x3D;ORACLE referral and the state of sending it. It is bookkeeping, not an input: clients describe the engagement in info.oracleCceEngagement. The inbound sync never overwrites it. | [optional] 
+**OracleCceDecision** | Pointer to [**OracleCceDecision**](OracleCceDecision.md) | OracleCceDecision holds the partner&#39;s accept/decline request for partner&#x3D;ORACLE referrals and the state of sending it to Oracle. The inbound sync never overwrites it. | [optional] 
+**OracleCceEngagement** | Pointer to [**OracleCceEngagement**](OracleCceEngagement.md) | OracleCceEngagement mirrors the Oracle CCE engagement for partner&#x3D;ORACLE referrals. Only the inbound sync writes it; client updates never change it. | [optional] 
+**OracleCceOutcome** | Pointer to [**OracleCceOutcome**](OracleCceOutcome.md) | OracleCceOutcome holds the deal outcome (WON/LOST) reported to Oracle for partner&#x3D;ORACLE referrals once the linked CRM opportunity closed. The inbound sync never overwrites it. | [optional] 
+**OracleCcePartnerContactsWrite** | Pointer to [**OracleCcePartnerContactsWrite**](OracleCcePartnerContactsWrite.md) | OracleCcePartnerContactsWrite is the latest partner sales reps write Suger sent (or is sending) to Oracle for partner&#x3D;ORACLE referrals, and its state. It is bookkeeping, not an input: clients send the reps they want as info.oracleCceEngagement.contacts, and Suger appends the ones Oracle does not have. The inbound sync never overwrites it. | [optional] 
 **SugerOpportunity** | Pointer to [**SugerOpportunity**](SugerOpportunity.md) | SugerOpportunity stores the PRM co-sell opportunity data for partner&#x3D;SUGER referrals. | [optional] 
 
 ## Methods
@@ -232,6 +238,156 @@ SetMicrosoftReferralSet sets MicrosoftReferralSet field to given value.
 `func (o *ReferralInfo) HasMicrosoftReferralSet() bool`
 
 HasMicrosoftReferralSet returns a boolean if a field has been set.
+
+### GetOracleCceCommercialLinesWrite
+
+`func (o *ReferralInfo) GetOracleCceCommercialLinesWrite() OracleCceCommercialLinesWrite`
+
+GetOracleCceCommercialLinesWrite returns the OracleCceCommercialLinesWrite field if non-nil, zero value otherwise.
+
+### GetOracleCceCommercialLinesWriteOk
+
+`func (o *ReferralInfo) GetOracleCceCommercialLinesWriteOk() (*OracleCceCommercialLinesWrite, bool)`
+
+GetOracleCceCommercialLinesWriteOk returns a tuple with the OracleCceCommercialLinesWrite field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOracleCceCommercialLinesWrite
+
+`func (o *ReferralInfo) SetOracleCceCommercialLinesWrite(v OracleCceCommercialLinesWrite)`
+
+SetOracleCceCommercialLinesWrite sets OracleCceCommercialLinesWrite field to given value.
+
+### HasOracleCceCommercialLinesWrite
+
+`func (o *ReferralInfo) HasOracleCceCommercialLinesWrite() bool`
+
+HasOracleCceCommercialLinesWrite returns a boolean if a field has been set.
+
+### GetOracleCceCreate
+
+`func (o *ReferralInfo) GetOracleCceCreate() OracleCceCreate`
+
+GetOracleCceCreate returns the OracleCceCreate field if non-nil, zero value otherwise.
+
+### GetOracleCceCreateOk
+
+`func (o *ReferralInfo) GetOracleCceCreateOk() (*OracleCceCreate, bool)`
+
+GetOracleCceCreateOk returns a tuple with the OracleCceCreate field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOracleCceCreate
+
+`func (o *ReferralInfo) SetOracleCceCreate(v OracleCceCreate)`
+
+SetOracleCceCreate sets OracleCceCreate field to given value.
+
+### HasOracleCceCreate
+
+`func (o *ReferralInfo) HasOracleCceCreate() bool`
+
+HasOracleCceCreate returns a boolean if a field has been set.
+
+### GetOracleCceDecision
+
+`func (o *ReferralInfo) GetOracleCceDecision() OracleCceDecision`
+
+GetOracleCceDecision returns the OracleCceDecision field if non-nil, zero value otherwise.
+
+### GetOracleCceDecisionOk
+
+`func (o *ReferralInfo) GetOracleCceDecisionOk() (*OracleCceDecision, bool)`
+
+GetOracleCceDecisionOk returns a tuple with the OracleCceDecision field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOracleCceDecision
+
+`func (o *ReferralInfo) SetOracleCceDecision(v OracleCceDecision)`
+
+SetOracleCceDecision sets OracleCceDecision field to given value.
+
+### HasOracleCceDecision
+
+`func (o *ReferralInfo) HasOracleCceDecision() bool`
+
+HasOracleCceDecision returns a boolean if a field has been set.
+
+### GetOracleCceEngagement
+
+`func (o *ReferralInfo) GetOracleCceEngagement() OracleCceEngagement`
+
+GetOracleCceEngagement returns the OracleCceEngagement field if non-nil, zero value otherwise.
+
+### GetOracleCceEngagementOk
+
+`func (o *ReferralInfo) GetOracleCceEngagementOk() (*OracleCceEngagement, bool)`
+
+GetOracleCceEngagementOk returns a tuple with the OracleCceEngagement field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOracleCceEngagement
+
+`func (o *ReferralInfo) SetOracleCceEngagement(v OracleCceEngagement)`
+
+SetOracleCceEngagement sets OracleCceEngagement field to given value.
+
+### HasOracleCceEngagement
+
+`func (o *ReferralInfo) HasOracleCceEngagement() bool`
+
+HasOracleCceEngagement returns a boolean if a field has been set.
+
+### GetOracleCceOutcome
+
+`func (o *ReferralInfo) GetOracleCceOutcome() OracleCceOutcome`
+
+GetOracleCceOutcome returns the OracleCceOutcome field if non-nil, zero value otherwise.
+
+### GetOracleCceOutcomeOk
+
+`func (o *ReferralInfo) GetOracleCceOutcomeOk() (*OracleCceOutcome, bool)`
+
+GetOracleCceOutcomeOk returns a tuple with the OracleCceOutcome field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOracleCceOutcome
+
+`func (o *ReferralInfo) SetOracleCceOutcome(v OracleCceOutcome)`
+
+SetOracleCceOutcome sets OracleCceOutcome field to given value.
+
+### HasOracleCceOutcome
+
+`func (o *ReferralInfo) HasOracleCceOutcome() bool`
+
+HasOracleCceOutcome returns a boolean if a field has been set.
+
+### GetOracleCcePartnerContactsWrite
+
+`func (o *ReferralInfo) GetOracleCcePartnerContactsWrite() OracleCcePartnerContactsWrite`
+
+GetOracleCcePartnerContactsWrite returns the OracleCcePartnerContactsWrite field if non-nil, zero value otherwise.
+
+### GetOracleCcePartnerContactsWriteOk
+
+`func (o *ReferralInfo) GetOracleCcePartnerContactsWriteOk() (*OracleCcePartnerContactsWrite, bool)`
+
+GetOracleCcePartnerContactsWriteOk returns a tuple with the OracleCcePartnerContactsWrite field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOracleCcePartnerContactsWrite
+
+`func (o *ReferralInfo) SetOracleCcePartnerContactsWrite(v OracleCcePartnerContactsWrite)`
+
+SetOracleCcePartnerContactsWrite sets OracleCcePartnerContactsWrite field to given value.
+
+### HasOracleCcePartnerContactsWrite
+
+`func (o *ReferralInfo) HasOracleCcePartnerContactsWrite() bool`
+
+HasOracleCcePartnerContactsWrite returns a boolean if a field has been set.
 
 ### GetSugerOpportunity
 

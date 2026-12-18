@@ -5,8 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Dismissed** | Pointer to **bool** | Org-scoped checklist dismissal. | [optional] 
-**OrgReady** | Pointer to [**NotificationLease**](NotificationLease.md) | Backend-owned. Org-level success lease: success is an org event (aggregate readiness), sent at most once per org. | [optional] 
-**ReadinessNotified** | Pointer to [**map[string]ReadinessNotifiedEntry**](ReadinessNotifiedEntry.md) | Backend-owned. Keyed by identity.integration.id. | [optional] 
+**OrgReady** | Pointer to [**NotificationLease**](NotificationLease.md) | Read-only. Delivery state of the organization&#39;s onboarding-ready notification, which is sent at most once per organization. | [optional] 
+**ReadinessNotified** | Pointer to [**map[string]ReadinessNotifiedEntry**](ReadinessNotifiedEntry.md) | Read-only. Per-integration notification markers, keyed by integration ID. | [optional] 
 **SkippedSteps** | Pointer to **[]string** | Org-scoped user intent: any member&#39;s skip applies to the org. Valid values: \&quot;crm\&quot;, \&quot;notification\&quot;. | [optional] 
 
 ## Methods
